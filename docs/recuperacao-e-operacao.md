@@ -76,8 +76,13 @@ Não existe recuperação automática de MFA através de um email de palavra-pas
    `auth.admin.mfa.deleteFactor({userId,id})`. A [API oficial](https://supabase.com/docs/reference/javascript/auth-admin-deletefactor)
    indica que remover um fator verificado termina as sessões ativas. Não tratar
    isto como revogação instantânea de todos os access tokens já emitidos;
-   manter a suspensão e verificar a recusa pela aplicação/API.
-4. Após resolver qualquer suspeita de intrusão, o operador autorizado repõe
+   manter a suspensão e verificar a recusa pela aplicação/API. Confirmar que
+   as sessões/refresh tokens anteriores estão revogados e registar o maior prazo
+   de validade de access tokens configurado no projeto. Manter a conta suspensa
+   até esse prazo terminar após a revogação, a menos que exista verificação de
+   sessão revogada no servidor comprovadamente aplicada a todos os acessos.
+   Reativar antes pode tornar um access token antigo novamente utilizável.
+4. Após esse prazo e após resolver qualquer suspeita de intrusão, o operador autorizado repõe
    `active=true` pelo fluxo normal, conservando o cargo. A conta administrativa
    sem fator passa pelo `MFAGate`, que exige inscrição e confirmação do novo
    autenticador antes do workspace. Políticas e RPCs administrativos continuam
