@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import {useUnsavedChanges} from '../lib/unsavedChanges';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight, Building2, FileText, Mail, MapPin, Pencil, Phone, Plus,
   Search, SlidersHorizontal, Users, X, UploadCloud, Loader2,
 } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { hasPermission } from '../domain/workflow';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from '../components/WorkspaceDialog';
@@ -16,12 +17,13 @@ import { formatDatePt } from '../lib/formatDate';
 import { BusinessLinksPanel } from '../components/BusinessLinksPanel';
 import { ProfileImage } from '../components/ProfileImage';
 import { errorMessage, normalizeProfileImage } from '../lib/messaging';
+import {searchCompanies,searchCompanyBudgets} from '../lib/directorySearch';
+import {BudgetConsultationDialog} from '../components/BudgetConsultation';
 
 type Props = {
   companies: Company[];
   budgets: Budget[];
   onRefresh: () => void | Promise<void>;
-  onOpenBudget?: (budget: Budget) => void;
   onOpenInternalNotes?: (budgetId:string) => void;
   onSeeBudgets?: (companyName: string) => void;
 };
@@ -34,17 +36,27 @@ const blank:Fields = {
   tax_id:'',address:'',website:'',notes:'',
 };
 
-export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onOpenInternalNotes, onSeeBudgets }: Props) {
+export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNotes, onSeeBudgets }: Props) {
   const { profile, demoMode } = useAuth();
   const canManage = !demoMode && (profile?.role === 'admin' || profile?.role === 'company_admin') && hasPermission(profile, 'manage_clients');
   const [query, setQuery] = useState('');
   const [sectorFilter,setSectorFilter] = useState('all');
   const [sort,setSort] = useState<'name'|'recent'|'quotes'>('name');
+  const [page,setPage]=useState(0),[serverPage,setServerPage]=useState<{items:Company[];total:number}>({items:[],total:0});
+  const [searchLoading,setSearchLoading]=useState(false),[searchError,setSearchError]=useState('');
+  const [historyPage,setHistoryPage]=useState(0),[history,setHistory]=useState<{items:Budget[];total:number}>({items:[],total:0});
+  const [historyLoading,setHistoryLoading]=useState(false),[historyError,setHistoryError]=useState('');
+  const [retry,setRetry]=useState(0);
   const [detailId,setDetailId] = useState<string|null>(null);
+  const [consulting,setConsulting]=useState<string|null>(null);
   const [detailTab,setDetailTab] = useState<'overview'|'quotes'>('overview');
   const [selected, setSelected] = useState<Company | null>(null);
   const [form, setForm] = useState<Fields>(blank);
   const [isOpen, setIsOpen] = useState(false);
+  const [initialForm,setInitialForm]=useState<Fields>(blank);
+  const dirty=isOpen&&JSON.stringify(form)!==JSON.stringify(initialForm);
+  useUnsavedChanges(dirty);
+  function closeForm(){if(!dirty||window.confirm('Existem dados por guardar. Descartar as alteracoes?'))setIsOpen(false);}
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadingLogo,setUploadingLogo]=useState(false);
@@ -74,7 +86,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
         [row.company_id,Number(row.quote_count)])));
     });
     return ()=>{active=false;};
-  },[demoMode,profile?.id,companies]);
+  },[demoMode,profile?.id,companies,retry]);
 
   const counts=useMemo(()=>{
     const result=new Map<string,number>();
@@ -83,10 +95,10 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
     }
     return result;
   },[budgets]);
-  const countFor=(id:string)=>serverCounts?.[id]??counts.get(id)??0;
+  const countFor=useCallback((id:string)=>serverCounts?.[id]??counts.get(id)??0,[serverCounts,counts]);
   const sectorOptions=useMemo(()=>[...new Set(companies.map(c=>c.sector||'').filter(Boolean))]
     .sort((a,b)=>a.localeCompare(b,'pt-PT')),[companies]);
-  const filtered = useMemo(() => {
+  const localFiltered = useMemo(() => {
     const q=query.toLocaleLowerCase('pt-PT').trim();
     return [...companies].filter(company=>
       (sectorFilter==='all'||company.sector===sectorFilter)&&
@@ -97,13 +109,40 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
         :sort==='recent'
           ?(second.created_at||'').localeCompare(first.created_at||'')
           :first.name.localeCompare(second.name,'pt-PT'));
-  },[companies,query,sectorFilter,sort,serverCounts,counts]);
-  const detailCompany=companies.find(company=>company.id===detailId)??null;
-  const detailBudgets=useMemo(()=>budgets
+  },[companies,query,sectorFilter,sort,countFor]);
+  useEffect(()=>{setPage(0);},[query,sectorFilter,sort]);
+  useEffect(()=>{
+    if(demoMode)return;
+    let active=true;setSearchLoading(true);setSearchError('');
+    const timer=window.setTimeout(()=>{
+      void searchCompanies(supabase,{query,sector:sectorFilter,sort,page},serverCounts)
+        .then(result=>{if(active)setServerPage(result);})
+        .catch(cause=>{if(active){setServerPage({items:[],total:0});setSearchError(errorMessage(cause));}})
+        .finally(()=>{if(active)setSearchLoading(false);});
+    },200);
+    return()=>{active=false;window.clearTimeout(timer);};
+  },[demoMode,query,sectorFilter,sort,page,serverCounts,companies,retry]);
+  const filtered=demoMode?localFiltered.slice(page*25,(page+1)*25):serverPage.items;
+  const found=demoMode?localFiltered.length:serverPage.total;
+  const pages=Math.max(1,Math.ceil(found/25));
+  const detailCompany=companies.find(company=>company.id===detailId)??serverPage.items.find(company=>company.id===detailId)??null;
+  const localDetailBudgets=useMemo(()=>budgets
     .filter(budget=>budget.company_id===detailId)
     .sort((first,second)=>(second.created_at||second.date||'')
       .localeCompare(first.created_at||first.date||'')),
     [budgets,detailId]);
+  useEffect(()=>{setHistoryPage(0);},[detailId]);
+  useEffect(()=>{
+    if(demoMode||!detailId)return;
+    let active=true;setHistoryLoading(true);setHistoryError('');setHistory({items:[],total:0});
+    void searchCompanyBudgets(supabase,detailId,historyPage)
+      .then(result=>{if(active)setHistory(result);})
+      .catch(cause=>{if(active)setHistoryError(errorMessage(cause));})
+      .finally(()=>{if(active)setHistoryLoading(false);});
+    return()=>{active=false;};
+  },[detailId,historyPage,demoMode,retry]);
+  const detailBudgets=demoMode?localDetailBudgets.slice(historyPage*10,(historyPage+1)*10):history.items;
+  const historyTotal=demoMode?localDetailBudgets.length:history.total;
   function openDetails(company:Company){
     setDetailId(company.id);
     setDetailTab('overview');
@@ -112,12 +151,13 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
 
   function open(company: Company | null) {
     setSelected(company);
-    setForm(company ? {
+    const next=company ? {
       name: company.name, city: company.city || '', sector: company.sector || '',
       email: company.email || '', phone: company.phone || '',
       tax_id:company.tax_id||'',address:company.address||'',
       website:company.website||'',notes:company.notes||'',
-    } : blank);
+    } : blank;
+    setForm(next);setInitialForm(next);
     setError(null);
     setIsOpen(true);
   }
@@ -168,16 +208,19 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
   }
 
   return <div className="tercis-page space-y-4">
+    {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
     <header className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / CRM</p>
         <h1 className="tercis-title">Clientes</h1>
-        <p className="tercis-subtitle mt-2">{companies.length} clientes autorizados na organização</p>
+        <p className="tercis-subtitle mt-2">{found} clientes encontrados · pesquisa em todos os registos autorizados</p>
       </div>
       {canManage && <button onClick={()=>open(null)} className="tercis-button tercis-button-primary inline-flex items-center gap-2"><Plus size={17}/> Novo cliente</button>}
     </header>
 
     {error && !isOpen && <p role="status" className="tercis-note">{error}</p>}
+    {searchError&&<div role="alert" className="chat-error">{searchError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Tentar pesquisar novamente</button></div>}
+    {searchLoading&&<p role="status" className="tercis-note">A pesquisar clientes no servidor…</p>}
 
     <BusinessLinksPanel companies={companies}/>
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -194,7 +237,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute top-[13px] left-3 text-slate-400"/>
           <span className="sr-only">Pesquisar clientes</span>
-          <input className="tercis-input pl-9" type="search"
+          <input className="tercis-input pl-9" type="search" maxLength={100}
             placeholder="Pesquisar empresa, setor, localidade ou email…"
             value={query} onChange={event=>setQuery(event.target.value)}/>
         </label>
@@ -222,7 +265,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
       </WorkspaceFilterBar>
     </div>
 
-    {!filtered.length ? <div className="tercis-card">
+    {!filtered.length&&!searchLoading&&!searchError ? <div className="tercis-card">
       <WorkspaceEmptyState icon={<Building2 size={23}/>}
         title={companies.length ? 'Não foram encontrados clientes' : 'Ainda não existem clientes'}
         description={companies.length ? 'Altere o setor, a pesquisa ou a ordenação.' : 'Adicione um cliente para começar a gerir as propostas.'}/>
@@ -265,8 +308,13 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
       </article>)}
     </div>}
 
+    <div className="flex items-center justify-between gap-3 py-3" aria-label="Paginação de clientes">
+      <button className="tercis-button tercis-button-neutral" disabled={searchLoading||page===0} onClick={()=>setPage(value=>value-1)}>Clientes anteriores</button>
+      <span className="text-xs">Página {page+1} de {pages} · {found} resultados</span>
+      <button className="tercis-button tercis-button-neutral" disabled={searchLoading||page+1>=pages} onClick={()=>setPage(value=>value+1)}>Clientes seguintes</button>
+    </div>
     <WorkspaceDialog open={Boolean(detailCompany)} onClose={()=>setDetailId(null)}
-      title={detailCompany?.name||'Ficha do cliente'} size="lg"
+      title={detailCompany?.name||'Ficha do cliente'} size="xl"
       description="Informação comercial e orçamentos associados à conta."
       footer={<>
         <button type="button" onClick={()=>setDetailId(null)}
@@ -276,6 +324,8 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
         }} className="tercis-button tercis-button-primary"><Pencil size={14}/> Editar cliente</button>}
       </>}>
       {detailCompany&&<>
+        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>FICHA COMERCIAL</span><h3>{detailCompany.name}</h3><p>{detailCompany.sector||'Setor por definir'} · {detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active?'Ativo':'Inativo'}</strong></section>
+        <div className="company-record-metrics"><div><small>Propostas associadas</small><strong>{serverCounts?.[detailCompany.id]??counts.get(detailCompany.id)??0}</strong></div><div><small>Dados preenchidos</small><strong>{[detailCompany.name,detailCompany.tax_id,detailCompany.email,detailCompany.phone,detailCompany.address,detailCompany.city,detailCompany.website].filter(Boolean).length} / 7</strong></div><div><small>Identificação fiscal</small><strong>{detailCompany.tax_id||'Por preencher'}</strong></div></div>
         <div className="flex flex-wrap gap-2 border-b border-slate-100 pt-4 pb-3" role="group"
           aria-label="Secções da ficha de cliente">
           <button type="button" aria-pressed={detailTab==='overview'}
@@ -302,7 +352,6 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
               ['Localidade',detailCompany.city||'Não definida'],
               ['Telefone',detailCompany.phone||'Não indicado'],
               ['Email',detailCompany.email||'Não indicado'],
-              ['Identificação fiscal',detailCompany.tax_id||'Não indicada'],
               ['Morada',detailCompany.address||'Não indicada'],
               ['Data de registo',formatDatePt(detailCompany.created_at)],
             ] as const).map(([label,value])=><div key={label}
@@ -328,12 +377,14 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
           </section>}
         </div>}
         {detailTab==='quotes'&&<div className="pt-4">
-          {detailBudgets.length===0
+          {historyLoading&&<p role="status">A consultar o histórico completo…</p>}
+          {historyError&&<div role="alert" className="chat-error">{historyError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Repetir histórico</button></div>}
+          {detailBudgets.length===0&&!historyLoading&&!historyError
             ?<WorkspaceEmptyState icon={<FileText size={23}/>}
-              title="Sem orçamentos carregados"
-              description="Esta ficha apresenta apenas os orçamentos já carregados e autorizados na sessão."/>
+              title="Sem orçamentos nesta página"
+              description="A pesquisa consulta todos os orçamentos autorizados deste cliente."/>
             :<div className="divide-y divide-slate-100">
-              {detailBudgets.slice(0,8).map(budget=><article key={budget.id}
+              {detailBudgets.map(budget=><article key={budget.id}
                 className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3">
                 <div className="min-w-0 w-full sm:w-auto sm:flex-1">
                   <p className="text-[12px] font-semibold text-slate-900">{budget.name||budget.ref}</p>
@@ -347,15 +398,18 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
                     className="tercis-button tercis-button-neutral">
                     Notas internas
                   </button>}
-                  {onOpenBudget&&<button type="button"
-                    onClick={()=>{setDetailId(null);onOpenBudget(budget);}}
-                    className="tercis-button tercis-button-neutral">Abrir</button>}
+                  <button type="button" onClick={()=>setConsulting(budget.id)}
+                    className="tercis-button tercis-button-neutral">Consultar orçamento</button>
                 </div>
               </article>)}
             </div>}
           <p className="mt-3 text-[11px] text-slate-500">
-            {serverCounts?'O total de orçamentos provém do servidor; a lista mostra os documentos carregados.':'Esta lista reflete apenas os documentos carregados nesta sessão.'}
+            {historyTotal} orçamentos autorizados · página {historyPage+1} de {Math.max(1,Math.ceil(historyTotal/10))}.
           </p>
+          <div className="flex gap-2 mt-2">
+            <button className="tercis-button tercis-button-neutral" disabled={historyLoading||historyPage===0} onClick={()=>setHistoryPage(value=>value-1)}>Orçamentos anteriores</button>
+            <button className="tercis-button tercis-button-neutral" disabled={historyLoading||(historyPage+1)*10>=historyTotal} onClick={()=>setHistoryPage(value=>value+1)}>Orçamentos seguintes</button>
+          </div>
           {onSeeBudgets&&<button type="button" onClick={()=>{
             const name=detailCompany.name;setDetailId(null);onSeeBudgets(name);
           }} className="tercis-button tercis-button-primary mt-3">
@@ -365,17 +419,18 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
       </>}
     </WorkspaceDialog>
 
-    <WorkspaceDialog open={isOpen && canManage} onClose={() => setIsOpen(false)} busy={saving}
+    <WorkspaceDialog open={isOpen && canManage} onClose={closeForm} busy={saving}
       title={selected ? 'Editar cliente' : 'Novo cliente'} size="lg"
       description="Identificação e contactos do cliente, organizados por assunto."
       footer={<>
-        <button type="button" disabled={saving} onClick={() => setIsOpen(false)}
+        <button type="button" disabled={saving} onClick={closeForm}
           className="tercis-button tercis-button-neutral">Cancelar</button>
         <button type="button" disabled={saving} onClick={() => { void save(); }}
           className="tercis-button tercis-button-primary">
           {saving ? 'A guardar…' : 'Guardar cliente'}
         </button>
       </>}>
+      <fieldset disabled={saving} className="min-w-0">
       <div className="company-editor-identity"><ProfileImage path={selected?.logo_path} bucket="tercis-company-media" name={form.name||'Empresa'}/><div><h3>{form.name||'Nova ficha comercial'}</h3><p>{selected?'Identificação, imagem e contactos da empresa.':'Preenche os dados da empresa. A imagem pode ser carregada na ficha guardada.'}</p></div></div>
       <FormSection title="Identificação" description="Dados usados nas propostas e nas pesquisas.">
         <FormGrid>
@@ -438,6 +493,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenBudget, onO
         </FormGrid>
       </FormSection>
       {error && <p role="alert" className="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-700">{error}</p>}
+    </fieldset>
     </WorkspaceDialog>
   </div>;
 }

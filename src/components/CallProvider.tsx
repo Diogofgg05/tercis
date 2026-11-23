@@ -1,7 +1,7 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
 import type { ReactNode } from 'react';
 import { Mic,MicOff,Phone,PhoneOff,Video,VideoOff,X } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { errorMessage } from '../lib/messaging';
 import { RemoteCandidates,rtcConfiguration } from '../lib/rtc';
@@ -10,6 +10,7 @@ import type { CallRecord,ChatContact } from '../lib/messaging';
 import { ProfileImage } from './ProfileImage';
 import { CallsContext } from '../auth/CallContext';
 import { useIncomingCallTone } from './useIncomingCallTone';
+import {callRecoveryDelay} from '../lib/recoveryPolling';
 
 function StreamVideo({stream,muted=false,className=''}:{stream:MediaStream|null;muted?:boolean;className?:string}) {
  const ref=useRef<HTMLVideoElement>(null);
@@ -28,6 +29,8 @@ export function CallProvider({children}:{children:ReactNode}) {
  const [seconds,setSeconds]=useState(0);
  const pcRef=useRef<RTCPeerConnection|null>(null);const mediaRef=useRef<MediaStream|null>(null);
  const callRef=useRef<CallRecord|null>(null);const generation=useRef(0);const busyRef=useRef(false);
+ const recoveryWake=useRef<(()=>void)|null>(null);
+ useEffect(()=>{recoveryWake.current?.();},[call?.id]);
  const applyingAnswer=useRef(false);
  const localCandidates=useRef<RTCIceCandidateInit[]>([]);
  const remoteCandidates=useRef(new RemoteCandidates());
@@ -145,7 +148,7 @@ export function CallProvider({children}:{children:ReactNode}) {
 
  useEffect(()=>{
   if(demoMode||!profile?.active)return;
-  let alive=true;let synchronizing=false;
+  let alive=true;let synchronizing=false;let realtime=false;let failures=0;let poll:number|undefined;
   async function receive(row:CallRecord){
    if(!alive)return;
    if(callRef.current?.id===row.id){await updateHandler.current(row);return;}
@@ -156,33 +159,41 @@ export function CallProvider({children}:{children:ReactNode}) {
   }
   // Recover incoming calls, answers, hangups and ICE even when a websocket event is missed.
   async function synchronize(){
-   if(!alive||synchronizing)return;synchronizing=true;
+   if(!alive||synchronizing||navigator.onLine===false)return;synchronizing=true;
    const current=callRef.current;
    try{
     const query=supabase.from('tercis_calls').select('*');
     const {data,error:failure}=current
      ?await query.eq('id',current.id).limit(1)
      :await query.eq('callee_id',profile!.id).eq('status','ringing').gt('created_at',new Date(Date.now()-60000).toISOString()).order('created_at',{ascending:false}).limit(1);
-    if(!alive||failure)return;
+    if(!alive)return;
+    if(failure){failures++;return;}
+    failures=0;
     if(data?.[0])await receive(data[0] as CallRecord);
     else if(current&&callRef.current?.id===current.id){clean();setError('A chamada deixou de estar disponível.');}
     if(alive&&current&&callRef.current?.id===current.id)await loadCandidates(current.id);
-   }catch{/* A transient network failure is retried without closing the call. */}
+   }catch{failures++; /* Recover without closing a call for a transient read failure. */}
    finally{synchronizing=false;}
   }
   const channel=supabase.channel(`tercis-calls:${profile.id}`)
    .on('postgres_changes',{event:'*',schema:'public',table:'tercis_calls'},payload=>{void receive(payload.new as CallRecord);})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tercis_call_ice'},payload=>{void candidateHandler.current(payload.new as {call_id:string;sender_id:string;candidate:RTCIceCandidateInit});})
    .subscribe(status=>{
-    if(alive&&status==='SUBSCRIBED')void synchronize();
+    realtime=status==='SUBSCRIBED';
+    if(alive&&realtime)void synchronize().finally(schedule);
+    else if(alive)schedule();
    });
-  void synchronize();
-  const poll=window.setInterval(()=>{void synchronize();},2000);
-  const onWake=()=>{void synchronize();};
+  function schedule(){
+   window.clearTimeout(poll);if(!alive)return;
+   poll=window.setTimeout(()=>{void synchronize().finally(schedule);},callRecoveryDelay(Boolean(callRef.current),realtime,document.visibilityState==='visible',failures));
+  }
+  recoveryWake.current=schedule;
+  void synchronize().finally(schedule);
+  const onWake=()=>{if(document.visibilityState==='visible'||callRef.current)void synchronize().finally(schedule);else schedule();};
   window.addEventListener('focus',onWake);window.addEventListener('online',onWake);document.addEventListener('visibilitychange',onWake);
   const handleExit=()=>{const id=callRef.current?.id;if(id)void supabase.rpc('tercis_update_call',{p_id:id,p_status:'ended'});clean();};
   window.addEventListener('pagehide',handleExit);
-  return()=>{alive=false;window.clearInterval(poll);window.removeEventListener('focus',onWake);window.removeEventListener('online',onWake);document.removeEventListener('visibilitychange',onWake);window.removeEventListener('pagehide',handleExit);void supabase.removeChannel(channel);handleExit();};
+  return()=>{alive=false;recoveryWake.current=null;window.clearTimeout(poll);window.removeEventListener('focus',onWake);window.removeEventListener('online',onWake);document.removeEventListener('visibilitychange',onWake);window.removeEventListener('pagehide',handleExit);void supabase.removeChannel(channel);handleExit();};
   // Event and polling callbacks use refs to the latest per-call handlers.
   // eslint-disable-next-line react-hooks/exhaustive-deps
  },[profile?.id,profile?.active,demoMode,clean]);

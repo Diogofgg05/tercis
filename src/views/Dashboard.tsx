@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { isClientUser } from '../domain/workflow';
 import { ArrowRight, Building2, CheckCircle2, Clock3, FileText, Plus, TrendingUp } from 'lucide-react';
@@ -30,20 +30,21 @@ type DashboardKpis = {
 
 export function Dashboard({ budgets, companies, onNew, onOpen, onShowBudgets, canCreate = true }: Props) {
   const {profile,demoMode}=useAuth();
+  const clientPortal=isClientUser(profile);
   const [serverKpis,setServerKpis]=useState<DashboardKpis|null>(null);
   const [kpiError,setKpiError]=useState(false);
   useEffect(()=>{
-    if(demoMode||isClientUser(profile)){setServerKpis(null);return;}
+    if(demoMode||clientPortal){setServerKpis(null);return;}
     let alive=true;
-    void supabase.rpc('tercis_dashboard_kpis').then(({data,error})=>{
+    void Promise.resolve(supabase.rpc('tercis_dashboard_kpis')).then(({data,error})=>{
       if(!alive)return;
-      if(error || !data || typeof data.quote_count!=='number'){
+      if(error || !data || !['quote_count','pending_count','approved_count','client_count','companies_count','quote_volume'].every(key=>typeof data[key]==='number'&&Number.isFinite(data[key])&&data[key]>=0&&(key==='quote_volume'||Number.isSafeInteger(data[key])))){
         setKpiError(true);setServerKpis(null);return;
       }
       setKpiError(false);setServerKpis(data as DashboardKpis);
-    });
+    }).catch(()=>{if(alive){setKpiError(true);setServerKpis(null);}});
     return ()=>{alive=false;};
-  },[demoMode,profile?.id,budgets]);
+  },[demoMode,profile?.id,profile?.organization_id,profile?.role,clientPortal,budgets]);
   const { pending, approved, volume, recent, clients } = useMemo(() => {
     const pendingStatuses = new Set<BudgetStatus>(['rascunho','pendente_aprovacao','em_analise_tecnica','pedido_alteracoes']);
     return {

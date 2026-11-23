@@ -1,13 +1,13 @@
 // Supabase Edge Function for Resend/Svix signed delivery events.
 // Configure Resend webhook URL with events email.sent, email.delivered,
 // email.bounced, email.failed, and store its whsec_ signing secret in Supabase.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 
 const reply = (status: number, data: unknown) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json' },
 });
-function bytesFromBase64(value: string): Uint8Array {
-  return Uint8Array.from(atob(value), character => character.charCodeAt(0));
+function bytesFromBase64(value: string): ArrayBuffer {
+  return Uint8Array.from(atob(value), character => character.charCodeAt(0)).buffer;
 }
 async function verify(request: Request, payload: string, secret: string): Promise<boolean> {
   const id = request.headers.get('svix-id') || '';

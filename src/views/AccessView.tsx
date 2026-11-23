@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, ChevronRight, Info, LockKeyhole, ShieldCheck, X } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { ROLE_PERMISSIONS, STATUS_FLOW, STATUS_LABELS } from '../domain/workflow';
 import { StatusBadge } from '../components/StatusBadge';
 import type { Permission, UserRole, BudgetStatus } from '../types';

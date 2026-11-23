@@ -3,12 +3,14 @@ import { BookOpen,ExternalLink,FileText,Package,Pencil,Ruler,ShieldCheck } from 
 import { WorkspaceDialog } from './WorkspaceDialog';
 import { formatCurrency } from '../calc';
 import type { CatalogItem } from '../types';
+import {manufacturerPhoto} from '../lib/manufacturerPhotos';
 
 export function ProductPhoto({item,large=false}:{item:CatalogItem;large?:boolean}){
+ const photo=manufacturerPhoto(item);
  const [failed,setFailed]=useState(false);
- useEffect(()=>setFailed(false),[item.image_url]);
+ useEffect(()=>setFailed(false),[photo.url]);
  return <div className={large?'product-photo product-photo-large':'product-photo'}>
-  {item.image_url&&!failed?<img loading="lazy" src={item.image_url} alt={item.image_caption||item.description} onError={()=>setFailed(true)}/>:<div className="product-photo-fallback"><Package size={large?58:25}/>{large&&<span>Fotografia ainda não disponível</span>}</div>}
+  {photo.url&&!failed?<img loading={large?'eager':'lazy'} decoding="async" width={photo.width} height={photo.height} src={photo.url} alt={photo.caption||item.description} onError={()=>setFailed(true)}/>:<div className="product-photo-fallback"><Package size={large?58:25}/>{large&&<span>{failed?'Não foi possível carregar a fotografia.':photo.caption||'Fotografia ainda não disponível'}</span>}</div>}
  </div>;
 }
 
@@ -16,7 +18,7 @@ export function ProductDetails({item,onClose,onEdit}:{item:CatalogItem|null;onCl
  const [tab,setTab]=useState<'overview'|'specs'|'documents'>('overview');
  useEffect(()=>setTab('overview'),[item?.id]);
  return <WorkspaceDialog open={Boolean(item)} onClose={onClose} title={item?.reference||'Informação do componente'} description={item?.brand?`${item.brand} · ${item.category}`:undefined} size="xl" footer={<><button className="tercis-button tercis-button-neutral" onClick={onClose}>Fechar ficha</button>{item&&onEdit&&<button className="tercis-button tercis-button-primary" onClick={()=>onEdit(item)}><Pencil size={16}/> Editar artigo e custo</button>}</>}>
-  {item&&<div className="product-details"><div className="product-visual"><ProductPhoto item={item} large/><p>{item.image_caption||'Confirma a configuração e os detalhes na documentação do fabricante.'}</p><div className="product-brand-wordmark">{item.brand}</div></div>
+  {item&&<div className="product-details"><div className="product-visual"><ProductPhoto item={item} large/><p>{manufacturerPhoto(item).caption||'Confirma a configuração e os detalhes na documentação do fabricante.'}</p><div className="product-brand-wordmark">{item.brand}</div></div>
    <section className="product-information"><span className="product-category">{item.category||'Componente'}</span><h3>{item.description}</h3><div className="product-codes"><span>Referência <strong>{item.reference||'—'}</strong></span><span>Código interno <strong>{item.code}</strong></span></div>
     <div className="product-detail-tabs" role="group" aria-label="Informação do componente">{([['overview','Visão geral',Package],['specs','Características',Ruler],['documents','Documentos',FileText]] as const).map(([value,label,Icon])=><button key={value} aria-pressed={tab===value} onClick={()=>setTab(value)}><Icon size={15}/>{label}</button>)}</div>
     {tab==='overview'&&<div className="product-detail-section"><div className="product-info-grid"><div><span>Fabricante</span><strong>{item.brand||'Não indicado'}</strong></div><div><span>Unidade</span><strong>{item.unit||'un'}</strong></div><div><span>Aplicação</span><strong>{item.sector||'Não indicada'}</strong></div><div><span>Fornecedor de compra</span><strong>{item.supplier||'Por associar'}</strong></div></div><div className="product-cost-box"><span>Custo de compra</span><strong>{item.price_pending?'Por confirmar':formatCurrency(item.unit_cost)}</strong><p>{item.price_pending?'Introduz o custo validado da tua empresa antes de usar este componente numa proposta.':'Valor interno da organização, sem margem comercial.'}</p></div></div>}

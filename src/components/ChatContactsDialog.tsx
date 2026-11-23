@@ -2,7 +2,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {Building2,Check,Mail,UserPlus,X} from 'lucide-react';
 import {WorkspaceDialog} from './WorkspaceDialog';
 import {supabase} from '../lib/supabase';
-import {useAuth} from '../auth/AuthContext';
+import {useAuth} from '../auth/context';
 
 type ContactRequest={id:string;direction:'incoming'|'outgoing';status:'pending'|'accepted';full_name:string;organization_name:string};
 export function ChatContactsDialog({open,onClose,onChanged}:{open:boolean;onClose:()=>void;onChanged:()=>void|Promise<void>}){

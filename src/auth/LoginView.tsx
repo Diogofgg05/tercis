@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Eye, EyeOff, FileText, LockKeyhole, ShieldCheck, Users } from 'lucide-react';
-import { useAuth } from './AuthContext';
+import { useAuth } from './context';
 import { supabase } from '../lib/supabase';
 
 export function LoginView() {
@@ -27,7 +27,7 @@ export function LoginView() {
           redirectTo:window.location.origin,
         });
         if(failure)throw failure;
-        setMessage('Se existir uma conta com este email, receberá uma ligação de recuperação. Após abrir a ligação, defina uma palavra-passe nova em Definições > Segurança.');
+        setMessage('Se existir uma conta com este email, receberá uma ligação de recuperação. Abra a ligação para definir a nova palavra-passe no ecrã de recuperação.');
         return;
       }
       const result=mode==='login'

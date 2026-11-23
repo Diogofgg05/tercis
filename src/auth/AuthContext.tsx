@@ -1,21 +1,11 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import {readPreference,writePreference} from '../lib/browserStorage';
+import React, { useEffect, useRef, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { isDemoAllowed, isSupabaseConfigured, supabase } from '../lib/supabase';
 import type { Profile } from '../types';
+import {AuthContext} from './context';
 import { DEMO_PASSWORD, DEMO_PROFILES, getDemoProfile } from '../demoData';
 
-interface AuthContextValue {
-  session: Session | null;
-  profile: Profile | null;
-  loading: boolean;
-  signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string, fullName: string) => Promise<string | null>;
-  signOut: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
-  demoMode: boolean;
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null);
 const DEMO_SESSION_KEY = 'tercis_demo_profile_id';
 
 function demoSessionFor(profile: Profile): Session {
@@ -40,6 +30,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [authError,setAuthError]=useState('');
+  const [passwordRecovery,setPasswordRecovery]=useState(false);
+  function finishPasswordRecovery(){writePreference('tercis:password-recovery',null,true);setPasswordRecovery(false);}
   const activeUserId = useRef<string | null>(null);
   const profileRequestId = useRef(0);
 
@@ -55,13 +48,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (activeUserId.current === userId && requestId === profileRequestId.current) {
       const {data:platformAdmin,error:platformError}=await supabase.rpc('tercis_is_platform_admin');
       if(platformError&&platformError.code!=='PGRST202')throw platformError;
-      if(activeUserId.current===userId&&requestId===profileRequestId.current)setProfile(data?{...data,platform_admin:platformAdmin===true,managed_accounts:!platformError}:null);
+      if(activeUserId.current===userId&&requestId===profileRequestId.current){
+        setProfile(data?{...data,platform_admin:platformAdmin===true,managed_accounts:!platformError}:null);
+        setAuthError('');
+        setLoading(false);
+      }
     }
   }
 
   const fetchCurrentProfile=useRef(fetchProfile);fetchCurrentProfile.current=fetchProfile;
   useEffect(()=>{
-    const refresh=()=>{const id=activeUserId.current;if(isSupabaseConfigured&&id)void fetchCurrentProfile.current(id).catch(()=>{});};
+    const refresh=()=>{
+      const id=activeUserId.current;if(!isSupabaseConfigured||!id)return;
+      const pending=fetchCurrentProfile.current(id),expected=profileRequestId.current;
+      void pending.catch(()=>{
+        if(activeUserId.current===id&&profileRequestId.current===expected){
+          setAuthError('Não foi possível atualizar a sessão. Verifique a ligação e volte a abrir esta janela.');setLoading(false);
+        }
+      });
+    };
     window.addEventListener('focus',refresh);
     return()=>window.removeEventListener('focus',refresh);
   },[]);
@@ -69,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isSupabaseConfigured) {
       if (!isDemoAllowed) { setLoading(false); return; }
-      const profileId = localStorage.getItem(DEMO_SESSION_KEY);
+      const profileId = readPreference(DEMO_SESSION_KEY);
       const demoProfile = DEMO_PROFILES.find((item) => item.id === profileId) ?? null;
       if (demoProfile) {
         activeUserId.current = demoProfile.id;
@@ -85,11 +90,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     function applySession(nextSession: Session | null) {
       if (disposed) return;
       const nextId = nextSession?.user.id ?? null;
+      setPasswordRecovery(Boolean(nextId&&readPreference('tercis:password-recovery',true)===nextId));
+      if(!nextId)writePreference('tercis:password-recovery',null,true);
       const changedUser = activeUserId.current !== nextId;
       activeUserId.current = nextId;
       if (changedUser) {
         profileRequestId.current++;
         setProfile(null);
+        setAuthError('');setLoading(Boolean(nextSession));
       }
       setSession(nextSession);
       if (nextSession) {
@@ -97,20 +105,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const expectedRequestId = profileRequestId.current + 1;
         void fetchProfile(nextSession.user.id).catch(() => {
           if (!disposed && activeUserId.current === nextId
-              && profileRequestId.current === expectedRequestId
-              && changedUser) setProfile(null);
+              && profileRequestId.current === expectedRequestId){
+            if(changedUser)setProfile(null);
+            setAuthError('Não foi possível verificar o perfil. Verifique a ligação e tente novamente.');
+          }
         }).finally(() => {
-          if (!disposed) setLoading(false);
+          if (!disposed && activeUserId.current===nextId && profileRequestId.current===expectedRequestId) setLoading(false);
         });
       } else {
         setProfile(null);
         setLoading(false);
+        setAuthError('');
       }
     }
 
     // INITIAL_SESSION / SIGNED_IN may arrive before getSession() finishes.
     // The most recent auth event takes priority over the bootstrap response.
-    void supabase.auth.getSession().then(({ data: { session } }) => {
+    void supabase.auth.getSession().then(({ data: { session },error }) => {
+      if(error)throw error;
       if (!eventReceived) applySession(session);
     }).catch(() => {
       if (!eventReceived && !disposed) {
@@ -119,12 +131,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setSession(null);
         setProfile(null);
         setLoading(false);
+        setAuthError('Não foi possível recuperar a sessão. Verifique a ligação e tente novamente.');
       }
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if(event==='PASSWORD_RECOVERY'&&session){writePreference('tercis:password-recovery',session.user.id,true);}
       eventReceived = true;
       applySession(session);
+      if(event==='PASSWORD_RECOVERY'&&session)setPasswordRecovery(true);
     });
 
     const pendingRequests = profileRequestId;
@@ -141,7 +156,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!isDemoAllowed) return 'O Supabase não está configurado. Contacte a administração.';
       const demoProfile = getDemoProfile(email, password);
       if (!demoProfile) return `Credenciais demo inválidas. Use admin@tercis.pt, tecnico@tercis.pt ou cliente@tercis.pt com a senha ${DEMO_PASSWORD}.`;
-      localStorage.setItem(DEMO_SESSION_KEY, demoProfile.id);
+      if(!writePreference(DEMO_SESSION_KEY,demoProfile.id))return 'O armazenamento do navegador est'+String.fromCharCode(225)+' bloqueado. Permita o armazenamento para iniciar a demonstra'+String.fromCharCode(231,227)+'o.';
       activeUserId.current = demoProfile.id;
       setProfile(demoProfile);
       setSession(demoSessionFor(demoProfile));
@@ -166,14 +181,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   async function signOut() {
     if (!isSupabaseConfigured) {
-      localStorage.removeItem(DEMO_SESSION_KEY);
+      writePreference(DEMO_SESSION_KEY,null);
       activeUserId.current = null;
       profileRequestId.current++;
       setProfile(null);
       setSession(null);
       return;
     }
-    await supabase.auth.signOut();
+    try {
+      const {error}=await supabase.auth.signOut();
+      if(error)throw error;
+    }catch{
+      setAuthError('Não foi possível terminar a sessão. Verifique a ligação e tente novamente.');
+    }
   }
 
   async function refreshProfile() {
@@ -181,14 +201,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ session, profile, loading, signIn, signUp, signOut, refreshProfile, demoMode: !isSupabaseConfigured && isDemoAllowed }}>
+    <AuthContext.Provider value={{ session, profile, loading, signIn, signUp, signOut, refreshProfile, passwordRecovery,finishPasswordRecovery,demoMode: !isSupabaseConfigured && isDemoAllowed }}>
+      {authError&&<div role="alert" className="tercis-note">{authError}</div>}
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-  return ctx;
 }

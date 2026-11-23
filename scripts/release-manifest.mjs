@@ -8,7 +8,7 @@ import {readFile,readdir,writeFile} from 'node:fs/promises';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const files=git('ls-files','--cached','--others','--exclude-standard','-z').split('\0')
-  .filter(file=>/^(src\/|public\/catalog\/|data\/|scripts\/|tests\/|supabase\/|\.github\/|(?:package(?:-lock)?\.json|index\.html|vite\.config\.ts|tsconfig[^/]*\.json|tailwind\.config\.js|postcss\.config\.js|eslint\.config\.js)$)/.test(file))
+  .filter(file=>/^(src\/|public\/catalog\/|data\/|scripts\/|tests\/|supabase\/|\.github\/|docs\/|(?:README\.md|\.gitignore|package(?:-lock)?\.json|index\.html|vite\.config\.ts|tsconfig[^/]*\.json|tailwind\.config\.js|postcss\.config\.js|eslint\.config\.js)$)/.test(file))
   .filter(file=>!/(^|\/)(node_modules|\.temp|\.env[^/]*)(\/|$)|\.local(?:\/|$)|\.pyc$/.test(file)).sort();
 const fingerprint=createHash('sha256');
 for(const file of files){fingerprint.update(file+'\0');fingerprint.update(sha(await readFile(file))+'\n');}

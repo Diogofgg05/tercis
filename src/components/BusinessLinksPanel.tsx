@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import {createRequestGuard} from '../lib/requestGuard';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeftRight, CheckCircle2, Copy, Link2, Plus, XCircle } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from './WorkspaceDialog';
 import { ConfirmActionDialog } from './ConfirmActionDialog';
@@ -59,18 +60,21 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
   const [issuedCode,setIssuedCode]=useState<string|null>(null);
   const [revokeId,setRevokeId]=useState<string|null>(null);
 
+  const linkReads=useRef(createRequestGuard());
   const refresh=useCallback(async()=>{
+    const request=linkReads.current.begin();
     if(!allowed){setLinks([]);return;}
     setLoading(true);
     try{
       const {data,error:failure}=await supabase.rpc('tercis_list_business_links');
+      if(!linkReads.current.isCurrent(request))return;
       if(failure)throw failure;
-      setLinks((data||[]) as BusinessLink[]);
+      setLinks((data||[]) as BusinessLink[]);setError('');
     }catch(cause){
-      setError(cause instanceof Error?cause.message:'Não foi possível consultar as relações.');
-    }finally{setLoading(false);}
-  },[allowed,profile?.id]);
-  useEffect(()=>{void refresh();},[refresh]);
+      if(linkReads.current.isCurrent(request))setError(cause instanceof Error?cause.message:'Não foi possível consultar as relações.');
+    }finally{if(linkReads.current.isCurrent(request))setLoading(false);}
+  },[allowed]);
+  useEffect(()=>{const guard=linkReads.current;void refresh();return()=>{guard.invalidate();};},[refresh]);
 
   async function issue(){
     if(!companyId||busy)return;

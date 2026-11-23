@@ -1,7 +1,7 @@
 name: Tercis quality
 on:
   push:
-    branches: ['feat/tercis-reliable-budgets', 'fix/tercis-quote-privacy-and-editor-bugs', 'feat/tercis-organization-isolation', 'fix/tercis-commercial-integrity-phase1', 'fix/tercis-published-client-feed', 'fix/tercis-client-response-integrity', 'fix/tercis-atomic-save-version', 'fix/tercis-catalog-integrity', 'feat/tercis-production-foundations', 'fix/tercis-launch-hardening', 'feat/tercis-operational-hardening', 'fix/tercis-staging-production-verification', 'release/tercis-integrated-hardening', 'feat/tercis-business-completion', 'feat/tercis-release-readiness-phase15', 'fix/tercis-tenant-drafts-and-pagination-phase16', 'fix/tercis-stable-cursor-pagination-phase17', 'fix/tercis-concurrency-money-phase18', 'fix/tercis-critical-release-gates-phase19', 'fix/tercis-scan-race-storage-immutability-phase20', 'feat/tercis-premium-workspace-phase21', 'feat/tercis-unified-forms-media-phase22', 'feat/tercis-unified-interactive-workspace-phase23', 'feat/tercis-page-redesign-phase24', 'feat/tercis-chat-clients-phase25', 'feat/tercis-system-wide-quality-phase26', 'feat/tercis-sidebar-navigation-phase27', 'feat/tercis-real-companies-media-relations-phase28', 'feat/tercis-29-integration-quality']
+    branches: ['feat/tercis-reliable-budgets', 'fix/tercis-quote-privacy-and-editor-bugs', 'feat/tercis-organization-isolation', 'fix/tercis-commercial-integrity-phase1', 'fix/tercis-published-client-feed', 'fix/tercis-client-response-integrity', 'fix/tercis-atomic-save-version', 'fix/tercis-catalog-integrity', 'feat/tercis-production-foundations', 'fix/tercis-launch-hardening', 'feat/tercis-operational-hardening', 'fix/tercis-staging-production-verification', 'release/tercis-integrated-hardening', 'feat/tercis-business-completion', 'feat/tercis-release-readiness-phase15', 'fix/tercis-tenant-drafts-and-pagination-phase16', 'fix/tercis-stable-cursor-pagination-phase17', 'fix/tercis-concurrency-money-phase18', 'fix/tercis-critical-release-gates-phase19', 'fix/tercis-scan-race-storage-immutability-phase20', 'feat/tercis-premium-workspace-phase21', 'feat/tercis-unified-forms-media-phase22', 'feat/tercis-unified-interactive-workspace-phase23', 'feat/tercis-page-redesign-phase24', 'feat/tercis-chat-clients-phase25', 'feat/tercis-system-wide-quality-phase26', 'feat/tercis-sidebar-navigation-phase27', 'feat/tercis-real-companies-media-relations-phase28', 'feat/tercis-29-integration-quality', 'feat/tercis-30-hardening', 'feat/tercis-30-complete-integration']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -20,6 +20,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Type check
         run: npm run typecheck
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.6
+      - name: Type check Supabase Edge Functions
+        run: deno check --no-config --frozen --lock=supabase/functions/deno.lock --node-modules-dir=none supabase/functions/*/index.ts
       - name: Test budget draft and tenant permission regression
         run: npm run test:frontend
       - name: Lint check (required)
@@ -42,10 +47,38 @@ jobs:
           python -m py_compile tests/e2e/system_quality_phase26.py
           python -m py_compile tests/e2e/sidebar_navigation_phase27.py
           python -m py_compile tests/e2e/autosave_phase29.py
+          python -m py_compile tests/e2e/notification_flow_phase30.py
+          python -m py_compile tests/e2e/session_phase30.py tests/e2e/module_integration_phase30.py
+          python -m py_compile tests/e2e/recovery_pagination_phase30.py
+          python -m py_compile tests/e2e/quote_catalog_design_phase30.py
+          python -m py_compile tests/e2e/messages_batch_phase30.py
+          python -m py_compile tests/e2e/consultation_modal_phase30.py
+          python -m py_compile tests/e2e/product_photos_phase30.py
+          python -m py_compile tests/e2e/approval_recovery_commercial_phase30.py tests/e2e/blocked_storage_phase30.py scripts/package-release.py
+          node --check scripts/audit-contracts.mjs
+          node --check scripts/local-supabase-acceptance.mjs
+          node --check scripts/local-postgres-restore.mjs
+          node --check scripts/verify-hosted-approval.mjs
+          node scripts/audit-catalog-images.mjs
+          node --check scripts/local-independent-recovery.mjs
+          node --check scripts/benchmark-workspace.mjs
+          python -m py_compile scripts/collect-hager-photos.py tests/e2e/recovery_operations_phase31.py
+          node --check tests/e2e/build-notification-fixture.mjs
+          node --check tests/e2e/build-session-fixture.mjs
       - name: Audit production dependencies (required)
         run: npm audit --omit=dev --audit-level=high
       - name: Production build
         run: npm run build
+      - name: Package and verify local candidate
+        run: |
+          python tests/package_release_test.py
+          python scripts/package-release.py
+          python scripts/package-release.py --verify .tools.local/release/tercis-30-candidate.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tercis-30-candidate
+          path: .tools.local/release/tercis-30-candidate.zip*
+          retention-days: 7
       - name: Save versioned preview build
         uses: actions/upload-artifact@v4
         with:
@@ -266,6 +299,10 @@ jobs:
               page.wait_for_timeout(500)
               page.screenshot(path="screenshots/mobile-definicoes.png")
               page.get_by_role("button",name="Abrir navegação").click()
+              page.wait_for_function("""() => {
+                  const drawer=document.querySelector('aside.tercis-sidebar');
+                  return drawer && Math.abs(drawer.getBoundingClientRect().left)<1;
+              }""",timeout=5000)
               page.locator("aside nav button").filter(has_text="Orçamentos").first.click()
               page.get_by_role("heading",name="Orçamentos",exact=True).wait_for(timeout=15000)
               # Wait for the 200ms drawer closing transition to finish.
@@ -294,6 +331,7 @@ jobs:
               customer.get_by_role("button",name="Quadro Geral BT - Linha Enchimento").click()
               customer.get_by_role("heading",name="Quadro Geral BT - Linha Enchimento").wait_for(timeout=15000)
               customer.screenshot(path="screenshots/cliente-proposta.png")
+              customer.get_by_role("dialog").get_by_role("button",name="Fechar consulta",exact=True).click()
               # Reuse the SAME browser session while switching identities.
               # Admin-only navigation must disappear again after the client login.
               customer.get_by_role("button",name="Terminar sessão").click()
@@ -322,6 +360,23 @@ jobs:
         run: python tests/e2e/unified_forms_smoke.py
       - name: Verify draft autosave and discard confirmation
         run: python tests/e2e/autosave_phase29.py
+      - name: Verify notification refresh and concurrent quote navigation
+        run: |
+          node tests/e2e/build-notification-fixture.mjs
+          python tests/e2e/notification_flow_phase30.py
+          python tests/e2e/module_integration_phase30.py
+          python tests/e2e/recovery_pagination_phase30.py
+          python tests/e2e/approval_recovery_commercial_phase30.py
+          python tests/e2e/page_fixes_phase30.py
+          TERCIS_BASE_URL=http://127.0.0.1:5173 python tests/e2e/blocked_storage_phase30.py
+          python tests/e2e/quote_catalog_design_phase30.py
+          python tests/e2e/messages_batch_phase30.py
+          python tests/e2e/recovery_operations_phase31.py
+          python tests/e2e/consultation_modal_phase30.py
+          python tests/e2e/product_photos_phase30.py
+          node tests/e2e/build-session-fixture.mjs
+          python tests/e2e/session_phase30.py
+          python tests/e2e/access_recovery_phase30.py
       - name: Smoke test phase 23 consistency across desktop and mobile
         run: python tests/e2e/workspace_consistency_phase23.py
       - name: Validate redesigned pages
@@ -384,6 +439,9 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/platform_owner_regression.sql
       - name: Verify platform data pages and company team directory
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/platform_pages_and_team_regression.sql
+
+      - name: Account approval and isolation regression
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/account_approval_regression.sql
       - name: Verify personal chat contact consent
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/personal_chat_contacts_regression.sql
       - name: Verify manufacturer references, pending prices and catalog privacy
@@ -394,6 +452,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/onboarding_smoke.sql
       - name: Exercise atomic budget saves, rollback and stale-version protection
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/budget_atomic_smoke.sql
+      - name: Commercial document persistence and publication regression
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_document_regression.sql
       - name: Check customer portal visibility on internal notes and attachments
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/portal_visibility_smoke.sql
       - name: Verify company-scope boundaries for administrative records
@@ -452,6 +512,10 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/scanner_attempt_immutability_regression.sql
       - name: Test catalog server pagination beyond 500 records
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/catalog_server_pagination_regression.sql
+      - name: Verify atomic registration of 500 manufacturer components
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/manufacturer_batch_regression.sql
+      - name: Verify cached RLS identity does not leak between JWT sessions
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/rls_cached_identity_regression.sql
       - name: Test tenant-safe server-side quote list search
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/budget_server_search_regression.sql
       - name: Test stable cursor pagination during concurrent inserts
@@ -470,6 +534,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/team_invitation_directory_regression.sql
       - name: Verify direct message read receipt authorization
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/direct_message_reads_regression.sql
+      - name: Verify batched latest messages and conversation isolation
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/conversation_previews_regression.sql
       - name: Verify private catalog purchase price history
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/catalog_price_history_regression.sql
       - name: Verify atomic catalog CSV imports

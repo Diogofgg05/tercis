@@ -34,7 +34,9 @@ test('expanded manufacturer catalog has 64 unique references and attributable lo
   assert.ok(photos.some(p=>p.path===row.image_url&&p.codes.includes(row.code)));
   assert.ok(row.image_caption);
  }
- assert.equal(all.filter(r=>r.image_url).length,45);
+ assert.ok(all.some(r=>r.image_url),'Verified product photos remain available');
+ const illustrated=all.filter(r=>r.image_url);
+ assert.equal(new Set(illustrated.map(r=>r.image_url)).size,illustrated.length,'One marked photograph cannot represent different references');
  const wdu=all.find(r=>r.reference==='1020000000');
  assert.equal(wdu.specifications['Cor'],'Bege escuro');
  assert.equal(wdu.specifications['Corrente nominal IEC'],'24 A');

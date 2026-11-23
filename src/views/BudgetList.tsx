@@ -6,6 +6,8 @@ import { StatusBadge } from '../components/StatusBadge';
 import { STATUS_LABELS as labels } from '../domain/workflow';
 import { WorkspaceEmptyState } from '../components/WorkspacePrimitives';
 import { formatDatePt } from '../lib/formatDate';
+import {BudgetConsultationDialog} from '../components/BudgetConsultation';
+import {useAuth} from '../auth/context';
 
 interface Props {
   budgets: Budget[];
@@ -29,53 +31,20 @@ interface Props {
   selectedStatus?: BudgetStatus|'todos';
   onSelectedStatus?: (status: BudgetStatus|'todos') => void;
   archivedOnly?: boolean;
+  serverFiltered?:boolean;
   onArchivedOnly?: (archived: boolean) => void;
 }
 
-function csvCell(value: string | number) {
-  const valueText = String(value);
-  // Excel/LibreOffice can interpret formula prefixes even after leading spaces.
-  const safe = /^[\s\uFEFF]*[=+@-]/u.test(valueText) ? "'" + valueText : valueText;
-  return '"' + safe.replace(/"/g, '""') + '"';
-}
-export type CsvBudgetRow={
-  ref:string;name:string;company:string;status:BudgetStatus;
-  date:string;valid_until:string;amount:number;
-};
-export function downloadCompleteCsv(rows:CsvBudgetRow[]) {
-  const contents: (string|number)[][]=[
-    ['Referência','Nome','Cliente','Estado','Data','Válido até','Total (EUR)'],
-    ...rows.map(row=>[
-      row.ref,row.name,row.company||'',labels[row.status]||row.status,
-      row.date||'',row.valid_until||'',Number(row.amount).toFixed(2),
-    ]),
-  ];
-  const csv='\uFEFF'+contents.map(r=>r.map(csvCell).join(';')).join('\r\n');
-  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  const link=document.createElement('a');
-  link.href=url;link.download='tercis-orcamentos-completos.csv';link.click();
-  window.setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-function downloadCsv(items: Budget[]) {
-  const rows: (string | number)[][] = [
-    ['Referência','Nome','Cliente','Estado','Data','Válido até','Total (EUR)'],
-    ...items.map(b => [b.ref, b.name, b.company?.name || '', labels[b.status] || b.status, b.date, b.valid_until, totalWithTax(b,b.items || []).toFixed(2)]),
-  ];
-  const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'tercis-orcamentos.csv';
-  link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+import {downloadCompleteCsv} from '../lib/budgetCsv';
 
-export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate, canCreate = true, canDelete = () => false, canDuplicate = () => false, canEdit = () => false, canArchive = false, onArchive, hasMore = false, onLoadMore, onExportAll, searchQuery, onSearchQuery, selectedStatus, onSelectedStatus, archivedOnly, onArchivedOnly }: Props) {
+export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate, canCreate = true, canDelete = () => false, canDuplicate = () => false, canEdit = () => false, canArchive = false, onArchive, hasMore = false, onLoadMore, onExportAll, searchQuery, onSearchQuery, selectedStatus, onSelectedStatus, archivedOnly, onArchivedOnly,serverFiltered=false }: Props) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<BudgetStatus | 'todos'>('todos');
   const [showArchived, setShowArchived] = useState(false);
   const [exporting,setExporting]=useState(false);
   const [exportError,setExportError]=useState('');
+  const {demoMode}=useAuth();
+  const [consulting,setConsulting]=useState<string|null>(null);
   const activeQuery = searchQuery ?? query;
   const activeStatus = selectedStatus ?? status;
   const activeArchived = archivedOnly ?? showArchived;
@@ -87,14 +56,16 @@ export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate
     (onArchivedOnly || setShowArchived)(false);
   }
   const filtered = useMemo(() => {
+    if(serverFiltered)return budgets;
     const q = activeQuery.trim().toLocaleLowerCase('pt-PT');
     return budgets
       .filter(b => Boolean(b.archived_at) === activeArchived && (activeStatus === 'todos' || b.status === activeStatus) &&
         (!q || [b.ref, b.name, b.company?.name, b.sector].some(v => (v || '').toLocaleLowerCase('pt-PT').includes(q))))
       .sort((a,b) => (b.created_at || b.date || '').localeCompare(a.created_at || a.date || ''));
-  }, [budgets, activeQuery, activeStatus, activeArchived]);
+  }, [budgets, activeQuery, activeStatus, activeArchived,serverFiltered]);
 
   return <div className="tercis-page space-y-4">
+    {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
     <header className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / Documentos</p>
@@ -105,7 +76,7 @@ export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         <button type="button" onClick={() => {
-          if(!onExportAll){downloadCsv(filtered);return;}
+          if(!onExportAll){downloadCompleteCsv(filtered.map(b=>({ref:b.ref,name:b.name,company:b.company?.name||'',status:b.status,date:b.date,valid_until:b.valid_until,amount:totalWithTax(b,b.items||[])})),'tercis-orcamentos.csv');return;}
           setExportError('');setExporting(true);
           void onExportAll().catch(error=>{
             setExportError(error instanceof Error?error.message:'Falha ao exportar orçamento.');
@@ -152,7 +123,7 @@ export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate
           {filtered.map(b => <article key={b.id} className="p-4 space-y-3">
             <div className="flex gap-3 items-start justify-between">
               <div className="min-w-0 flex-1">
-                <button type="button" onClick={() => onEdit(b)}
+                <button type="button" onClick={() => canEdit(b)?onEdit(b):setConsulting(b.id)}
                   className="block text-left text-sm font-bold text-slate-900 break-words hover:text-blue-700">
                   {b.name || 'Sem nome'}
                 </button>
@@ -180,9 +151,10 @@ export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate
               </div>
             </div>
             <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
-              <button type="button" onClick={() => onEdit(b)}
+              <button type="button" onClick={() => canEdit(b)?onEdit(b):setConsulting(b.id)}
                 aria-label={(canEdit(b)?'Editar ':'Consultar ')+b.ref}
                 className="tercis-button tercis-button-neutral"><Eye size={15}/> {canEdit(b) ? 'Editar' : 'Consultar'}</button>
+              {canEdit(b)&&<button type="button" aria-label={'Consultar '+b.ref} onClick={()=>setConsulting(b.id)} className="tercis-button tercis-button-neutral"><Eye size={15}/> Consultar</button>}
               {canDuplicate(b) && <button type="button" onClick={() => onDuplicate(b)}
                 aria-label={'Duplicar '+b.ref}
                 className="tercis-button tercis-button-neutral"><Copy size={15}/> Duplicar</button>}
@@ -205,14 +177,15 @@ export function BudgetList({ budgets, team, onNew, onEdit, onDelete, onDuplicate
           </thead>
           <tbody className="divide-y divide-slate-100">
             {filtered.map(b=><tr key={b.id}>
-              <td><button onClick={()=>onEdit(b)} className="text-left font-semibold text-slate-900 hover:text-blue-700 block max-w-60 truncate">{b.name || 'Sem nome'}</button><small className="font-mono text-slate-500">{b.ref}</small>{b.is_example&&<span className="example-record-badge">Demonstração</span>}</td>
+              <td><button onClick={()=>canEdit(b)?onEdit(b):setConsulting(b.id)} className="text-left font-semibold text-slate-900 hover:text-blue-700 block max-w-60 truncate">{b.name || 'Sem nome'}</button><small className="font-mono text-slate-500">{b.ref}</small>{b.is_example&&<span className="example-record-badge">Demonstração</span>}</td>
               <td className="text-slate-600">{b.company?.name || '—'}</td>
               <td className="text-slate-600">{teamNames.get(b.assigned_to ?? '') || '—'}</td>
               <td><StatusBadge status={b.status} size="sm"/></td>
               <td className="text-slate-500">{formatDatePt(b.date)}</td>
               <td className="text-right font-semibold tabular-nums">{formatCurrency(totalWithTax(b, b.items || []))}</td>
               <td><div className="flex justify-end gap-1">
-                <button aria-label={'Abrir ' + b.ref} title={canEdit(b)?'Editar':'Consultar'} onClick={()=>onEdit(b)} className="p-2 text-blue-700 hover:bg-blue-50 rounded-lg">{canEdit(b)?<Pencil size={17}/>:<Eye size={17}/>}</button>
+                <button aria-label={'Abrir ' + b.ref} title={canEdit(b)?'Editar':'Consultar'} onClick={()=>canEdit(b)?onEdit(b):setConsulting(b.id)} className="p-2 text-blue-700 hover:bg-blue-50 rounded-lg">{canEdit(b)?<Pencil size={17}/>:<Eye size={17}/>}</button>
+                {canEdit(b)&&<button type="button" aria-label={'Consultar '+b.ref} title="Consultar orçamento" onClick={()=>setConsulting(b.id)} className="p-2 text-blue-700 hover:bg-blue-50 rounded-lg"><Eye size={17}/></button>}
                 {canDuplicate(b) && <button aria-label={'Duplicar ' + b.ref} title="Duplicar" onClick={()=>onDuplicate(b)} className="p-2 text-slate-700 hover:bg-slate-100 rounded-lg"><Copy size={17}/></button>}
                 {canDelete(b) && <button aria-label={'Eliminar ' + b.ref} title="Eliminar" onClick={()=>onDelete(b.id)} className="p-2 text-rose-700 hover:bg-rose-50 rounded-lg"><Trash2 size={17}/></button>}
                 {canArchive && onArchive && <button

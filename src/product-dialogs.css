@@ -13,7 +13,7 @@
 .settings-page .settings-navigation .settings-nav-item { flex:1 0 auto;margin:0;padding:12px;min-width:150px;justify-content:flex-start;border-radius:12px; }
 .settings-page .settings-nav-item strong { white-space:nowrap; }
 @media(max-width:767px){.settings-page .settings-navigation .settings-nav-item { min-width:130px;padding:10px; }.settings-page .settings-nav-item small { display:none; }}
-.tercis-modal-overlay { padding:28px 20px;background:#101e36a8;backdrop-filter:blur(7px); }
+.tercis-modal-overlay { padding:28px 20px;background:#101e36a8;backdrop-filter:none; }
 .tercis-modal-panel { border:1px solid #fff9;border-radius:23px;box-shadow:0 35px 110px #07142959;max-height:min(91dvh,960px); }
 .tercis-modal-header { display:flex;align-items:flex-start;gap:15px;padding:26px 28px 23px;border-bottom:1px solid #eaf0f7;background:linear-gradient(120deg,#f5f9ff,#fff 75%); }
 .tercis-dialog-mark { display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;color:#3276cf;background:#eaf2ff;border:1px solid #d8e7fb;border-radius:14px; }
@@ -25,8 +25,8 @@
 .tercis-modal-footer { padding:18px 28px;background:#f8fafd;gap:10px; }
 .tercis-modal-panel .tercis-button { min-height:40px;border-radius:10px; }
 .call-overlay { z-index:400; }.call-notice { z-index:410; }
-.product-photo { width:54px;height:58px;flex-shrink:0;background:#fff;border:1px solid #e8edf4;border-radius:10px;overflow:hidden;display:grid;place-items:center;padding:4px; }
-.product-photo img { width:100%;height:100%;object-fit:contain; }
+.product-photo { width:54px;height:58px;flex-shrink:0;min-width:0;min-height:0;background:#fff;border:1px solid #e8edf4;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px; }
+.product-photo img { display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center; }
 .product-photo-fallback { display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b6c4d6;gap:18px;text-align:center;font-size:12px;line-height:1.7; }
 .product-photo-large { width:100%;height:280px;border:0;border-radius:16px;padding:24px; }
 .product-details { display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px; }

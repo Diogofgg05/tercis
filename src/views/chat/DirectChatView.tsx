@@ -1,6 +1,6 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
 import { ArrowLeft,Building2,Check,CheckCheck,Download,FileText,Loader2,MessageCircle,Paperclip,Phone,RefreshCw,Search,Send,Users,Video,X } from 'lucide-react';
-import { useAuth } from '../../auth/AuthContext';
+import { useAuth } from '../../auth/context';
 import { supabase } from '../../lib/supabase';
 import { CHAT_BUCKET,downloadChatFile,errorMessage,FILE_TYPES } from '../../lib/messaging';
 import type { ChatContact,DirectMessage } from '../../lib/messaging';
@@ -8,25 +8,48 @@ import { ProfileImage } from '../../components/ProfileImage';
 import { useCalls } from '../../auth/CallContext';
 import { mergeMessages } from '../../lib/chatSync';
 import { ChatContactsDialog } from '../../components/ChatContactsDialog';
+import {readConversationPreviews} from '../../lib/messageSearch';
+import {readChatDraft,writeChatDraft,clearSentChatDraft} from '../../lib/chatDrafts';
+import {useUnsavedChanges} from '../../lib/unsavedChanges';
 
 const PAGE_SIZE=50;
 export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{onOpenTeam?:()=>void;initialPeerId?:string|null;initialPeerRequest?:number}) {
  const {profile,demoMode}=useAuth();const calls=useCalls();
  const [contacts,setContacts]=useState<ChatContact[]>([]);const [selected,setSelected]=useState<string|null>(null);
+ const [draftFailures,setDraftFailures]=useState<Record<string,boolean>>({});
+ const [draftWarning,setDraftWarning]=useState('');
  const [messages,setMessages]=useState<DirectMessage[]>([]);const [drafts,setDrafts]=useState<Record<string,string>>({});
  const [file,setFile]=useState<File|null>(null);const [query,setQuery]=useState('');
  const [scope,setScope]=useState<'all'|'internal'|'external'>('all');const [loading,setLoading]=useState(true);
  const [historyLoading,setHistoryLoading]=useState(false);const [more,setMore]=useState(false);
+ const [olderLoading,setOlderLoading]=useState(false);
+ const [messageQuery,setMessageQuery]=useState('');
  const [sending,setSending]=useState(false);const [error,setError]=useState('');const [connected,setConnected]=useState(false);
  const [previews,setPreviews]=useState<Record<string,DirectMessage>>({});
  const [contactsOpen,setContactsOpen]=useState(false);
  const [contactRequests,setContactRequests]=useState(0);
  const endRef=useRef<HTMLDivElement>(null);const selectedRef=useRef(selected);selectedRef.current=selected;
  const inputRef=useRef<HTMLInputElement>(null);const request=useRef(0);const contactRequest=useRef(0);
+ const olderRequest=useRef(0);const historyInitialized=useRef(false);
  const historyRef=useRef<HTMLDivElement>(null);
  const userId=profile?.id;
  const current=contacts.find(c=>c.id===selected);const draft=selected?drafts[selected]||'':'';
+ const draftScope={userId:profile?.id??'',organizationId:profile?.organization_id??''};
+ useUnsavedChanges(Boolean(file)||Object.keys(draftFailures).some(peer=>draftFailures[peer]&&Boolean(drafts[peer])));
+ useEffect(()=>{
+  if(!selected||demoMode||!profile?.organization_id||!profile.id)return;
+  try {
+   const recovered=readChatDraft(localStorage,{userId:profile.id,organizationId:profile.organization_id},selected);
+   setDrafts(previous=>previous[selected]!==undefined?previous:{...previous,[selected]:recovered});
+  }catch{setDraftFailures(previous=>({...previous,[selected]:true}));setDraftWarning('Não foi possível recuperar o rascunho deste dispositivo.');}
+ },[selected,demoMode,profile?.id,profile?.organization_id]);
+ function changeDraft(peer:string,body:string){
+  setDrafts(previous=>({...previous,[peer]:body}));
+  try{writeChatDraft(localStorage,draftScope,peer,body);setDraftFailures(previous=>({...previous,[peer]:false}));setDraftWarning('');}
+  catch{setDraftFailures(previous=>({...previous,[peer]:true}));setDraftWarning('A cópia local da mensagem falhou. Mantenha esta página aberta até enviar ou copiar o texto.');}
+ }
  const appliedPeer=useRef<string|null>(null);
+ const contactsLoadedAt=useRef(0);
  useEffect(()=>{
   if(initialPeerId&&appliedPeer.current!==initialPeerId+':'+initialPeerRequest&&contacts.some(contact=>contact.id===initialPeerId)){
    appliedPeer.current=initialPeerId+':'+initialPeerRequest;setSelected(initialPeerId);
@@ -35,49 +58,54 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
 
  const loadContacts=useCallback(async()=>{
   const token=++contactRequest.current;
-  if(demoMode){setLoading(false);return;}
+  if(demoMode||!userId){setLoading(false);return;}
   try {
    const {data,error:failure}=await supabase.rpc('tercis_chat_contacts');if(failure)throw failure;
    if(token!==contactRequest.current)return;
    const rows=(data||[]) as ChatContact[];setContacts(rows);
-   const {data:pending}=await supabase.rpc('tercis_chat_contact_requests');
+   const {data:pending,error:pendingError}=await supabase.rpc('tercis_chat_contact_requests');
    if(token!==contactRequest.current)return;
+   if(pendingError)throw pendingError;
    setContactRequests(((pending||[]) as {direction:string;status:string}[]).filter(r=>r.direction==='incoming'&&r.status==='pending').length);
    // Remove an open conversation immediately if its relationship was revoked.
    setSelected(previous=>previous&&rows.some(c=>c.id===previous)?previous:null);
-   const {data:latest,error:latestError}=await supabase.from('tercis_direct_messages').select('*').order('created_at',{ascending:false}).limit(200);
-   if(latestError)throw latestError;
+   const index=await readConversationPreviews(supabase,userId,rows.map(row=>row.id));
    if(token!==contactRequest.current)return;
-   const index:Record<string,DirectMessage>={};
-   for(const row of (latest||[]) as DirectMessage[]){const peer=row.sender_id===profile?.id?row.recipient_id:row.sender_id;if(!index[peer])index[peer]=row;}
-   setPreviews(index);
+   setPreviews(index);contactsLoadedAt.current=Date.now();
   }catch(cause){if(token===contactRequest.current)setError(errorMessage(cause));}
   finally{if(token===contactRequest.current)setLoading(false);}
- },[demoMode,profile?.id]);
+ },[demoMode,userId]);
 
  const loadHistory=useCallback(async(peer:string,before?:DirectMessage,scroll=true)=>{
   if(!userId)return;
-  const token=++request.current;setHistoryLoading(true);
+  const counter=before?olderRequest:request;
+  const token=++counter.current;if(before)setOlderLoading(true);else setHistoryLoading(true);
   try {
    let result=supabase.from('tercis_direct_messages').select('*')
     .in('sender_id',[userId,peer]).in('recipient_id',[userId,peer])
     .order('created_at',{ascending:false}).order('id',{ascending:false}).limit(PAGE_SIZE);
+   if(messageQuery.trim())result=result.ilike('body','%'+messageQuery.trim().replace(/\\/g,'\\\\').replace(/[%_]/g,'\\$&')+'%');
    if(before)result=result.or(`created_at.lt.${before.created_at},and(created_at.eq.${before.created_at},id.lt.${before.id})`);
    const {data,error:failure}=await result;if(failure)throw failure;
-   if(token!==request.current||selectedRef.current!==peer)return;
-   const rows=((data||[]) as DirectMessage[]).reverse();setMore(rows.length===PAGE_SIZE);
+   if(token!==counter.current||selectedRef.current!==peer)return;
+   const rows=((data||[]) as DirectMessage[]).reverse();
+   if(before||!historyInitialized.current)setMore(rows.length===PAGE_SIZE);
+   if(!before)historyInitialized.current=true;
    setMessages(previous=>mergeMessages(previous,rows));
    if(!before&&scroll)window.requestAnimationFrame(()=>endRef.current?.scrollIntoView({block:'nearest'}));
-  }catch(cause){if(token===request.current)setError(errorMessage(cause));}
-  finally{if(token===request.current)setHistoryLoading(false);}
- },[userId]);
+  }catch(cause){if(token===counter.current)setError(errorMessage(cause));}
+  finally{if(token===counter.current){if(before)setOlderLoading(false);else setHistoryLoading(false);}}
+ },[userId,messageQuery]);
 
  useEffect(()=>{const counter=contactRequest;void loadContacts();return()=>{counter.current++;};},[loadContacts]);
  useEffect(()=>{
-  setMessages([]);setFile(null);setError('');setMore(false);
-  if(selected)void loadHistory(selected);
-  const counter=request;return()=>{counter.current++;};
- },[selected,loadHistory]);
+  historyInitialized.current=false;
+  setOlderLoading(false);
+  setMessages([]);setFile(null);setError('');setMore(false);setHistoryLoading(Boolean(selected));
+  const timer=window.setTimeout(()=>{if(selected)void loadHistory(selected);},messageQuery?200:0);
+  const counter=request,older=olderRequest;return()=>{window.clearTimeout(timer);counter.current++;older.current++;};
+ },[selected,loadHistory,messageQuery]);
+ useEffect(()=>{setMessageQuery('');},[selected]);
  useEffect(()=>{
   if(demoMode||!profile?.id)return;
   const channel=supabase.channel(`tercis-inbox:${profile.id}`)
@@ -85,13 +113,13 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
     const row=payload.new as DirectMessage;const peer=row.sender_id===profile.id?row.recipient_id:row.sender_id;
     if(!row.id)return;
     setPreviews(previous=>!previous[peer]||previous[peer].created_at<=row.created_at?{...previous,[peer]:mergeMessages(previous[peer]?[previous[peer]]:[],[row]).slice(-1)[0]}:previous);
-    if(selectedRef.current===peer){const history=historyRef.current;const atBottom=history&&history.scrollHeight-history.scrollTop-history.clientHeight<120;setMessages(previous=>mergeMessages(previous,[row]));if(payload.eventType==='INSERT'&&atBottom)window.requestAnimationFrame(()=>endRef.current?.scrollIntoView({block:'nearest',behavior:'smooth'}));}
+    if(selectedRef.current===peer&&!messageQuery.trim()){const history=historyRef.current;const atBottom=history&&history.scrollHeight-history.scrollTop-history.clientHeight<120;setMessages(previous=>mergeMessages(previous,[row]));if(payload.eventType==='INSERT'&&atBottom)window.requestAnimationFrame(()=>endRef.current?.scrollIntoView({block:'nearest',behavior:'smooth'}));}
    }).subscribe(status=>{setConnected(status==='SUBSCRIBED');if(status==='SUBSCRIBED'){void loadContacts();if(selectedRef.current)void loadHistory(selectedRef.current,undefined,false);}});
   const onFocus=()=>{void loadContacts();if(selectedRef.current)void loadHistory(selectedRef.current,undefined,false);};
   window.addEventListener('focus',onFocus);
-  const poll=window.setInterval(()=>{if(document.visibilityState==='visible'){void loadContacts();if(selectedRef.current)void loadHistory(selectedRef.current,undefined,false);}},5000);
+  const poll=window.setInterval(()=>{if(document.visibilityState==='visible'){if(Date.now()-contactsLoadedAt.current>30000)void loadContacts();if(selectedRef.current)void loadHistory(selectedRef.current,undefined,false);}},5000);
   return()=>{window.clearInterval(poll);void supabase.removeChannel(channel);window.removeEventListener('focus',onFocus);};
- },[profile?.id,demoMode,loadContacts,loadHistory]);
+ },[profile?.id,demoMode,loadContacts,loadHistory,messageQuery]);
 
  // A receipt means the received bubble entered the visible conversation while
  // this window had focus; merely loading history in a background tab is not a read.
@@ -131,8 +159,9 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
     const {error:uploadError}=await supabase.storage.from(CHAT_BUCKET).upload(path,attachment,{contentType:attachment.type,upsert:false});if(uploadError)throw uploadError;
    }
    const {error:failure}=await supabase.rpc('tercis_send_direct_message',{p_recipient:recipient,p_body:text,p_attachment_path:path,p_attachment_name:attachment?.name||null,p_attachment_type:attachment?.type||null});
-   if(failure)throw failure;committed=true;
+   if(failure)throw failure;committed=true;setMessageQuery('');
    setDrafts(previous=>previous[recipient]===text?{...previous,[recipient]:''}:previous);
+   try{clearSentChatDraft(localStorage,draftScope,recipient,text);}catch{setDraftFailures(previous=>({...previous,[recipient]:true}));setDraftWarning('Mensagem enviada. Não foi possível limpar o rascunho deste dispositivo.');}
    if(selectedRef.current===recipient){setFile(previous=>previous===attachment?null:previous);void loadHistory(recipient);}
    void loadContacts();
   }catch(cause){
@@ -156,7 +185,7 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
    <div className="chat-filters" role="group" aria-label="Filtrar contactos">{([['all','Todos'],['internal','A minha empresa'],['external','Outras empresas']] as const).map(([value,label])=><button key={value} aria-pressed={scope===value} onClick={()=>setScope(value)}>{label}</button>)}</div>
    <div className="chat-contacts">
     {loading?<p className="chat-placeholder" role="status">A carregar contactos…</p>:filtered.length===0?<div className="chat-placeholder"><Users size={28}/><strong>{query?'Nenhum contacto encontrado':'Ainda sem contactos'}</strong><p>Os colegas ativos aparecem aqui. Para conversar com outra empresa, um administrador deve aceitar a ligação em Clientes e fornecedores.</p></div>:
-     filtered.map(contact=><button key={contact.id} type="button" onClick={()=>setSelected(contact.id)} className={`chat-contact ${selected===contact.id?'is-selected':''}`}>
+     filtered.map(contact=><button key={contact.id} type="button" onClick={()=>{if(file&&selected!==contact.id&&!window.confirm('O anexo ainda nao foi enviado. Mudar de conversa e descartar o ficheiro?'))return;setSelected(contact.id);}} className={`chat-contact ${selected===contact.id?'is-selected':''}`}>
       <ProfileImage path={contact.avatar_url} name={contact.full_name}/><span className="chat-contact-copy"><strong>{contact.full_name}</strong><span>{contact.external?<Building2 size={12}/>:<Users size={12}/>} {contact.organization_name}</span><small>{previews[contact.id]?.body|| (previews[contact.id]?.attachment_name?`Anexo: ${previews[contact.id].attachment_name}`:contact.job_title||'Iniciar conversa')}</small></span>
      </button>)}
    </div>
@@ -168,20 +197,23 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
      <button type="button" className="chat-icon-button" title={calls.available?'Chamada de voz':'A aguardar ligação às chamadas'} aria-label="Iniciar chamada de voz" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'audio');}}><Phone size={20}/></button>
      <button type="button" className="chat-icon-button" title="Videochamada" aria-label="Iniciar videochamada" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'video');}}><Video size={21}/></button>
     </header>
+    <label className="chat-search"><Search size={16}/><input type="search" maxLength={100} aria-label="Pesquisar todo o histórico da conversa" placeholder="Pesquisar mensagens, incluindo antigas…" value={messageQuery} onChange={event=>setMessageQuery(event.target.value)}/></label>
     <div ref={historyRef} className="chat-history" role="log" aria-label="Histórico da conversa" aria-live="polite">
      <div className="chat-history-intro"><span>Uma conversa, trabalho em conjunto.</span><p>As mensagens e os ficheiros são partilhados apenas entre os dois participantes.</p></div>
-     {more&&<button type="button" className="chat-load-more" disabled={historyLoading} onClick={()=>{void loadHistory(current.id,messages[0]);}}>Carregar mensagens anteriores</button>}
+     {messageQuery.trim()&&!historyLoading&&!messages.length&&<p role="status">Sem mensagens encontradas neste histórico.</p>}
+     {more&&<button type="button" className="chat-load-more" disabled={historyLoading||olderLoading} onClick={()=>{void loadHistory(current.id,messages[0]);}}>Carregar mensagens anteriores</button>}
      {historyLoading&&messages.length===0?<p className="chat-placeholder">A carregar mensagens…</p>:messages.map(message=><article key={message.id} data-message-id={message.id} className={`chat-message ${message.sender_id===profile?.id?'is-own':''}`}>
       <div className="chat-message-bubble">{message.body&&<p>{message.body}</p>}{message.attachment_path&&<button type="button" className="chat-attachment" onClick={()=>{void downloadChatFile(message).catch(cause=>setError(errorMessage(cause)));}}><FileText size={24}/><span><strong>{message.attachment_name}</strong><small>Descarregar ficheiro</small></span><Download size={18}/></button>}</div>
       <div className="chat-message-meta"><time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString('pt-PT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</time>{message.sender_id===profile?.id&&<span className={`chat-read-receipt ${message.read_at?'is-read':''}`} title={message.read_at?`Vista em ${new Date(message.read_at).toLocaleString('pt-PT')}`:'Mensagem enviada'}>{message.read_at?<CheckCheck size={14}/>:<Check size={13}/>} {message.read_at?'Visto':'Enviada'}</span>}</div>
      </article>)}<div ref={endRef}/>
     </div>
     <form className="chat-composer" onSubmit={e=>{e.preventDefault();void send();}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();chooseFile(e.dataTransfer.files[0]);}}>
-     {error&&<p className="chat-error" role="alert">{error}</p>}
+     {draftWarning&&<p role="alert" className="chat-error">{draftWarning}</p>}
+   {error&&<p className="chat-error" role="alert">{error}</p>}
      {file&&<div className="chat-file-selection"><FileText size={18}/><span>{file.name} · {(file.size/1024).toFixed(0)} KB</span><button type="button" aria-label="Retirar anexo" onClick={()=>setFile(null)} disabled={sending}><X size={17}/></button></div>}
      <div className="chat-composer-row"><input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={FILE_TYPES.join(',')} onChange={e=>{chooseFile(e.target.files?.[0]);e.target.value='';}}/>
       <button type="button" disabled={sending} className="chat-icon-button" aria-label="Anexar ficheiro" onClick={()=>inputRef.current?.click()}><Paperclip size={21}/></button>
-      <textarea aria-label="Mensagem" placeholder="Escreve uma mensagem…" rows={2} maxLength={4000} disabled={demoMode} value={draft} onChange={e=>setDrafts(previous=>({...previous,[current.id]:e.target.value}))} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}}/>
+      <textarea aria-label="Mensagem" placeholder="Escreve uma mensagem…" rows={2} maxLength={4000} disabled={demoMode} value={draft} onChange={e=>changeDraft(current.id,e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}}/>
       <button type="submit" aria-label="Enviar mensagem" disabled={sending||(!draft.trim()&&!file)||demoMode} className="chat-send">{sending?<Loader2 size={20} className="animate-spin"/>:<Send size={20}/>}</button>
      </div><div className="chat-composer-hint"><span>Enter para enviar · Shift + Enter para nova linha</span><span>{draft.length}/4000</span></div>
     </form>

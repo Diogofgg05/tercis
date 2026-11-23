@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {createRequestGuard} from '../lib/requestGuard';
 import {
   ArrowLeft, ArrowUpRight, FileText, Inbox, LockKeyhole, MessageSquare,
   RefreshCw, Search, Send, X,
 } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { isClientUser } from '../domain/workflow';
 import { StatusBadge } from '../components/StatusBadge';
@@ -11,6 +12,8 @@ import { WorkspaceEmptyState } from '../components/WorkspacePrimitives';
 import type { Budget } from '../types';
 import { formatDatePt } from '../lib/formatDate';
 import { DirectChatView } from './chat/DirectChatView';
+import {readBudgetNoteDirectory} from '../lib/messageSearch';
+import {BudgetConsultationDialog} from '../components/BudgetConsultation';
 
 type Message = {
   id: string; budget_id: string; body: string; visibility: 'internal'|'client'|'both';
@@ -24,7 +27,6 @@ type Props = {
   initialPeerRequest?:number;
   budgets?:Budget[];
   initialBudgetId?:string|null;
-  onOpenBudget?: (budget:Budget)=>void;
 };
 
 function messageTime(value:string):string {
@@ -34,12 +36,13 @@ function messageTime(value:string):string {
 
 /** Conversation inbox scoped to budgets returned by the authenticated feed.
  * Only internal notes can be created; customer messaging is NOT simulated. */
-function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:Props){
+function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
   const {demoMode,profile}=useAuth();
   const [messages,setMessages]=useState<Message[]>([]);
   const [query,setQuery]=useState('');
   const [filter,setFilter]=useState<ThreadFilter>('all');
   const [selected,setSelected]=useState<string|null>(initialBudgetId);
+  const [consulting,setConsulting]=useState<string|null>(null);
   const [mobilePane,setMobilePane]=useState<'list'|'thread'>(initialBudgetId?'thread':'list');
   const [drafts,setDrafts]=useState<Record<string,string>>({});
   const [loading,setLoading]=useState(!demoMode);
@@ -48,32 +51,33 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [lastUpdated,setLastUpdated]=useState<Date|null>(null);
+  const reads=useRef(createRequestGuard());
+  const [directoryBudgets,setDirectoryBudgets]=useState<Awaited<ReturnType<typeof readBudgetNoteDirectory>>['budgets']>([]);
+  const availableBudgets=demoMode?budgets:directoryBudgets;
+  const [threadPage,setThreadPage]=useState(0),[historyPage,setHistoryPage]=useState(0);
 
   const reload=useCallback(async(silent=false):Promise<boolean>=>{
+    const request=reads.current.begin();
     if(demoMode){setMessages([]);setLoading(false);setLastUpdated(null);return true;}
     if(silent)setRefreshing(true);
     else setLoading(true);
     setError('');
     try {
-      const result=isClientUser(profile)
-        ? await supabase.rpc('tercis_client_message_feed')
-        : await supabase.from('budget_messages')
-          .select('id,budget_id,body,visibility,sender_id,channel,created_at')
-          .order('created_at',{ascending:false}).limit(200);
-      if(result.error)throw result.error;
-      setMessages((Array.isArray(result.data)?result.data:[]) as Message[]);
+      const result=await readBudgetNoteDirectory(supabase,query,isClientUser(profile));
+      if(!reads.current.isCurrent(request))return false;
+      setMessages(result.messages);setDirectoryBudgets(result.budgets);
       setLastUpdated(new Date());
       return true;
     }catch(reason){
-      setError(reason instanceof Error?reason.message:'Não foi possível consultar mensagens.');
+      if(reads.current.isCurrent(request))setError(reason instanceof Error?reason.message:'Não foi possível consultar mensagens.');
       return false;
     }finally{
-      setLoading(false);
-      setRefreshing(false);
+      if(reads.current.isCurrent(request)){setLoading(false);setRefreshing(false);}
     }
-  },[demoMode,profile]);
+  },[demoMode,profile,query]);
 
-  useEffect(()=>{void reload();},[reload]);
+  useEffect(()=>{const guard=reads.current;const timer=window.setTimeout(()=>{void reload();},query?200:0);return()=>{window.clearTimeout(timer);guard.invalidate();};},[reload,query]);
+  useEffect(()=>{setThreadPage(0);setHistoryPage(0);},[query,filter]);
 
   const threads=useMemo(()=>{
     const byBudget=new Map<string,Message[]>();
@@ -83,10 +87,10 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
       byBudget.set(message.budget_id,prior);
     }
     const search=query.trim().toLocaleLowerCase('pt-PT');
-    return budgets
+    return availableBudgets
       .filter(b=>!b.archived_at || byBudget.has(b.id))
       .map(b=>{
-        const history=byBudget.get(b.id)||[];
+        const history=(byBudget.get(b.id)||[]).sort((a,b)=>b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));
         const latest=history[0];
         return {budget:b,history,latest};
       })
@@ -94,25 +98,28 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
         && (!search||[
           entry.budget.name,entry.budget.ref,entry.budget.company?.name,
           entry.latest?.body,
-        ].some(value=>(value||'').toLocaleLowerCase('pt-PT').includes(search))))
+        ].some(value=>(value||'').toLocaleLowerCase('pt-PT').includes(search))||entry.history.some(message=>message.body.toLocaleLowerCase('pt-PT').includes(search))))
       .sort((a,b)=>{
         const dateA=a.latest?.created_at||a.budget.created_at||a.budget.date||'';
         const dateB=b.latest?.created_at||b.budget.created_at||b.budget.date||'';
         return dateB.localeCompare(dateA);
       });
-  },[budgets,messages,query,filter]);
+  },[availableBudgets,messages,query,filter]);
+  const visibleThreads=threads.slice(threadPage*25,(threadPage+1)*25);
 
   // Do not auto-select a conversation that exists only in the untrusted URL,
   // or is absent from the authenticated list of accessible budgets.
-  const selectedId=selected&&budgets.some(b=>b.id===selected)
-    ?selected:(threads[0]?.budget.id??null);
-  const currentBudget=budgets.find(b=>b.id===selectedId);
+  const selectedId=selected&&threads.some(entry=>entry.budget.id===selected)
+    ?selected:(visibleThreads[0]?.budget.id??null);
+  const currentBudget=availableBudgets.find(b=>b.id===selectedId);
   const conversation=useMemo(
     ()=>messages.filter(message=>message.budget_id===selectedId)
       .sort((a,b)=>a.created_at.localeCompare(b.created_at)),
     [messages,selectedId],
   );
   const draft=selectedId?drafts[selectedId]||'':'';
+  const visibleConversation=conversation.slice(Math.max(0,conversation.length-(historyPage+1)*50),Math.max(0,conversation.length-historyPage*50));
+  useEffect(()=>{setHistoryPage(0);},[selectedId]);
   const canSend=Boolean(!demoMode && profile?.active && currentBudget && selectedId &&
     currentBudget.company_id && !currentBudget.archived_at &&
     (profile.role==='admin'||profile.role==='company_admin'||
@@ -120,7 +127,7 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
         (currentBudget.created_by===profile.id||currentBudget.assigned_to===profile.id))));
 
   function choose(id:string){
-    if(!budgets.some(b=>b.id===id))return;
+    if(!availableBudgets.some(b=>b.id===id))return;
     setSelected(id);
     setError('');
     setNotice('');
@@ -150,37 +157,18 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
   }
 
   return <div className="tercis-page space-y-4">
-    <header className="tercis-head">
-      <div>
-        <p className="tercis-eyebrow">TERCIS / COMUNICAÇÃO</p>
-        <h2 className="text-sm font-semibold text-slate-800">Notas de orçamentos</h2>
-        <p className="tercis-subtitle">Notas de equipa e histórico autorizado, organizados por orçamento.</p>
-      </div>
-      <button type="button" disabled={loading||refreshing||sending}
-        className="tercis-button tercis-button-neutral"
-        onClick={()=>{void reload(true);}}>
-        <RefreshCw size={15} className={refreshing?'animate-spin':''}/>
-        {refreshing?'A atualizar…':'Atualizar'}
-      </button>
-    </header>
-
-    <div className="flex items-start gap-2 rounded-xl px-3.5 py-3 border border-blue-100 bg-[#f3f8ff] text-[11px] leading-5 text-slate-700">
-      <LockKeyhole size={16} className="text-blue-700 shrink-0 mt-0.5"/>
-      <p>
-        As notas internas não são visíveis aos clientes. Esta página não envia mensagens diretas, SMS ou chamadas.
-        {!demoMode&&messages.length===200&&' Estão carregadas apenas as 200 mensagens mais recentes.'}
-      </p>
-    </div>
+    {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
     {notice&&<p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800">{notice}</p>}
 
     <div className="tercis-card overflow-hidden md:grid md:grid-cols-[minmax(275px,0.37fr)_minmax(0,1fr)] min-h-[560px]">
       <aside className={`bg-[#fafbfe] min-w-0 md:border-r border-slate-100 ${mobilePane==='thread'?'hidden md:block':'block'}`}>
         <div className="p-3.5 border-b border-slate-100 space-y-3">
+          <div className="flex items-center justify-between"><strong className="text-xs text-slate-700">Propostas da equipa</strong><button type="button" aria-label="Atualizar notas" title="Atualizar notas" disabled={loading||refreshing||sending} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100" onClick={()=>{void reload(true);}}><RefreshCw size={15} className={refreshing?'animate-spin':''}/></button></div>
           <label className="relative block">
             <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
             <span className="sr-only">Pesquisar conversas</span>
-            <input type="search" placeholder="Pesquisar propostas ou mensagens…"
+            <input type="search" maxLength={100} placeholder="Pesquisar propostas ou mensagens…"
               value={query} onChange={event=>setQuery(event.target.value)}
               className="tercis-input pl-9 pr-9"/>
             {query&&<button type="button" onClick={()=>setQuery('')}
@@ -211,7 +199,7 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
                 'Os orçamentos autorizados ficam disponíveis aqui, mesmo antes da primeira nota.'}
               action={query?<button type="button" onClick={()=>setQuery('')} className="tercis-button tercis-button-neutral">Limpar pesquisa</button>:undefined}/>
             :<div className="md:max-h-[620px] overflow-y-auto divide-y divide-slate-100">
-              {threads.map(({budget,history,latest})=><button type="button" key={budget.id}
+              {visibleThreads.map(({budget,history,latest})=><button type="button" key={budget.id}
                 onClick={()=>choose(budget.id)} aria-current={selectedId===budget.id?'true':undefined}
                 className={`w-full text-left px-4 py-3.5 border-l-[3px] transition-colors ${selectedId===budget.id
                   ?'border-blue-600 bg-blue-50/70'
@@ -239,6 +227,11 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
                 </div>
               </button>)}
             </div>}
+        {threads.length>25&&<div className="flex gap-2 p-3 flex-wrap">
+          <button className="tercis-button tercis-button-neutral" disabled={loading||threadPage===0} onClick={()=>{setThreadPage(value=>value-1);setSelected(null);}}>Propostas anteriores</button>
+          <span className="text-xs">{threadPage+1}/{Math.max(1,Math.ceil(threads.length/25))}</span>
+          <button className="tercis-button tercis-button-neutral" disabled={loading||(threadPage+1)*25>=threads.length} onClick={()=>{setThreadPage(value=>value+1);setSelected(null);}}>Propostas seguintes</button>
+        </div>}
       </aside>
 
       <section className={`flex-col min-w-0 bg-white ${mobilePane==='list'?'hidden md:flex':'flex'}`}>
@@ -259,7 +252,7 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
             </p>
           </div>
           {currentBudget&&<StatusBadge status={currentBudget.status} size="sm"/>}
-          {currentBudget&&onOpenBudget&&<button type="button" onClick={()=>onOpenBudget(currentBudget)}
+          {currentBudget&&<button type="button" onClick={()=>setConsulting(currentBudget.id)}
             className="tercis-button tercis-button-neutral tercis-chat-desktop-action">
             <ArrowUpRight size={14}/> Ver proposta
           </button>}
@@ -272,7 +265,7 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
             ?<div className="flex-1 flex items-center justify-center bg-[#fcfdff] p-4 sm:p-6">
               <div className="max-w-[460px] w-full">
                 <WorkspaceEmptyState icon={<MessageSquare size={23}/>}
-                  title="Ainda não existem notas"
+                  title={query?'Sem notas correspondentes à pesquisa':'Ainda não existem notas'}
                   description={canSend
                     ?'Este orçamento está pronto para receber a primeira nota interna da equipa.'
                     :'Este orçamento ainda não contém mensagens disponíveis para consulta.'}/>
@@ -293,16 +286,16 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
                       <strong className="text-slate-800">{formatDatePt(currentBudget.date)}</strong>
                     </div>
                   </div>
-                  {onOpenBudget&&<button type="button" onClick={()=>onOpenBudget(currentBudget)}
+                  <button type="button" onClick={()=>setConsulting(currentBudget.id)}
                     className="tercis-button tercis-button-neutral mt-4 w-full">
                     <FileText size={14}/> Consultar orçamento <ArrowUpRight size={14}/>
-                  </button>}
+                  </button>
                 </div>
               </div>
             </div>
             :<div role="log" aria-label="Histórico de mensagens"
               className="flex-1 px-4 sm:px-5 py-5 space-y-3 min-h-[220px] max-h-[540px] overflow-y-auto bg-[#fcfdff]">
-              {conversation.map(message=><article key={message.id}
+              {visibleConversation.map(message=><article key={message.id}
                 className={'w-fit min-w-[140px] max-w-[92%] sm:max-w-[78%] rounded-2xl border p-3.5 '+
                   (message.sender_id===profile?.id
                     ?'ml-auto bg-blue-50 border-blue-100'
@@ -349,12 +342,12 @@ function BudgetNotesView({onBack,budgets=[],initialBudgetId=null,onOpenBudget}:P
         <footer className="px-4 py-2 border-t border-slate-100 flex justify-between gap-2 text-[10px] text-slate-400">
           <span>{lastUpdated?'Atualizado às '+lastUpdated.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'Sem atualização recente'}</span>
           <span>{conversation.length} {conversation.length===1?'mensagem':'mensagens'} carregadas</span>
+          {conversation.length>50&&<><button className="tercis-button tercis-button-neutral" disabled={(historyPage+1)*50>=conversation.length} onClick={()=>setHistoryPage(value=>value+1)}>Notas anteriores</button>
+          <button className="tercis-button tercis-button-neutral" disabled={historyPage===0} onClick={()=>setHistoryPage(value=>value-1)}>Notas mais recentes</button></>}
         </footer>
       </section>
     </div>
 
-    <button type="button" onClick={onBack}
-      className="tercis-button tercis-button-neutral"><ArrowLeft size={15}/> Voltar ao painel</button>
   </div>;
 }
 
@@ -363,7 +356,7 @@ export function ChatView(props:Props) {
  useEffect(()=>{if(props.initialBudgetId)setArea('budgets');},[props.initialBudgetId]);
  useEffect(()=>{if(props.initialPeerId||props.initialPeerRequest)setArea('people');},[props.initialPeerId,props.initialPeerRequest]);
  return <div className="tercis-page communication-page">
-  <header className="tercis-head"><div><p className="tercis-eyebrow">TERCIS / COMUNICAÇÃO</p><h1 className="tercis-title">Mensagens</h1><p className="tercis-subtitle">A tua equipa e os teus parceiros, mais perto.</p></div><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-pressed={area==='people'} onClick={()=>setArea('people')}>Pessoas</button><button aria-pressed={area==='budgets'} onClick={()=>setArea('budgets')}>Notas de orçamentos</button></div></header>
+  <header className="tercis-head"><h1 className="tercis-title">Mensagens</h1><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-pressed={area==='people'} onClick={()=>setArea('people')}>Pessoas</button><button aria-pressed={area==='budgets'} onClick={()=>setArea('budgets')}>Notas de orçamentos</button></div></header>
   {area==='people'?<DirectChatView onOpenTeam={props.onOpenTeam} initialPeerId={props.initialPeerId} initialPeerRequest={props.initialPeerRequest}/>:<BudgetNotesView {...props}/>}
  </div>;
 }

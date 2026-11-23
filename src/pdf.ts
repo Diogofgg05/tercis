@@ -1,7 +1,7 @@
 import type { Budget, CalculatedItem } from './types';
 import { calcItem, grandTotal, roundCurrency, totalWithTax as calculateTotalWithTax } from './calc';
 
-function esc(s: string): string {
+function esc(s: string | undefined): string {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
@@ -47,6 +47,7 @@ export function exportToPDF(budget: Budget, options: { internal?: boolean } = {}
     // Calcular itens
     const items: CalculatedItem[] = itemsList.map(calcItem);
     const showInternal = options.internal === true;
+    const commercial=budget.commercial_document??{};
     const total = grandTotal(items);
     const totalWithTax = calculateTotalWithTax(budget, items);
     const taxAmount = budget.include_tax ? roundCurrency(totalWithTax - total) : 0;
@@ -549,7 +550,8 @@ export function exportToPDF(budget: Budget, options: { internal?: boolean } = {}
     <div class="header">
       <div class="brand">
         <h1>${showInternal ? 'ORÇAMENTO INTERNO' : 'ORÇAMENTO'}</h1>
-        <div class="subtitle">Sistema de Gestão de Orçamentos</div>
+        <div class="subtitle">${esc(commercial.issuer_name||'Emitente não indicado')}</div>
+        <div>${esc(commercial.issuer_tax_id)}<br>${esc(commercial.issuer_address)}<br>${esc(commercial.issuer_email)}</div>
       </div>
       <div class="meta">
         <div class="ref">${esc(budget.ref || 'N/A')}</div>
@@ -569,6 +571,7 @@ export function exportToPDF(budget: Budget, options: { internal?: boolean } = {}
       <div class="info-item">
         <span class="label">Cliente</span>
         <span class="value">${esc(companyName)}</span>
+        <div class="small">${esc(budget.company?.tax_id)}<br>${esc(budget.company?.address)}<br>${esc(budget.company?.city)}</div>
       </div>
       <div class="info-item">
         <span class="label">Contacto</span>
@@ -580,6 +583,7 @@ export function exportToPDF(budget: Budget, options: { internal?: boolean } = {}
       </div>
     </div>
 
+    ${(commercial.payment_terms||commercial.public_notes)?`<div class="notes-section" style="white-space:pre-wrap"><strong>Condições de pagamento</strong><br>${esc(commercial.payment_terms||'Não indicadas')}<br><strong>Notas públicas</strong><br>${esc(commercial.public_notes||'')}</div>`:''}
     ${showInternal && budget.notes ? `
       <div class="notes-section">
         <span class="notes-label">Observações</span>

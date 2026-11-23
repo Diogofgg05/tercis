@@ -1,8 +1,9 @@
-import React, { useState, useCallback, useMemo, memo, useEffect, useReducer } from 'react';
+import {StatusBadge,SummaryCard,ComponentSelect,ItemsTable,QuantityField} from '../components/budget-editor/EditorFields';
+import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
 import {
   ArrowLeft, Save, Download, Plus, Info,
   ReceiptText, Tag, FileText, Percent, DollarSign,
-  AlertCircle, Layers, Trash2, Paperclip,
+  AlertCircle, Layers, Paperclip,
 } from 'lucide-react';
 import { exportToPDF } from '../pdf';
 import { BudgetAttachments } from '../components/BudgetAttachments';
@@ -11,9 +12,11 @@ import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
 import { FormSection, FormGrid, FormField } from '../components/FormLayout';
 import { roundCurrency, calcItem as sharedCalcItem, grandTotal as sharedGrandTotal, totalWithTax as sharedTotalWithTax, avgMargin as sharedAvgMargin, formatCurrency as sharedFormatCurrency } from '../calc';
 import type { Budget as SharedBudget, BudgetItem as SharedBudgetItem } from '../types';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { nextBudgetStatuses, STATUS_LABELS } from '../domain/workflow';
 import { DEMO_REFERENCE_CATALOG, loadOrganizationCatalogPage } from '../lib/commercialCatalog';
+import {QuotePreview} from '../components/QuotePreview';
+import {CommercialDocumentFields} from '../components/CommercialDocumentFields';
 
 
 // ==================== TIPOS ====================
@@ -53,6 +56,7 @@ export interface BudgetItem extends CatalogItem {
 }
 
 export interface Budget {
+  commercial_document?:import('../types').CommercialDocument;
   is_example?: boolean;
   id: string;
   ref: string;
@@ -80,6 +84,9 @@ export interface CalculatedItem extends BudgetItem {
 
 // ==================== DADOS EXTERNOS ====================
 type ExternalCompany = {
+  address?:string;
+  tax_id?:string;
+  email?:string;
   id?: string | number;
   ID?: string | number;
   name?: string;
@@ -98,174 +105,27 @@ type ExternalTeamMember = {
 // ==================== UTILITÁRIOS ====================
 // All commercial values use the exact same engine as the list, PDF and reports.
 // Keeping these compatibility exports avoids separate rounding rules in the editor.
-export const calcItem = (item: BudgetItem): CalculatedItem => {
+const calcItem = (item: BudgetItem): CalculatedItem => {
   const computed = sharedCalcItem(item);
   return { ...item, pvp: computed.pvp, finalPrice: computed.finalPrice, totalPrice: computed.totalPrice };
 };
-export const grandTotal = (items: CalculatedItem[]): number => sharedGrandTotal(items);
-export const totalWithTax = (budget: Budget, items: CalculatedItem[]): number =>
+const grandTotal = (items: CalculatedItem[]): number => sharedGrandTotal(items);
+const totalWithTax = (budget: Budget, items: CalculatedItem[]): number =>
   sharedTotalWithTax(budget, items);
-export const avgMargin = (items: BudgetItem[]): number => sharedAvgMargin(items);
-export const formatCurrency = sharedFormatCurrency;
+const avgMargin = (items: BudgetItem[]): number => sharedAvgMargin(items);
+const formatCurrency = sharedFormatCurrency;
 
 // ==================== CATÁLOGO ====================
-export const SECTORS = [
+const SECTORS = [
   { id: 'eletricidade', label: 'Eletricidade' },
   { id: 'iluminacao', label: 'Iluminação' },
   { id: 'automacao', label: 'Automação' },
 ];
 // Editorial reference catalog; prices must be verified before quoting clients.
-export const ALL_CATALOG_ITEMS: CatalogItem[] = DEMO_REFERENCE_CATALOG;
+const ALL_CATALOG_ITEMS: CatalogItem[] = DEMO_REFERENCE_CATALOG;
 
 // ==================== COMPONENTES AUXILIARES ====================
 const inputCls = "tercis-input";
-
-const STATUS_CONFIG: Record<BudgetStatus, { bg: string; text: string; dot: string }> = {
-  rascunho: { bg: 'bg-slate-100', text: 'text-slate-700', dot: 'bg-slate-400' },
-  em_analise_tecnica: { bg: 'bg-purple-100', text: 'text-purple-800', dot: 'bg-purple-500' },
-  aprovado: { bg: 'bg-emerald-100', text: 'text-emerald-800', dot: 'bg-emerald-500' },
-  rejeitado: { bg: 'bg-red-100', text: 'text-red-800', dot: 'bg-red-500' },
-  em_execucao: { bg: 'bg-amber-100', text: 'text-amber-800', dot: 'bg-amber-500' },
-  enviado: { bg: 'bg-blue-100', text: 'text-blue-800', dot: 'bg-blue-500' },
-  concluido: { bg: 'bg-cyan-100', text: 'text-cyan-800', dot: 'bg-cyan-600' },
-  pendente_aprovacao: { bg: 'bg-gray-100', text: 'text-gray-700', dot: 'bg-gray-400' },
-  pedido_alteracoes: { bg: 'bg-orange-100', text: 'text-orange-700', dot: 'bg-orange-400' },
-  aceite: { bg: 'bg-teal-100', text: 'text-teal-700', dot: 'bg-teal-400' },
-  expirado: { bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-400' },
-};
-
-const StatusBadge = memo<{ status: BudgetStatus; size?: 'sm' | 'md' }>(({ status, size = 'md' }) => {
-  const { bg, text, dot } = STATUS_CONFIG[status] ?? { bg: '', text: '', dot: '' };
-  const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm';
-  return (
-    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} font-medium rounded-full ${bg} ${text}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-      {STATUS_LABELS[status]}
-    </span>
-  );
-});
-
-const SummaryCard = memo<{ title: string; value: string; icon: React.ReactNode; variant?: 'default' | 'dark' }>(
-  ({ title, value, icon, variant = 'default' }) => {
-    const bg = variant === 'dark' ? 'bg-slate-900 text-white' : 'bg-white';
-    return (
-      <div className={`rounded-2xl border border-slate-100 shadow-sm p-4 ${bg}`}>
-        <div className="flex items-center gap-2 mb-2">
-          {icon}
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">{title}</p>
-        </div>
-        <p className={`text-xl font-black ${variant === 'dark' ? 'text-white' : 'text-slate-800'}`}>{value}</p>
-      </div>
-    );
-  }
-);
-
-// ---------- ComponentSelect ----------
-const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem | null; onChange: (v: CatalogItem | null) => void }>(
-  ({ options, value, onChange }) => {
-    const grouped = useMemo(() => {
-      const g: Record<string, CatalogItem[]> = {};
-      options.forEach(o => {
-        const cat = o.category || 'Sem Categoria';
-        (g[cat] ??= []).push(o);
-      });
-      return g;
-    }, [options]);
-
-    if (!options.length) {
-      return <div className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5">Nenhum componente disponível</div>;
-    }
-
-    return (
-      <select
-        className={inputCls}
-        value={value?.id ?? ''}
-        onChange={e => onChange(options.find(o => o.id === e.target.value) ?? null)}
-      >
-        <option value="">Selecionar componente...</option>
-        {Object.entries(grouped).map(([cat, items]) => (
-          <optgroup key={cat} label={cat}>
-            {items.map(o => (
-              <option key={o.id} value={o.id} disabled={o.price_pending}>{o.code} - {o.description}{o.price_pending?' · definir custo no catálogo':o.is_custom ? ' ⭐' : ''}</option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-    );
-  }
-);
-
-// Keep intermediate decimal text ("1,", "1.") editable until focus leaves.
-const QuantityField = memo<{
-  value: number;
-  onCommit: (quantity: number) => void;
-  className?: string;
-  label: string;
-}>(({ value, onCommit, className = '', label }) => {
-  const [draft, setDraft] = useState(String(value));
-  useEffect(() => setDraft(String(value)), [value]);
-
-  const commit = () => {
-    const parsed = Number(draft.trim().replace(',', '.'));
-    const next = Number.isFinite(parsed) && parsed > 0
-      ? Math.max(0.001, Math.min(9999999.999, Math.round(parsed * 1000) / 1000))
-      : value;
-    setDraft(String(next));
-    if (next !== value) onCommit(next);
-  };
-
-  return (
-    <input type="text" inputMode="decimal" aria-label={label}
-      value={draft} onChange={event => setDraft(event.target.value)}
-      onBlur={commit}
-      onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
-      className={className}
-    />
-  );
-});
-
-// ---------- ItemsTable ----------
-const ItemsTable = memo<{ items: CalculatedItem[]; onRemove: (id: string) => void; onUpdate: (id: string, f: keyof BudgetItem, v: string | number) => void }>(
-  ({ items, onRemove, onUpdate }) => (
-    <div className="overflow-x-auto">
-      <table className="min-w-full text-sm">
-        <thead className="bg-slate-50 border-b border-slate-100">
-          <tr>
-            <th className="p-3 text-left font-semibold text-slate-600">Código</th>
-            <th className="p-3 text-left font-semibold text-slate-600">Descrição</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Qtd</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Unitário</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Total</th>
-            <th className="p-3 text-center font-semibold text-slate-600">Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map(item => (
-            <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50">
-              <td className="p-3 font-mono text-xs">{item.code}</td>
-              <td className="p-3">{item.description}</td>
-              <td className="p-3 text-right">
-                <QuantityField
-                   value={item.quantity}
-                   onCommit={next => onUpdate(item.id, 'quantity', next)}
-                   label={`Quantidade de ${item.description || item.code}`}
-                   className="w-20 px-2 py-1 border rounded text-right"
-                 />
-              </td>
-              <td className="p-3 text-right">{formatCurrency(item.pvp)}</td>
-              <td className="p-3 text-right font-semibold">{formatCurrency(item.totalPrice)}</td>
-              <td className="p-3 text-center">
-                <button onClick={() => onRemove(item.id)} className="text-red-500 hover:text-red-700">
-                  <Trash2 size={16} />
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-);
 
 // ==================== HOOKS ====================
 const useBudgetCalculations = (items: BudgetItem[], budget: Budget) => {
@@ -356,20 +216,25 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const [catalogLoadError,setCatalogLoadError] = useState('');
   const [catalogTruncated,setCatalogTruncated] = useState(false);
   const [catalogSearch,setCatalogSearch] = useState('');
+  const [catalogPage,setCatalogPage]=useState(0);
+  const [catalogTotal,setCatalogTotal]=useState(0);
+  const [catalogSectorOnly,setCatalogSectorOnly]=useState(false);
 
   useEffect(() => {
     let active=true;
+    setSelectedComponent(null);setCatalogItems([]);setIsLoadingCatalog(true);
     const load=async()=>{
       setIsLoadingCatalog(true);
       try {
         if(demoMode) {
-          if(active) setCatalogItems(ALL_CATALOG_ITEMS);
+          if(active) {setCatalogItems(ALL_CATALOG_ITEMS.filter(item=>!catalogSearch||[item.code,item.description,item.brand].join(' ').toLowerCase().includes(catalogSearch.toLowerCase())));setCatalogLoadError('');setCatalogTruncated(false);}
           return;
         }
-        const result=await loadOrganizationCatalogPage({search:catalogSearch,sector:budget.sector,page:0,pageSize:100});
+        const result=await loadOrganizationCatalogPage({search:catalogSearch,sector:catalogSectorOnly?budget.sector:'',page:catalogPage,pageSize:50});
         if(active) {
           setCatalogLoadError('');
           setCatalogTruncated(result.total>result.items.length);
+          setCatalogTotal(result.total);
           setCatalogItems(result.items);
         }
       } catch (cause) {
@@ -381,13 +246,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     };
     const timer=window.setTimeout(()=>{void load();},demoMode?0:200);
     return ()=>{active=false;window.clearTimeout(timer);};
-  }, [demoMode,profile?.id,catalogSearch,budget.sector]);
-
-  useEffect(() => {
-    setBudget(normalise(initialBudget));
-    // Switch documents only when the selected budget changes, never overwrite
-    // the Supabase source with a stale localStorage copy.
-  }, [initialBudget.id]);
+  }, [demoMode,profile?.id,profile?.organization_id,catalogSearch,budget.sector,catalogSectorOnly,catalogPage]);
 
   useEffect(() => {
     // After an atomic save, the parent receives a fresh database version.
@@ -407,7 +266,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const saveBudget = useCallback(() => { void onSave(); }, [onSave]);
 
   const effectiveCompanies = useMemo(() => (externalCompanies||[]).map(c => ({
-    id: String(c.id ?? c.ID), name:c.name ?? c.nome ?? c.designacao ?? 'Cliente',
+    id: String(c.id ?? c.ID), name:c.name ?? c.nome ?? c.designacao ?? 'Cliente',address:c.address,tax_id:c.tax_id,email:c.email,
   })),[externalCompanies]);
 
   const effectiveTeam = useMemo(() => (externalTeam||[]).map(t => ({
@@ -418,10 +277,8 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const hasItems = itemCount > 0;
 
   const filteredCatalog = useMemo(() => {
-    if (!budget.sector) return catalogItems;
-    const filtered = catalogItems.filter(c => c.sector === budget.sector);
-    return filtered.length ? filtered : catalogItems;
-  }, [catalogItems, budget.sector]);
+    return catalogItems;
+  }, [catalogItems]);
 
 
   const expiresIn = useMemo(() => {
@@ -514,7 +371,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                   }} className="tercis-button tercis-button-neutral disabled:opacity-40">Aplicar</button>
               </div>}
               <button
-                onClick={() => exportToPDF(budget)}
+                onClick={() => {setStatusError('');try{exportToPDF(budget);}catch(cause){setStatusError(cause instanceof Error?cause.message:'Não foi possível exportar o orçamento.');}}}
                 disabled={!hasItems}
                 className={`p-2 border border-slate-200 rounded-xl ${hasItems ? 'text-blue-600 hover:bg-blue-50' : 'text-slate-300 opacity-40'}`}
                 title={hasItems ? "Exportar orçamento para o cliente (sem custos internos)" : "Adicione itens"}
@@ -544,7 +401,8 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         </div>
       </header>
 
-      <div className="max-w-[1660px] mx-auto w-full px-3 sm:px-5 py-4 space-y-4">
+      <div className="quote-composer max-w-[1660px] mx-auto w-full px-3 sm:px-5 py-4">
+      <div className="quote-composer-fields space-y-4">
         {activeSection === 'info' && (
           <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
             <div className="flex items-center gap-2 mb-5">
@@ -633,6 +491,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                     </FormField>
                   </FormGrid>
                 </FormSection>
+                <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}/>
               </div>
 
             </div>
@@ -658,11 +517,12 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                 {catalogLoadError && <p role="alert" className="text-xs text-rose-700">Falha na consulta ao catálogo comercial: {catalogLoadError}. Não serão usados preços ilustrativos em produção.</p>}
                 {catalogTruncated && <p role="status" className="text-xs text-amber-800">Existem mais resultados. Escreva o código ou a descrição para encontrar o artigo.</p>}
               </div>
+              {!demoMode&&<div className="quote-catalog-controls"><label><input type="checkbox" checked={catalogSectorOnly} onChange={e=>{setCatalogSectorOnly(e.target.checked);setCatalogPage(0);setSelectedComponent(null);}}/> Apenas o setor da proposta</label><span>{catalogTotal} artigos da organização</span><button type="button" className="tercis-button tercis-button-neutral" disabled={isLoadingCatalog||catalogPage===0} onClick={()=>{setCatalogPage(p=>p-1);setSelectedComponent(null);}}>Componentes anteriores</button><button type="button" className="tercis-button tercis-button-neutral" disabled={isLoadingCatalog||(catalogPage+1)*50>=catalogTotal} onClick={()=>{setCatalogPage(p=>p+1);setSelectedComponent(null);}}>Componentes seguintes</button></div>}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
                 <div className="lg:col-span-2">
                   <label className="block text-xs font-semibold text-slate-500 mb-1.5">Componente</label>
                   {!demoMode && <input type="search" value={catalogSearch}
-                    onChange={event=>setCatalogSearch(event.target.value)}
+                    onChange={event=>{setCatalogSearch(event.target.value);setCatalogPage(0);setSelectedComponent(null);}}
                     aria-label="Pesquisar artigos no servidor"
                     placeholder="Pesquisar código ou descrição…" className={inputCls+' mb-2'}/>}
                   <ComponentSelect options={filteredCatalog} value={selectedComponent} onChange={setSelectedComponent} />
@@ -684,7 +544,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                   <label className="block text-xs font-semibold text-slate-500 mb-1.5">Notas</label>
                   <input type="text" value={itemForm.notes} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'notes', value: e.target.value })} placeholder="Observação..." className={inputCls} />
                 </div>
-                <button onClick={addItem} disabled={!selectedComponent} className="tercis-button tercis-button-primary disabled:opacity-40">
+                <button onClick={addItem} disabled={isLoadingCatalog||!selectedComponent||selectedComponent.price_pending} className="tercis-button tercis-button-primary disabled:opacity-40">
                   <Plus size={15} /> Adicionar
                 </button>
               </div>
@@ -692,6 +552,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                 <div className="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm flex items-start gap-2.5">
                   <Info size={14} className="text-blue-600 shrink-0 mt-0.5" />
                   <div>
+                    {selectedComponent.price_pending&&<p role="alert">Custo de compra por confirmar. Define o custo no catálogo antes de adicionar à proposta.</p>}
                     <p className="font-bold text-slate-800">{selectedComponent.code} — {selectedComponent.description}{selectedComponent.is_custom && <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Personalizado</span>}</p>
                     <div className="flex flex-wrap gap-4 mt-1 text-xs">
                       <span>Custo: <strong>{formatCurrency(selectedComponent.unit_cost)}</strong></span>
@@ -726,6 +587,8 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
           </>
         )}
+      </div>
+      {activeSection!=='files'&&<QuotePreview budget={budget} customer={effectiveCompanies.find(c=>c.id===budget.company_id)}/>}
       </div>
       <ConfirmActionDialog open={confirmStatus!==null}
         title="Confirmar alteração de estado"

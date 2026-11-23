@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import ts from 'typescript';
+import {createClient} from '@supabase/supabase-js';
+
+async function load(file){
+  const source=await readFile(new URL('../../src/lib/'+file,import.meta.url),'utf8');
+  const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+  return import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+}
+const {readNotificationFeed}=await load('notifications.ts');
+const {readBudgetForOpen}=await load('budgetRead.ts');
+function backend(handler){
+  const calls=[];
+  const client=createClient('https://fixture.example.test','public-fixture-key',{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:async(input,init)=>{
+      const url=new URL(input);calls.push({url,init});
+      const response=handler(url,init);
+      return new Response(JSON.stringify(response.data),{
+        status:response.status??200,
+        headers:{'Content-Type':'application/json','Content-Range':response.range??'0-0/1'},
+      });
+    }},
+  });
+  return {client,calls};
+}
+const contacts=[{direction:'incoming',status:'pending'},{direction:'outgoing',status:'pending'},{direction:'incoming',status:'accepted'}];
+
+test('notification refresh reads recipient-only unread messages, exact total and real actionable quotes',async()=>{
+  const {client,calls}=backend(url=>({data:url.pathname.endsWith('tercis_direct_messages')
+    ?[{id:'m1',body:'A new message',sender_id:'peer'}]:url.pathname.includes('/rpc/')?contacts:[{id:'q1',ref:'Q1'}],range:'0-0/25'}));
+  const feed=await readNotificationFeed(client,'actor',false,new Date('2026-11-19T12:00:00'));
+  assert.equal(feed.unread,25);assert.equal(feed.requests,1);assert.equal(feed.quotes[0].id,'q1');
+  const messages=calls.find(c=>c.url.pathname.endsWith('tercis_direct_messages'));
+  assert.equal(messages.url.searchParams.get('recipient_id'),'eq.actor');
+  assert.equal(messages.url.searchParams.get('read_at'),'is.null');
+  assert.equal(messages.url.searchParams.get('limit'),'10');
+  const quotes=calls.find(c=>c.url.pathname.endsWith('/budgets')).url.searchParams;
+  assert.equal(quotes.get('archived_at'),'is.null');assert.equal(quotes.get('is_example'),'eq.false');
+  assert.match(quotes.get('or'),/2026-11-26/);
+});
+
+test('client notifications never query private quote tables',async()=>{
+  const {client,calls}=backend(url=>({data:url.pathname.includes('/rpc/')?contacts:[]}));
+  const feed=await readNotificationFeed(client,'customer',true);
+  assert.deepEqual(feed.quotes,[]);
+  assert.equal(calls.length,2);
+  assert.ok(calls.every(c=>!c.url.pathname.endsWith('/budgets')));
+});
+
+test('one failed notification query rejects the entire refresh instead of returning partial success',async()=>{
+  const {client}=backend(url=>url.pathname.includes('/rpc/')
+    ?{status:403,data:{message:'Permission denied',code:'42501'}}:{data:[{id:'fresh-message'}]});
+  await assert.rejects(readNotificationFeed(client,'actor',false),error=>error.code==='42501');
+});
+
+test('opening a notification reads current header, version and ordered lines together',async()=>{
+  const {client,calls}=backend(()=>({data:{id:'q1',name:'Current title',version:9,status:'enviado',
+    budget_items:[{id:'second',quantity:1,sort_order:2},{id:'first',quantity:1,sort_order:1}]}}));
+  const budget=await readBudgetForOpen(client,'q1',false);
+  assert.equal(budget.name,'Current title');assert.equal(budget.version,9);assert.equal(budget.status,'enviado');
+  assert.deepEqual(budget.items.map(i=>i.id),['first','second']);
+  assert.equal(calls.length,1);assert.equal(calls[0].url.searchParams.get('id'),'eq.q1');
+  assert.match(calls[0].url.searchParams.get('select'),/budget_items\(\*\)/);
+});
+
+test('customer opening always uses published redacted feed and never fetches supplier costs',async()=>{
+  const published={id:'q1',name:'Published quote',status:'enviado',version:3,items:[{id:'line',quantity:1,unit_price:120}]};
+  const {client,calls}=backend(()=>({data:[published,{id:'other'}]}));
+  assert.deepEqual(await readBudgetForOpen(client,'q1',true),published);
+  assert.equal(calls.length,1);assert.match(calls[0].url.pathname,/rpc\/tercis_client_quote_feed$/);
+  await assert.rejects(readBudgetForOpen(client,'revoked',true),/já não está disponível/);
+});
+
+test('deleted or forbidden quote cannot open a cached header',async()=>{
+  const {client}=backend(()=>({status:406,data:{message:'No visible row',code:'PGRST116'}}));
+  await assert.rejects(readBudgetForOpen(client,'q1',false),error=>error.code==='PGRST116');
+});

@@ -275,8 +275,8 @@
       "Potência AC-3 a 400 V": "4 kW",
       "EAN": "4015082766900"
     },
-    "image_url": "/catalog/eaton-276690.jpg",
-    "image_caption": "Imagem fornecida pela Eaton para 276690; marcações da bobina podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "EATON-276845",
@@ -300,8 +300,8 @@
       "Potência AC-3 a 400 V": "5,5 kW",
       "EAN": "4015082768454"
     },
-    "image_url": "/catalog/eaton-276845.jpg",
-    "image_caption": "Imagem fornecida pela Eaton para 276845; marcações da bobina podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "EATON-277018",
@@ -368,8 +368,8 @@
       "Corrente nominal": "12 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4031.png",
-    "image_caption": "Imagem da família Finder 40.31; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.51",
@@ -385,8 +385,8 @@
       "Corrente nominal": "12 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4051.png",
-    "image_caption": "Imagem da família Finder 40.51; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.52",
@@ -402,8 +402,8 @@
       "Corrente nominal": "8 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4052.png",
-    "image_caption": "Imagem da família Finder 40.52; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.61",
@@ -419,8 +419,8 @@
       "Corrente nominal": "16 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4061.png",
-    "image_caption": "Imagem da família Finder 40.61; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-95.05",
@@ -457,8 +457,8 @@
       "Isolamento": "Classe II",
       "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr15-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-15; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-12",
@@ -480,8 +480,8 @@
       "Isolamento": "Classe II",
       "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-24",
@@ -503,8 +503,8 @@
       "Isolamento": "Classe II",
       "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-12",
@@ -526,8 +526,8 @@
       "Isolamento": "Classe II",
       "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-24",
@@ -549,8 +549,8 @@
       "Isolamento": "Classe II",
       "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020000000",
@@ -575,8 +575,8 @@
       "Profundidade": "46,5 mm",
       "EAN": "4008190099633"
     },
-    "image_url": "/catalog/weidmuller-1020000000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 2.5; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020080000",
@@ -597,8 +597,8 @@
       "Número de ligações": "2",
       "Material isolante": "Wemid"
     },
-    "image_url": "/catalog/weidmuller-1020080000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 2.5 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020100000",
@@ -619,8 +619,8 @@
       "Número de ligações": "2",
       "Material isolante": "Wemid"
     },
-    "image_url": "/catalog/weidmuller-1020100000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 4; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020180000",
@@ -641,8 +641,8 @@
       "Número de ligações": "2",
       "Material isolante": "Wemid"
     },
-    "image_url": "/catalog/weidmuller-1020180000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 4 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020200000",
@@ -663,8 +663,8 @@
       "Número de ligações": "2",
       "Material isolante": "Wemid"
     },
-    "image_url": "/catalog/weidmuller-1020200000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 6; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020280000",
@@ -685,7 +685,7 @@
       "Número de ligações": "2",
       "Material isolante": "Wemid"
     },
-    "image_url": "/catalog/weidmuller-1020280000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 6 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   }
 ]

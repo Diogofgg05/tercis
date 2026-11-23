@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { BarChart3, Building2, FileText, TrendingUp } from 'lucide-react';
 import { totalWithTax, formatCurrency } from '../calc';
@@ -10,6 +10,8 @@ import type { Budget, BudgetStatus, Company, Profile } from '../types';
 
 type Props = { budgets: Budget[]; companies: Company[]; team: Profile[]; partial?: boolean };
 const monthFormatter = new Intl.DateTimeFormat('pt-PT',{month:'short'});
+const validMetric=(value:unknown)=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
+const validCount=(value:unknown)=>validMetric(value)&&Number.isSafeInteger(value);
 const periodDate = (date:string) => {
   const parsed=new Date((date||'').slice(0,10)+'T12:00:00Z');
   return Number.isFinite(parsed.getTime()) ? parsed : null;
@@ -30,6 +32,7 @@ export function ReportsView({budgets,companies,team,partial=false}:Props) {
   const [serverData,setServerData]=useState<ReportData|null>(null);
   const [serverError,setServerError]=useState('');
   const [serverLoading,setServerLoading]=useState(false);
+  const [revision,setRevision]=useState(0);
   useEffect(()=>{
     if(demoMode){setServerData(null);setServerError('');return;}
     let active=true;
@@ -40,7 +43,11 @@ export function ReportsView({budgets,companies,team,partial=false}:Props) {
     })).then(({data,error})=>{
       if(!active)return;
       if(error||!data||!Array.isArray(data.months)||
-        !Array.isArray(data.by_status)||!Array.isArray(data.by_company)){
+        !Array.isArray(data.by_status)||!Array.isArray(data.by_company)||
+        !validCount(data.count)||!validMetric(data.value)||!validCount(data.client_count)||
+        data.months.some((row:Record<string,unknown>|null)=>!row||typeof row.key!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.key)||!validCount(row.count)||!validMetric(row.value))||
+        data.by_status.some((row:Record<string,unknown>|null)=>!row||typeof row.status!=='string'||!(row.status in STATUS_LABELS)||!validCount(row.count)||!validMetric(row.value))||
+        data.by_company.some((row:Record<string,unknown>|null)=>!row||row.company_id!==null&&typeof row.company_id!=='string'||!validCount(row.count)||!validMetric(row.value))){
         setServerError(error?.message||'Resposta inválida dos relatórios.');
       }else{
         setServerData({
@@ -61,7 +68,7 @@ export function ReportsView({budgets,companies,team,partial=false}:Props) {
       if(active)setServerError(reason instanceof Error?reason.message:'Falha de ligação aos relatórios.');
     }).finally(()=>{if(active)setServerLoading(false);});
     return ()=>{active=false;};
-  },[demoMode,profile?.id,period,status,companyId]);
+  },[demoMode,profile?.id,profile?.organization_id,profile?.role,period,status,companyId,budgets,revision]);
 
   const summary = useMemo(() => {
     // The period selector must apply to KPIs and rankings, not just the chart.
@@ -127,6 +134,7 @@ export function ReportsView({budgets,companies,team,partial=false}:Props) {
         <h1 className="tercis-title">Relatórios</h1>
         <p className="tercis-subtitle">Análise de propostas — não representa faturação nem receitas recebidas.</p>
       </div>
+      <button type="button" className="tercis-button tercis-button-neutral" disabled={serverLoading} onClick={()=>setRevision(v=>v+1)}>Atualizar relatório</button>
     </header>
 
     <div className="tercis-card overflow-hidden">

@@ -1,21 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, FileUp, Image, RefreshCw, UploadCloud, X } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from './WorkspaceDialog';
 import { BudgetPhotoGallery } from './BudgetPhotoGallery';
 import {uploadPrivateFile} from '../lib/uploadProgress';
 import type { Budget } from '../types';
+import {readAttachmentPage} from '../lib/attachmentPages';
 
-type PrivateAttachment = {
-  id: string;
-  file_name: string;
-  file_path: string;
-  mime_type: string;
-  size_bytes: number;
-  created_at: string;
-  scan_status: 'pending'|'scanning'|'clean'|'infected'|'error';
-};
+import type {PrivateAttachment} from '../lib/attachmentPages';
+
 type Preview = { url:string; name:string; budgetId:string };
 const BUCKET = 'tercis-private-attachments';
 const ACCEPTED = ['application/pdf','image/png','image/jpeg','image/webp','text/plain'];
@@ -30,7 +24,7 @@ const LABELS: Record<PrivateAttachment['scan_status'],string> = {
 
 /** Images can be previewed locally before upload and after a CLEAN antivirus
  * verdict. Files remain private; no signed public URL is generated. */
-export function BudgetAttachments({ budget }: { budget: Budget }) {
+export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;readOnly?:boolean }) {
   const { profile, demoMode } = useAuth();
   const [rows,setRows] = useState<{budgetId:string;items:PrivateAttachment[]}>({
     budgetId:budget.id,items:[],
@@ -40,6 +34,9 @@ export function BudgetAttachments({ budget }: { budget: Budget }) {
   const currentBudgetRef=useRef(budget.id);
   currentBudgetRef.current=budget.id;
   const [loading,setLoading] = useState(false);
+  const [loadingMore,setLoadingMore]=useState(false);
+  const [more,setMore]=useState(false);
+  const moreRequest=useRef(0);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [notice,setNotice] = useState('');
@@ -60,20 +57,15 @@ export function BudgetAttachments({ budget }: { budget: Budget }) {
     profile.role === 'admin' || profile.role === 'company_admin'
     || (profile.role === 'collaborator' && profile.collaborator_type === 'internal')
   ));
-  const canUpload = Boolean(staff && !demoMode && budget.organization_id && budget.company_id);
+  const canUpload = Boolean(!readOnly && staff && !demoMode && budget.organization_id && budget.company_id);
 
   const refresh = useCallback(async () => {
     if (!staff || demoMode || !budget.organization_id) return;
     const requestId=++requestRef.current;
-    setLoading(true);
+    moreRequest.current++;setLoadingMore(false);setLoading(true);setError('');
     try {
-      const { data, error: failure } = await supabase.from('budget_attachments')
-        .select('id,file_name,file_path,mime_type,size_bytes,created_at,scan_status')
-        .eq('budget_id', budget.id)
-        .order('created_at', { ascending: false }).limit(100);
-      if (failure) throw failure;
-      if(requestId===requestRef.current)
-        setRows({budgetId:budget.id,items:(data||[]) as PrivateAttachment[]});
+      const page=await readAttachmentPage(supabase,budget.id);
+      if(requestId===requestRef.current){setRows({budgetId:budget.id,items:page.items});setMore(page.more);}
     } catch (cause) {
       if(requestId===requestRef.current)
         setError(cause instanceof Error ? cause.message : 'Erro ao consultar anexos.');
@@ -81,12 +73,23 @@ export function BudgetAttachments({ budget }: { budget: Budget }) {
       if(requestId===requestRef.current)setLoading(false);
     }
   }, [budget.id, budget.organization_id, demoMode, staff]);
+  async function loadMore(){
+    if(loading||loadingMore||!more||!items.length)return;
+    const request=++moreRequest.current,context=requestRef.current;
+    setLoadingMore(true);setError('');
+    try {
+      const page=await readAttachmentPage(supabase,budget.id,items[items.length-1]);
+      if(request!==moreRequest.current||context!==requestRef.current)return;
+      setRows(previous=>({budgetId:budget.id,items:[...previous.items,...page.items.filter(item=>!previous.items.some(old=>old.id===item.id))]}));setMore(page.more);
+    }catch(cause){if(request===moreRequest.current&&context===requestRef.current)setError(cause instanceof Error?cause.message:'Não foi possível consultar mais anexos.');}
+    finally{if(request===moreRequest.current&&context===requestRef.current)setLoadingMore(false);}
+  }
 
   // Cancel the UI impact of responses started under an earlier budget,
   // even when the old database request itself cannot be aborted.
   useEffect(()=>{
     void refresh();
-    return ()=>{requestRef.current+=1;};
+    return ()=>{requestRef.current+=1;moreRequest.current+=1;};
   },[refresh]);
 
   useEffect(()=>{
@@ -248,7 +251,7 @@ export function BudgetAttachments({ budget }: { budget: Budget }) {
         className="tercis-button tercis-button-neutral"><RefreshCw size={14}/> Atualizar</button>
     </header>
 
-    {!budget.company_id && <p role="status" className="tercis-note">
+    {!readOnly&&!budget.company_id && <p role="status" className="tercis-note">
       Associe primeiro um cliente ao orçamento e guarde-o para poder enviar fotografias ou documentos.
     </p>}
 
@@ -340,6 +343,7 @@ export function BudgetAttachments({ budget }: { budget: Budget }) {
           </li>)}
         </ul>}
     </div>
+    {more&&!loading&&<button type="button" className="tercis-button tercis-button-neutral" disabled={loadingMore} onClick={()=>{void loadMore();}}>{loadingMore?'A consultar…':'Carregar mais anexos'}</button>}
     <BudgetPhotoGallery budgetId={budget.id} items={items}/>
     <WorkspaceDialog open={Boolean(activeViewing)} onClose={() => setViewing(null)}
       title={activeViewing?.name || 'Fotografia'} description="Imagem privada validada pelo antivírus." size="lg">

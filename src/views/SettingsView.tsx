@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import {readPreference,writePreference} from '../lib/browserStorage';
+import { useEffect, useRef, useState } from 'react';
 import { LockKeyhole, Settings, ShieldCheck, UserRound, UploadCloud, Loader2, Video, Mail, CheckCircle2, Save } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { MFASettings } from '../components/MFASettings';
 import { FormSection, FormGrid, FormField } from '../components/FormLayout';
@@ -9,6 +10,7 @@ import type { UserRole } from '../types';
 import { ProfileImage } from '../components/ProfileImage';
 import { errorMessage, normalizeProfileImage } from '../lib/messaging';
 import { DeviceCheck } from '../components/DeviceCheck';
+import {useUnsavedChanges} from '../lib/unsavedChanges';
 
 const roleTitles:Record<UserRole,string> = {
   app_admin:'Administrador da plataforma',
@@ -26,28 +28,35 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
   const {profile,demoMode,refreshProfile} = useAuth();
   const [tab,setTab] = useState<Tab>('profile');
   const [form,setForm] = useState<Form>(empty);
+  const [savedForm,setSavedForm]=useState<Form>(empty);
+  const formIdentity=useRef<string|null>(null);
+  const formDirty=useRef(false);formDirty.current=JSON.stringify(form)!==JSON.stringify(savedForm);
   const [saving,setSaving] = useState(false);
   const [error,setError] = useState('');
   const [success,setSuccess] = useState('');
   const [password,setPassword] = useState('');
   const [passwordConfirm,setPasswordConfirm] = useState('');
+  useUnsavedChanges(JSON.stringify(form)!==JSON.stringify(savedForm)||Boolean(password||passwordConfirm));
   const [confirmRevoke,setConfirmRevoke] = useState(false);
   const [uploading,setUploading] = useState(false);
-  const [compact,setCompact] = useState(()=>localStorage.getItem('tercis:compact-ui') !== 'false');
+  const [compact,setCompact] = useState(()=>readPreference('tercis:compact-ui') !== 'false');
 
   useEffect(()=>{
     if(!profile)return;
-    setForm({
+    if(formIdentity.current===profile.id&&formDirty.current)return;
+    formIdentity.current=profile.id;
+    const next={
       full_name:profile.full_name||'',phone:profile.phone||'',job_title:profile.job_title||'',
       department:profile.department||'',address:profile.address||'',
       postal_code:profile.postal_code||'',locality:profile.locality||'',website:profile.website||'',
-    });
+    };
+    setForm(next);setSavedForm(next);
   // Refreshing only the avatar must not erase unsaved contact details.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[profile?.id,profile?.full_name,profile?.phone,profile?.job_title,profile?.department,profile?.address,profile?.postal_code,profile?.locality,profile?.website]);
 
   useEffect(()=>{
-    localStorage.setItem('tercis:compact-ui',String(compact));
+    writePreference('tercis:compact-ui',String(compact));
     document.documentElement.classList.toggle('tercis-compact',compact);
   },[compact]);
 
@@ -58,6 +67,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
     try {
       const {error:failure}=await supabase.from('profiles').update(form).eq('id',profile.id).select('id').single();
       if(failure)throw failure;
+      setSavedForm(form);
       setSuccess('Perfil atualizado com sucesso.');
       try {
         await refreshProfile();

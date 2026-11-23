@@ -81,8 +81,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.nord.com/de/produkte/antriebselektronik/frequenzumrichter-zur-schaltschrank-installation/nordac-pro-sk-500p-frequenzumrichter.jsp",
     "source_url": "https://www.nord.com/de/produkte/antriebselektronik/frequenzumrichter-zur-schaltschrank-installation/nordac-pro-sk-500p-frequenzumrichter.jsp",
-    "image_url": "/catalog/nordac-pro-family.webp",
-    "image_caption": "Imagem de família NORDAC PRO fornecida pelo fabricante; tamanho e opções dependem da configuração."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "SCH-LC1D09BD",
@@ -129,8 +129,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.se.com/pt/pt/product/LC1D12BD/contactor-tesys-d-3p3-na-ac3-440-v-12-a-24-v-cc-bobina/",
     "source_url": "https://www.se.com/pt/pt/product/LC1D12BD/contactor-tesys-d-3p3-na-ac3-440-v-12-a-24-v-cc-bobina/",
-    "image_url": "",
-    "image_caption": ""
+    "image_url": "/catalog/verified/lc1d12bd.jpg",
+    "image_caption": "Fotografia verificada: Schneider Electric LC1D12BD · LC1D12BD."
   },
   {
     "code": "SIE-6ES7214-1AG40-0XB0",
@@ -205,8 +205,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.eaton.com/content/dam/eaton/support/catalog/eaton-xpole-accessories-ca019015de-de-de.pdf",
     "source_url": "https://www.eaton.com/us/en-us/skuPage.276690.html",
-    "image_url": "/catalog/eaton-276690.jpg",
-    "image_caption": "Imagem fornecida pela Eaton para 276690; marcações da bobina podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "EATON-276845",
@@ -231,8 +231,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.eaton.com/content/dam/eaton/support/catalog/eaton-xpole-accessories-ca019015de-de-de.pdf",
     "source_url": "https://www.eaton.com/us/en-us/skuPage.276845.html",
-    "image_url": "/catalog/eaton-276845.jpg",
-    "image_caption": "Imagem fornecida pela Eaton para 276845; marcações da bobina podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-15-24",
@@ -253,8 +253,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.meanwell.com/Upload/PDF/HDR-15/HDR-15-SPEC.PDF",
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-15/HDR-15-SPEC.PDF",
-    "image_url": "/catalog/meanwell-hdr15-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-15; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-12",
@@ -277,8 +277,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-24",
@@ -301,8 +301,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-12",
@@ -325,8 +325,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-24",
@@ -349,8 +349,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020000000",
@@ -377,8 +377,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-2-5/p/1020000000",
-    "image_url": "/catalog/weidmuller-1020000000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 2.5; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020080000",
@@ -401,8 +401,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-2-5-bl/p/1020080000",
-    "image_url": "/catalog/weidmuller-1020080000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 2.5 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020100000",
@@ -425,8 +425,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-4/p/1020100000",
-    "image_url": "/catalog/weidmuller-1020100000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 4; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020180000",
@@ -449,8 +449,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-4-bl/p/1020180000",
-    "image_url": "/catalog/weidmuller-1020180000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 4 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020200000",
@@ -473,8 +473,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-6/p/1020200000",
-    "image_url": "/catalog/weidmuller-1020200000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 6; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020280000",
@@ -497,8 +497,8 @@ WITH incoming AS (SELECT * FROM jsonb_to_recordset($details$[
     },
     "previous_source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
     "source_url": "https://eshop.weidmueller.com/en/wdu-6-bl/p/1020280000",
-    "image_url": "/catalog/weidmuller-1020280000.jpg",
-    "image_caption": "Imagem oficial Weidmüller WDU 6 BL; representação ilustrativa da referência."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   }
 ]$details$::jsonb)
  AS x(code text,reference text,previous_specifications jsonb,specifications jsonb,previous_source_url text,source_url text,image_url text,image_caption text))

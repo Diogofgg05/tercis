@@ -23,3 +23,5 @@ dist-ssr
 .env
 supabase/.temp/
 public/release.json
+__pycache__/
+*.pyc

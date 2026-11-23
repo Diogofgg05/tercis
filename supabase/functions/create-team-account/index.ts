@@ -1,16 +1,17 @@
 import {createClient} from 'npm:@supabase/supabase-js@2.57.4';
+import {bearerAuthorization,verifiedBearerUser} from '../_shared/bearer-auth.ts';
 
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
 Deno.serve(async request=>{
  if(request.method==='OPTIONS')return new Response(null,{headers:cors});
  if(request.method!=='POST')return json({error:'Método indisponível.'},405);
- const authorization=request.headers.get('Authorization');
- if(!authorization?.startsWith('Bearer '))return json({error:'Inicia sessão para continuar.'},401);
+ const authorization=bearerAuthorization(request.headers);
+ if(!authorization)return json({error:'Inicia sessão para continuar.'},401);
  const url=Deno.env.get('SUPABASE_URL')!;
  const caller=createClient(url,Deno.env.get('SUPABASE_ANON_KEY')!,{global:{headers:{Authorization:authorization}},auth:{persistSession:false,autoRefreshToken:false}});
- const {data:identity,error:authError}=await caller.auth.getUser();
- if(authError||!identity.user)return json({error:'Sessão inválida.'},401);
+ const identity=await verifiedBearerUser(caller.auth);
+ if(!identity)return json({error:'Sessão inválida.'},401);
  try{
   const body=await request.json();
   const name=typeof body.full_name==='string'?body.full_name.trim():'';

@@ -22,8 +22,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "6 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0064.jpg",
+    "image_caption": "Fotografia verificada: ABB S201-C6 · 2CDS251001R0064."
   },
   {
     "code": "ABB-S201-C10",
@@ -42,8 +42,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "10 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "ABB-S201-C16",
@@ -62,8 +62,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "16 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/abb-s201-540.png",
+    "image_caption": "Fotografia verificada: ABB S201-C16 · 2CDS251001R0164."
   },
   {
     "code": "ABB-S201-C20",
@@ -82,8 +82,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "20 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0204.png",
+    "image_caption": "Fotografia verificada: ABB S201-C20 · 2CDS251001R0204."
   },
   {
     "code": "ABB-S201-C25",
@@ -102,8 +102,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "25 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0254.png",
+    "image_caption": "Fotografia verificada: ABB S201-C25 · 2CDS251001R0254."
   },
   {
     "code": "ABB-S201-C32",
@@ -122,8 +122,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "32 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0324.jpg",
+    "image_caption": "Fotografia verificada: ABB S201-C32 · 2CDS251001R0324."
   },
   {
     "code": "ABB-S201-C40",
@@ -142,8 +142,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "40 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0404.png",
+    "image_caption": "Fotografia verificada: ABB S201-C40 · 2CDS251001R0404."
   },
   {
     "code": "ABB-S201-C63",
@@ -162,8 +162,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "63 A"
     },
-    "image_url": "/catalog/abb-s201-family.jpg",
-    "image_caption": "Imagem da família ABB S201; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds251001r0634.jpg",
+    "image_caption": "Fotografia verificada: ABB S201-C63 · 2CDS251001R0634."
   },
   {
     "code": "ABB-S203-C10",
@@ -182,8 +182,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "10 A"
     },
-    "image_url": "/catalog/abb-s203-family.jpg",
-    "image_caption": "Imagem da família ABB S203; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds253001r0104.jpg",
+    "image_caption": "Fotografia verificada: ABB S203-C10 · 2CDS253001R0104."
   },
   {
     "code": "ABB-S203-C16",
@@ -202,8 +202,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "16 A"
     },
-    "image_url": "/catalog/abb-s203-family.jpg",
-    "image_caption": "Imagem da família ABB S203; calibre e marcações podem variar."
+    "image_url": "/catalog/abb-s203-540.jpg",
+    "image_caption": "Fotografia verificada: ABB S203-C16 · 2CDS253001R0164."
   },
   {
     "code": "ABB-S203-C20",
@@ -222,8 +222,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "20 A"
     },
-    "image_url": "/catalog/abb-s203-family.jpg",
-    "image_caption": "Imagem da família ABB S203; calibre e marcações podem variar."
+    "image_url": "/catalog/verified/2cds253001r0204.png",
+    "image_caption": "Fotografia verificada: ABB S203-C20 · 2CDS253001R0204."
   },
   {
     "code": "ABB-S203-C32",
@@ -242,8 +242,8 @@ WITH target AS (
       "Curva": "C",
       "Corrente nominal": "32 A"
     },
-    "image_url": "/catalog/abb-s203-family.jpg",
-    "image_caption": "Imagem da família ABB S203; calibre e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "HAGER-MBN106",
@@ -262,8 +262,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "6 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn106.webp",
+    "image_caption": "Fotografia verificada: Hager MBN106 · MBN106."
   },
   {
     "code": "HAGER-MBN110",
@@ -282,8 +282,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "10 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn110.webp",
+    "image_caption": "Fotografia verificada: Hager MBN110 · MBN110."
   },
   {
     "code": "HAGER-MBN113",
@@ -302,8 +302,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "13 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn113.webp",
+    "image_caption": "Fotografia verificada: Hager MBN113 · MBN113."
   },
   {
     "code": "HAGER-MBN116",
@@ -322,8 +322,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "16 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn116.webp",
+    "image_caption": "Fotografia verificada: Hager MBN116 · MBN116."
   },
   {
     "code": "HAGER-MBN120",
@@ -342,8 +342,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "20 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn120.webp",
+    "image_caption": "Fotografia verificada: Hager MBN120 · MBN120."
   },
   {
     "code": "HAGER-MBN125",
@@ -362,8 +362,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "25 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn125.webp",
+    "image_caption": "Fotografia verificada: Hager MBN125 · MBN125."
   },
   {
     "code": "HAGER-MBN132",
@@ -382,8 +382,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "32 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn132.webp",
+    "image_caption": "Fotografia verificada: Hager MBN132 · MBN132."
   },
   {
     "code": "HAGER-MBN140",
@@ -402,8 +402,8 @@ WITH target AS (
       "Curva": "B",
       "Corrente nominal": "40 A"
     },
-    "image_url": "/catalog/hager-mbn-family.jpg",
-    "image_caption": "Imagem da família Hager MBN, versão MBN116; calibre pode variar."
+    "image_url": "/catalog/verified/mbn140.webp",
+    "image_caption": "Fotografia verificada: Hager MBN140 · MBN140."
   },
   {
     "code": "HAGER-CDA240D",
@@ -418,7 +418,16 @@ WITH target AS (
       "Fabricante": "Hager",
       "Referência": "CDA240D",
       "Aplicação": "Eletricidade",
-      "Configuração": "Interruptor diferencial · 1P+N · 40 A · 30 mA · tipo A"
+      "Configuração": "Interruptor diferencial · 1P+N · 40 A · 30 mA · tipo A",
+      "Polos": "1P+N (2 polos)",
+      "Corrente nominal": "40 A",
+      "Sensibilidade diferencial": "30 mA",
+      "Tipo diferencial": "A",
+      "Tensão de serviço": "230 V AC",
+      "Frequência": "50 Hz",
+      "Módulos DIN": "2",
+      "Grau de proteção": "IP20",
+      "Ligação": "Parafuso"
     },
     "image_url": "/catalog/hager-cda240d.jpg",
     "image_caption": "Fotografia Hager CDA240D."
@@ -436,7 +445,16 @@ WITH target AS (
       "Fabricante": "Hager",
       "Referência": "ESC225",
       "Aplicação": "Eletricidade",
-      "Configuração": "Contactor modular · 25 A · 2 contactos NA · comando 230 V AC"
+      "Configuração": "Contactor modular · 25 A · 2 contactos NA · comando 230 V AC",
+      "Contactos": "2 NA",
+      "Corrente AC-1": "25 A",
+      "Corrente AC-3": "8,5 A",
+      "Comando": "230 V AC / 50 Hz",
+      "Módulos DIN": "1",
+      "Largura": "17,85 mm",
+      "Altura": "83 mm",
+      "Profundidade": "60 mm",
+      "Temperatura de serviço": "−10 a +50 °C"
     },
     "image_url": "/catalog/hager-esc225.jpg",
     "image_caption": "Fotografia Hager ESC225."
@@ -472,10 +490,16 @@ WITH target AS (
       "Fabricante": "NORD",
       "Referência": "SK 500P",
       "Aplicação": "Automação",
-      "Configuração": "NORDAC PRO SK 500P · família de variadores para armário · configuração a definir"
+      "Configuração": "NORDAC PRO SK 500P · família de variadores para armário · configuração a definir",
+      "Montagem": "Armário elétrico",
+      "Grau de proteção": "IP20",
+      "Potência da família": "0,25–160 kW, conforme configuração",
+      "Alimentação da família": "200–240 V monofásica ou 380–480 V trifásica, conforme variante",
+      "Parametrização": "USB-C / NORDCON; módulo de operação opcional",
+      "Configuração de compra": "Selecionar potência, alimentação e opções antes de encomendar"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "SCH-LC1D09BD",
@@ -490,7 +514,11 @@ WITH target AS (
       "Fabricante": "Schneider Electric",
       "Referência": "LC1D09BD",
       "Aplicação": "Automação",
-      "Configuração": "Contactor TeSys · 3 polos NA · 9 A AC-3 · bobina 24 V DC"
+      "Configuração": "Contactor TeSys · 3 polos NA · 9 A AC-3 · bobina 24 V DC",
+      "Polos principais": "3 NA",
+      "Corrente AC-3": "9 A",
+      "Bobina": "24 V DC",
+      "Família": "TeSys D"
     },
     "image_url": "",
     "image_caption": ""
@@ -508,10 +536,14 @@ WITH target AS (
       "Fabricante": "Schneider Electric",
       "Referência": "LC1D12BD",
       "Aplicação": "Automação",
-      "Configuração": "Contactor TeSys · 3 polos NA · 12 A AC-3 · bobina 24 V DC"
+      "Configuração": "Contactor TeSys · 3 polos NA · 12 A AC-3 · bobina 24 V DC",
+      "Polos principais": "3 NA",
+      "Corrente AC-3": "12 A",
+      "Bobina": "24 V DC",
+      "Família": "TeSys D"
     },
-    "image_url": "",
-    "image_caption": ""
+    "image_url": "/catalog/verified/lc1d12bd.jpg",
+    "image_caption": "Fotografia verificada: Schneider Electric LC1D12BD · LC1D12BD."
   },
   {
     "code": "SIE-6ES7214-1AG40-0XB0",
@@ -526,7 +558,13 @@ WITH target AS (
       "Fabricante": "Siemens",
       "Referência": "6ES7214-1AG40-0XB0",
       "Aplicação": "Automação",
-      "Configuração": "PLC SIMATIC S7-1200 CPU 1214C · DC/DC/DC · 14 DI / 10 DO / 2 AI"
+      "Configuração": "PLC SIMATIC S7-1200 CPU 1214C · DC/DC/DC · 14 DI / 10 DO / 2 AI",
+      "Família": "SIMATIC S7-1200",
+      "CPU": "1214C",
+      "Alimentação / entradas / saídas": "DC / DC / DC",
+      "Entradas digitais": "14",
+      "Saídas digitais": "10",
+      "Entradas analógicas": "2"
     },
     "image_url": "",
     "image_caption": ""
@@ -544,7 +582,11 @@ WITH target AS (
       "Fabricante": "Siemens",
       "Referência": "6EP1332-1SH71",
       "Aplicação": "Automação",
-      "Configuração": "Fonte SIMATIC PM1207 · entrada 120/230 V AC · saída 24 V DC / 2,5 A"
+      "Configuração": "Fonte SIMATIC PM1207 · entrada 120/230 V AC · saída 24 V DC / 2,5 A",
+      "Família": "SIMATIC PM1207",
+      "Entrada": "120/230 V AC",
+      "Saída": "24 V DC",
+      "Corrente de saída": "2,5 A"
     },
     "image_url": "",
     "image_caption": ""
@@ -811,14 +853,22 @@ WITH target AS (
     "category": "Contactores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://www.eaton.com/content/dam/eaton/support/catalog/eaton-xpole-accessories-ca019015de-de-de.pdf",
+    "source_url": "https://www.eaton.com/us/en-us/skuPage.276690.html",
     "specifications": {
       "Modelo": "DILM9-10",
       "Bobina": "230 V AC / 50 Hz",
-      "Função": "Comando de potência"
+      "Função": "Comando de potência",
+      "Polos principais": "3 NA",
+      "Contactos auxiliares": "1 NA",
+      "Largura": "45 mm",
+      "Altura": "68 mm",
+      "Profundidade": "75 mm",
+      "Ligação": "Bornes de parafuso",
+      "Potência AC-3 a 400 V": "4 kW",
+      "EAN": "4015082766900"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "EATON-276845",
@@ -828,14 +878,22 @@ WITH target AS (
     "category": "Contactores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://www.eaton.com/content/dam/eaton/support/catalog/eaton-xpole-accessories-ca019015de-de-de.pdf",
+    "source_url": "https://www.eaton.com/us/en-us/skuPage.276845.html",
     "specifications": {
       "Modelo": "DILM12-10",
       "Bobina": "24 V DC",
-      "Função": "Comando de potência"
+      "Função": "Comando de potência",
+      "Polos principais": "3 NA",
+      "Contactos auxiliares": "1 NA",
+      "Largura": "45 mm",
+      "Altura": "68 mm",
+      "Profundidade": "75 mm",
+      "Ligação": "Bornes de parafuso",
+      "Potência AC-3 a 400 V": "5,5 kW",
+      "EAN": "4015082768454"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "EATON-277018",
@@ -902,8 +960,8 @@ WITH target AS (
       "Corrente nominal": "12 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4031.png",
-    "image_caption": "Imagem da família Finder 40.31; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.51",
@@ -919,8 +977,8 @@ WITH target AS (
       "Corrente nominal": "12 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4051.png",
-    "image_caption": "Imagem da família Finder 40.51; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.52",
@@ -936,8 +994,8 @@ WITH target AS (
       "Corrente nominal": "8 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4052.png",
-    "image_caption": "Imagem da família Finder 40.52; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-40.61",
@@ -953,8 +1011,8 @@ WITH target AS (
       "Corrente nominal": "16 A",
       "Bobina": "Configuração a confirmar"
     },
-    "image_url": "/catalog/finder-4061.png",
-    "image_caption": "Imagem da família Finder 40.61; tensão e versão da bobina por configurar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "FINDER-95.05",
@@ -983,10 +1041,16 @@ WITH target AS (
     "source_url": "https://www.meanwell.com/Upload/PDF/HDR-15/HDR-15-SPEC.PDF",
     "specifications": {
       "Saída": "24 V DC",
-      "Montagem": "Calha DIN"
+      "Montagem": "Calha DIN TS-35/7,5 ou TS-35/15",
+      "Entrada AC": "85–264 V AC",
+      "Largura": "17,5 mm",
+      "Arrefecimento": "Convecção natural",
+      "Proteções": "Curto-circuito, sobrecarga e sobretensão",
+      "Isolamento": "Classe II",
+      "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr15-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-15; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-12",
@@ -1000,10 +1064,16 @@ WITH target AS (
     "specifications": {
       "Saída": "12 V DC",
       "Corrente nominal": "2 A",
-      "Montagem": "Calha DIN"
+      "Montagem": "Calha DIN TS-35/7,5 ou TS-35/15",
+      "Entrada AC": "85–264 V AC",
+      "Largura": "35 mm",
+      "Arrefecimento": "Convecção natural",
+      "Proteções": "Curto-circuito, sobrecarga e sobretensão",
+      "Isolamento": "Classe II",
+      "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-30-24",
@@ -1017,10 +1087,16 @@ WITH target AS (
     "specifications": {
       "Saída": "24 V DC",
       "Corrente nominal": "1,5 A",
-      "Montagem": "Calha DIN"
+      "Montagem": "Calha DIN TS-35/7,5 ou TS-35/15",
+      "Entrada AC": "85–264 V AC",
+      "Largura": "35 mm",
+      "Arrefecimento": "Convecção natural",
+      "Proteções": "Curto-circuito, sobrecarga e sobretensão",
+      "Isolamento": "Classe II",
+      "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr30-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-30; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-12",
@@ -1034,10 +1110,16 @@ WITH target AS (
     "specifications": {
       "Saída": "12 V DC",
       "Corrente nominal": "4,5 A",
-      "Montagem": "Calha DIN"
+      "Montagem": "Calha DIN TS-35/7,5 ou TS-35/15",
+      "Entrada AC": "85–264 V AC",
+      "Largura": "52,5 mm",
+      "Arrefecimento": "Convecção natural",
+      "Proteções": "Curto-circuito, sobrecarga e sobretensão",
+      "Isolamento": "Classe II",
+      "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "MW-HDR-60-24",
@@ -1051,10 +1133,16 @@ WITH target AS (
     "specifications": {
       "Saída": "24 V DC",
       "Corrente nominal": "2,5 A",
-      "Montagem": "Calha DIN"
+      "Montagem": "Calha DIN TS-35/7,5 ou TS-35/15",
+      "Entrada AC": "85–264 V AC",
+      "Largura": "52,5 mm",
+      "Arrefecimento": "Convecção natural",
+      "Proteções": "Curto-circuito, sobrecarga e sobretensão",
+      "Isolamento": "Classe II",
+      "Saída ajustável": "Sim; consultar intervalo na ficha técnica"
     },
-    "image_url": "/catalog/meanwell-hdr60-family.jpg",
-    "image_caption": "Imagem da família Mean Well HDR-60; tensão de saída e marcações podem variar."
+    "image_url": "",
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020000000",
@@ -1064,15 +1152,23 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-2-5/p/1020000000",
     "specifications": {
       "Modelo": "WDU 2.5",
       "Secção nominal": "2,5 mm²",
-      "Cor": "Cinzento",
-      "Ligação": "Parafuso"
+      "Cor": "Bege escuro",
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "24 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid",
+      "Largura": "5,1 mm",
+      "Altura": "60 mm",
+      "Profundidade": "46,5 mm",
+      "EAN": "4008190099633"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020080000",
@@ -1082,15 +1178,19 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-2-5-bl/p/1020080000",
     "specifications": {
       "Modelo": "WDU 2.5 BL",
       "Secção nominal": "2,5 mm²",
       "Cor": "Azul",
-      "Ligação": "Parafuso"
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "24 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020100000",
@@ -1100,15 +1200,19 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-4/p/1020100000",
     "specifications": {
       "Modelo": "WDU 4",
       "Secção nominal": "4 mm²",
-      "Cor": "Cinzento",
-      "Ligação": "Parafuso"
+      "Cor": "Bege escuro",
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "32 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020180000",
@@ -1118,15 +1222,19 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-4-bl/p/1020180000",
     "specifications": {
       "Modelo": "WDU 4 BL",
       "Secção nominal": "4 mm²",
       "Cor": "Azul",
-      "Ligação": "Parafuso"
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "32 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020200000",
@@ -1136,15 +1244,19 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-6/p/1020200000",
     "specifications": {
       "Modelo": "WDU 6",
       "Secção nominal": "6 mm²",
-      "Cor": "Cinzento",
-      "Ligação": "Parafuso"
+      "Cor": "Bege escuro",
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "41 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   },
   {
     "code": "WEID-1020280000",
@@ -1154,15 +1266,19 @@ WITH target AS (
     "category": "Bornes e conectores",
     "sector": "Automação",
     "unit": "un",
-    "source_url": "https://assets.dam.weidmueller.com/assets/api/62dcab19-b0d3-4cd4-9e94-610c52664b4b/Original/MB_BUILDING_DE_2025_WEB.pdf",
+    "source_url": "https://eshop.weidmueller.com/en/wdu-6-bl/p/1020280000",
     "specifications": {
       "Modelo": "WDU 6 BL",
       "Secção nominal": "6 mm²",
       "Cor": "Azul",
-      "Ligação": "Parafuso"
+      "Ligação": "Parafuso",
+      "Corrente nominal IEC": "41 A",
+      "Tensão nominal IEC": "800 V",
+      "Número de ligações": "2",
+      "Material isolante": "Wemid"
     },
     "image_url": "",
-    "image_caption": ""
+    "image_caption": "Sem fotografia verificada para esta referência."
   }
 ]$components$::jsonb)
  AS x(code text,description text,reference text,brand text,category text,sector text,unit text,source_url text,specifications jsonb,image_url text,image_caption text)

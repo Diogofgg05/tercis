@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Mail, RefreshCw } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import type { Budget } from '../types';
 import { ConfirmActionDialog } from './ConfirmActionDialog';

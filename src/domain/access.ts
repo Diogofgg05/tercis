@@ -36,7 +36,7 @@ export function canAccessView(profile: Profile | null | undefined, view: View): 
     case 'reports':
       return hasPermission(profile, 'view_reports');
     case 'chat':
-      return true; // The page explicitly marks messaging as unavailable until integrated.
+      return true; // Contacts and message access are authorized by Supabase.
     default:
       return false;
   }

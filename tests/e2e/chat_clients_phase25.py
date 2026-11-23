@@ -56,8 +56,8 @@ def desktop(browser):
         dialog=page.get_by_role("dialog",name="Atlantic Foods")
         dialog.wait_for(timeout=5000)
         assert dialog.get_by_role("link",name="Enviar email").is_visible()
-        dialog.get_by_role("button",name=re.compile("^Orçamentos")).click()
-        assert dialog.get_by_role("button",name=re.compile("^Orçamentos")).get_attribute("aria-pressed") == "true"
+        dialog.get_by_role("button",name=re.compile(r"^Orçamentos \(")).click()
+        assert dialog.get_by_role("button",name=re.compile(r"^Orçamentos \(")).get_attribute("aria-pressed") == "true"
         assert dialog.get_by_role("button",name="Contactos",exact=True).get_attribute("aria-pressed") == "false"
         dialog.get_by_role("button",name="Consultar orçamentos do cliente").wait_for()
         page.screenshot(path="screenshots/phase25-cliente-ficha.png",full_page=True)
@@ -68,7 +68,7 @@ def desktop(browser):
         nav(page,"Clientes")
         page.get_by_role("button",name="Abrir ficha de Atlantic Foods").click()
         dialog=page.get_by_role("dialog",name="Atlantic Foods")
-        dialog.get_by_role("button",name=re.compile("^Orçamentos")).click()
+        dialog.get_by_role("button",name=re.compile(r"^Orçamentos \(")).click()
         dialog.get_by_role("button",name="Consultar orçamentos do cliente").click()
         page.get_by_role("heading",name="Orçamentos",exact=True).wait_for(timeout=10000)
         assert page.get_by_placeholder("Pesquisar referência, nome, cliente…").input_value()=="Atlantic Foods"
@@ -104,8 +104,8 @@ def mobile(browser):
         page.get_by_role("button",name="Abrir ficha de Atlantic Foods").click()
         dialog=page.get_by_role("dialog",name="Atlantic Foods")
         dialog.wait_for(timeout=5000)
-        dialog.get_by_role("button",name=re.compile("^Orçamentos")).click()
-        assert dialog.get_by_role("button",name=re.compile("^Orçamentos")).get_attribute("aria-pressed") == "true"
+        dialog.get_by_role("button",name=re.compile(r"^Orçamentos \(")).click()
+        assert dialog.get_by_role("button",name=re.compile(r"^Orçamentos \(")).get_attribute("aria-pressed") == "true"
         page.screenshot(path="screenshots/phase25-cliente-mobile.png",full_page=True)
     finally:
         page.close()

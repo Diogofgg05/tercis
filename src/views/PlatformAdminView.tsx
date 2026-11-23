@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from 'react';
 import {ArrowUpRight,Building2,FileText,Package,Plus,Search,ShieldCheck,Users,UserPlus} from 'lucide-react';
-import {useAuth} from '../auth/AuthContext';
+import {useAuth} from '../auth/context';
 import {supabase} from '../lib/supabase';
 import {WorkspaceDialog} from '../components/WorkspaceDialog';
 import {CreateAccountDialog} from '../components/CreateAccountDialog';

@@ -15,8 +15,7 @@ const tones: Record<BudgetStatus, string> = {
   concluido: 'bg-emerald-50 text-emerald-800 border-emerald-200',
 };
 
-export const STATUS_LABELS = canonicalLabels;
-export const ALL_STATUSES = Object.keys(tones) as BudgetStatus[];
+const STATUS_LABELS = canonicalLabels;
 
 export function StatusBadge({status,size='md'}:{status:BudgetStatus;size?:'sm'|'md'}) {
   return <span className={'inline-flex items-center rounded-full border font-semibold whitespace-nowrap ' +

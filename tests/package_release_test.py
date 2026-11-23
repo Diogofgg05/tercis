@@ -1,0 +1,38 @@
+"""Fault injection for the actual release verifier; no network or database."""
+import hashlib,json,runpy,tempfile,unittest,zipfile
+from pathlib import Path
+
+module=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/package-release.py'))
+verify=module['verify']
+class ReleaseVerification(unittest.TestCase):
+    def test_reproducible_archive(self):
+        with tempfile.TemporaryDirectory() as folder:
+            first,second=Path(folder)/'a.zip',Path(folder)/'b.zip'
+            entries={'web/index.html':b'same build'}
+            manifest={'files':{name:hashlib.sha256(data).hexdigest() for name,data in entries.items()}}
+            module['write_archive'](first,entries,manifest)
+            module['write_archive'](second,entries,manifest)
+            self.assertEqual(first.read_bytes(),second.read_bytes())
+            verify(first)
+    def archive(self,folder,payload=b'original',name='web/index.html',duplicate=False):
+        path=Path(folder)/'candidate.zip'
+        manifest={'files':{name:hashlib.sha256(b'original').hexdigest()}}
+        with zipfile.ZipFile(path,'w') as archive:
+            archive.writestr(name,payload)
+            if duplicate:archive.writestr(name,payload)
+            archive.writestr('artifact-manifest.json',json.dumps(manifest))
+        return path
+    def test_valid_inventory(self):
+        with tempfile.TemporaryDirectory() as folder:self.assertEqual(len(verify(self.archive(folder))['files']),1)
+    def test_tampered_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError,'Checksum mismatch'):verify(self.archive(folder,b'changed'))
+    def test_unsafe_paths(self):
+        for name in ('../outside','C:/outside','source/.env.local','source/.git/config','source/node_modules/token'):
+            with self.subTest(name=name),tempfile.TemporaryDirectory() as folder:
+                with self.assertRaisesRegex(ValueError,'Unsafe archive path'):verify(self.archive(folder,name=name))
+    def test_duplicate_paths(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertWarns(UserWarning):path=self.archive(folder,duplicate=True)
+            with self.assertRaisesRegex(ValueError,'Duplicate archive paths'):verify(path)
+if __name__=='__main__':unittest.main()

@@ -1,6 +1,12 @@
-import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
-import { AuthProvider, useAuth } from './auth/AuthContext';
+import {useBudgetFeed} from './hooks/useBudgetFeed';
+import {readDemoBudgets,saveDemoBudgets} from './lib/demoBudgets';
+import {readPreference,writePreference} from './lib/browserStorage';
+import {confirmUnsavedChanges} from './lib/unsavedChanges';
+import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
+import { AuthProvider } from './auth/AuthContext';
+import {useAuth} from './auth/context';
 import { LoginView } from './auth/LoginView';
+import {PasswordRecoveryView} from './auth/PasswordRecoveryView';
 import { MFAGate } from './auth/MFAGate';
 import { PendingApprovalView } from './auth/PendingApprovalView';
 import { Sidebar } from './components/Sidebar';
@@ -10,17 +16,25 @@ import { Toast } from './components/Toast';
 import { ConfirmActionDialog } from './components/ConfirmActionDialog';
 import type { ToastType } from './components/Toast';
 import { Dashboard } from './views/Dashboard';
-import { BudgetList, downloadCompleteCsv } from './views/BudgetList';
-import type { CsvBudgetRow } from './views/BudgetList';
+import { BudgetList } from './views/BudgetList';
+import {downloadCompleteCsv} from './lib/budgetCsv';
+import type { CsvBudgetRow } from './lib/budgetCsv';
 import { CallProvider } from './components/CallProvider';
 import { isDemoAllowed, isSupabaseConfigured, supabase } from './lib/supabase';
-import type { Budget, BudgetItem, BudgetStatus, Company, Profile } from './types';
-import { DEMO_BUDGETS, DEMO_COMPANIES, DEMO_PROFILES, hydrateDemoBudget } from './demoData';
+import type { Budget, BudgetStatus, Company, Profile } from './types';
+import { DEMO_COMPANIES, DEMO_PROFILES } from './demoData';
 import { isClientUser, nextBudgetStatuses } from './domain/workflow';
-import { calcItem } from './calc';
 import { canAccessView } from './domain/access';
 import { canCreateBudget, canEditBudget, canDeleteBudget, canDuplicateBudget } from './domain/budget-actions';
 import { createBudgetDraft, duplicateBudgetDraft } from './domain/budget-drafts';
+import { createRequestGuard } from './lib/requestGuard';
+import { readBudgetForOpen } from './lib/budgetRead';
+import {confirmBudgetSave,confirmBudgetTransition,confirmBudgetArchive} from './lib/commercialReceipts';
+import {saveBudgetCompatible} from './lib/budgetSave';
+import {writeDraft,removeDraft} from './lib/draftRecovery';
+import type {RecoveredDraft} from './lib/draftRecovery';
+import {DraftRecovery} from './components/DraftRecovery';
+import {readAllCompanies} from './lib/directorySearch';
 
 const BudgetEditor=lazy(()=>import('./views/BudgetEditor').then(module=>({default:module.BudgetEditor})));
 const BudgetDetail=lazy(()=>import('./views/BudgetDetail').then(module=>({default:module.BudgetDetail})));
@@ -37,16 +51,6 @@ const PlatformAdminView=lazy(()=>import('./views/PlatformAdminView').then(module
 // Helpers
 // ----------------------------------------------
 function newId() { return crypto.randomUUID(); }
-const DEMO_KEY = 'tercis:demo:budgets:v2';
-
-function readDemoBudgets(): Budget[] {
-  try {
-    const raw = localStorage.getItem(DEMO_KEY);
-    if (raw) { const parsed: unknown = JSON.parse(raw); if (Array.isArray(parsed)) return parsed as Budget[]; }
-  } catch { /* recover from interrupted demo storage */ }
-  return DEMO_BUDGETS.map(b => ({ ...b, items: (b.items || []).map(i => ({ ...i })) }));
-}
-function saveDemoBudgets(budgets: Budget[]) { localStorage.setItem(DEMO_KEY, JSON.stringify(budgets)); }
 
 
 function buildRef(budgets: Budget[]): string {
@@ -70,14 +74,13 @@ type PendingAction =
 
 function AppInner() {
   const { profile, demoMode } = useAuth();
-  const [view, setView] = useState<View>(()=>profile?.platform_admin&&sessionStorage.getItem('tercis:open-company')!==profile.organization_id?'platform':'dashboard');
-  const companyWorkspace = !profile?.platform_admin || sessionStorage.getItem('tercis:open-company') === profile.organization_id;
-  const [budgets, setBudgets] = useState<Budget[]>([]);
-  const [hasMoreBudgets,setHasMoreBudgets] = useState(false);
-  const budgetCursorRef = useRef<{ created_at: string | null; id: string } | null>(null);
-  const budgetCursorFilterRef = useRef('');
-  const budgetAppendInFlightRef = useRef(false);
-  const budgetRequestRef = useRef(0);
+  const [view, setView] = useState<View>(()=>profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id?'platform':'dashboard');
+  const companyWorkspace = !profile?.platform_admin || readPreference('tercis:open-company',true) === profile.organization_id;
+  const {budgets,setBudgets,hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets}=useBudgetFeed(profile,demoMode);
+  const companyRequest=useRef(createRequestGuard());
+  const teamRequest=useRef(createRequestGuard());
+  const openRequest=useRef(createRequestGuard());
+  const [openingBudget,setOpeningBudget]=useState(false);
   const [budgetQuery,setBudgetQuery]=useState('');
   const [chatBudgetId,setChatBudgetId]=useState<string|null>(null);
   const [chatPeerId,setChatPeerId]=useState<string|null>(null);
@@ -89,10 +92,34 @@ function AppInner() {
   useEffect(()=>{let alive=true;if(profile?.platform_admin&&profile.organization_id)void supabase.from('organizations').select('name').eq('id',profile.organization_id).single().then(({data})=>{if(alive)setOrganizationName(data?.name||'Empresa selecionada');});return()=>{alive=false;};},[profile?.platform_admin,profile?.organization_id]);
   const [team, setTeam] = useState<Profile[]>([]);
   const [activeBudget, setActiveBudget] = useState<Budget | null>(null);
+  const budgetOrigin=useRef<View>('budgets');
   const [unsaved, setUnsaved] = useState(false);
   // A user can keep typing while a save is in flight. A committed snapshot
   // must never clear the dirty state of edits made after that save started.
   const draftRevisionRef = useRef(0);
+  const serverVersions=useRef(new Map<string,number>());
+  const draftWriter=useRef(crypto.randomUUID());
+  const localCopy=useRef<RecoveredDraft|null>(null);
+  const latestDraft=useRef<Budget|null>(null);
+  const recoveredId=useRef<string|null>(null);
+  const [backupError,setBackupError]=useState('');
+  const draftScope=useMemo(()=>({userId:profile?.id??'',organizationId:profile?.organization_id??'',demo:demoMode}),[profile?.id,profile?.organization_id,demoMode]);
+  function preserveDraft(budget:Budget){
+    if(budget.status!=='rascunho')return true;
+    latestDraft.current=budget;
+    try{
+      localCopy.current=writeDraft(localStorage,draftScope,draftWriter.current,budget,serverVersions.current.get(budget.id)??null);
+      setBackupError('');return true;
+    }catch{setBackupError('Não foi possível guardar a cópia de recuperação neste dispositivo. Mantenha a página aberta e guarde no servidor.');return false;}
+  }
+  function clearOwnDraft(){
+    latestDraft.current=null;
+    if(!localCopy.current)return;
+    try{
+      if(removeDraft(localStorage,localCopy.current)){localCopy.current=null;window.dispatchEvent(new Event('tercis:drafts-changed'));}
+      else setBackupError('Existe uma cópia local mais recente; foi preservada.');
+    }catch{setBackupError('Não foi possível remover a cópia local. Verifique-a na recuperação de rascunhos.');}
+  }
   const [online,setOnline]=useState(()=>navigator.onLine);
   useEffect(()=>{
     const change=()=>setOnline(navigator.onLine);
@@ -114,113 +141,20 @@ function AppInner() {
   },[unsaved,view]);
   const [saving, setSaving] = useState(false);
   const saveInFlight=useRef(false);
-  const [autosaveEnabled,setAutosaveEnabled]=useState(()=>localStorage.getItem('tercis:autosave')!=='false');
+  const [autosaveEnabled,setAutosaveEnabled]=useState(()=>readPreference('tercis:autosave')!=='false');
   const [autosaveError,setAutosaveError]=useState('');
   const [lastSaved,setLastSaved]=useState('');
-  useEffect(()=>{setAutosaveError('');setLastSaved('');},[activeBudget?.id]);
+  useEffect(()=>{setAutosaveError(recoveredId.current===activeBudget?.id?'Rascunho recuperado. Reveja e guarde manualmente para confirmar.':'');setLastSaved('');},[activeBudget?.id]);
   const [toast, setToast] = useState<ToastState>(null);
   const [pendingAction,setPendingAction]=useState<PendingAction|null>(null);
   const [confirmingAction,setConfirmingAction]=useState(false);
+  const confirmationInFlight=useRef(false);
 
   const notify = useCallback((message: string, type: ToastType = 'success') => setToast({ message, type }), []);
 
   // -- Load data ------------------------------------------------------
-  async function loadBudgets(append = false, filters: {query:string;status:BudgetStatus|'todos';archived:boolean} = {query:'',status:'todos',archived:false}) {
-    // Reject duplicate append and a cursor from a different filter set.
-    // Neither should cancel a request that is already in progress.
-    const filterKey=JSON.stringify([filters.query.trim().slice(0,100),filters.status,filters.archived]);
-    if (append && budgetAppendInFlightRef.current) return [];
-    if (append && budgetCursorFilterRef.current !== filterKey) {
-      setHasMoreBudgets(false);
-      return [];
-    }
-    const requestId=++budgetRequestRef.current;
-    if (!append) budgetCursorFilterRef.current=filterKey;
-    if (demoMode) {
-      const records = readDemoBudgets();
-      const published = new Set(['enviado','aceite','rejeitado','pedido_alteracoes','expirado','em_execucao','concluido']);
-      const visible = isClientUser(profile)
-        ? records.filter(b => b.company_id === profile?.company_id && published.has(b.status))
-        : profile?.role === 'collaborator'
-          ? records.filter(b => b.created_by === profile.id || b.assigned_to === profile.id)
-          : records;
-      const loaded = visible.map(hydrateDemoBudget).map(b => {
-        if(!isClientUser(profile)) return b;
-        return {
-          ...b,notes:'',client_contact:'',client_email:'',
-          items:(b.items||[]).map(item => ({
-            id:item.id, budget_id:item.budget_id, code:item.code,
-            description:item.description, reference:item.reference,
-            unit:item.unit, quantity:item.quantity, sort_order:item.sort_order,
-            unit_price:calcItem(item).finalPrice,
-          })),
-        };
-      });
-      setHasMoreBudgets(false);
-      budgetCursorRef.current=null;
-      setBudgets(loaded);
-      return loaded;
-    }
-    // Customer-facing data is sourced from a dedicated server-side redacted
-    // feed; PostgREST raw tables intentionally deny clients access to margins.
-    if(isClientUser(profile)) {
-      const {data,error}=await supabase.rpc('tercis_client_quote_feed');
-      if(error) throw new Error(error.code==='PGRST202'
-        ? 'A migração do portal de cliente ainda não está instalada no Supabase.'
-        : error.message);
-      const loaded=(Array.isArray(data)?data:[]) as Budget[];
-      setHasMoreBudgets(false);
-      budgetCursorRef.current=null;
-      setBudgets(loaded);
-      return loaded;
-    }
-    // Keyset pagination uses the last displayed (created_at, id) tuple.
-    // A concurrent insertion/deletion before the cursor cannot shift pages.
-    // Reject repeated "load more" requests while the previous one is pending.
-    if (append) budgetAppendInFlightRef.current = true;
-    try {
-      const cursor = append ? budgetCursorRef.current : null;
-      const {data: matches,error: searchError}=await supabase.rpc('tercis_budget_search_cursor',{
-        p_query:filters.query.trim().slice(0,100),
-        p_status:filters.status==='todos'?'':filters.status,
-        p_archived:filters.archived,
-        p_after_created_at:cursor?.created_at??null,
-        p_after_id:cursor?.id??null,
-        p_page_size:100,
-      });
-      if(searchError)throw new Error(searchError.code==='PGRST202'
-        ? 'A migração de paginação por cursor não está instalada no Supabase.'
-        : searchError.message);
-      const rows=(matches||[]) as {id:string;created_at:string|null}[];
-      // 101 records signal the next page; never expose that sentinel as a row.
-      const pageRows=rows.slice(0,100);
-      const ids=pageRows.map(row=>row.id);
-      let loaded:Budget[]=[];
-      if(ids.length){
-        const {data,error}=await supabase.from('budgets')
-          .select('*, budget_items(*), company:companies(id,name,sector,city,email,phone), assignee:profiles!budgets_assigned_to_fkey(id,full_name,email,role), creator:profiles!budgets_created_by_fkey(id,full_name)')
-          .in('id',ids);
-        if(error)throw error;
-        const position=new Map(ids.map((id,i)=>[id,i]));
-        loaded=(data||[]).map(row=>{
-          const {budget_items,...budget}=row;
-          return {...budget,items:(budget_items||[]) as BudgetItem[]} as Budget;
-        }).sort((a,b)=>(position.get(a.id)??0)-(position.get(b.id)??0));
-      }
-      if(requestId!==budgetRequestRef.current)return loaded;
-      const last=pageRows[pageRows.length-1];
-      budgetCursorRef.current=last?{created_at:last.created_at,id:last.id}:null;
-      setHasMoreBudgets(rows.length>100);
-      setBudgets(previous=>append
-        ? [...previous.filter(old=>!loaded.some(next=>next.id===old.id)),...loaded]
-        : loaded);
-      return loaded;
-    } finally {
-      if(append)budgetAppendInFlightRef.current=false;
-    }
-  }
-
-  async function loadCompanies() {
+  const loadCompanies=useCallback(async() => {
+    const request=companyRequest.current.begin();
     if (demoMode) {
       // Demo data must obey the same customer visibility as Supabase RLS.
       const visible = isClientUser(profile)
@@ -233,12 +167,15 @@ function AppInner() {
       setCompanies(visible);
       return;
     }
-    const { data, error } = await supabase.from('companies').select('*').eq('active', true).order('name');
-    if (error) throw error;
-    setCompanies((data || []) as Company[]);
-  }
+    const data=await readAllCompanies(supabase);
+    if(!companyRequest.current.isCurrent(request))return;
+    setCompanies(data);
+  },[demoMode,profile]);
 
-  async function loadTeam() {
+  const loadTeam=useCallback(async() => {
+    const request=teamRequest.current.begin();
+    // The company directory RPC intentionally rejects portal customers.
+    if(isClientUser(profile)){setTeam([]);return;}
     if (demoMode) {
       setTeam(profile?.role === 'admin' ? DEMO_PROFILES
         : DEMO_PROFILES.filter(member => member.id === profile?.id));
@@ -247,20 +184,24 @@ function AppInner() {
     // Approval would be impossible if the admin list filtered out inactive users.
     // RLS is the authority: only a trusted admin can read pending profiles.
     const {data,error}=await supabase.rpc('tercis_company_team');
+    if(!teamRequest.current.isCurrent(request))return;
     if (error) throw error;
     setTeam((data || []) as Profile[]);
-  }
+  },[demoMode,profile]);
 
   useEffect(() => {
-    if (!profile || !companyWorkspace) {
+    const companiesGuard=companyRequest.current,teamGuard=teamRequest.current,budgetRequests=budgetRequestRef;
+    if (!profile?.active || !companyWorkspace) {
       budgetRequestRef.current++;
       setBudgets([]);setCompanies([]);setTeam([]);setHasMoreBudgets(false);
       return;
     }
-    Promise.all([loadBudgets(),loadCompanies(),loadTeam()]).catch(error =>
-      notify(error instanceof Error ? error.message : 'Falha ao carregar dados do Tercis.', 'error')
-    );
-  }, [profile?.id, companyWorkspace, demoMode]);
+    let active=true;
+    Promise.all([loadBudgets(),loadCompanies(),loadTeam()]).catch(error => {
+      if(active)notify(error instanceof Error ? error.message : 'Falha ao carregar dados do Tercis.', 'error');
+    });
+    return()=>{active=false;budgetRequests.current++;companiesGuard.invalidate();teamGuard.invalidate();};
+  }, [profile, companyWorkspace, loadBudgets, loadCompanies, loadTeam, notify, budgetRequestRef, setBudgets, setHasMoreBudgets]);
 
   // Refresh server-side filters and use a token to discard stale results.
   useEffect(()=>{
@@ -270,7 +211,7 @@ function AppInner() {
         .catch(error=>notify(error instanceof Error?error.message:'Falha ao pesquisar orçamentos.','error'));
     },250);
     return ()=>window.clearTimeout(timeout);
-  },[view,budgetQuery,budgetStatus,budgetArchived,profile?.id,companyWorkspace,demoMode]);
+  },[view,budgetQuery,budgetStatus,budgetArchived,profile,companyWorkspace,demoMode,loadBudgets,notify]);
 
     async function exportAllBudgets(){
     if(demoMode||isClientUser(profile))throw new Error('Exportação disponível apenas para a equipa autorizada.');
@@ -319,9 +260,9 @@ function AppInner() {
         // One PostgreSQL transaction (migration 20261117112500_atomic_budget_save.sql).
         // Never delete line items in the client before the replacement succeeds.
         const { id, ref, name, company_id, assigned_to, status, sector, date, valid_until,
-          notes, client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
+          notes, commercial_document, client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
         const p_budget = { id, ref, name, company_id, assigned_to, status, sector, date,
-          valid_until, notes, client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
+          valid_until, notes, commercial_document:commercial_document??{}, client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
         const p_items = (activeBudget.items ?? []).map((item, index) => ({
           id: item.id, code: item.code ?? '', description: item.description ?? '',
           reference: item.reference ?? '', brand: item.brand ?? '',
@@ -331,14 +272,11 @@ function AppInner() {
           margin: item.margin ?? 0, discount: item.discount ?? 0,
           notes: item.notes ?? '', sort_order: index,
         }));
-        const { data, error } = await supabase.rpc('save_budget_atomic_with_ref', { p_budget, p_items }).single();
+        const { data, error } = await saveBudgetCompatible(supabase,p_budget,p_items,commercial_document===undefined);
         if (error) throw new Error(error.code === 'PGRST202'
-          ? 'A migração de gravação atómica com confirmação de versão não está instalada no Supabase.'
+          ? 'A gravação deste documento ainda não está disponível nesta instalação. Contacte a administração.'
           : error.message);
-        const saved = data as { id?: string; version?: number; ref?: string } | null;
-        if (!saved || saved.id !== id || typeof saved.version !== 'number' ||
-            !Number.isInteger(saved.version) || saved.version < 1 || !saved.ref)
-          throw new Error('Não foi possível confirmar a versão gravada. Reabra o orçamento antes de tentar novamente.');
+        const saved = confirmBudgetSave(data,id,version??1,serverVersions.current.has(id));
         confirmedVersion = saved.version;
         confirmedRef = saved.ref;
       }
@@ -348,6 +286,10 @@ function AppInner() {
       const savedVersion = demoMode ? (activeBudget.version ?? 1) : confirmedVersion;
       if (savedVersion === null)
         throw new Error('A versão do orçamento não foi confirmada. Reabra o documento.');
+      serverVersions.current.set(activeBudget.id,savedVersion);
+      recoveredId.current=null;
+      if(draftRevisionRef.current===saveRevision)clearOwnDraft();
+      else if(latestDraft.current?.id===activeBudget.id)preserveDraft({...latestDraft.current,version:savedVersion,ref:confirmedRef??activeBudget.ref});
       setActiveBudget(current => current?.id === activeBudget.id
         ? { ...current, version: savedVersion, ref: confirmedRef ?? current.ref } : current);
       setUnsaved(draftRevisionRef.current !== saveRevision);
@@ -395,6 +337,7 @@ function AppInner() {
 
   async function handleTransition(target: BudgetStatus): Promise<void> {
     if(!activeBudget || !profile) throw new Error('O orçamento não está disponível.');
+    if(saveInFlight.current)throw new Error('Aguarde a confirmação da operação em curso.');
     if(activeBudget.is_example)throw new Error('Os orçamentos de demonstração não podem ser enviados ou submetidos.');
     if(unsaved) throw new Error('Guarde as alterações pendentes antes de mudar o estado.');
     if(!nextBudgetStatuses(profile,activeBudget.status).includes(target))
@@ -416,7 +359,7 @@ function AppInner() {
           throw new Error('Esta proposta já expirou e não pode ser enviada nem aceite.');
       }
     }
-    setSaving(true);
+    saveInFlight.current=true;setSaving(true);
     try {
       let version=(activeBudget.version??1)+1;
       if(demoMode) {
@@ -434,8 +377,9 @@ function AppInner() {
         if(error)throw new Error(error.code==='PGRST202'
           ? 'A migração de transições de estado ainda não está aplicada no Supabase.'
           : error.message);
-        version=(data as {version:number}|null)?.version??version;
+        version=confirmBudgetTransition(data,activeBudget.id,activeBudget.version??1,target).version;
       }
+      serverVersions.current.set(activeBudget.id,version);
       setActiveBudget(current=>current?.id===activeBudget.id ? {...current,status:target,version}:current);
       notify('O estado do orçamento foi atualizado.');
       try {
@@ -446,45 +390,48 @@ function AppInner() {
     } catch(reason) {
       notify(reason instanceof Error?reason.message:'Falha ao alterar o estado.','error');
       throw reason;
-    } finally {setSaving(false);}
+    } finally {saveInFlight.current=false;setSaving(false);}
   }
 
-  async function openBudget(b: Budget) {
-    if(isClientUser(profile)) {
-      setActiveBudget({...b,items:(b.items||[]).map(item=>({...item}))});
+  async function openBudget(b: Pick<Budget,'id'>) {
+    if(!confirmUnsavedChanges())return;
+    const origin=view==='editor'||view==='viewer'?budgetOrigin.current:view;
+    const request=openRequest.current.begin();
+    setOpeningBudget(true);
+    try {
+      const loaded=demoMode
+        ? budgets.find(record=>record.id===b.id)
+        : await readBudgetForOpen(supabase,b.id,isClientUser(profile));
+      if(!openRequest.current.isCurrent(request))return;
+      if(!loaded)throw new Error('Este orçamento já não está disponível.');
+      budgetOrigin.current=origin;
+      serverVersions.current.set(loaded.id,loaded.version??1);recoveredId.current=null;
+      setActiveBudget({...loaded,items:(loaded.items??[]).map(item=>({...item}))});
       setUnsaved(false);
-      setView('viewer');
-      return;
+      setView(canEditBudget(profile,loaded) ? 'editor' : 'viewer');
+    } catch(error) {
+      if(openRequest.current.isCurrent(request))notify(error instanceof Error?error.message:
+        (error as {message?:string})?.message||'Não foi possível abrir o orçamento.','error');
+    } finally {
+      if(openRequest.current.isCurrent(request))setOpeningBudget(false);
     }
-    if (demoMode) {
-      setActiveBudget({ ...b, items: (b.items ?? []).map(i => ({ ...i })) });
-    } else {
-      const { data, error } = await supabase.from('budget_items').select('*').eq('budget_id', b.id).order('sort_order');
-      if (error) { notify(error.message, 'error'); return; }
-      setActiveBudget({ ...b, items: (data ?? []) as BudgetItem[] });
-    }
-    setUnsaved(false);
-    setView(canEditBudget(profile,b) ? 'editor' : 'viewer');
   }
+
+  useEffect(()=>{const guard=openRequest.current;return()=>{guard.invalidate();};},[]);
 
   useEffect(()=>{
-    const raw=sessionStorage.getItem('tercis:open-budget');if(!raw||view==='platform')return;
-    let target:{organization:string;id:string};try{target=JSON.parse(raw);}catch{sessionStorage.removeItem('tercis:open-budget');return;}
+    const raw=readPreference('tercis:open-budget',true);if(!raw||view==='platform')return;
+    let target:{organization:string;id:string};try{target=JSON.parse(raw);}catch{writePreference('tercis:open-budget',null,true);return;}
     if(target.organization!==profile?.organization_id)return;
-    let alive=true;
-    void supabase.from('budgets').select('*').eq('id',target.id).single().then(async({data,error})=>{
-      if(!alive)return;
-      sessionStorage.removeItem('tercis:open-budget');
-      if(error){notify(error.message,'error');return;}
-      await openBudget(data as Budget);
-    });
-    return()=>{alive=false;};
+    writePreference('tercis:open-budget',null,true);void openBudget({id:target.id});
     // The target is handled after the workspace is mounted, including same-company navigation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[profile?.organization_id,view]);
 
   function openNew() {
     if (!canCreateBudget(profile) || !profile) { notify('Não tem permissão para criar orçamentos.', 'error'); return; }
+    openRequest.current.invalidate();setOpeningBudget(false);
+    budgetOrigin.current='budgets';
     setActiveBudget(createBudgetDraft(profile, newId(), buildRef(budgets)));
     setUnsaved(false);
     setView('editor');
@@ -492,7 +439,9 @@ function AppInner() {
 
   function duplicateBudget(b: Budget) {
     if (!profile || !canDuplicateBudget(profile,b)) { notify('Sem permissão para duplicar.', 'error'); return; }
+    openRequest.current.invalidate();setOpeningBudget(false);
     const copy = duplicateBudgetDraft(b, profile, newId(), buildRef(budgets), newId);
+    preserveDraft(copy);
     setActiveBudget(copy);
     setUnsaved(true);
     setView('editor');
@@ -536,8 +485,7 @@ function AppInner() {
         p_budget_id:budget.id,p_expected_version:budget.version ?? 1,p_archive:archive,
       }).single();
       if(error)throw error;
-      const result=data as {version:number;archived_at:string|null}|null;
-      if(!result || typeof result.version!=='number') throw new Error('Arquivo não confirmado. Atualize a página.');
+      const result=confirmBudgetArchive(data,budget.id,budget.version??1,archive);
       setBudgets(previous=>previous.map(item=>item.id===budget.id
         ? {...item,version:result.version,archived_at:result.archived_at} : item));
       notify(archive?'Orçamento arquivado com sucesso.':'Orçamento recuperado do arquivo.');
@@ -554,9 +502,10 @@ function AppInner() {
   }
 
   function performNavigation(next:View){
+    openRequest.current.invalidate();setOpeningBudget(false);
     if(next==='platform') {
-      sessionStorage.removeItem('tercis:open-company');
-      sessionStorage.removeItem('tercis:open-budget');
+      writePreference('tercis:open-company',null,true);
+      writePreference('tercis:open-budget',null,true);
     }
     if(next!=='editor'&&next!=='viewer'){
       setActiveBudget(null);
@@ -571,17 +520,19 @@ function AppInner() {
 
   function handleBack(){
     if(saving){notify('Aguarde a confirmação da operação em curso.','info');return;}
+    const target=canAccessView(profile,budgetOrigin.current)?budgetOrigin.current:'budgets';
     if(view==='editor'&&unsaved){
-      setPendingAction({kind:'leave',target:'budgets'});
+      setPendingAction({kind:'leave',target});
       return;
     }
-    performNavigation('budgets');
+    performNavigation(target);
     setActiveBudget(null);
     setUnsaved(false);
   }
 
   function changeActiveBudget(b: Budget) {
     draftRevisionRef.current++;
+    preserveDraft(b);
     setActiveBudget(b);
     setUnsaved(true);
   }
@@ -589,6 +540,7 @@ function AppInner() {
   const isEditor = view === 'editor';
 
   function navigateTo(next:View) {
+    if(next!==view&&!confirmUnsavedChanges())return;
     if(saving){notify('Aguarde a confirmação da operação em curso.','info');return;}
     if(!canAccessView(profile,next)){
       notify('Não tem acesso a esta página.','error');
@@ -617,19 +569,20 @@ function AppInner() {
 
   async function confirmAction(){
     const action=pendingAction;
-    if(!action||confirmingAction||saving)return;
+    if(!action||confirmingAction||saving||confirmationInFlight.current)return;
     if(action.kind==='leave'){
+      clearOwnDraft();
       setPendingAction(null);
       performNavigation(action.target);
       return;
     }
-    setConfirmingAction(true);
+    confirmationInFlight.current=true;setConfirmingAction(true);
     try{
       const success=action.kind==='delete'
         ?await deleteBudget(action.budgetId)
         :await archiveBudget(action.budget,action.archive);
       if(success)setPendingAction(null);
-    }finally{setConfirmingAction(false);}
+    }finally{confirmationInFlight.current=false;setConfirmingAction(false);}
   }
 
   const confirmationTitle = pendingAction?.kind==='leave'
@@ -656,10 +609,26 @@ function AppInner() {
       )}
 
       <main className="tercis-main flex-1 min-w-0 overflow-x-hidden" data-view={view} data-redesigned={!['dashboard','team','access'].includes(view)}>
+        {profile&&companyWorkspace&&canCreateBudget(profile)&&<DraftRecovery scope={draftScope} writer={draftWriter.current} profile={profile} demoBudgets={budgets}
+          onOpenServer={id=>{void openBudget({id});}}
+          onRestore={(budget,baseVersion,clone)=>{
+            if(!confirmUnsavedChanges())return false;
+            if(unsaved||saving){notify('Guarde ou descarte o trabalho atual antes de recuperar outro rascunho.','error');return false;}
+            const source=clone?duplicateBudgetDraft(budget,profile,newId(),buildRef(budgets),newId):budget;
+            const candidate={...source,company:companies.find(company=>company.id===source.company_id)??(source.company?.id===source.company_id?source.company:undefined)};
+            if(baseVersion!==null&&!clone)serverVersions.current.set(candidate.id,baseVersion);
+            if(!canEditBudget(profile,candidate)){notify('As permissões atuais não permitem editar este rascunho.','error');return false;}
+            if(!preserveDraft(candidate))return false;
+            recoveredId.current=candidate.id;draftRevisionRef.current++;
+            setActiveBudget(candidate);setUnsaved(true);setAutosaveError('Rascunho recuperado. Reveja e guarde manualmente para confirmar.');setView('editor');return true;
+          }}/>}
+        {backupError&&<p role="alert" className="tercis-note m-3">{backupError}</p>}
+        {unsaved&&activeBudget?.status==='rascunho'&&!backupError&&<p role="status" className="tercis-note m-3">Alterações protegidas por uma cópia local neste dispositivo.</p>}
         {!isEditor && <WorkspaceTopbar
           current={view} onChange={navigateTo} online={online} demoMode={demoMode}
           onChat={peer=>{setChatPeerId(peer||null);setChatOpenRequest(value=>value+1);setChatBudgetId(null);navigateTo('chat');}}
-          onBudget={id=>{void supabase.from('budgets').select('*').eq('id',id).single().then(({data,error})=>{if(error)notify(error.message,'error');else void openBudget(data as Budget);});}}/>}
+          onBudget={id=>{void openBudget({id});}}/>}
+        {openingBudget&&<p role="status" className="tercis-note">A abrir orçamento…</p>}
         {profile?.platform_admin&&companyWorkspace&&view!=='platform'&&<div className="platform-workspace-banner"><span><strong>Administração da plataforma</strong> · {organizationName}</span><button type="button" onClick={()=>navigateTo('platform')}>Mudar de empresa</button></div>}
         {!online && <div role="alert" className="px-5 py-3 bg-amber-50 border-b border-amber-200 text-amber-950 text-xs font-semibold">
           Sem ligação à Internet. Não guarde nem altere estados de propostas até recuperar a ligação.
@@ -692,6 +661,7 @@ function AppInner() {
             canArchive={!demoMode && Boolean(profile?.active && ['admin','company_admin'].includes(profile.role))}
             onArchive={requestArchive}
             hasMore={hasMoreBudgets}
+            serverFiltered={!demoMode&&!isClientUser(profile)}
             searchQuery={budgetQuery}
             onSearchQuery={setBudgetQuery}
             selectedStatus={demoMode?undefined:budgetStatus}
@@ -703,9 +673,9 @@ function AppInner() {
               notify(error instanceof Error ? error.message : 'Falha na paginação.','error'));}}
           />
         )}
-        {view === 'platform' && profile?.platform_admin && <PlatformAdminView onWorkspace={(id,budgetId)=>{sessionStorage.setItem('tercis:open-company',id);if(budgetId)sessionStorage.setItem('tercis:open-budget',JSON.stringify({organization:id,id:budgetId}));if(id===profile.organization_id)setView(budgetId?'budgets':'dashboard');}}/>}
+        {view === 'platform' && profile?.platform_admin && <PlatformAdminView onWorkspace={(id,budgetId)=>{writePreference('tercis:open-company',id,true);if(budgetId)writePreference('tercis:open-budget',JSON.stringify({organization:id,id:budgetId}),true);if(id===profile.organization_id)performNavigation(budgetId?'budgets':'dashboard');}}/>}
         {view === 'editor' && activeBudget && (
-          <BudgetEditor
+          <BudgetEditor key={activeBudget.id}
             budget={activeBudget}
             companies={companies}
             team={team}
@@ -717,7 +687,7 @@ function AppInner() {
             unsaved={unsaved}
             canChangeAssignment={profile?.role === 'admin' || profile?.role === 'company_admin'}
             autosaveEnabled={autosaveEnabled}
-            onAutosaveEnabledChange={enabled=>{setAutosaveEnabled(enabled);localStorage.setItem('tercis:autosave',String(enabled));}}
+            onAutosaveEnabledChange={enabled=>{setAutosaveEnabled(enabled);writePreference('tercis:autosave',String(enabled));}}
             autosaveError={autosaveError}
             lastSaved={lastSaved}
           />
@@ -728,7 +698,6 @@ function AppInner() {
             companies={companies}
             budgets={budgets}
             onRefresh={async () => { await Promise.all([loadCompanies(), loadBudgets()]); }}
-            onOpenBudget={openBudget}
             onOpenInternalNotes={budgetId=>{
               setChatBudgetId(budgetId);
               navigateTo('chat');
@@ -758,7 +727,7 @@ function AppInner() {
             partial={hasMoreBudgets}
           />
         )}
-        {view === 'settings' && <SettingsView onOpenAccess={() => setView('access')}/>}
+        {view === 'settings' && <SettingsView onOpenAccess={() => navigateTo('access')}/>}
         {view === 'access' && <AccessView/>}
         {view === 'viewer' && activeBudget && <BudgetDetail budget={activeBudget}
           onBack={handleBack} onTransition={handleTransition} transitionBusy={saving}/>}
@@ -770,11 +739,8 @@ function AppInner() {
             onOpenTeam={()=>navigateTo('team')}
             budgets={budgets}
             initialBudgetId={chatBudgetId}
-            onOpenBudget={openBudget}
             onBack={() => {
-              setView('dashboard');
-              setActiveBudget(null);
-              setUnsaved(false);
+              performNavigation('dashboard');
             }}
           />
         )}
@@ -806,7 +772,8 @@ function AppInner() {
 // Root with auth guard
 // ----------------------------------------------
 function AppRoot() {
-  const { session, profile, loading, demoMode } = useAuth();
+  const { session, profile, loading, demoMode,passwordRecovery,finishPasswordRecovery } = useAuth();
+  if(session&&passwordRecovery)return <PasswordRecoveryView onComplete={finishPasswordRecovery}/>;
 
   if (!isSupabaseConfigured && !isDemoAllowed) {
     return <main className="min-h-screen flex items-center justify-center bg-slate-950 p-6" role="alert">
@@ -832,8 +799,10 @@ function AppRoot() {
   if (!demoMode && (!profile || profile.active !== true)) return <PendingApprovalView />;
   // Reset all cached customers, budgets and editor drafts when the identity
   // changes; a previous account must never flash on another account's screen.
-  return demoMode ? <AppInner key={profile?.id ?? 'demo'} />
-    : <MFAGate><CallProvider key={`${profile!.id}:${profile!.organization_id}`}><AppInner key={`${profile!.id}:${profile!.organization_id}`} /></CallProvider></MFAGate>;
+  const workspaceKey=JSON.stringify([profile?.id,profile?.organization_id,profile?.company_id,
+    profile?.role,profile?.collaborator_type,profile?.platform_admin,[...(profile?.permissions??[])].sort()]);
+  return demoMode ? <AppInner key={workspaceKey} />
+    : <MFAGate><CallProvider key={workspaceKey}><AppInner key={workspaceKey} /></CallProvider></MFAGate>;
 }
 
 export default function App() {

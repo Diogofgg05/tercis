@@ -1,11 +1,12 @@
 import {useCallback,useEffect,useState} from 'react';
 import {CreditCard,Mail,RefreshCw,ShieldCheck,GitBranch,Video} from 'lucide-react';
 import {supabase} from '../lib/supabase';
+import {parseServiceReadiness} from '../lib/commercialReceipts';
+import type {ServiceReadiness} from '../lib/commercialReceipts';
 
-type Services={email:{state:string;ready:boolean;missing:string[]};billing:{enabled:boolean};antivirus:{configured:boolean}};
 type Release={version:string;sourceSha256:string;baseCommit:string;branch:string;migrationCount:number;generatedAt:string};
 export function PlatformOperationsPage(){
-  const [services,setServices]=useState<Services|null>(null);
+  const [services,setServices]=useState<ServiceReadiness|null>(null);
   const [release,setRelease]=useState<Release|null>(null);
   const [error,setError]=useState('');const [loading,setLoading]=useState(false);
   const load=useCallback(async()=>{
@@ -13,7 +14,7 @@ export function PlatformOperationsPage(){
     try {
       const {data,error:failure}=await supabase.functions.invoke('platform-readiness');
       if(failure)throw new Error('Não foi possível consultar a configuração dos serviços. Atualiza a sessão e tenta novamente.');
-      setServices(data);
+      setServices(parseServiceReadiness(data));
     }catch(cause){setServices(null);setError(cause instanceof Error?cause.message:'Serviço indisponível.');}
     finally{setLoading(false);}
   },[]);

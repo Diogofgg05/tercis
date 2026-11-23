@@ -156,7 +156,16 @@ export interface CalculatedItem extends BudgetItem {
   totalPrice: number;
 }
 
+export interface CommercialDocument {
+  issuer_name?:string;
+  issuer_tax_id?:string;
+  issuer_address?:string;
+  issuer_email?:string;
+  payment_terms?:string;
+  public_notes?:string;
+}
 export interface Budget {
+  commercial_document?:CommercialDocument;
   is_example?: boolean;
   id: string;
   ref: string;

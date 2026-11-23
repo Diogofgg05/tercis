@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-11-21T18:20:28.697Z",
+  "remote": {
+    "project": "kgqudzovqtuilabmzxwe",
+    "approvalMigrationVersion": "20261121175332",
+    "bodySha256": "23bd489b47e540389a3e624d202d80638d5707940c7a7ee2ba7489a2e0092496",
+    "anonymousDenied": true,
+    "authenticatedGranted": true,
+    "rowsPreserved": {
+      "profiles": 5,
+      "budgets": 5
+    },
+    "readOnlyTwoOrganizationChecks": "passed",
+    "commercialMigration": "blocked-awaiting-specific-authorization",
+    "fullAuthLoginTested": false,
+    "httpAnonymousCheck": {
+      "status": 401,
+      "code": "42501",
+      "missingMigration": false
+    }
+  },
+  "realLocalSupabase": {
+    "checks": [
+      "Real password login, AAL1 refusal and TOTP MFA producing AAL2 sessions",
+      "Real invitation acceptance, pending directory, approval and cross-organization administration refusal",
+      "Actual PostgREST RLS: commercial save, cross-tenant read denial and immediate suspension with an existing JWT",
+      "Real private Storage upload/read, foreign-tenant denial, deletion and SHA-256 verified restoration",
+      "Real recovery email captured locally, token verification and password change without reactivating a suspended account"
+    ],
+    "productionValidated": false
+  },
+  "localRestore": {
+    "tables": 63,
+    "rls": true,
+    "functionsAndAcls": true,
+    "crossTenantDenied": true,
+    "independentHost": false,
+    "productionValidated": false
+  },
+  "localStackStopped": true
+}

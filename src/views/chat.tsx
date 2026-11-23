@@ -6,7 +6,7 @@ import {
   Search, User, ChevronDown, X, MessageSquare, PlusCircle,
   Star, Send, Clock, CheckCheck, AlertCircle,
 } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import type { UserRole } from '../types';
 
 export type View = 'dashboard' | 'budgets' | 'editor' | 'catalog' | 'companies' | 'team' | 'reports' | 'settings' | 'chat';

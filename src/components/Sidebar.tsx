@@ -1,9 +1,11 @@
+import {readPreference,writePreference} from '../lib/browserStorage';
+import {confirmUnsavedChanges} from '../lib/unsavedChanges';
 import { useEffect, useRef, useState } from 'react';
 import {
   BarChart3, BookOpen, Building2, ChevronLeft, FileText, LayoutDashboard,
   LogOut, Menu, MessageSquare, PanelLeft, Settings, ShieldCheck, Users, X,
 } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { canAccessView } from '../domain/access';
 import type { View } from '../domain/access';
 import type { UserRole } from '../types';
@@ -47,7 +49,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
   const { profile, signOut } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(
-    () => localStorage.getItem('tercis:sidebar:compact') === 'true',
+    () => readPreference('tercis:sidebar:compact') === 'true',
   );
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia('(max-width: 1023px)').matches,
@@ -57,7 +59,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
   const asideRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    localStorage.setItem('tercis:sidebar:compact', String(collapsed));
+    writePreference('tercis:sidebar:compact', String(collapsed));
   }, [collapsed]);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1023px)');
@@ -109,7 +111,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
     };
   }, [drawerOpen, isMobile]);
 
-  const platformOnly=profile?.platform_admin&&sessionStorage.getItem('tercis:open-company')!==profile.organization_id;
+  const platformOnly=profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id;
   const visible = entries.filter(entry => canAccessView(profile, entry.id)&&(!platformOnly||['platform','settings','access'].includes(entry.id)));
   const initials = (profile?.full_name || 'T').trim().split(/\s+/)
     .slice(0, 2).map(word => word[0] || '').join('').toUpperCase();
@@ -214,7 +216,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
             </span>
           </button>
           <button type="button" title="Terminar sessão" aria-label="Terminar sessão"
-            onClick={() => {void signOut();}}
+            onClick={() => {if(confirmUnsavedChanges())void signOut();}}
             className="tercis-sidebar-signout">
             <LogOut size={16} aria-hidden="true"/>
           </button>

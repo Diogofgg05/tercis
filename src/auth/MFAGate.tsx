@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { useAuth } from './AuthContext';
+import { useAuth } from './context';
 import { MFASettings } from '../components/MFASettings';
 
 /**

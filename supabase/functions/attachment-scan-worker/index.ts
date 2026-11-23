@@ -1,7 +1,7 @@
 // Authenticated scheduled Edge worker. Uses a SEPARATE private ClamAV
 // gateway; no file is marked clean unless the gateway returns an explicit
 // malware-engine verdict. Missing scanner config is FAIL-CLOSED.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 
 function env(name: string) {
   const value = Deno.env.get(name);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { LockKeyhole, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
-import { useAuth } from './AuthContext';
+import { useAuth } from './context';
 import { supabase } from '../lib/supabase';
 
 export function PendingApprovalView() {

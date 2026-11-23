@@ -1,6 +1,70 @@
 # Tercis — Plataforma de orçamentos e clientes
 
+## Candidata 0.30.0-rc.4 ? recupera??o e opera??o (23-11-2026)
+
+Ensaio de restauro entre dois clusters PostgreSQL locais sem rede, valida??o de
+permiss?es efetivas e corrup??o de ficheiro; procedimento de MFA perdido,
+alertas e rollback em [Recupera??o e opera??o](docs/recuperacao-e-operacao.md).
+As provas e limites desta revis?o est?o em
+[Verifica??o local](docs/TERCIS-31-VERIFICACAO-LOCAL.json).
+
+O cat?logo tem 894 refer?ncias: 400 ilustradas, das quais 393 com fotografia
+verificada para a refer?ncia exata; 494 sem imagem e sete imagens antigas por
+verificar. A biblioteca permite filtrar fotografias verificadas/em falta.
+A nova RPC de pr?-visualiza??es de conversas agrupa at? 200 contactos por pedido;
+requer a migra??o local `conversation_preview_batch`. Sem ela, a aplica??o mant?m
+a leitura anterior; n?o foi aplicada ao servidor nesta revis?o.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run test:frontend
+npm.cmd run audit:catalog
+npm.cmd run benchmark:workspace
+npm.cmd run test:recovery:local
+npm.cmd run build
+npm.cmd run release:package
+```
+
+O ensaio de recupera??o requer Docker e a imagem PostgreSQL indicada no script.
+Usa apenas dados sint?ticos e remove os containers criados. N?o equivale a um
+restauro noutro servidor nem a uma valida??o de produ??o. O pacote continua a
+identificar a base remota como `not-verified`. O ZIP tem invent?rio SHA-256 e
+empacotamento determin?stico para os mesmos bytes de fonte/build; recompila??es
+em plataformas ou vers?es de ferramentas diferentes n?o s?o certificadas como
+id?nticas. As sec??es anteriores de rc.3 abaixo conservam o contexto hist?rico.
+
+
 Aplicação React + TypeScript + Vite para gestão de orçamentos, catálogo, clientes, equipas e relatórios. Utiliza Supabase Auth/Postgres para dados reais e pode ser apresentada sem backend em **modo demonstração**.
+
+O trabalho de integração do TERCIS 30 está na branch `feat/tercis-30-complete-integration`.
+Consulte os resultados, critérios de aceitação e limites atuais em
+[TERCIS 30 — auditoria](docs/TERCIS-30-AUDITORIA.md). As secções de revisões
+anteriores abaixo são históricas e não certificam a configuração de produção.
+
+## Candidata local 0.30.0-rc.3
+
+Depois dos testes, gerar e verificar o pacote:
+
+```bash
+npm run build
+python scripts/package-release.py
+python scripts/package-release.py --verify .tools.local/release/tercis-30-candidate.zip
+```
+
+O ZIP contém o build, código, migrações e testes, com inventário SHA-256; o ficheiro `.zip.sha256` identifica o pacote completo. Exclui credenciais, `.env`, ferramentas locais e `node_modules`. É uma candidata local com alterações não commitadas; `database.status=not-verified` impede interpretá-la como publicação validada. A migração de aprovação já foi aplicada e verificada no projeto TERCIS. O novo documento comercial requer a migração `quote_commercial_document`, ainda dependente de autorização específica. Documentos antigos sem qualquer campo comercial novo podem usar o endpoint atómico anterior; campos novos nunca são descartados para forçar compatibilidade.
+
+As provas atuais estão em [verificação real](docs/TERCIS-30-VERIFICACAO-REAL.json): autorização na base remota em leitura; Auth/MFA, aprovação, Storage privado e recuperação de palavra-passe com serviços Supabase reais locais; dump/restauro de 63 tabelas numa segunda base do mesmo cluster local. Não equivalem a um restauro de produção noutro servidor.
+
+Verificações adicionais:
+
+```bash
+deno check --no-config --frozen --lock=supabase/functions/deno.lock --node-modules-dir=none supabase/functions/*/index.ts
+node scripts/audit-catalog-images.mjs
+node scripts/verify-hosted-approval.mjs
+```
+
+`verify-hosted-approval` só usa a chave pública de `.env.local`, exige o hostname TERCIS e verifica a recusa anónima sem alterações de dados. Os scripts `local-supabase-acceptance.mjs` e `local-postgres-restore.mjs` recusam ambientes remotos; exigem o projeto Docker descartável `tercis30-acceptance-local`, a configuração privada em `.tools.local/local-integration/status.json` e as migrações locais. Não apontar os testes de escrita a produção. As chaves de testes e dumps temporários não entram no pacote. O ensaio local foi parado após verificação; o CLI tinha publicado as portas em todas as interfaces apesar da opção de rede, pelo que esse comportamento deve ser corrigido/verificado antes de o repetir numa rede não confiável.
 
 ## Instalação
 
@@ -34,7 +98,7 @@ O workflow `.github/workflows/tercis-quality.yml` verifica TypeScript, build e C
 
 ## Base de dados e segurança
 
-**Antes de testar gravações numa conta real**, aplique as migrações em `supabase/migrations` por ordem e valide-as num projeto de testes do Supabase. A revisão adiciona:
+**Não reaplique as migrações na instância existente sem reconciliar o histórico e obter autorização.** Valide primeiro numa base isolada. O projeto existente tem 65 registos reconciliados na auditoria da versão 30. As primeiras revisões acrescentaram, entre outras:
 
 - `20261117112500_atomic_budget_save.sql`: função `save_budget_atomic` com `SECURITY INVOKER`, para respeitar RLS.
 - `20261117114500_profiles_and_privilege_guard.sql`: campos de perfil e proteção contra autoatribuição de cargos, permissões e empresas.
@@ -54,7 +118,7 @@ Se a migração transacional não estiver instalada, a gravação de orçamentos
 
 **Fiabilidade reforçada:** os utilizadores pendentes aparecem na lista de aprovação de administradores; a sessão ignora pedidos de perfil antigos após logout; falhas na atualização de uma lista não são confundidas com falhas de uma operação já confirmada. O MFA deixa de apresentar um carregamento infinito se a chamada de rede falhar. No modo demonstração, empresas e equipa são filtradas por papel; os filtros de 6 e 12 meses em Relatórios aplicam-se a todos os indicadores, não apenas ao gráfico.
 
-**Limites importantes:** o modelo atual mistura cliente e organização no campo `company_id`; por isso, o isolamento completo entre empresas **não está garantido**. Os testes SQL validam cenários específicos numa base PostgreSQL isolada, não certificam a configuração de um Supabase real. Os administradores legados ainda têm privilégios globais. É necessário definir um modelo explícito de organização/tenant e auditar todas as políticas antes de alojar vários clientes independentes. As migrações não são aplicadas pelo CI; para publicar comercialmente é preciso testar persistência, permissões e MFA no Supabase real.
+**Limites importantes:** as migrações atuais distinguem a organização proprietária (`organization_id`) da empresa cliente (`company_id`). Os testes SQL exercitam o isolamento e a autorização numa base descartável; não certificam toda a configuração do Supabase remoto. Antes de comercializar, é necessário rever as políticas atuais, Auth/MFA, Storage e funções privilegiadas, e executar percursos com contas reais de organizações diferentes num ambiente autorizado. O CI não aplica migrações à produção.
 
 ## Modo demonstração
 
@@ -78,7 +142,7 @@ A revisão de erros, segurança, dependências e testes está em [Auditoria téc
 
 ## Próximos passos antes do lançamento
 
-1. Definir claramente a organização proprietária de cada dado, migrar o modelo de tenants e auditar todas as políticas RLS, incluindo operações diretas à API.
+1. Rever o modelo existente de organizações e todas as políticas RLS, incluindo operações diretas à API e os privilégios administrativos atuais.
 2. Aplicar e testar as migrações por ordem num Supabase de testes, usando contas reais de perfis diferentes; criar o administrador inicial por um fluxo controlado e nunca por primeiro registo público.
 3. Validar o percurso criar → editar → guardar → reabrir → exportar, incluindo falhas de rede.
 4. Testar em telemóvel, leitores de ecrã e navegadores principais.

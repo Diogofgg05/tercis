@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import {createRequestGuard} from '../lib/requestGuard';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, LockKeyhole, Search, Shield, UserRound, Users, MessageSquare, UserPlus, Mail, Calendar, Briefcase } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from '../components/WorkspaceDialog';
 import { FormSection, FormGrid, FormField } from '../components/FormLayout';
@@ -9,6 +10,7 @@ import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
 import type { Budget, Company, Profile, UserRole } from '../types';
 import { ProfileImage } from '../components/ProfileImage';
 import { CreateAccountDialog } from '../components/CreateAccountDialog';
+import { AccountDirectory } from '../components/AccountDirectory';
 
 interface Props { team: Profile[]; budgets: Budget[]; companies?: Company[]; onRefresh: () => void | Promise<void>;onOpenChat?:(member:Profile)=>void }
 type TeamInvite={email:string;recipient_name:string;created_at:string;expires_at:string;status:'pending'|'accepted'|'expired'|'revoked'};
@@ -22,6 +24,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
   const {profile,demoMode} = useAuth();
   const canProvision = (profile?.role === 'admin' || profile?.role === 'company_admin') && profile.active && !demoMode;
   const [query,setQuery] = useState('');
+  const [directoryRevision,setDirectoryRevision]=useState(0);
   const [filter,setFilter] = useState<'all'|'pending'|'active'>('all');
   const [selected,setSelected] = useState<Profile | null>(null);
   const [role,setRole] = useState<EditableRole>('collaborator');
@@ -41,13 +44,24 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
   const [invites,setInvites]=useState<TeamInvite[]>([]);
   const [createOpen,setCreateOpen]=useState(false);
   const [invitesOpen,setInvitesOpen]=useState(false);
+  const [inviteTab,setInviteTab]=useState<'invites'|'accounts'>('invites');
+  const [inviteQuery,setInviteQuery]=useState('');
+  const [invitesLoading,setInvitesLoading]=useState(false);
+  const inviteReads=useRef(createRequestGuard());
   const loadInvites=useCallback(async()=>{
-    if(!canProvision)return;
-    const {data,error:failure}=await supabase.rpc('tercis_team_invitation_directory');
-    if(failure){setInviteError(failure.message);return;}
-    setInvites((data||[]) as TeamInvite[]);
-  },[canProvision]);
-  useEffect(()=>{void loadInvites();},[loadInvites]);
+    const request=inviteReads.current.begin();
+    if(!canProvision||!profile?.id||!profile.organization_id){setInvites([]);return;}
+    setInvitesLoading(true);setInviteError('');
+    try {
+      const {data,error:failure}=await supabase.rpc('tercis_team_invitation_directory');
+      if(!inviteReads.current.isCurrent(request))return;
+      if(failure)throw failure;
+      setInvites((data||[]) as TeamInvite[]);setInviteError('');
+    }catch{if(inviteReads.current.isCurrent(request))setInviteError('Não foi possível consultar os convites.');}
+      finally{if(inviteReads.current.isCurrent(request))setInvitesLoading(false);}
+  },[canProvision,profile?.id,profile?.organization_id]);
+  useEffect(()=>{const guard=inviteReads.current;if(invitesOpen&&inviteTab==='invites')void loadInvites();return()=>{guard.invalidate();};},[loadInvites,invitesOpen,inviteTab]);
+  const filteredInvites=invites.filter(invite=>[invite.email,invite.recipient_name,invite.status==='pending'?'pendente':invite.status==='accepted'?'aceite':invite.status==='expired'?'expirado':'revogado'].join(' ').toLocaleLowerCase('pt-PT').includes(inviteQuery.trim().toLocaleLowerCase('pt-PT')));
   const canChat=(member:Profile)=>Boolean(onOpenChat&&!demoMode&&member.active&&member.id!==profile?.id&&member.role!=='app_admin');
   function openInvite(invite?:TeamInvite){setInvitesOpen(false);setInviteEmail(invite?.email||'');setInviteName(invite?.recipient_name||'');setInviteToken('');setInviteError('');setInviteOpen(true);}
 
@@ -91,6 +105,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       // The approval transaction has committed. A later refresh failure
       // must not be presented as an unsuccessful approval.
       setSelected(null);
+      setDirectoryRevision(v=>v+1);
       setNotice('Permissões atualizadas e registadas na auditoria.');
       try {
         await onRefresh();
@@ -145,9 +160,9 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       <div>
         <p className="tercis-eyebrow">Tercis / Organização</p>
         <h1 className="tercis-title">Equipa</h1>
-        <p className="tercis-subtitle">Pessoas, contas pendentes e distribuição de trabalho.</p>
+        <p className="tercis-subtitle">Pessoas e distribuição de trabalho. Gere os acessos em Convites.</p>
       </div>
-      <div className="flex items-center gap-3 flex-wrap"><div className="tercis-badge bg-white text-slate-700 border border-slate-200"><Users size={14} className="mr-2"/>{team.length} contas associadas</div>{canProvision&&<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{setInvitesOpen(true);void loadInvites();}}><Mail size={16}/> Convites</button><button type="button" className="tercis-button tercis-button-primary" onClick={()=>setCreateOpen(true)}><UserPlus size={17}/> Criar colaborador</button></>}</div>
+      <div className="flex items-center gap-3 flex-wrap"><div className="tercis-badge bg-white text-slate-700 border border-slate-200"><Users size={14} className="mr-2"/>{team.length} membros da equipa</div>{canProvision&&<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{setInviteTab('invites');setInvitesOpen(true);}}><Mail size={16}/> Convites</button><button type="button" className="tercis-button tercis-button-primary" onClick={()=>setCreateOpen(true)}><UserPlus size={17}/> Criar colaborador</button></>}</div>
     </header>
 
     {notice && <div role="status" className="tercis-note">{notice}</div>}
@@ -193,13 +208,17 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     </section></WorkspaceDialog>}
 
     <WorkspaceDialog open={invitesOpen&&Boolean(canProvision)} onClose={()=>setInvitesOpen(false)} title="Convites da empresa" description="Consulta os convites criados, o estado e a validade." size="lg" footer={<><button className="tercis-button tercis-button-neutral" onClick={()=>setInvitesOpen(false)}>Fechar</button><button className="tercis-button tercis-button-primary" onClick={()=>openInvite()}><Mail size={15}/> Criar convite</button></>}>
-      <div className="team-invitation-rows">{invites.length===0?<p className="p-4 text-sm text-slate-500">Ainda não existem convites.</p>:invites.map((invite,index)=><article key={invite.email+invite.created_at+index}><span className="team-invite-avatar"><UserPlus size={18}/></span><div><strong>{invite.recipient_name||invite.email}</strong><span>{invite.recipient_name?invite.email+' · ':''}{invite.status==='pending'?'Pendente':invite.status==='accepted'?'Aceite':invite.status==='expired'?'Expirado':'Revogado'} · {new Date(invite.expires_at).toLocaleDateString('pt-PT')}</span></div><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>openInvite(invite)}>Gerir convite</button></article>)}</div>
+      <div role="tablist" aria-label="Convites e acessos" className="flex gap-2 mb-4"><button type="button" role="tab" aria-selected={inviteTab==='invites'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('invites')}>Convites</button><button type="button" role="tab" aria-selected={inviteTab==='accounts'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('accounts')}>Contas e acessos</button></div>
+      {inviteTab==='invites'?<section aria-label="Lista de convites"><input className="tercis-input mb-3" aria-label="Pesquisar convites" placeholder="Pesquisar nome, email ou estado" value={inviteQuery} onChange={e=>setInviteQuery(e.target.value)}/>
+      <div className="team-invitation-rows">{invitesLoading?<p role="status">A consultar convites...</p>:inviteError?null:filteredInvites.length===0?<p className="p-4 text-sm text-slate-500">Sem convites para apresentar.</p>:filteredInvites.map((invite,index)=><article key={invite.email+invite.created_at+index}><span className="team-invite-avatar"><UserPlus size={18}/></span><div><strong>{invite.recipient_name||invite.email}</strong><span>{invite.recipient_name?invite.email+' · ':''}{invite.status==='pending'?'Pendente':invite.status==='accepted'?'Aceite':invite.status==='expired'?'Expirado':'Revogado'} · {new Date(invite.expires_at).toLocaleDateString('pt-PT')}</span></div><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>openInvite(invite)}>Gerir convite</button></article>)}</div>
       {inviteError&&<p className="chat-error" role="alert">{inviteError}</p>}
+      </section>:<>
+{canProvision&&profile?.organization_id&&<AccountDirectory key={profile.id+profile.organization_id} organizationId={profile.organization_id} revision={directoryRevision} onSelect={select} canEdit={member=>member.id!==profile.id&&Boolean(profile.platform_admin||member.role!=='admin'&&(profile.role==='admin'||member.role!=='company_admin'))}/>}      </>}
     </WorkspaceDialog>
 
     <div className="grid grid-cols-3 gap-3">
       {[
-        ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Pendentes',team.filter(member=>!member.active).length],
+        ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Inativos',team.filter(member=>!member.active).length],
       ].map(([label,value])=><div key={label} className="tercis-stat">
         <div className="text-[11px] font-semibold text-slate-500">{label}</div>
         <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">{value}</div>
@@ -215,7 +234,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         </label>
         <select aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
           className="tercis-input tercis-filterbar-select">
-          <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Pendentes</option>
+          <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Inativos</option>
         </select>
       </div>
       {!filtered.length ? <WorkspaceEmptyState icon={<Users size={23}/>}

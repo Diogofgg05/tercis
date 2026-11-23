@@ -1,7 +1,7 @@
 {
   "name": "vite-react-typescript-starter",
   "private": true,
-  "version": "0.29.0",
+  "version": "0.30.0-rc.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test:frontend": "node --test tests/frontend/*.test.mjs"
+    "test:frontend": "node --test tests/frontend/*.test.mjs",
+    "audit:catalog": "node scripts/audit-catalog-images.mjs",
+    "benchmark:workspace": "node scripts/benchmark-workspace.mjs",
+    "test:recovery:local": "node scripts/local-independent-recovery.mjs",
+    "release:package": "python scripts/package-release.py"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

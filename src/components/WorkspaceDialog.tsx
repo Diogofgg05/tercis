@@ -13,10 +13,10 @@ interface Props {
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'wide';
   busy?: boolean;
 }
-const sizes = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl', xl: 'max-w-4xl' };
+const sizes = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl', xl: 'max-w-4xl',wide:'max-w-6xl' };
 
 /** Consistent, accessible modal with focus containment and scroll locking. */
 export function WorkspaceDialog({

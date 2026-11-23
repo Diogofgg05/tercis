@@ -1,7 +1,7 @@
 // Supabase Edge Function: POST /functions/v1/quote-email-worker
 // Invoke via an authenticated scheduler with X-Tercis-Worker-Secret.
 // Uses service credentials ONLY inside the trusted Edge runtime.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 import {emailConfiguration} from '../_shared/integration-config.ts';
 
 function env(name: string): string {
@@ -42,12 +42,14 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
   const reference = htmlEscape(header.ref);
   const name = htmlEscape(header.name);
   const valid = htmlEscape(header.valid_until);
+  const commercial=(header.commercial_document??{}) as Record<string,unknown>;
   const appUrl = env('TERCIS_APP_URL');
   return {
     subject: `Proposta ${String(header.ref || '')} — Tercis`,
     html: `<main style="font-family:system-ui,sans-serif;max-width:640px;margin:auto">
       <h1>Proposta comercial ${reference}</h1><p>${name}</p>
       <p>Válida até: ${valid}</p>
+      <section style="white-space:pre-wrap"><strong>${htmlEscape(commercial.issuer_name)}</strong><p>${htmlEscape(commercial.issuer_tax_id)}</p><p>${htmlEscape(commercial.issuer_address)}</p><p>${htmlEscape(commercial.issuer_email)}</p><strong>Condições de pagamento</strong><p>${htmlEscape(commercial.payment_terms)}</p><strong>Notas públicas</strong><p>${htmlEscape(commercial.public_notes)}</p></section>
       <table style="width:100%;border-collapse:collapse">
       <thead><tr><th align="left">Descrição</th><th>Qtd.</th><th align="right">Subtotal</th></tr></thead>
       <tbody>${rows.map(item => `<tr><td>${item.description}</td><td align="center">${item.qty}</td>

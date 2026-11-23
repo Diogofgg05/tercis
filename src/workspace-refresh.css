@@ -116,7 +116,7 @@
 .chat-first-contact { margin-top:25px;padding:18px 22px;border:1px solid #e4ecf8;background:#f7faff;border-radius:13px;max-width:360px; }.chat-first-contact p { font-size:.75rem;line-height:1.8;color:#7b90ad;margin-bottom:14px; }
 .example-record-badge { display:inline-block;margin:7px 0 0 8px;padding:4px 8px;border:1px solid #eedebd;background:#fff9ec;border-radius:6px;color:#a17c32;font-size:.625rem;font-weight:650; }
 .example-record-notice { display:flex;align-items:center;gap:10px;background:#fff9eb;color:#9c762f;border:1px solid #f0e3c6;border-radius:11px;padding:13px 17px;font-size:.8125rem;line-height:1.7; }.example-record-notice svg { flex-shrink:0; }
-.call-overlay { position:fixed;inset:0;z-index:150;background:#0c162bbf;backdrop-filter:blur(8px);display:grid;place-items:center;padding:24px; }
+.call-overlay { position:fixed;inset:0;z-index:150;background:#0c162bbf;backdrop-filter:none;display:grid;place-items:center;padding:24px; }
 .call-panel { width:min(850px,100%);border:1px solid #2d405c;background:#15243b;color:white;border-radius:25px;overflow:hidden;box-shadow:0 30px 100px #0006; }
 .call-panel header { display:flex;align-items:center;justify-content:space-between;padding:22px 28px;font-size:.75rem;color:#99acc7;gap:16px; }.call-brand { letter-spacing:.12em;font-size:.625rem;font-weight:750; }
 .call-stage { position:relative;min-height:280px;height:min(48dvh,480px);background:#0f1d31;margin:0 16px;border-radius:17px;overflow:hidden; }.call-remote { width:100%;height:100%;object-fit:contain; }.call-self { position:absolute;right:16px;bottom:16px;width:25%;max-height:35%;object-fit:cover;border:2px solid #ffffff35;border-radius:12px;transform:scaleX(-1); }

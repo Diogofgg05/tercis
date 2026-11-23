@@ -67,7 +67,7 @@ function safeNumber(val: unknown, fallback = 0): number {
   return isNaN(n) ? fallback : n;
 }
 
-export function formatCurrency(val: number): string {
+function formatCurrency(val: number): string {
   const safeVal = safeNumber(val, 0);
   try {
     return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(safeVal);

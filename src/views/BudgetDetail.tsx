@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowLeft, FileText, PackageOpen, ShieldCheck } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { StatusBadge } from '../components/StatusBadge';
 import { BudgetAttachments } from '../components/BudgetAttachments';
 import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
@@ -10,17 +10,18 @@ import { calcItem, formatCurrency, grandTotal, totalWithTax } from '../calc';
 import { WorkspaceEmptyState } from '../components/WorkspacePrimitives';
 import { formatDatePt } from '../lib/formatDate';
 import type { Budget, BudgetStatus } from '../types';
+import {CommercialDocumentDetails} from '../components/CommercialDocumentFields';
 
 type Props={
-  budget:Budget;onBack:()=>void;onTransition:(status:BudgetStatus)=>Promise<void>;transitionBusy?:boolean;
+  budget:Budget;onBack:()=>void;onTransition?:(status:BudgetStatus)=>Promise<void>;transitionBusy?:boolean;readOnly?:boolean;embedded?:boolean;
 };
 
-export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:Props) {
+export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,readOnly=false,embedded=false}:Props) {
   const {profile,demoMode} = useAuth();
   const showAttachments = !demoMode && Boolean(profile?.active && budget.organization_id &&
     (profile.role==='admin'||profile.role==='company_admin'||
       (profile.role==='collaborator'&&profile.collaborator_type==='internal')));
-  const showDelivery = !demoMode && !budget.is_example && Boolean(profile?.active &&
+  const showDelivery = !readOnly && !demoMode && !budget.is_example && Boolean(profile?.active &&
     (profile.role==='admin'||profile.role==='company_admin'));
   const [error,setError]=useState('');
   const [pendingStatus,setPendingStatus]=useState<BudgetStatus|null>(null);
@@ -32,7 +33,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
   const net=grandTotal(lines);
   const gross=totalWithTax(budget,lines);
   async function applyStatus(){
-    if(!pendingStatus || !allowed.includes(pendingStatus) || changing || transitionBusy)return;
+    if(readOnly||!onTransition||!pendingStatus || !allowed.includes(pendingStatus) || changing || transitionBusy)return;
     setChanging(true);setError('');
     try {
       await onTransition(pendingStatus);
@@ -41,7 +42,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
       setError(reason instanceof Error?reason.message:'Não foi possível mudar o estado.');
     } finally {setChanging(false);}
   }
-  return <div className="tercis-page space-y-4">
+  return <div className={embedded?'budget-consultation space-y-4':'tercis-page space-y-4'}>
     {budget.is_example&&<div className="example-record-notice"><FileText size={18}/><span>Demonstração · empresa fictícia e valores ilustrativos. Este orçamento não pode ser enviado.</span></div>}
     <header className="tercis-head">
       <div><p className="tercis-eyebrow">Tercis / Orçamentos / {budget.ref}</p>
@@ -49,7 +50,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
         <p className="tercis-subtitle">Visualização de consulta · versão {budget.version||1}</p></div>
       <div className="flex items-center gap-2 flex-wrap">
         <StatusBadge status={budget.status}/>
-        <button onClick={onBack} className="tercis-button tercis-button-neutral"><ArrowLeft size={15}/> Voltar</button>
+        {!embedded&&<button onClick={onBack} className="tercis-button tercis-button-neutral"><ArrowLeft size={15}/> Voltar</button>}
       </div>
     </header>
 
@@ -115,7 +116,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
             <span className="text-slate-500">{label}</span><span className="text-right font-medium">{value}</span>
           </div>)}
         </section>
-        <section className="tercis-card p-4 space-y-3">
+        {!readOnly&&onTransition&&<section className="tercis-card p-4 space-y-3">
           <h2 className="tercis-card-title">Fluxo de aprovação</h2>
           {allowed.length===0 ? <p className="text-xs text-slate-500">Não há transições disponíveis para o teu papel neste estado.</p> :
             <div className="flex flex-wrap gap-2">{allowed.map(to=>
@@ -124,7 +125,11 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
             </div>}
           <p className="text-[11px] text-slate-500 flex items-start gap-2">
             <ShieldCheck size={14} className="shrink-0 mt-0.5"/>Mudanças de estado em contas reais são verificadas e auditadas pelo servidor.</p>
-        </section>
+        </section>}
+        <section className="tercis-card p-4 space-y-3"><h2 className="tercis-card-title">Cliente e contactos</h2>{[
+          ['Empresa',budget.company?.name],['Identificação fiscal',budget.company?.tax_id],['Morada',budget.company?.address],['Localidade',budget.company?.city],['Contacto',budget.client_contact],['Email',budget.client_email||budget.company?.email],['Telefone',budget.company?.phone],['Setor',budget.sector],
+        ].map(([label,value])=><div key={label} className="text-xs"><span className="block text-slate-500 mb-1">{label}</span><span className="block font-medium break-words">{value||'Não indicado'}</span></div>)}</section>
+        <CommercialDocumentDetails value={budget.commercial_document}/>
         {budget.notes && <section className="tercis-card p-4">
           <h2 className="tercis-card-title">Notas da proposta</h2>
           <p className="text-xs text-slate-600 leading-5 mt-2 whitespace-pre-wrap">{budget.notes}</p></section>}
@@ -134,7 +139,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false}:P
       className={showAttachments&&showDelivery
         ? 'grid lg:grid-cols-2 gap-4 items-start'
         : 'grid grid-cols-1 gap-4'}>
-      {showAttachments && <BudgetAttachments budget={budget}/>}
+      {showAttachments && <BudgetAttachments budget={budget} readOnly={readOnly}/>}
       {showDelivery && <QuoteEmailDelivery budget={budget}/>}
     </div>}
     <ConfirmActionDialog open={pendingStatus!==null}

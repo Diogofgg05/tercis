@@ -1,6 +1,7 @@
+import {readPreference} from '../lib/browserStorage';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronRight, Command, Search, WifiOff, X } from 'lucide-react';
-import { useAuth } from '../auth/AuthContext';
+import { useAuth } from '../auth/context';
 import { canAccessView, VIEW_LABELS } from '../domain/access';
 import type { View } from '../domain/access';
 import {NotificationCenter} from './NotificationCenter';
@@ -31,7 +32,7 @@ export function WorkspaceTopbar({ current, onChange, online,onChat,onBudget }: P
   const panelRef=useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const page = current === 'editor' || current === 'viewer' ? 'budgets' : current;
-  const platformOnly=profile?.platform_admin&&sessionStorage.getItem('tercis:open-company')!==profile.organization_id;
+  const platformOnly=profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id;
   const links = TARGETS.filter(target => canAccessView(profile, target)&&(!platformOnly||['platform','settings','access'].includes(target)));
   const results = links.filter(target => VIEW_LABELS[target]
     .toLocaleLowerCase('pt-PT')

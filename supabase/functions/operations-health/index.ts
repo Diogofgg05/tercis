@@ -1,10 +1,12 @@
 // Scheduled, authenticated operational health probe.
 // No customer identifiers or raw file paths are included in alerts.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 
 const json=(value:unknown,status=200)=>new Response(JSON.stringify(value),{
   status,headers:{'content-type':'application/json','cache-control':'no-store'},
 });
+const metricNames=['stale_email_queue','stuck_email_workers','pending_attachment_scans',
+  'stuck_attachment_scans','scan_errors','malware_detected','email_bounces','orphan_files_over_48h'];
 function env(name:string) {
   const value=Deno.env.get(name);
   if(!value)throw new Error(`Missing secret ${name}`);
@@ -20,9 +22,12 @@ Deno.serve(async request=>{
       auth:{persistSession:false,autoRefreshToken:false},
     });
     const {data,error}=await client.rpc('tercis_operational_health');
-    if(error||!data||typeof data!=='object')
+    if(error||!data||typeof data!=='object'||Array.isArray(data))
       throw error||new Error('Unable to query operational health');
     const counters=data as Record<string,number>;
+    if(Object.keys(counters).length!==metricNames.length||!metricNames.every(name=>
+      Number.isSafeInteger(counters[name])&&counters[name]>=0))
+      throw new Error('Invalid operational counters; health is unknown');
     const alerts=Object.entries(counters)
       .filter(([,value])=>typeof value==='number'&&value>0)
       .map(([key,value])=>({metric:key,count:value}));
