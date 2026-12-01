@@ -1,10 +1,25 @@
 """Fault injection for the actual release verifier; no network or database."""
 import hashlib,json,runpy,tempfile,unittest,zipfile
+from unittest.mock import patch
 from pathlib import Path
 
 module=runpy.run_path(str(Path(__file__).resolve().parents[1]/'scripts/package-release.py'))
 verify=module['verify']
 class ReleaseVerification(unittest.TestCase):
+    def test_package_preserves_existing_sources_and_omits_tracked_deletions(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for name in ('dist','public','src'):(root/name).mkdir()
+            release={'version':'test','sourceSha256':'checked','baseCommit':'base','branch':'test','database':{'status':'not-verified'},'uncommitted':True}
+            for name in ('dist/release.json','public/release.json'):(root/name).write_text(json.dumps(release))
+            (root/'dist/index.html').write_bytes(b'built app')
+            (root/'src/present.ts').write_bytes(b'export const present=true;')
+            with patch.dict(module['package'].__globals__,ROOT=root),patch.object(module['subprocess'],'run'),patch.object(module['subprocess'],'check_output',return_value=b'src/deleted.ts\0src/present.ts\0'):
+                output=root/'candidate.zip';module['package'](output)
+            inventory=verify(output)['files']
+            self.assertIn('source/src/present.ts',inventory)
+            self.assertIn('web/index.html',inventory)
+            self.assertNotIn('source/src/deleted.ts',inventory)
     def test_reproducible_archive(self):
         with tempfile.TemporaryDirectory() as folder:
             first,second=Path(folder)/'a.zip',Path(folder)/'b.zip'

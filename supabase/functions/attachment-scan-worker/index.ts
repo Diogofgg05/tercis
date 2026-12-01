@@ -28,7 +28,8 @@ async function hasExpectedSignature(file: Blob, mime: string):Promise<boolean> {
 Deno.serve(async request => {
   if(request.method !== 'POST') return json({error:'Method not allowed'},405);
   try {
-    if(request.headers.get('x-tercis-worker-secret') !== env('ATTACHMENT_SCAN_WORKER_SECRET'))
+    const expected=Deno.env.get('ATTACHMENT_SCAN_WORKER_SECRET');
+    if(!expected||request.headers.get('x-tercis-worker-secret') !== expected)
       return json({error:'Unauthorized'},401);
 
     const gateway = new URL(env('CLAMAV_GATEWAY_URL'));

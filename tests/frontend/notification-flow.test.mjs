@@ -46,8 +46,22 @@ test('client notifications never query private quote tables',async()=>{
   const {client,calls}=backend(url=>({data:url.pathname.includes('/rpc/')?contacts:[]}));
   const feed=await readNotificationFeed(client,'customer',true);
   assert.deepEqual(feed.quotes,[]);
+  assert.deepEqual(feed.drafts,[]);assert.equal(feed.draftCount,0);
   assert.equal(calls.length,2);
   assert.ok(calls.every(c=>!c.url.pathname.endsWith('/budgets')));
+});
+
+test('draft notifications read a bounded page with an exact total and explicit organization scope',async()=>{
+  const {client,calls}=backend(url=>({data:url.pathname.includes('/rpc/')?[]:url.searchParams.get('status')==='eq.rascunho'?[{id:'d1',status:'rascunho',ref:'D1',name:'Draft'}]:[],range:'0-0/37'}));
+  const feed=await readNotificationFeed(client,'actor',false,new Date('2026-12-01T12:00:00'),'org-a');
+  assert.equal(feed.draftCount,37);assert.equal(feed.drafts[0].id,'d1');
+  const drafts=calls.find(c=>c.url.searchParams.get('status')==='eq.rascunho');
+  assert.equal(drafts.url.searchParams.get('organization_id'),'eq.org-a');
+  assert.equal(drafts.url.searchParams.get('limit'),'5');
+  assert.equal(drafts.url.searchParams.get('archived_at'),'is.null');
+  assert.equal(drafts.url.searchParams.get('is_example'),'eq.false');
+  assert.match(new Headers(drafts.init.headers).get('Prefer'),/count=exact/);
+  assert.ok(calls.filter(c=>c.url.pathname.endsWith('/budgets')).every(c=>c.url.searchParams.get('organization_id')==='eq.org-a'));
 });
 
 test('one failed notification query rejects the entire refresh instead of returning partial success',async()=>{
@@ -66,12 +80,14 @@ test('opening a notification reads current header, version and ordered lines tog
   assert.match(calls[0].url.searchParams.get('select'),/budget_items\(\*\)/);
 });
 
-test('customer opening always uses published redacted feed and never fetches supplier costs',async()=>{
+test('customer opening reads the published document by ID and never fetches supplier costs',async()=>{
   const published={id:'q1',name:'Published quote',status:'enviado',version:3,items:[{id:'line',quantity:1,unit_price:120}]};
-  const {client,calls}=backend(()=>({data:[published,{id:'other'}]}));
+  const {client,calls}=backend(()=>({data:published}));
   assert.deepEqual(await readBudgetForOpen(client,'q1',true),published);
-  assert.equal(calls.length,1);assert.match(calls[0].url.pathname,/rpc\/tercis_client_quote_feed$/);
-  await assert.rejects(readBudgetForOpen(client,'revoked',true),/já não está disponível/);
+  assert.equal(calls.length,1);assert.match(calls[0].url.pathname,/rpc\/tercis_client_quote$/);
+  assert.equal(JSON.parse(calls[0].init.body).p_budget_id,'q1');
+  const revoked=backend(()=>({data:null}));
+  await assert.rejects(readBudgetForOpen(revoked.client,'revoked',true),/já não está disponível/);
 });
 
 test('deleted or forbidden quote cannot open a cached header',async()=>{

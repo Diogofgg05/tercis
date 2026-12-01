@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, PackagePlus, Search, SlidersHorizontal, Upload, Package, ExternalLink, Tags, CheckCircle2, BadgeEuro } from 'lucide-react';
+import { BookOpen, PackagePlus, Search, SlidersHorizontal, Upload, Package, ExternalLink, Tags, CheckCircle2, BadgeEuro, LayoutGrid, List, Clock3,ChevronDown } from 'lucide-react';
+import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
+import {studioMotion} from '../design/motionTokens';
 import { DEMO_REFERENCE_CATALOG, loadOrganizationCatalogPage, loadOrganizationCatalogCategories } from '../lib/commercialCatalog';
 import { readCatalogImport } from '../lib/catalogImport';
 import type { ImportedCatalogRow } from '../lib/catalogCsv';
@@ -13,13 +15,24 @@ import type { CatalogItem } from '../types';
 import { ProductDetails, ProductPhoto } from '../components/ProductDetails';
 import {createRequestGuard} from '../lib/requestGuard';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
+import {ConfirmActionDialog} from '../components/ConfirmActionDialog';
+import {useWorkspacePulse} from '../hooks/useWorkspaceSync';
+import {CatalogCost} from '../components/CatalogCost';
+import {browseCatalog} from '../lib/catalogBrowse';
+import {priceReviewState,needsVariantReview,technicalHighlights} from '../lib/catalogQuality';
+import {CatalogSpecificationsEditor} from '../components/CatalogSpecificationsEditor';
 const ManufacturerLibrary=lazy(()=>import('../components/ManufacturerLibrary').then(module=>({default:module.ManufacturerLibrary})));
 
-type EditableItem = { id?:string; code:string;description:string;reference:string;brand:string;category:string;sector:string;unit:string;unit_cost:number;supplier:string;source_url?:string;price_pending?:boolean };
+type EditableItem = { id?:string; code:string;description:string;reference:string;brand:string;category:string;sector:string;unit:string;unit_cost:number;supplier:string;source_url?:string;price_pending?:boolean;specifications?:Record<string,string> };
 const empty:EditableItem={code:'',description:'',reference:'',brand:'',category:'',sector:'',unit:'un',unit_cost:0,supplier:''};
 
 
-export function CatalogView() {
+export function CatalogView({initialSelection,onSelectionHandled}:{initialSelection?:CatalogItem|null;onSelectionHandled?:()=>void}={}) {
+  const pulse=useWorkspacePulse();
+  const [priceFiltersOpen,setPriceFiltersOpen]=useState(false);
+  const priceFiltersRef=useRef<HTMLDivElement>(null);
+  useEffect(()=>{const panel=priceFiltersRef.current;if(panel){panel.inert=!priceFiltersOpen;if(priceFiltersOpen)panel.removeAttribute('aria-hidden');else panel.setAttribute('aria-hidden','true');}},[priceFiltersOpen]);
+  const reducedMotion=useReducedMotion();
   const [libraryOpen,setLibraryOpen]=useState(false);
   const {profile,demoMode} = useAuth();
   const canWrite = !demoMode && profile?.active && (profile.role==='admin'||profile.role==='company_admin');
@@ -27,10 +40,22 @@ export function CatalogView() {
   const [query,setQuery]=useState('');
   const [category,setCategory]=useState('all');
   const [brand,setBrand]=useState('');
+  const [layout,setLayout]=useState<'grid'|'list'>('grid');
+  const [sort,setSort]=useState<'balanced'|'code'|'brand'|'recent'>('balanced');
+  const [supplier,setSupplier]=useState('');
+  const [priceStatus,setPriceStatus]=useState<'all'|'pending'|'confirmed'|'stale'>('all');
+  const [staleCount,setStaleCount]=useState<number|null>(null);
+  const [revalidate,setRevalidate]=useState<CatalogItem|null>(null);
+  const [specRows,setSpecRows]=useState<{key:string;value:string}[]>([]);
+  const initialSpecs=useRef('[]');
+  const [updatedFrom,setUpdatedFrom]=useState(''),[updatedTo,setUpdatedTo]=useState('');
+  const invalidDates=Boolean(updatedFrom&&updatedTo&&updatedFrom>updatedTo);
   const [summary,setSummary]=useState<{total:number;pending_prices:number;verified_references:number;brands:string[]}|null>(null);
   const [summaryError,setSummaryError]=useState('');
   const summaryReads=useRef(createRequestGuard());
   const [confirmCost,setConfirmCost]=useState(false);
+  const [costText,setCostText]=useState('');
+  const initialCostText=useRef('');
   const [source,setSource]=useState<'all'|'reference'|'custom'>('all');
   const [page,setPage]=useState(0);
   const [loading,setLoading]=useState(!demoMode);
@@ -39,11 +64,14 @@ export function CatalogView() {
   const [error,setError]=useState('');
   const [selected,setSelected]=useState<EditableItem|null>(null);
   const initialItem=useRef('');
-  const dirty=selected!==null&&JSON.stringify(selected)!==initialItem.current;
+  const initialConfirmCost=useRef(false);
+  const dirty=selected!==null&&(JSON.stringify(selected)!==initialItem.current||confirmCost!==initialConfirmCost.current||costText!==initialCostText.current||JSON.stringify(specRows)!==initialSpecs.current);
   useUnsavedChanges(dirty);
-  function closeEditor(){if(!dirty||window.confirm('Existem alterações no artigo por guardar. Descartar?'))setSelected(null);}
-  function createItem(){const next={...empty};initialItem.current=JSON.stringify(next);setSelected(next);setConfirmCost(false);setError('');}
+  const [discardOpen,setDiscardOpen]=useState(false);
+  function closeEditor(){if(busy)return;if(dirty)setDiscardOpen(true);else setSelected(null);}
+  function createItem(){const next={...empty};initialSpecs.current='[]';setSpecRows([]);initialItem.current=JSON.stringify(next);initialConfirmCost.current=false;initialCostText.current='';setCostText('');setSelected(next);setConfirmCost(false);setError('');}
   const [detail,setDetail]=useState<CatalogItem|null>(null);
+  useEffect(()=>{if(initialSelection){setDetail(initialSelection);onSelectionHandled?.();}},[initialSelection,onSelectionHandled]);
   const [busy,setBusy]=useState(false);
   const [priceHistory,setPriceHistory]=useState<{old_cost:number;new_cost:number;old_supplier:string|null;new_supplier:string|null;changed_at:string}[]>([]);
   const [historyError,setHistoryError]=useState('');
@@ -55,10 +83,11 @@ export function CatalogView() {
   const reload = useCallback(async () => {
     const token=++latestRequest.current;
     if(demoMode){setCustom([]);setLoading(false);return;}
+    if(invalidDates){setCustom([]);setLoading(false);setTotal(0);return;}
     setLoading(true);setError('');
     try {
       const result=await loadOrganizationCatalogPage({
-        search:query,category:category==='all'?'':category,brand,page,pageSize:20,
+        search:query,category:category==='all'?'':category,brand,page,pageSize:20,extended:true,supplier,priceStatus,updatedFrom,updatedTo,sort,
       });
       // A slow old response must never replace a later server search.
       if(token!==latestRequest.current)return;
@@ -71,21 +100,21 @@ export function CatalogView() {
         setError(cause instanceof Error?cause.message:'Falha ao carregar produtos.');
       }
     } finally{if(token===latestRequest.current)setLoading(false);}
-  },[demoMode,query,category,brand,page]);
+  },[demoMode,query,category,brand,page,supplier,priceStatus,updatedFrom,updatedTo,invalidDates,sort]);
   const loadSummary=useCallback(async()=>{
     const request=summaryReads.current.begin();
     if(demoMode)return;
-    const {data,error:failure}=await supabase.rpc('tercis_catalog_summary');
+    const [{data,error:failure},quality]=await Promise.all([supabase.rpc('tercis_catalog_summary'),loadOrganizationCatalogPage({extended:true,priceStatus:'stale',pageSize:1})]);
     if(!summaryReads.current.isCurrent(request))return;
     if(failure)throw failure;
     if(!data||!Array.isArray(data.brands)||!Number.isFinite(data.total))throw new Error('Indicadores de catálogo inválidos.');
-    setSummary(data);setSummaryError('');
+    setSummary(data);setStaleCount(quality.total);setSummaryError('');
   },[demoMode]);
   useEffect(()=>{
     const guard=summaryReads.current;
     void loadSummary().catch(()=>setSummaryError('Não foi possível consultar os indicadores do catálogo.'));
     return()=>{guard.invalidate();};
-  },[loadSummary,profile?.id]);
+  },[loadSummary,profile?.id,pulse]);
   useEffect(()=>{
     if(demoMode)return;
     let active=true;
@@ -96,9 +125,10 @@ export function CatalogView() {
   },[demoMode,profile?.id]);
   useEffect(()=>{
     const requests=latestRequest;
+    if(!demoMode&&!invalidDates)setLoading(true);
     const timer=window.setTimeout(()=>{void reload();},250);
     return ()=>{window.clearTimeout(timer);requests.current++;};
-  },[reload,profile?.id]);
+  },[reload,profile?.id,demoMode,invalidDates,pulse]);
 
   const all=useMemo(()=>demoMode ? DEMO_REFERENCE_CATALOG : custom,[custom,demoMode]);
   const categories=useMemo(()=>demoMode
@@ -110,23 +140,30 @@ export function CatalogView() {
     // producing "0 nesta página" despite a positive server total.
     if(!demoMode)return all;
     const q=query.trim().toLocaleLowerCase('pt-PT');
-    return all.filter(item=>(category==='all'||item.category===category) &&
+    return browseCatalog(all.filter(item=>(category==='all'||item.category===category) && (!brand||item.brand===brand) &&
+      (!supplier.trim()||(item.supplier||'').toLocaleLowerCase('pt-PT').includes(supplier.trim().toLocaleLowerCase('pt-PT'))) &&
+      (priceStatus==='all'||priceStatus==='stale'&&['stale','missing_date'].includes(priceReviewState(item))||priceStatus==='pending'&&item.price_pending||priceStatus==='confirmed'&&!item.price_pending) &&
+      (!updatedFrom||Boolean(item.price_updated_at&&item.price_updated_at.slice(0,10)>=updatedFrom)) &&
+      (!updatedTo||Boolean(item.price_updated_at&&item.price_updated_at.slice(0,10)<=updatedTo)) &&
       (source==='all'||(source==='custom')===Boolean(item.is_custom)) &&
       (!q || [item.code,item.description,item.reference,item.brand,item.category,item.sector]
-        .some(field=>(field||'').toLocaleLowerCase('pt-PT').includes(q))));
-  },[all,query,category,source,demoMode]);
+        .some(field=>(field||'').toLocaleLowerCase('pt-PT').includes(q)))),sort);
+  },[all,query,category,source,demoMode,supplier,priceStatus,updatedFrom,updatedTo,brand,sort]);
   const shown=demoMode?filtered.slice(page*20,(page+1)*20):filtered;
   const pages=Math.max(1,Math.ceil((demoMode?filtered.length:total)/20));
   // A narrower search can invalidate the previously selected page.
   // Reset to the first result instead of showing a misleading empty catalog.
-  useEffect(() => setPage(0), [query, category, source,brand]);
+  useEffect(() => setPage(0), [query, category, source,brand,supplier,priceStatus,updatedFrom,updatedTo,sort]);
 
   function edit(item:CatalogItem) {
     if(!canWrite || !item.is_custom) return;
     const next={id:item.id,code:item.code,description:item.description,reference:item.reference,
       brand:item.brand,category:item.category,sector:item.sector,unit:item.unit,
-      unit_cost:item.unit_cost,supplier:item.supplier||'',source_url:item.source_url||'',price_pending:item.price_pending};
+      unit_cost:item.unit_cost,supplier:item.supplier||'',source_url:item.source_url||'',price_pending:item.price_pending,specifications:item.specifications||{}};
+    const specifications=Object.entries(item.specifications||{}).map(([key,value])=>({key,value:String(value)}));setSpecRows(specifications);initialSpecs.current=JSON.stringify(specifications);
     initialItem.current=JSON.stringify(next);setSelected(next);
+    initialCostText.current=String(item.unit_cost);setCostText(initialCostText.current);
+    initialConfirmCost.current=!item.price_pending;
     setConfirmCost(!item.price_pending);
   }
   useEffect(()=>{
@@ -150,13 +187,16 @@ export function CatalogView() {
   async function save() {
     if(!selected || !canWrite || !profile || busy) return;
     if(selected.price_pending&&!confirmCost){setError('Confirma o custo de compra antes de guardar este artigo.');return;}
-    if(!selected.code.trim() || !selected.description.trim() || !Number.isFinite(selected.unit_cost)||selected.unit_cost<0){
+    const cost=Number(costText.trim().replace(',','.'));
+    const specifications=specRows.filter(row=>row.key.trim()||row.value.trim());
+    if(specifications.some(row=>!row.key.trim()||!row.value.trim())||new Set(specifications.map(row=>row.key.trim().toLowerCase())).size!==specifications.length){setError('Preencha o nome e o valor de cada característica, sem nomes repetidos.');return;}
+    if(!selected.code.trim() || !selected.description.trim() || !/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(costText.trim()) || !Number.isFinite(cost)||cost<0){
       setError('Preencha o código, a descrição e um custo válido.');return;
     }
     setBusy(true);setError('');
     try {
       const {id,...fields}=selected;
-      const cleaned={...fields,code:fields.code.trim(),description:fields.description.trim(),price_pending:false};
+      const cleaned={...fields,specifications:Object.fromEntries(specifications.map(row=>[row.key.trim(),row.value.trim()])),unit_cost:cost,code:fields.code.trim(),description:fields.description.trim(),supplier:fields.supplier.trim(),price_pending:false};
       const response=id
         ? await supabase.from('custom_catalog_items').update(cleaned).eq('id',id).select('id').single()
         : await supabase.from('custom_catalog_items').insert({...cleaned,created_by:profile.id}).select('id').single();
@@ -169,6 +209,8 @@ export function CatalogView() {
     } catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível guardar.');}
     finally{setBusy(false);}
   }
+
+  async function confirmCurrentCost(){if(!revalidate||busy)return;setBusy(true);setError('');try{const {data,error}=await supabase.rpc('tercis_confirm_catalog_price',{p_item:revalidate.id,p_expected_version:revalidate.price_review_version??0});if(error)throw error;if(data!==revalidate.id)throw new Error('A revisão não foi confirmada.');setRevalidate(null);setNotice('Custo atual revisto e data de confirmação atualizada.');await Promise.all([reload(),loadSummary()]);}catch(cause){setError(cause instanceof Error?cause.message:(cause as {message?:string})?.message||'Não foi possível confirmar o custo.');}finally{setBusy(false);}}
 
   async function prepareCsvFile(file:File){
     if(!canWrite||busy)return;
@@ -201,12 +243,11 @@ export function CatalogView() {
     {libraryOpen&&canWrite&&<Suspense fallback={<p role="status">A abrir biblioteca de fabricantes…</p>}><ManufacturerLibrary onClose={()=>setLibraryOpen(false)} onRegistered={async()=>{await reload();await loadSummary();}}/></Suspense>}
     <header className="tercis-head">
       <div><p className="tercis-eyebrow">Tercis / Produtos</p><h1 className="tercis-title">Catálogo</h1>
-        <p className="tercis-subtitle">Componentes elétricos e automação, prontos para o teu próximo projeto.</p></div>
-      <button type="button" className="tercis-button tercis-button-neutral" disabled={loading||busy} onClick={()=>{void Promise.all([reload(),loadSummary()]).catch(()=>setError('Não foi possível atualizar o catálogo. Tenta novamente.'));}}>Atualizar catálogo</button>
+        <p className="tercis-subtitle">As peças certas para o seu próximo projeto.</p></div>
       {canWrite && <div className="flex gap-2 flex-wrap">
         <button className="tercis-button tercis-button-neutral" onClick={()=>setLibraryOpen(true)}><BookOpen size={16}/> Biblioteca de fabricantes</button>
-        <label className="tercis-button tercis-button-neutral cursor-pointer">
-          <Upload size={16}/> Importar Excel / CSV
+        <label className="workspace-icon-action cursor-pointer" title="Importar Excel / CSV">
+          <Upload size={16}/><span className="sr-only">Importar Excel / CSV</span>
           <input type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only"
             disabled={busy} onChange={event=>{
               const file=event.target.files?.[0];
@@ -226,6 +267,7 @@ export function CatalogView() {
     </div>}
     <div className="catalog-brands" role="group" aria-label="Filtrar por marca"><button onClick={()=>{setBrand('');setPage(0);}} aria-pressed={!brand}>Todas as marcas</button>{[...(summary?.brands||[])].sort((a,b)=>a.localeCompare(b)).map(value=><button key={value} data-brand={value} aria-pressed={brand===value} onClick={()=>{setBrand(value);setPage(0);}}>{value}</button>)}</div>
     <div className="catalog-reference-note"><BookOpen size={17}/><span>{demoMode?'Catálogo de demonstração com preços ilustrativos.':'As referências incluem ligações aos fabricantes. Define o teu custo de compra para usar um artigo num orçamento.'}</span></div>
+    {!demoMode&&staleCount!==null&&staleCount>0&&<section className="catalog-price-alert" role="status"><Clock3 size={19}/><div><strong>{staleCount} custos precisam de revisão</strong><p>Sem data confirmada ou registados há mais de 180 dias. Os valores existentes são preservados.</p></div><button className="tercis-button tercis-button-neutral" onClick={()=>{setPriceStatus('stale');setPage(0);}}>Rever custos</button></section>}
     {!demoMode && !canWrite && <p className="text-xs text-slate-500">Catálogo em modo consulta. A escrita requer um administrador autorizado e as políticas RLS correspondentes.</p>}
 
     {notice && <div role="status" className="tercis-note">{notice}</div>}
@@ -240,7 +282,7 @@ export function CatalogView() {
           <input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}
             className="tercis-input pl-9" placeholder="Código, descrição, marca…"/>
         </label>
-        <label className="tercis-filterbar-select inline-flex gap-2 items-center"><SlidersHorizontal size={15} className="text-slate-400 hidden sm:block"/>
+        <label className="tercis-filterbar-select inline-flex gap-2 items-center">
           <span className="sr-only">Categoria</span>
           <select className="tercis-input" value={category} onChange={e=>{setCategory(e.target.value);setPage(0)}}>
             <option value="all">Todas as categorias</option>
@@ -253,17 +295,30 @@ export function CatalogView() {
           <option value="reference">Referência</option>
           <option value="custom">Personalizados</option>
         </select>}
-        {(query||category!=='all'||(demoMode&&source!=='all'))&&
+        <button type="button" className={'catalog-refine-button'+(priceFiltersOpen?' is-open':'')} aria-expanded={priceFiltersOpen} aria-controls="catalog-price-filters" onClick={()=>setPriceFiltersOpen(value=>!value)}><SlidersHorizontal size={15}/> Fornecedor e custo <ChevronDown size={13}/>{(supplier||priceStatus!=='all'||updatedFrom||updatedTo)&&<span className="catalog-filter-dot" aria-label="Filtros de custo ativos"/>}</button>
+        {(query||brand||sort!=='balanced'||category!=='all'||supplier||priceStatus!=='all'||updatedFrom||updatedTo||(demoMode&&source!=='all'))&&
           <button type="button" className="tercis-button tercis-button-neutral"
-            onClick={()=>{setQuery('');setCategory('all');setSource('all');setPage(0);}}>
+            onClick={()=>{setQuery('');setBrand('');setSort('balanced');setCategory('all');setSource('all');setSupplier('');setPriceStatus('all');setUpdatedFrom('');setUpdatedTo('');setPage(0);}}>
             Limpar filtros
           </button>}
+      <div className="catalog-browse-toolbar">
+        <label><span>Ordenar</span><select className="tercis-input" aria-label="Ordenar catálogo" value={sort} onChange={event=>{setSort(event.target.value as typeof sort);setPage(0);}}><option value="balanced">Explorar todas as marcas</option><option value="brand">Fabricante (A–Z)</option><option value="code">Código (A–Z)</option><option value="recent">Custo atualizado recentemente</option></select></label>
+        <div className="catalog-layout-toggle" role="group" aria-label="Apresentação do catálogo"><button type="button" aria-label="Galeria de componentes" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')}><LayoutGrid size={16}/> Galeria</button><button type="button" aria-label="Lista de componentes" aria-pressed={layout==='list'} onClick={()=>setLayout('list')}><List size={16}/> Lista</button></div>
       </div>
-      <div className="px-4 py-2.5 text-[11px] text-slate-500 flex gap-3 justify-between">
-        <span>{demoMode?filtered.length:total} artigos encontrados · {shown.length} nesta página</span>
+      </div>
+      <AnimatePresence initial={false}>{priceFiltersOpen&&<motion.div ref={priceFiltersRef} id="catalog-price-filters" className="catalog-price-filters" aria-label="Filtros de fornecedor e preço" initial={reducedMotion?false:{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={{opacity:0,height:0}} transition={reducedMotion?{duration:0}:studioMotion}>
+        <label>Fornecedor<input type="search" className="tercis-input" maxLength={120} aria-label="Filtrar por fornecedor" placeholder="Nome do fornecedor…" value={supplier} onChange={event=>{setSupplier(event.target.value);setPage(0);}}/></label>
+        <label>Estado do custo<select className="tercis-input" aria-label="Estado do custo" value={priceStatus} onChange={event=>{setPriceStatus(event.target.value as typeof priceStatus);setPage(0);}}><option value="all">Todos os custos</option><option value="confirmed">Confirmados</option><option value="pending">Por confirmar</option><option value="stale">A rever · mais de 180 dias / sem data</option></select></label>
+        <label>Preço atualizado desde<input type="date" className="tercis-input" aria-label="Preço atualizado desde" aria-invalid={invalidDates} value={updatedFrom} max={updatedTo||undefined} onChange={event=>{setUpdatedFrom(event.target.value);setPage(0);}}/></label>
+        <label>Preço atualizado até<input type="date" className="tercis-input" aria-label="Preço atualizado até" aria-invalid={invalidDates} value={updatedTo} min={updatedFrom||undefined} onChange={event=>{setUpdatedTo(event.target.value);setPage(0);}}/></label>
+        <p>Data do último registo ou alteração do custo/fornecedor. Os artigos pendentes não têm uma data de custo confirmado.</p>
+      </motion.div>}</AnimatePresence>
+      {invalidDates&&<p role="alert" className="crm-duplicate-notice">A data inicial deve ser anterior ou igual à data final.</p>}
+      <div className="catalog-result-count px-4 py-2.5 text-[11px] text-slate-500 flex gap-3 justify-between">
+        <span>{invalidDates?'Corrija o intervalo de datas para pesquisar.':loading?'A pesquisar artigos…':error?'Pesquisa indisponível.':`${demoMode?filtered.length:total} artigos encontrados · ${shown.length} nesta página`}</span>
         {loading&&<span>A atualizar catálogo…</span>}
       </div>
-      {error&&!loading
+      {invalidDates?null:loading?<p role="status" className="p-8 text-center text-sm text-slate-500">A pesquisar artigos…</p>:error
         ?<div className="p-5 text-xs text-rose-700">
             Não foi possível atualizar o catálogo. Verifique a ligação e tente novamente.
             <button type="button" onClick={()=>{void reload();}}
@@ -272,55 +327,54 @@ export function CatalogView() {
         :!shown.length && !loading ? <WorkspaceEmptyState icon={<Package size={23}/>}
         title="Nenhum artigo encontrado" description="Altere os filtros para pesquisar outras referências ou materiais."/> :
       <>
-      <div className="md:hidden divide-y divide-slate-100">
-        {shown.map(item=><article key={item.id} className="px-4 py-3.5 space-y-3">
+      <div className={layout==='grid'?'catalog-gallery':'md:hidden divide-y divide-slate-100'}>
+        {shown.map(item=><motion.article layout="position" key={item.id} initial={reducedMotion?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={reducedMotion?{duration:0}:studioMotion} className="catalog-component-card px-4 py-3.5 space-y-3">
           <div className="flex justify-between items-start gap-2">
             <div className="flex gap-3 min-w-0">
-              <button type="button" onClick={()=>setDetail(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item}/></button>
+              <button type="button" onClick={()=>setDetail(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item} shared/></button>
               <div className="min-w-0">
-                <button type="button" onClick={()=>setDetail(item)} className="text-left text-[13px] font-bold text-slate-900 break-words hover:text-blue-700">{item.description}</button>
+                <span className="catalog-card-brand">{item.brand||'Sem marca'}</span>
+                <button type="button" title={item.description} onClick={()=>setDetail(item)} className="text-left text-[13px] font-bold text-slate-900 break-words hover:text-blue-700">{item.description}</button>
                 <p className="mt-1 text-[11px] text-slate-500 font-mono">{item.code}</p>
               </div>
             </div>
-            <span className={'tercis-badge '+(item.is_custom?'bg-blue-50 text-blue-700':'bg-slate-100 text-slate-600')}>
-              {item.source_url?'Fabricante':item.is_custom?'Personalizado':'Referência'}
-            </span>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div><p className="text-slate-500 mb-1">Marca / referência</p>
-              <p className="font-semibold text-slate-800 break-words">{item.brand||item.reference||'—'}</p></div>
-            <div><p className="text-slate-500 mb-1">Categoria</p>
-              <p className="font-semibold text-slate-800">{item.category||'Outros'}</p></div>
-          </div>
-          <div className="pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
-            <strong className={'text-[13px] tabular-nums '+(item.price_pending?'text-amber-700':'text-slate-900')}>{item.price_pending?'Custo por definir':formatCurrency(item.unit_cost)}</strong>
+          <p className="catalog-card-category">{item.category||'Outros'}{item.reference&&item.reference!==item.code?' · '+item.reference:''}</p>
+          {needsVariantReview(item)&&<p className="catalog-variant-warning">Variante a confirmar na ficha técnica</p>}
+          {technicalHighlights(item).length>0&&<dl className="catalog-technical-highlights">{technicalHighlights(item).slice(0,2).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
+          {technicalHighlights(item).length>2&&<details className="catalog-card-specs"><summary>Mais características <span>{technicalHighlights(item).length-2}</span></summary><dl className="catalog-technical-highlights">{technicalHighlights(item).slice(2).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></details>}
+          <div className="catalog-component-footer pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
+            <CatalogCost item={item} demo={demoMode}/>
             {canWrite&&item.is_custom&&<button type="button" onClick={()=>edit(item)}
               className="tercis-button tercis-button-neutral">Editar artigo</button>}
           </div>
+          {canWrite&&['stale','missing_date'].includes(priceReviewState(item))&&<button type="button" className="catalog-revalidate-button" onClick={()=>setRevalidate(item)}>Confirmar custo atual</button>}
           {item.source_url&&/^https:\/\//i.test(item.source_url)&&<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Ficha do fabricante</a>}
-        </article>)}
+        </motion.article>)}
       </div>
-      <div className="hidden md:block overflow-x-auto"><table className="tercis-table min-w-[660px]">
+      <div className={layout==='list'?'hidden md:block overflow-x-auto':'hidden'}><table className="tercis-table min-w-[660px]">
         <thead><tr><th>Artigo</th><th>Marca / Referência</th><th>Categoria</th><th>Origem</th><th className="text-right">Custo base</th><th className="text-right">Ação</th></tr></thead>
         <tbody>{shown.map(item=><tr key={item.id}>
           <td><button type="button" className="catalog-product-identity" onClick={()=>setDetail(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item}/><span><strong>{item.description}</strong><small>{item.code}</small></span></button></td>
           <td><div>{item.brand||'—'}</div><div className="text-[11px] text-slate-400">{item.reference||'—'}</div></td>
           <td className="text-slate-600">{item.category||'Outros'}</td>
           <td>{item.source_url&&/^https:\/\//i.test(item.source_url)?<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Fabricante</a>:<span className="tercis-badge bg-slate-100 text-slate-600">Personalizado</span>}</td>
-          <td className="text-right font-semibold tabular-nums">{item.price_pending?<span className="catalog-pending">Por definir</span>:formatCurrency(item.unit_cost)}</td>
+          <td className="text-right"><CatalogCost item={item} demo={demoMode}/></td>
           <td className="text-right"><button type="button" onClick={()=>setDetail(item)} className="tercis-button tercis-button-neutral">Ver ficha</button></td>
         </tr>)}</tbody>
       </table></div></>}
-      <footer className="p-3 border-t border-slate-100 flex items-center justify-between gap-3">
+      {pages>1&&!invalidDates&&!error&&<footer className="p-3 border-t border-slate-100 flex items-center justify-between gap-3">
         <span className="text-xs text-slate-500">Página {Math.min(page+1,pages)} de {pages}</span>
         <div className="flex gap-2">
           <button disabled={loading||page===0} onClick={()=>setPage(p=>Math.max(0,p-1))} className="tercis-button tercis-button-neutral">Anterior</button>
           <button disabled={loading||page>=pages-1} onClick={()=>setPage(p=>p+1)} className="tercis-button tercis-button-neutral">Seguinte</button>
         </div>
-      </footer>
+      </footer>}
     </section>
 
-    <ProductDetails item={detail} onClose={()=>setDetail(null)} onEdit={canWrite?(item)=>{setDetail(null);edit(item);}:undefined}/>
+    <ProductDetails demo={demoMode} item={detail} onClose={()=>setDetail(null)} onEdit={canWrite?(item)=>{setDetail(null);edit(item);}:undefined}/>
+    <ConfirmActionDialog open={revalidate!==null} busy={busy} title="Confirmar o custo de compra atual?" description="Confirme apenas depois de rever o valor e o fornecedor. A revisão atualiza a data, sem alterar o custo." confirmLabel="Confirmar custo atual" onClose={()=>setRevalidate(null)} onConfirm={()=>void confirmCurrentCost()}><p>{revalidate?.description}</p><strong>{formatCurrency(revalidate?.unit_cost||0)}</strong><p>Fornecedor: {revalidate?.supplier||'Por indicar'}</p>{error&&<p role="alert" className="text-rose-700 mt-3">{error}</p>}</ConfirmActionDialog>
+    <ConfirmActionDialog open={discardOpen} title="Descartar alterações do artigo?" description="As alterações ao artigo ainda não foram guardadas." confirmLabel="Descartar alterações" danger onClose={()=>setDiscardOpen(false)} onConfirm={()=>{setDiscardOpen(false);setSelected(null);}}><p>Pode cancelar para continuar a editar o artigo e o seu custo.</p></ConfirmActionDialog>
     <WorkspaceDialog open={Boolean(pendingImport)} onClose={() => setPendingImport(null)}
       busy={busy} title="Rever importação do catálogo" size="lg"
       description={pendingImport ? pendingImport.name + ' · ' + pendingImport.rows.length + ' artigos' : undefined}
@@ -352,7 +406,7 @@ export function CatalogView() {
 
     <WorkspaceDialog open={Boolean(selected && canWrite)} busy={busy}
       onClose={closeEditor} title={selected?.id ? 'Editar artigo' : 'Novo artigo'}
-      size="lg" description="Complete os dados do produto por grupos. Os custos são internos e sujeitos a permissões."
+      size="lg" presentation="drawer" description="Complete os dados do produto por grupos. Os custos são internos e sujeitos a permissões."
       footer={<>
         <button type="button" disabled={busy} className="tercis-button tercis-button-neutral"
           onClick={closeEditor}>Cancelar</button>
@@ -388,15 +442,16 @@ export function CatalogView() {
           </FormGrid>
         </FormSection>
         <FormSection title="Unidade e custo" description="Valor de compra, não preço de venda ao cliente.">
+          <CatalogSpecificationsEditor rows={specRows} onChange={setSpecRows}/>
           {selected.price_pending&&<label className="flex items-start gap-3 p-4 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><input type="checkbox" className="mt-1" checked={confirmCost} onChange={e=>setConfirmCost(e.target.checked)}/><span>Confirmo que o custo introduzido foi validado para a minha empresa. O valor inicial não é um preço de compra.</span></label>}
           <FormGrid>
-            <FormField label="Unidade">
+            <FormField label="Unidade" size="xs">
               <input className="tercis-input" value={selected.unit}
                 onChange={e => setSelected(p => p ? {...p,unit:e.target.value} : p)}/>
             </FormField>
-            <FormField label="Custo unitário (€)" required>
-              <input type="number" required min="0" step="0.0001" value={selected.unit_cost}
-                onChange={e => setSelected(p => p ? {...p,unit_cost:Number(e.target.value)} : p)}
+            <FormField label="Custo unitário (€)" size="sm" required>
+              <input type="text" inputMode="decimal" required placeholder="Ex.: 24,50" value={costText}
+                onChange={e=>setCostText(e.target.value)}
                 className="tercis-input"/>
             </FormField>
           </FormGrid>

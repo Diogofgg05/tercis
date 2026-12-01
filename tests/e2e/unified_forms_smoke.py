@@ -24,8 +24,8 @@ def main():
             page.get_by_role("button",name="Iniciar Sessão",exact=True).click()
             page.get_by_role("heading",name="Visão geral").wait_for(timeout=15000)
             page.get_by_role("button",name="Novo orçamento").first.click()
-            page.get_by_text("Identificação da proposta",exact=True).wait_for(timeout=15000)
-            for section in ["Cliente e responsável","Prazos e contactos","Impostos e observações"]:
+            page.get_by_text("Informações do orçamento",exact=True).wait_for(timeout=15000)
+            for section in ["Informações do orçamento","Documento comercial público","Resumo financeiro"]:
                 page.get_by_text(section,exact=True).wait_for(timeout=5000)
             page.screenshot(path="screenshots/tercis-editor-formularios.png",full_page=True)
             name=page.get_by_placeholder("Ex.: Quadro geral de baixa tensão")
@@ -45,7 +45,7 @@ def main():
             page.get_by_text("foto-demo.png").wait_for(timeout=5000)
             page.screenshot(path="screenshots/tercis-editor-ficheiros-demo.png",full_page=True)
             page.get_by_role("button",name="Itens",exact=True).click()
-            page.get_by_text("Adicionar Item",exact=True).wait_for(timeout=5000)
+            page.get_by_text("Adicionar artigo ou serviço",exact=True).wait_for(timeout=5000)
             page.close()
         finally:
             browser.close()

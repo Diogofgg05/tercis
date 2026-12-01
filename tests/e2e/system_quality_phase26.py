@@ -36,7 +36,6 @@ def desktop(browser):
         assert page.get_by_role("dialog",name="Eliminar rascunho?").count()==0
 
         page.get_by_role("button",name="Novo orçamento").click()
-        page.get_by_label("Guardar rascunho automaticamente").uncheck()
         page.get_by_placeholder("Ex.: Quadro geral de baixa tensão").fill(
             "Rascunho com alterações por guardar"
         )
@@ -55,8 +54,7 @@ def desktop(browser):
         page.get_by_role("heading",name="Orçamentos",exact=True).wait_for(timeout=10000)
 
         page.get_by_role("button",name="Monitorização Solar e Proteções DC",exact=True).click()
-        page.locator("#budget-next-status").select_option("pendente_aprovacao")
-        page.get_by_role("button",name="Aplicar",exact=True).click()
+        page.get_by_role("combobox",name="Estado",exact=True).select_option("pendente_aprovacao")
         dialog=page.get_by_role("dialog",name="Confirmar alteração de estado")
         dialog.wait_for(timeout=5000)
         assert "Pendente de aprovação" in dialog.inner_text()

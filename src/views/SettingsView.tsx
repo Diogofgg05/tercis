@@ -1,6 +1,6 @@
 import {readPreference,writePreference} from '../lib/browserStorage';
 import { useEffect, useRef, useState } from 'react';
-import { LockKeyhole, Settings, ShieldCheck, UserRound, UploadCloud, Loader2, Video, Mail, CheckCircle2, Save } from 'lucide-react';
+import { LockKeyhole, Settings, ShieldCheck, UserRound, UploadCloud, Loader2, Video, Mail, CheckCircle2, Save,Building2 } from 'lucide-react';
 import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { MFASettings } from '../components/MFASettings';
@@ -11,6 +11,7 @@ import { ProfileImage } from '../components/ProfileImage';
 import { errorMessage, normalizeProfileImage } from '../lib/messaging';
 import { DeviceCheck } from '../components/DeviceCheck';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
+import {OrganizationCommercialSettings} from '../components/OrganizationCommercialSettings';
 
 const roleTitles:Record<UserRole,string> = {
   app_admin:'Administrador da plataforma',
@@ -20,7 +21,7 @@ const roleTitles:Record<UserRole,string> = {
   client:'Cliente',
 };
 
-type Tab = 'profile'|'security'|'communication'|'preferences'|'about';
+type Tab = 'profile'|'company'|'security'|'communication'|'preferences'|'about';
 type Form = { full_name:string; phone:string; job_title:string; department:string; address:string; postal_code:string; locality:string; website:string };
 const empty:Form={full_name:'',phone:'',job_title:'',department:'',address:'',postal_code:'',locality:'',website:''};
 
@@ -125,13 +126,14 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
 
   const tabs: {id:Tab;label:string;description:string;icon:typeof UserRound}[]=[
     {id:'profile',label:'O meu perfil',description:'Identidade e contactos',icon:UserRound},
+    {id:'company',label:'Empresa',description:'Emitente e condições comerciais',icon:Building2},
     {id:'security',label:'Segurança',description:'Palavra-passe e proteção',icon:LockKeyhole},
     {id:'communication',label:'Chamadas',description:'Câmara e microfone',icon:Video},
     {id:'preferences',label:'Preferências',description:'O espaço à tua medida',icon:Settings},
     {id:'about',label:'Conta e permissões',description:'O teu papel na empresa',icon:ShieldCheck},
   ];
 
-  return <div className="tercis-page settings-page space-y-5">
+  return <div className="tercis-page settings-page" data-settings-section={tab}>
     <header className="tercis-head"><div>
       <p className="tercis-eyebrow">Tercis / Conta</p><h1 className="tercis-title">Definições</h1>
       <p className="tercis-subtitle">Um espaço de trabalho com a tua identidade.</p>
@@ -150,6 +152,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
         </button>)}
       </nav>
       <section className="tercis-card settings-content min-w-0">
+        {tab==='company'&&<OrganizationCommercialSettings/>}
         {tab==='profile' && <>
           <div className="tercis-card-header settings-section-heading"><span className="settings-section-icon"><UserRound size={23}/></span><div><h2 className="tercis-card-title">Apresenta-te à tua equipa.</h2>
             <p className="text-[11px] text-slate-500 mt-1">Mantém a tua informação atualizada para trabalhar mais perto dos teus colegas.</p></div></div>
@@ -160,11 +163,11 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
             </label><small>JPG, PNG ou WebP · até 5 MB</small></div></div>
             <FormSection className="settings-form-row" title="Conta" description="O nome apresentado aos colegas e o email de acesso.">
               <FormGrid>
-                <FormField label="Nome completo" required>
+                <FormField label="Nome completo" size="lg" required>
                   <input data-autofocus value={form.full_name} disabled={demoMode} autoComplete="name"
                     onChange={e=>setForm(p=>({...p,full_name:e.target.value}))} className="tercis-input"/>
                 </FormField>
-                <FormField label="Email de acesso" hint="O email não pode ser alterado neste formulário.">
+                <FormField label="Email de acesso" size="lg" hint="O email não pode ser alterado neste formulário.">
                   <input disabled value={profile?.email||''} className="tercis-input"/>
                 </FormField>
               </FormGrid>
@@ -179,24 +182,24 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
                   </FormField>)}
               </FormGrid>
             </FormSection>
-            <FormSection className="settings-form-row" title="Contactos e morada" description="Informação opcional para a tua equipa.">
+            <FormSection className="settings-form-row settings-form-contact" title="Contactos e morada" description="Informação opcional para a tua equipa.">
               <FormGrid className="settings-contact-grid">
-                <FormField label="Contacto telefónico" className="settings-field-phone">
+                <FormField label="Contacto telefónico" size="sm" className="settings-field-phone">
                   <input type="tel" value={form.phone} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
                     className="tercis-input" autoComplete="tel"/>
                 </FormField>
-                <FormField label="Website" className="settings-field-website">
+                <FormField label="Website" size="lg" className="settings-field-website">
                   <input type="url" value={form.website} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,website:e.target.value}))}
                     className="tercis-input" placeholder="https://"/>
                 </FormField>
-                <FormField label="Morada" wide className="settings-field-address">
+                <FormField label="Morada" size="lg" className="settings-field-address">
                   <input value={form.address} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,address:e.target.value}))}
                     className="tercis-input" autoComplete="street-address"/>
                 </FormField>
-                <FormField label="Código postal" className="settings-field-postal">
+                <FormField label="Código postal" size="xs" className="settings-field-postal">
                   <input value={form.postal_code} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,postal_code:e.target.value}))}
                     className="tercis-input" autoComplete="postal-code"/>

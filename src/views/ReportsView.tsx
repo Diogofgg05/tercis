@@ -1,272 +1,107 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useAuth } from '../auth/context';
-import { supabase } from '../lib/supabase';
-import { BarChart3, Building2, FileText, TrendingUp } from 'lucide-react';
-import { totalWithTax, formatCurrency } from '../calc';
-import { STATUS_LABELS } from '../domain/workflow';
-import { StatusBadge } from '../components/StatusBadge';
-import { WorkspaceFilterBar, WorkspaceEmptyState } from '../components/WorkspacePrimitives';
-import type { Budget, BudgetStatus, Company, Profile } from '../types';
+import {MonthlyTrend} from '../design/MonthlyTrend';
+import {useEffect,useMemo,useState} from 'react';
+import {BarChart3,Building2,CalendarDays,Download,FileText,TrendingUp,ArrowUpRight} from 'lucide-react';
+import {useAuth} from '../auth/context';
+import {supabase} from '../lib/supabase';
+import {formatCurrency} from '../calc';
+import {formatDatePt} from '../lib/formatDate';
+import {STATUS_LABELS} from '../domain/workflow';
+import {StatusBadge} from '../components/StatusBadge';
+import {WorkspaceDialog} from '../components/WorkspaceDialog';
+import {WorkspaceEmptyState,WorkspaceFilterBar} from '../components/WorkspacePrimitives';
+import {BudgetConsultationDialog} from '../components/BudgetConsultation';
+import {downloadCompleteCsv,downloadCsv} from '../lib/budgetCsv';
+import {localReportDocuments,parseReportComparison,parseReportDocuments,presetReportRange,previousReportRange,reportVariation,summarizeLocalDocuments,validateReportRange} from '../lib/reporting';
+import type {ReportComparison,ReportRange,ReportDocument} from '../lib/reporting';
+import type {Budget,BudgetStatus,Company,Profile} from '../types';
+import {useWorkspacePulse} from '../hooks/useWorkspaceSync';
 
-type Props = { budgets: Budget[]; companies: Company[]; team: Profile[]; partial?: boolean };
-const monthFormatter = new Intl.DateTimeFormat('pt-PT',{month:'short'});
-const validMetric=(value:unknown)=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
-const validCount=(value:unknown)=>validMetric(value)&&Number.isSafeInteger(value);
-const periodDate = (date:string) => {
-  const parsed=new Date((date||'').slice(0,10)+'T12:00:00Z');
-  return Number.isFinite(parsed.getTime()) ? parsed : null;
-};
-
-export function ReportsView({budgets,companies,team,partial=false}:Props) {
-  const [period,setPeriod] = useState<6|12>(6);
-  const [chartMetric,setChartMetric] = useState<'value'|'count'>('value');
-  const [status,setStatus] = useState<BudgetStatus|'all'>('all');
-  const [companyId,setCompanyId] = useState('all');
-  const {demoMode,profile}=useAuth();
-  type ReportData={
-    count:number;value:number;client_count:number;
-    months:{key:string;count:number;value:number}[];
-    by_status:{status:BudgetStatus;count:number;value:number}[];
-    by_company:{company_id:string|null;count:number;value:number}[];
-  };
-  const [serverData,setServerData]=useState<ReportData|null>(null);
-  const [serverError,setServerError]=useState('');
-  const [serverLoading,setServerLoading]=useState(false);
-  const [revision,setRevision]=useState(0);
-  useEffect(()=>{
-    if(demoMode){setServerData(null);setServerError('');return;}
-    let active=true;
-    setServerLoading(true);setServerData(null);setServerError('');
-    void Promise.resolve(supabase.rpc('tercis_report_summary',{
-      p_months:period,p_status:status==='all'?'':status,
-      p_company_id:companyId==='all'?null:companyId,
-    })).then(({data,error})=>{
-      if(!active)return;
-      if(error||!data||!Array.isArray(data.months)||
-        !Array.isArray(data.by_status)||!Array.isArray(data.by_company)||
-        !validCount(data.count)||!validMetric(data.value)||!validCount(data.client_count)||
-        data.months.some((row:Record<string,unknown>|null)=>!row||typeof row.key!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(row.key)||!validCount(row.count)||!validMetric(row.value))||
-        data.by_status.some((row:Record<string,unknown>|null)=>!row||typeof row.status!=='string'||!(row.status in STATUS_LABELS)||!validCount(row.count)||!validMetric(row.value))||
-        data.by_company.some((row:Record<string,unknown>|null)=>!row||row.company_id!==null&&typeof row.company_id!=='string'||!validCount(row.count)||!validMetric(row.value))){
-        setServerError(error?.message||'Resposta inválida dos relatórios.');
-      }else{
-        setServerData({
-          count:Number(data.count||0),value:Number(data.value||0),
-          client_count:Number(data.client_count||0),
-          months:data.months.map((v:{key:string;count:number;value:number})=>({
-            key:v.key,count:Number(v.count),value:Number(v.value),
-          })),
-          by_status:data.by_status.map((v:{status:BudgetStatus;count:number;value:number})=>({
-            status:v.status,count:Number(v.count),value:Number(v.value),
-          })),
-          by_company:data.by_company.map((v:{company_id:string|null;count:number;value:number})=>({
-            company_id:v.company_id,count:Number(v.count),value:Number(v.value),
-          })),
-        });
-      }
-    }).catch(reason=>{
-      if(active)setServerError(reason instanceof Error?reason.message:'Falha de ligação aos relatórios.');
-    }).finally(()=>{if(active)setServerLoading(false);});
-    return ()=>{active=false;};
-  },[demoMode,profile?.id,profile?.organization_id,profile?.role,period,status,companyId,budgets,revision]);
-
-  const summary = useMemo(() => {
-    // The period selector must apply to KPIs and rankings, not just the chart.
-    const today=new Date();
-    const periodStart=new Date(today.getFullYear(),today.getMonth()-(period-1),1);
-    const periodEnd=new Date(today.getFullYear(),today.getMonth()+1,1);
-    const filtered=budgets.filter(b=>{
-      const date=periodDate(b.date||b.created_at||'');
-      return (status==='all'||b.status===status) &&
-        (companyId==='all'||b.company_id===companyId) &&
-        date!==null && date>=periodStart && date<periodEnd;
-    });
-    const months=Array.from({length:period},(_,i)=>{
-      const d=new Date(today.getFullYear(),today.getMonth()-(period-1-i),1);
-      const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-      return {key,label:monthFormatter.format(d),count:0,value:0};
-    });
-    const bucket=new Map(months.map(m=>[m.key,m]));
-    const byStatus=new Map<BudgetStatus,{count:number;value:number}>();
-    const byCompany=new Map<string,{count:number;value:number}>();
-    for(const budget of filtered) {
-      const value=totalWithTax(budget,budget.items||[]);
-      const date=periodDate(budget.date||budget.created_at||'');
-      const key=date ? date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0') : '';
-      const month=bucket.get(key);
-      if(month){month.count++;month.value+=value;}
-      const s=byStatus.get(budget.status)||{count:0,value:0};
-      s.count++;s.value+=value;byStatus.set(budget.status,s);
-      const company=budget.company_id||'none';
-      const entry=byCompany.get(company)||{count:0,value:0};
-      entry.count++;entry.value+=value;byCompany.set(company,entry);
-    }
-    return {filtered,months,byStatus,byCompany,
-      value:filtered.reduce((sum,b)=>sum+totalWithTax(b,b.items||[]),0)};
-  },[budgets,companyId,period,status]);
-
-  const report=serverData ? {
-    filtered:[] as Budget[],
-    months:serverData.months.map(month=>({
-      ...month,label:monthFormatter.format(new Date(month.key+'-15T12:00:00Z')),
-    })),
-    byStatus:new Map(serverData.by_status.map(v=>[v.status,{count:v.count,value:v.value}] as const)),
-    byCompany:new Map(serverData.by_company.map(v=>[v.company_id||'none',{count:v.count,value:v.value}] as const)),
-    value:serverData.value,
-    count:serverData.count,
-    clients:serverData.client_count,
-  } : {
-    ...summary,count:summary.filtered.length,clients:summary.byCompany.size,
-  };
-  const maxMonth=Math.max(1,...report.months.map(m=>chartMetric==='value'?m.value:m.count));
-  const ranked=[...report.byCompany.entries()]
-    .sort((a,b)=>b[1].value-a[1].value).slice(0,6);
-
-  return <div className="tercis-page space-y-5">
-    {!demoMode && (serverLoading||serverError||!serverData) && <p role="status" className="tercis-note">
-      {serverLoading?'A calcular relatório completo no servidor…':serverError
-        ?'Relatório do servidor indisponível: '+serverError+'. Os valores locais podem estar incompletos.'
-        :'A validar resultados do servidor.'}
-    </p>}
-    {(!serverData && partial) && <p role="status" className="tercis-note">Relatório parcial: existem mais orçamentos no servidor. Estes gráficos incluem apenas os documentos carregados.</p>}
-    <header className="tercis-head">
-      <div><p className="tercis-eyebrow">Tercis / Analytics</p>
-        <h1 className="tercis-title">Relatórios</h1>
-        <p className="tercis-subtitle">Análise de propostas — não representa faturação nem receitas recebidas.</p>
-      </div>
-      <button type="button" className="tercis-button tercis-button-neutral" disabled={serverLoading} onClick={()=>setRevision(v=>v+1)}>Atualizar relatório</button>
-    </header>
-
-    <div className="tercis-card overflow-hidden">
-      <WorkspaceFilterBar>
-        <div className="tercis-filterbar-select">
-          <label htmlFor="report-period" className="tercis-form-label">Período</label>
-          <select id="report-period" value={period}
-            onChange={e=>setPeriod(Number(e.target.value) as 6|12)} className="tercis-input mt-1">
-            <option value={6}>Últimos 6 meses</option>
-            <option value={12}>Últimos 12 meses</option>
-          </select>
-        </div>
-        <div className="tercis-filterbar-select">
-          <label htmlFor="report-status" className="tercis-form-label">Estado</label>
-          <select id="report-status" value={status}
-            onChange={e=>setStatus(e.target.value as typeof status)} className="tercis-input mt-1">
-            <option value="all">Todos os estados</option>
-            {Object.entries(STATUS_LABELS).map(([key,label])=><option value={key} key={key}>{label}</option>)}
-          </select>
-        </div>
-        <div className="tercis-filterbar-select">
-          <label htmlFor="report-company" className="tercis-form-label">Cliente</label>
-          <select id="report-company" value={companyId}
-            onChange={e=>setCompanyId(e.target.value)} className="tercis-input mt-1">
-            <option value="all">Todos os clientes</option>
-            {companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
-          </select>
-        </div>
-        {(status!=='all'||companyId!=='all'||period!==6) && <button type="button"
-          onClick={()=>{setPeriod(6);setStatus('all');setCompanyId('all');}}
-          className="tercis-button tercis-button-neutral self-end">Limpar filtros</button>}
-      </WorkspaceFilterBar>
-    </div>
-
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      {[
-        {title:'Orçamentos',value:String(report.count),icon:FileText,subtitle:'No conjunto filtrado'},
-        {title:'Volume orçamentado',value:formatCurrency(report.value),icon:TrendingUp,subtitle:'IVA conforme cada documento'},
-        {title:'Clientes',value:String(report.clients),icon:Building2,subtitle:'Com orçamentos associados'},
-        {title:'Equipa',value:String(team.filter(member=>member.active).length),icon:BarChart3,subtitle:'Perfis ativos visíveis'},
-      ].map(({title,value,icon:Icon,subtitle})=><article key={title} className="tercis-stat">
-        <div className="flex justify-between items-center gap-2 text-slate-500 text-[11px] font-semibold">
-          {title}<Icon size={16} className="text-blue-600"/>
-        </div><div className="text-[clamp(17px,2vw,25px)] font-bold tracking-tight mt-3 truncate" title={value}>{value}</div>
-        <p className="text-[11px] text-slate-400 mt-1">{subtitle}</p>
-      </article>)}
-    </div>
-
-    <div className="grid lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,.85fr)] gap-3 items-start">
-      <section className="tercis-card overflow-hidden">
-        <div className="tercis-card-header flex flex-wrap gap-3 items-center justify-between">
-          <div><h2 className="tercis-card-title">Evolução mensal</h2>
-            <p className="text-[11px] text-slate-500 mt-1">Valores e quantidade por mês de emissão</p>
-          </div>
-          <div className="inline-flex items-center border border-slate-200 rounded-lg p-0.5 bg-slate-50"
-            role="group" aria-label="Métrica do gráfico">
-            <button type="button" aria-pressed={chartMetric==='value'}
-              onClick={()=>setChartMetric('value')}
-              className={'px-3 py-1.5 text-[11px] font-semibold rounded-md transition-colors '+(chartMetric==='value'?'bg-white text-blue-700 shadow-sm':'text-slate-500 hover:text-slate-900')}>
-              Valor (€)
-            </button>
-            <button type="button" aria-pressed={chartMetric==='count'}
-              onClick={()=>setChartMetric('count')}
-              className={'px-3 py-1.5 text-[11px] font-semibold rounded-md transition-colors '+(chartMetric==='count'?'bg-white text-blue-700 shadow-sm':'text-slate-500 hover:text-slate-900')}>
-              Quantidade
-            </button>
-          </div>
-        </div>
-        <div className="p-4 sm:p-5">
-          <div className="flex gap-2 items-end h-[205px]">
-            {report.months.map(month=><div key={month.key} className="flex-1 min-w-0 h-full flex flex-col justify-end items-center gap-2">
-              <div role="img" aria-label={month.key+' · '+(chartMetric==='value'?formatCurrency(month.value):month.count+' orçamentos')}
-                title={month.key+' · '+(chartMetric==='value'?formatCurrency(month.value):month.count+' orçamentos')}
-                className="w-full max-w-12 h-[169px] flex items-end rounded-lg bg-[#f1f5fa] overflow-hidden">
-                <div className="w-full rounded-md bg-blue-500" style={{height:(chartMetric==='value'?month.value:month.count)>0
-                  ?Math.max(5,(chartMetric==='value'?month.value:month.count)/maxMonth*100)+'%':'0%'}}/>
-              </div>
-              <div className="text-[10px] text-slate-500 capitalize">{month.label}</div>
-            </div>)}
-          </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex gap-5">
-            <span>Meses selecionados: {period}</span><span>Orçamentos datados: {report.months.reduce((n,m)=>n+m.count,0)}</span>
-          </div>
-        </div>
-      </section>
-      <section className="tercis-card overflow-hidden">
-        <div className="tercis-card-header"><h2 className="tercis-card-title">Por estado</h2>
-          <p className="text-[11px] text-slate-500 mt-1">Distribuição dos documentos filtrados</p></div>
-        <div className="p-4 space-y-3">
-          {report.byStatus.size===0 ? <p className="text-xs text-slate-500 py-6 text-center">Sem dados para os filtros selecionados.</p> :
-            [...report.byStatus.entries()].sort((a,b)=>b[1].count-a[1].count).map(([key,value])=><div key={key}>
-              <div className="flex justify-between items-center gap-2 mb-1.5">
-                <StatusBadge status={key} size="sm"/><span className="text-xs font-semibold tabular-nums">{value.count}</span>
-              </div>
-              <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full rounded-full bg-blue-500" style={{width:Math.max(3,value.count/Math.max(1,report.count)*100)+'%'}}/>
-              </div>
-            </div>)}
-        </div>
-      </section>
-    </div>
-    <section className="tercis-card overflow-hidden">
-      <div className="tercis-card-header"><h2 className="tercis-card-title">Clientes por volume de orçamento</h2>
-        <p className="text-[11px] text-slate-500 mt-1">Montantes estimados, não receitas recebidas</p></div>
-      {!ranked.length ? <WorkspaceEmptyState title="Ainda não existem valores a analisar"
-          description="Ajuste os filtros ou adicione orçamentos para preencher este relatório."
-          icon={<BarChart3 size={23}/>}/> :
-        <>
-          <div className="md:hidden divide-y divide-slate-100">
-            {ranked.map(([id,data])=><article key={id} className="p-4">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-[12px] font-semibold text-slate-800 break-words">
-                    {companies.find(company=>company.id===id)?.name||'Sem cliente associado'}
-                  </h3>
-                  <p className="mt-1 text-[11px] text-slate-500">{data.count} orçamentos</p>
-                </div>
-                <strong className="text-[13px] tabular-nums text-slate-900 whitespace-nowrap">{formatCurrency(data.value)}</strong>
-              </div>
-            </article>)}
-          </div>
-          <div className="hidden md:block overflow-x-auto">
-            <table className="tercis-table">
-              <thead><tr><th>Cliente</th><th>Orçamentos</th><th className="text-right">Valor orçamentado</th></tr></thead>
-              <tbody>{ranked.map(([id,data])=><tr key={id}>
-                <td className="font-semibold text-slate-700">{companies.find(c=>c.id===id)?.name||'Sem cliente associado'}</td>
-                <td className="text-slate-600 tabular-nums">{data.count}</td>
-                <td className="text-right font-semibold tabular-nums">{formatCurrency(data.value)}</td>
-              </tr>)}</tbody>
-            </table>
-          </div>
-        </>}
-    </section>
-  </div>;
+type Props={budgets:Budget[];companies:Company[];team:Profile[];partial?:boolean};
+type Drill=ReportRange&{status:string;companyId:string|null;withoutCompany:boolean;label:string};
+const rangeLabel=(range:ReportRange)=>formatDatePt(range.from)+' — '+formatDatePt(range.to);
+export function ReportsView({budgets,companies}:Props){
+ const pulse=useWorkspacePulse();
+ const {demoMode,profile}=useAuth();
+ const [period,setPeriod]=useState<'6'|'12'|'custom'>('6');
+ const [customFrom,setCustomFrom]=useState(()=>presetReportRange(6).from),[customTo,setCustomTo]=useState(()=>presetReportRange(6).to);
+ const [status,setStatus]=useState<BudgetStatus|''>(''),[companyId,setCompanyId]=useState('');
+ const [compare,setCompare]=useState(true),[metric,setMetric]=useState<'value'|'count'>('value');
+ const [data,setData]=useState<ReportComparison|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState('');
+ const [revision,setRevision]=useState(0),[exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
+ const [drill,setDrill]=useState<Drill|null>(null),[page,setPage]=useState(0),[documents,setDocuments]=useState<{items:ReportDocument[];total:number;value:number}|null>(null);
+ const [documentsLoading,setDocumentsLoading]=useState(false),[documentsError,setDocumentsError]=useState(''),[consulting,setConsulting]=useState<string|null>(null);
+ const rangeState=useMemo(()=>{try{return {range:period==='custom'?validateReportRange(customFrom,customTo):presetReportRange(Number(period) as 6|12),error:''};}catch(reason){return {range:null,error:reason instanceof Error?reason.message:'Intervalo inválido.'};}},[period,customFrom,customTo]);
+ const range=rangeState.range;
+ const queryKey=JSON.stringify([range,status,companyId,compare,profile?.id,profile?.organization_id]);
+ const [loadedKey,setLoadedKey]=useState('');
+ useEffect(()=>{
+  let alive=true;setData(null);setError('');setExportError('');
+  if(!range){setLoading(false);return;}
+  setLoading(true);
+  const local=(r:ReportRange)=>summarizeLocalDocuments(localReportDocuments(budgets,r,status,companyId||null),r);
+  const read=demoMode?Promise.resolve({current:local(range),previous:compare?local(previousReportRange(range)):null}):Promise.resolve(supabase.rpc('tercis_report_range',{p_from:range.from,p_to:range.to,p_status:status,p_company_id:companyId||null,p_compare:compare})).then(({data,error})=>{if(error)throw error;return parseReportComparison(data,range,compare);});
+  void read.then(result=>{if(alive){setData(result);setLoadedKey(queryKey);}}).catch(reason=>{if(alive)setError(reason instanceof Error?reason.message:'Não foi possível calcular o relatório.');}).finally(()=>{if(alive)setLoading(false);});
+  return()=>{alive=false;};
+ },[range,status,companyId,compare,demoMode,profile?.id,profile?.organization_id,budgets,revision,queryKey,pulse]);
+ const report=loadedKey===queryKey?data?.current:null,previous=data?.previous;
+ function showDocuments(extra:Partial<Drill>={}){if(!range)return;setDocuments(null);setDocumentsError('');setPage(0);setDrill({...range,status,companyId:companyId||null,withoutCompany:false,label:'Todos os documentos do período',...extra});}
+ const documentArgs=(scope:Drill,all=false)=>({p_from:scope.from,p_to:scope.to,p_status:scope.status,p_company_id:scope.companyId,p_without_company:scope.withoutCompany,p_page:all?0:page,p_page_size:25,p_export:all});
+ useEffect(()=>{
+  if(!drill)return;
+  let alive=true;setDocuments(null);setDocumentsError('');setDocumentsLoading(true);
+  const read=demoMode?Promise.resolve().then(()=>{const rows=localReportDocuments(budgets,drill,drill.status,drill.companyId,drill.withoutCompany);return {items:rows.slice(page*25,(page+1)*25),total:rows.length,value:rows.reduce((n,row)=>n+row.amount,0)};}):Promise.resolve(supabase.rpc('tercis_report_documents_page',{p_from:drill.from,p_to:drill.to,p_status:drill.status,p_company_id:drill.companyId,p_without_company:drill.withoutCompany,p_page:page,p_page_size:25,p_export:false})).then(({data,error})=>{if(error)throw error;return parseReportDocuments(data,drill,page);});
+  void read.then(result=>{if(alive)setDocuments(result);}).catch(reason=>{if(alive)setDocumentsError(reason instanceof Error?reason.message:'Não foi possível consultar os documentos.');}).finally(()=>{if(alive)setDocumentsLoading(false);});
+  return()=>{alive=false;};
+ },[drill,page,revision,demoMode,budgets,pulse]);
+ async function exportDocuments(scope:Drill){
+  if(exporting)return;setExporting(true);setExportError('');
+  try{
+   let rows:ReportDocument[];
+   if(demoMode)rows=localReportDocuments(budgets,scope,scope.status,scope.companyId,scope.withoutCompany);
+   else{const {data,error}=await supabase.rpc('tercis_report_documents_page',documentArgs(scope,true));if(error)throw error;rows=parseReportDocuments(data,scope,0,true).items;}
+   downloadCompleteCsv(rows.map(row=>({...row,company:row.company_name||'',valid_until:row.valid_until||''})),'tercis-relatorio-documentos-'+scope.from+'-'+scope.to+'.csv');
+  }catch(reason){setExportError(reason instanceof Error?reason.message:'Não foi possível exportar.');}finally{setExporting(false);}
+ }
+ function exportSummary(){
+  if(!report)return;
+  const rows:(string|number)[][]=[['Secção','Desde','Até','Indicador','Documentos','Valor (EUR)']];
+  for(const [label,value] of [['Atual',report],['Comparação',compare?previous:null]] as const){if(!value)continue;rows.push([label,value.from,value.to,'Total',value.count,value.value.toFixed(2)]);for(const m of value.months)rows.push([label,value.from,value.to,m.key,m.count,m.value.toFixed(2)]);for(const s of value.by_status)rows.push([label,value.from,value.to,STATUS_LABELS[s.status],s.count,s.value.toFixed(2)]);for(const c of value.by_company)rows.push([label,value.from,value.to,c.company_name||(c.company_id?'Cliente indisponível':'Sem cliente associado'),c.count,c.value.toFixed(2)]);}
+  downloadCsv(rows,'tercis-resumo-'+report.from+'-'+report.to+'.csv');
+ }
+ const companyName=(id:string|null,name:string|null)=>name||companies.find(c=>c.id===id)?.name||(id?'Cliente indisponível':'Sem cliente associado');
+ const comparing=compare&&previous&&report;
+ const reset=()=>{setPeriod('6');setStatus('');setCompanyId('');setCompare(true);};
+ return <div className="tercis-page reports-page space-y-5">
+  <header className="tercis-head"><div><p className="tercis-eyebrow">Tercis / Analytics</p><h1 className="tercis-title">Relatórios</h1><p className="tercis-subtitle">Propostas reais, não arquivadas. Volume orçamentado, não faturação ou receitas recebidas.</p></div><div className="report-actions"><button className="tercis-button tercis-button-neutral" disabled={!report} onClick={exportSummary}><Download size={15}/> Exportar resumo</button><button className="tercis-button tercis-button-primary" disabled={!report||exporting} onClick={()=>{if(range)void exportDocuments({...range,status,companyId:companyId||null,withoutCompany:false,label:'Todos os documentos'});}}><Download size={15}/>{exporting?'A exportar…':'Exportar documentos'}</button></div></header>
+  <section className="tercis-card overflow-hidden"><WorkspaceFilterBar>
+   <label>Período<select aria-label="Período" className="tercis-input mt-1" value={period} onChange={event=>setPeriod(event.target.value as typeof period)}><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="custom">Intervalo personalizado</option></select></label>
+   {period==='custom'&&<><label>Desde<input aria-label="Data inicial do relatório" type="date" className="tercis-input mt-1" value={customFrom} max={customTo||undefined} onChange={event=>setCustomFrom(event.target.value)}/></label><label>Até<input aria-label="Data final do relatório" type="date" className="tercis-input mt-1" value={customTo} min={customFrom||undefined} onChange={event=>setCustomTo(event.target.value)}/></label></>}
+   <label>Estado<select aria-label="Estado" className="tercis-input mt-1" value={status} onChange={event=>setStatus(event.target.value as typeof status)}><option value="">Todos os estados</option>{Object.entries(STATUS_LABELS).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label>
+   <label>Cliente<select aria-label="Cliente" className="tercis-input mt-1" value={companyId} onChange={event=>setCompanyId(event.target.value)}><option value="">Todos os clientes</option>{companies.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+   <button className="tercis-button tercis-button-neutral self-end" onClick={reset}>Limpar filtros</button>
+  </WorkspaceFilterBar><div className="report-period-context"><CalendarDays size={17}/><span>{range?rangeLabel(range):'Selecione um intervalo válido'}</span><label><input type="checkbox" checked={compare} onChange={event=>setCompare(event.target.checked)}/> Comparar com período anterior</label></div>{range&&compare&&<p className="report-comparison-explanation">Comparação: {rangeLabel(previousReportRange(range))} · igual número de dias, imediatamente antes do período selecionado.</p>}</section>
+  {(rangeState.error||error)&&<div role="alert" className="report-error">{rangeState.error||'Relatório indisponível: '+error}{!rangeState.error&&<button className="tercis-button tercis-button-neutral" onClick={()=>setRevision(v=>v+1)}>Tentar novamente</button>}</div>}
+  {exportError&&<p role="alert" className="report-error">{exportError}</p>}
+  {loading&&range&&<div role="status" className="report-loading">A calcular todos os documentos autorizados no servidor…</div>}
+  {report&&<>
+   {demoMode&&<p className="tercis-note">Demonstração: análise dos documentos locais disponíveis.</p>}
+   <div className="report-kpis grid grid-cols-2 lg:grid-cols-4 gap-3">{[
+    {title:'Orçamentos',value:String(report.count),before:previous?.count,current:report.count,icon:FileText},
+    {title:'Volume orçamentado',value:formatCurrency(report.value),before:previous?.value,current:report.value,icon:TrendingUp},
+    {title:'Clientes',value:String(report.client_count),before:previous?.client_count,current:report.client_count,icon:Building2},
+    {title:'Valor médio por proposta',value:formatCurrency(report.count?report.value/report.count:0),before:previous&&previous.count?previous.value/previous.count:0,current:report.count?report.value/report.count:0,icon:BarChart3},
+   ].map(({title,value,before,current,icon:Icon})=><button key={title} className="tercis-stat report-kpi-link" onClick={()=>showDocuments()}><span>{title}<Icon size={17}/></span><strong>{value}</strong>{comparing&&before!==undefined?<small>{reportVariation(current,before)} <span>· anterior: {title==='Volume orçamentado'||title==='Valor médio por proposta'?formatCurrency(before):before}</span></small>:<small>Ver documentos <ArrowUpRight size={12}/></small>}</button>)}</div>
+   <div className="report-drill-toolbar"><p>Clique num indicador, mês, estado ou cliente para consultar os documentos que compõem o valor.</p><button className="tercis-button tercis-button-neutral" onClick={()=>showDocuments()}>Ver documentos</button>{comparing&&<button className="tercis-button tercis-button-neutral" onClick={()=>showDocuments({...previous,label:'Documentos do período anterior'})}>Ver período anterior</button>}</div>
+   {report.count===0?<section className="tercis-card report-empty"><WorkspaceEmptyState icon={<BarChart3 size={25}/>} title="Sem propostas neste período" description="Ajuste o intervalo ou os filtros para consultar outros documentos."/></section>:<div className="reports-analysis">
+    <div className="reports-main-grid"><section className="tercis-card report-monthly overflow-hidden"><div className="tercis-card-header report-chart-heading"><div><h2 className="tercis-card-title">Evolução mensal</h2><p>Valores conforme o IVA de cada proposta.</p></div><div role="group" aria-label="Métrica do gráfico"><button aria-pressed={metric==='value'} onClick={()=>setMetric('value')}>Valor (€)</button><button aria-pressed={metric==='count'} onClick={()=>setMetric('count')}>Quantidade</button></div></div><div className="report-chart-scroll"><MonthlyTrend months={report.months} metric={metric} onSelect={month=>{const end=new Date(Date.UTC(Number(month.key.slice(0,4)),Number(month.key.slice(5,7)),0)).toISOString().slice(0,10);showDocuments({from:month.key+'-01'>report.from?month.key+'-01':report.from,to:end<report.to?end:report.to,label:'Documentos de '+month.key});}}/></div></section>
+    <section className="tercis-card report-statuses"><div className="tercis-card-header"><h2 className="tercis-card-title">Por estado</h2><p>Documentos que compõem cada montante.</p></div><div className="report-state-buttons">{report.by_status.map(row=><button key={row.status} onClick={()=>showDocuments({status:row.status,label:'Estado: '+STATUS_LABELS[row.status]})}><StatusBadge status={row.status} size="sm"/><span><strong>{row.count} propostas</strong><small>{formatCurrency(row.value)}</small></span><ArrowUpRight size={15}/></button>)}</div></section></div>
+    <section className="tercis-card report-ranking overflow-hidden"><div className="tercis-card-header"><h2 className="tercis-card-title">Clientes por volume de orçamento</h2><p>Todos os clientes do período. Selecione uma linha para abrir os documentos.</p></div><div className="report-client-rows">{[...report.by_company].sort((a,b)=>b.value-a.value).map(row=><button key={row.company_id||'none'} onClick={()=>showDocuments({companyId:row.company_id,withoutCompany:row.company_id===null,label:companyName(row.company_id,row.company_name)})}><span><Building2 size={17}/><strong>{companyName(row.company_id,row.company_name)}</strong></span><small>{row.count} propostas</small><b>{formatCurrency(row.value)}</b><ArrowUpRight size={15}/></button>)}</div></section>
+   </div>}
+  </>}
+  <WorkspaceDialog open={drill!==null} title="Documentos do relatório" description={drill?drill.label+' · '+rangeLabel(drill):''} size="xl" onClose={()=>{setDrill(null);setExportError('');}} footer={<><button className="tercis-button tercis-button-neutral" onClick={()=>setDrill(null)}>Fechar</button><button className="tercis-button tercis-button-primary" disabled={!documents||exporting} onClick={()=>{if(drill)void exportDocuments(drill);}}>{exporting?'A exportar…':'Exportar estes documentos'}</button></>}>
+   {documentsLoading&&<p role="status">A consultar documentos…</p>}{documentsError&&<p role="alert" className="report-error">{documentsError}</p>}{exportError&&<p role="alert" className="report-error">{exportError}</p>}
+   {documents&&<><div className="report-documents-total"><span>{documents.total} documentos autorizados</span><strong>{formatCurrency(documents.value)}</strong></div><div className="report-document-list">{documents.items.map(row=><button key={row.id} onClick={()=>setConsulting(row.id)}><span><strong>{row.ref||'Sem referência'}</strong><small>{row.name} · {row.company_name||'Sem cliente associado'}</small></span><time>{formatDatePt(row.date)}</time><StatusBadge status={row.status} size="sm"/><b>{formatCurrency(row.amount)}</b><ArrowUpRight size={15}/></button>)}</div>{!documents.total&&<WorkspaceEmptyState title="Sem documentos para esta seleção" description="Altere o período ou a seleção." icon={<FileText size={20}/>}/>}<div className="report-document-pagination"><button className="tercis-button tercis-button-neutral" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Anteriores</button><span>Página {page+1} de {Math.max(1,Math.ceil(documents.total/25))}</span><button className="tercis-button tercis-button-neutral" disabled={(page+1)*25>=documents.total} onClick={()=>setPage(p=>p+1)}>Seguintes</button></div></>}
+  </WorkspaceDialog>
+  {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
+ </div>;
 }

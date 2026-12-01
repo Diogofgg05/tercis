@@ -1,19 +1,19 @@
 # Tercis — Plataforma de orçamentos e clientes
 
-## Candidata 0.30.0-rc.4 ? recupera??o e opera??o (23-11-2026)
+## Candidata 0.30.0-rc.4 — correções e operação (28-11-2026)
 
-Ensaio de restauro entre dois clusters PostgreSQL locais sem rede, valida??o de
-permiss?es efetivas e corrup??o de ficheiro; procedimento de MFA perdido,
-alertas e rollback em [Recupera??o e opera??o](docs/recuperacao-e-operacao.md).
-As provas e limites desta revis?o est?o em
-[Verifica??o local](docs/TERCIS-31-VERIFICACAO-LOCAL.json).
+As correções financeiras, de paginação, pesquisa, recuperação e MFA estão
+descritas em [Entregas de 28 de novembro](docs/correcoes-2026-11-28.md).
+O ensaio de restauro compara dados, políticas, funções, donos e permissões
+entre dois clusters PostgreSQL locais sem rede, incluindo o schema do portal.
+Também deteta ficheiros corrompidos e alterações de permissões e executa
+30 leitores concorrentes. O procedimento de MFA perdido, alertas e rollback
+está em [Recuperação e operação](docs/recuperacao-e-operacao.md).
 
-O cat?logo tem 894 refer?ncias: 400 ilustradas, das quais 393 com fotografia
-verificada para a refer?ncia exata; 494 sem imagem e sete imagens antigas por
-verificar. A biblioteca permite filtrar fotografias verificadas/em falta.
-A nova RPC de pr?-visualiza??es de conversas agrupa at? 200 contactos por pedido;
-requer a migra??o local `conversation_preview_batch`. Sem ela, a aplica??o mant?m
-a leitura anterior; n?o foi aplicada ao servidor nesta revis?o.
+O catálogo tem 894 referências ilustradas: 398 fotografias verificadas,
+494 imagens de família identificadas e duas imagens antigas preservadas.
+A biblioteca distingue fotografia verificada, imagem de família e ausência
+de imagem. As fotografias próprias e os custos da empresa são preservados.
 
 ```powershell
 npm.cmd run typecheck
@@ -26,13 +26,13 @@ npm.cmd run build
 npm.cmd run release:package
 ```
 
-O ensaio de recupera??o requer Docker e a imagem PostgreSQL indicada no script.
-Usa apenas dados sint?ticos e remove os containers criados. N?o equivale a um
-restauro noutro servidor nem a uma valida??o de produ??o. O pacote continua a
-identificar a base remota como `not-verified`. O ZIP tem invent?rio SHA-256 e
-empacotamento determin?stico para os mesmos bytes de fonte/build; recompila??es
-em plataformas ou vers?es de ferramentas diferentes n?o s?o certificadas como
-id?nticas. As sec??es anteriores de rc.3 abaixo conservam o contexto hist?rico.
+O ensaio de recuperação requer Docker e a imagem PostgreSQL indicada no script.
+Usa apenas dados sintéticos e remove os containers criados. Não equivale a um
+restauro noutro servidor nem a uma validação de produção. O pacote continua a
+identificar a base remota como `not-verified`. O ZIP tem inventário SHA-256 e
+empacotamento determinístico para os mesmos bytes de fonte/build; recompilações
+em plataformas ou versões de ferramentas diferentes não são certificadas como
+idênticas. As secções anteriores de rc.3 abaixo conservam o contexto histórico.
 
 
 Aplicação React + TypeScript + Vite para gestão de orçamentos, catálogo, clientes, equipas e relatórios. Utiliza Supabase Auth/Postgres para dados reais e pode ser apresentada sem backend em **modo demonstração**.

@@ -10,6 +10,7 @@ def main():
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self,*args):pass
         def translate_path(self,path):
+            if path.startswith('/catalog/family/'):return str(Path('public/catalog/family')/Path(path).name)
             if path.startswith('/catalog/verified/'):return str(Path('public/catalog/verified')/Path(path).name)
             if path.startswith('/catalog/'):return str(Path('public/catalog')/Path(path).name)
             return super().translate_path(path)
@@ -27,6 +28,7 @@ def main():
                 page.evaluate("photos=>{window.__qa.catalogItems=photos.map((p,i)=>({id:'part'+i,code:'ABB-'+p.model,description:p.model,reference:p.reference,brand:'ABB',category:'Disjuntores',sector:'Eletricidade',unit:'un',unit_cost:10,image_url:'/catalog/abb-s201-official.png',image_caption:'Old PDF family photograph',specifications:{Polos:String(p.poles)}}));window.__qa.catalogItems.push({id:'unverified',code:'ABB-S201-D13',description:'Unverified four pole model',reference:'2CDS251001R0131',brand:'ABB',category:'Disjuntores',sector:'Eletricidade',unit:'un',unit_cost:10,image_url:'/catalog/abb-s204-540.jpg'});}",photos)
                 if width<768:page.get_by_role('button',name='Abrir navegação',exact=True).click()
                 page.locator('aside.tercis-sidebar').get_by_role('button',name='Catálogo',exact=True).click()
+                if width>=768:page.get_by_role('button',name='Lista de componentes',exact=True).click()
                 for entry in photos:
                     if width>=768:
                         page.locator('tr').filter(has_text='ABB-'+entry['model']).get_by_role('button',name='Ver ficha',exact=True).click()
@@ -43,11 +45,13 @@ def main():
                     dialog.get_by_role('button',name='Fechar ficha',exact=True).click()
                 if width>=768:page.locator('tr').filter(has_text='ABB-S201-D13').get_by_role('button',name='Ver ficha',exact=True).click()
                 else:page.get_by_role('button',name='Ver informação de 2CDS251001R0131',exact=True).click()
-                expect(page.get_by_role('dialog').locator('.product-photo-large img')).to_have_count(0)
-                expect(page.get_by_role('dialog').locator('.product-photo-fallback')).to_contain_text('Sem fotografia verificada')
+                expect(page.get_by_role('dialog').locator('.product-photo-large img')).to_be_visible()
+                expect(page.get_by_role('dialog').locator('.product-photo-family-label')).to_have_text('Imagem de família')
+                expect(page.get_by_role('dialog').get_by_text(re.compile('^Imagem de família: ABB S201'))).to_be_visible()
+                expect(page.get_by_role('dialog').get_by_text(re.compile('^Fotografia verificada:'))).to_have_count(0)
                 assert not errors,errors
                 context.close()
         finally:browser.close();server.shutdown();server.server_close()
-    print('PASS: exact-reference ABB photos including B25, misleading family photo blocked, DPR2 desktop and mobile')
+    print('PASS: exact-reference ABB photos, approved family illustration explicitly labelled, DPR2 desktop and mobile')
 
 if __name__=='__main__':main()

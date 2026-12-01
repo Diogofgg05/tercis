@@ -1,0 +1,195 @@
+/* The quote workspace keeps its own compact, quiet visual language. */
+.tercis-main[data-view="editor"]{
+  overflow-x:clip;
+  background:radial-gradient(ellipse at 95% 0,#eaf0fb80,transparent 45%),#f5f6f8;
+}
+.tercis-main .budget-editor{
+  --quote-item-content-height:220px;
+  width:100%;max-width:1440px;margin:0 auto;padding:28px 28px 48px;
+  background:transparent;color:var(--studio-ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.budget-editor .quote-editor-header,.budget-editor .quote-composer{max-width:none;width:100%}
+.budget-editor .quote-editor-header{margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #e0e5ee}
+.budget-editor .quote-editor-heading{gap:24px}
+.budget-editor .quote-title-line{gap:12px}
+.budget-editor .quote-title-line h1{font-size:clamp(27px,2.3vw,34px);line-height:1.2;letter-spacing:-.045em;font-weight:700;color:var(--studio-ink)}
+.budget-editor .quote-title-line>span{border:1px solid #e0e4eb;background:#ffffffa6;color:#666f7f;font-size:11px;padding:5px 10px}
+.budget-editor .quote-editor-title>p{font-size:13px;line-height:1.6;color:var(--studio-muted);margin-top:9px}
+.budget-editor .quote-breadcrumbs{font-size:11px;margin-bottom:14px;gap:8px}
+.budget-editor .quote-breadcrumbs button{color:var(--studio-muted)}
+.budget-editor .quote-breadcrumbs>span{color:#616a79;font-weight:500}
+.quote-editor-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0 18px;min-height:36px}
+.budget-editor .quote-editor-status{font-size:11px;line-height:1.6;margin:0;gap:6px 14px;color:#687584}
+.budget-editor .quote-editor-status>.is-saved{color:#477b66}
+.budget-editor .quote-editor-status>.is-unsaved{color:var(--studio-amber)}
+.budget-editor .quote-workflow-actions{margin:0;gap:8px}
+.tercis-main .budget-editor .quote-workflow-actions .tercis-button{min-height:34px;font-size:11px;padding:7px 11px;box-shadow:none}
+.budget-editor .quote-editor-tabs{display:flex;align-items:center;width:fit-content;gap:3px;padding:4px;border:1px solid #e5e7ec;border-radius:13px;background:#e9ecf1a6}
+.budget-editor .quote-editor-tabs>button{position:relative;isolation:isolate;min-height:36px;gap:9px;border:0;background:transparent;color:var(--studio-muted);font-size:12px;font-weight:600;padding:8px 18px;border-radius:9px}
+.budget-editor .quote-editor-tabs>button[aria-pressed=true]{background:transparent;color:var(--studio-ink);box-shadow:none}
+.budget-editor .quote-editor-tabs>button>span{width:19px;height:19px;border-radius:6px;background:#dfe3eaa6;color:#717b8d;font-size:10px}
+.budget-editor .quote-editor-tabs>button[aria-pressed=true]>span{background:#eaf1ff;color:var(--studio-accent)}
+.budget-editor .quote-editor-tabs>button[aria-pressed]>.quote-tab-highlight{position:absolute;inset:0;z-index:-1;width:auto;height:auto;border-radius:9px;background:#fff;box-shadow:0 1px 4px #1723360d,0 1px 2px #17233608}
+.budget-editor .quote-composer,.budget-editor .quote-data-stack,.budget-editor .quote-editor-sidebar{gap:18px}
+.budget-editor .quote-editor-card{padding:20px;border:1px solid var(--studio-line);border-radius:20px;background:#fff;box-shadow:0 2px 3px #17233602,0 12px 32px -18px #17233618}
+.budget-editor .quote-editor-card h2,.budget-editor .quote-editor-card h3{font-size:16px;line-height:24px;letter-spacing:-.025em;font-weight:650;color:var(--studio-ink)}
+.budget-editor .quote-editor-card:not(.quote-item-notes-card)>.mb-3{margin-bottom:20px}
+.budget-editor .quote-editor-card>.mb-3>p,.budget-editor .quote-card-heading p{font-size:12px;line-height:19px;color:var(--studio-muted);margin-top:4px}
+.budget-editor .quote-editor-card>.grid{gap:14px 16px}
+.budget-editor .quote-card-icon{width:30px;height:30px;border-radius:9px;background:#f3f5f9;color:#7b8ba4}
+.budget-editor .quote-information>.quote-card-icon,.budget-editor .quote-commercial-fields>.quote-card-icon{top:20px;right:20px}
+.budget-editor .tercis-form-label{font-size:12px;line-height:17px;font-weight:500;color:#526078}
+.budget-editor .tercis-form-field{gap:6px}
+.tercis-main .budget-editor .tercis-input{font-family:inherit;min-height:36px;padding:7px 10px;font-size:13px;line-height:20px;border:1px solid #dde2e9;border-radius:9px;background:#fafbfc;color:#343d4c;box-shadow:0 1px 2px #1d2f4803}
+.tercis-main .budget-editor input.tercis-input,.tercis-main .budget-editor select.tercis-input{height:36px;min-height:36px;padding:6px 10px}
+.tercis-main .budget-editor .tercis-input:hover:not(:disabled):not(:focus){border-color:#c5cdd9}
+.tercis-main .budget-editor .tercis-input:focus{outline:0;border-color:#6490e4;background:#fff;box-shadow:0 0 0 3px #1663df12}
+.tercis-main .budget-editor .tercis-input[aria-invalid=true]{border-color:#d46a6a;background:#fffafa}
+.tercis-main .budget-editor .tercis-input[readonly]{color:#8791a1;background:#f5f6f9;box-shadow:none}
+.tercis-main .budget-editor .tercis-input::placeholder{color:#9ba3b1}
+.tercis-main .budget-editor .tercis-button{font-family:inherit;font-size:12px;min-height:40px;padding:9px 14px;border-radius:11px;font-weight:600}
+.tercis-main .budget-editor .tercis-button-neutral{background:#fff;border-color:#dfe4ec;color:#4f5f74;box-shadow:0 1px 2px #1d2f4803}
+.tercis-main .budget-editor .tercis-button-primary{background:var(--studio-accent);border-color:var(--studio-accent);color:white;box-shadow:0 3px 8px #1663df1a,inset 0 1px 0 #ffffff20}
+.tercis-main .budget-editor .tercis-button-primary:hover:not(:disabled){background:#0c56ce;border-color:#0c56ce;box-shadow:0 5px 12px #1663df25}
+.tercis-main .budget-editor .tercis-button-neutral:hover:not(:disabled){background:#f6f8fb;border-color:#c5cedc}
+.tercis-main .budget-editor button:focus-visible,.budget-editor .quote-panels-track:focus-visible{outline:3px solid #1663df40;outline-offset:3px}
+.quote-information-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid #eef1f5}
+.quote-information-title{display:flex;align-items:center;gap:12px}
+.quote-section-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid #e3eaf8;border-radius:13px;background:linear-gradient(135deg,#f5f8ff,#edf3ff);box-shadow:inset 0 1px 0 white;color:#627faa}
+.quote-information-title p{font-size:12px;line-height:1.6;color:var(--studio-muted);margin-top:4px}
+.quote-information .quote-reference-meta{display:flex;flex-direction:column;gap:3px;width:210px;padding:8px 12px;border:1px solid #e8ecf3;border-radius:11px;background:#f8fafd}
+.quote-reference-meta>.tercis-form-label{font-size:9px;font-weight:600;letter-spacing:.065em;text-transform:uppercase;color:var(--studio-muted)}
+.tercis-main .budget-editor .quote-information .quote-reference-meta .tercis-input{height:19px;min-height:19px;padding:0;border:0;background:transparent;box-shadow:none;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:11px;line-height:19px;color:#526b90}
+.tercis-main .budget-editor .quote-information .quote-reference-meta .tercis-input:focus{outline:2px solid #1663df30;outline-offset:3px}
+.budget-editor .quote-customer-data{margin-top:18px;padding-top:14px;border-top-color:var(--studio-line)}
+.budget-editor .quote-issuer-source{border-top-color:var(--studio-line);color:#86909f;font-size:10px}
+.budget-editor .quote-field-note{color:#7e8898}
+
+/* A compact receipt, always alongside the document on larger screens. */
+.budget-editor .quote-financial-lines{gap:13px;margin:20px 0}
+.budget-editor .quote-financial-lines dt{color:var(--studio-muted);font-size:12px}
+.budget-editor .quote-financial-lines dd{color:#3f495b;font-size:12px;font-weight:600}
+.budget-editor .quote-financial-total{border:1px solid #ffffff0d;border-radius:16px;padding:19px 16px;background:radial-gradient(ellipse at 100% 0,#45649470,transparent 75%),linear-gradient(135deg,#293342,#161d29);gap:7px;box-shadow:inset 0 1px 0 #ffffff10,0 5px 14px #15233610}
+.budget-editor .quote-financial-total>span{font-size:9px;font-weight:600;letter-spacing:.12em;color:#b3c2db}
+.budget-editor .quote-financial-total>strong{font-size:34px;font-weight:600;letter-spacing:-.045em;line-height:1.15;color:white}
+.budget-editor .quote-financial-total>small{font-size:10px;color:#b3bed1}
+.budget-editor .quote-financial-options{gap:12px;margin-top:18px}
+.budget-editor .quote-checkbox{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--studio-muted)}
+.budget-editor .quote-checkbox input{accent-color:var(--studio-accent);width:14px;height:14px;flex:none}
+.tercis-main .budget-editor .quote-preview-action{font-size:11px;min-height:38px}
+.budget-editor .quote-internal-notes{align-self:start}
+.tercis-main .budget-editor .quote-internal-notes>textarea{height:140px;min-height:140px;max-height:200px;line-height:1.65;background:#fafbfc}
+.tercis-main .budget-editor .quote-item-notes-card>textarea{height:var(--quote-item-content-height);min-height:var(--quote-item-content-height);max-height:var(--quote-item-content-height);line-height:1.65;background:#fafbfc}
+.budget-editor .quote-entry-icon{width:38px;height:38px;border:1px solid #e3eaf7;background:#f1f5ff;border-radius:12px;color:#527aca}
+.budget-editor .quote-entry-heading h2{font-size:16px}
+.budget-editor .quote-item-entry-grid{margin-top:20px;gap:14px}
+.budget-editor .quote-item-picker{border-bottom-color:var(--studio-line)}
+.budget-editor .quote-item-price{border-color:#e3e9f3;background:#f6f8fc;border-radius:12px}
+.budget-editor .quote-items-card table th{background:#fafbfc;color:#8991a1;border-bottom-color:var(--studio-line);font-size:9px;letter-spacing:.05em}
+.budget-editor .quote-items-card table td{border-bottom-color:var(--studio-line)}
+.budget-editor .quote-items-card .quote-items-empty{height:var(--quote-item-content-height);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;border:1px dashed #e1e5ed;border-radius:14px;background:linear-gradient(140deg,#fbfcfe,#f8f9fc);color:#8993a4;font-size:12px;line-height:1.7}
+.quote-items-empty p{max-width:290px}
+.quote-empty-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid #e7ecf3;border-radius:15px;background:#fff;box-shadow:0 3px 8px #17233604;color:#99aac3}
+
+/* One row of independently editable panels; overflow stays inside the carousel. */
+.quote-panels-heading,.quote-panels-title{display:flex;align-items:center;gap:12px}
+.quote-panels-heading{justify-content:space-between;margin-bottom:20px}
+.quote-panels-title{min-width:0}
+.quote-panels-title>span{display:grid;place-items:center;flex:none;width:38px;height:38px;background:#f1f5ff;color:#527aca;border:1px solid #e4ebfa;border-radius:12px}
+.quote-panels-title p{font-size:12px;color:var(--studio-muted);margin-top:4px;line-height:1.6}
+.quote-panels-count{flex:none;white-space:nowrap;font-size:10px;font-weight:600;padding:6px 10px;border:1px solid #e4e8ef;border-radius:20px;color:var(--studio-muted);background:#fafbfc}
+.quote-panels-empty{display:flex;align-items:center;flex-direction:column;text-align:center;gap:8px;border:1px dashed #dfe5ee;background:#fafbfe;padding:22px 16px;border-radius:14px;color:var(--studio-muted);margin-bottom:16px}
+.quote-panels-empty-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:4px;border:1px solid #e5ebf4;border-radius:13px;background:#fff;color:#94a7c6}
+.quote-panels-empty strong{font-size:13px;font-weight:600;color:#56657b}
+.quote-panels-empty p{font-size:11px;line-height:1.6}
+.quote-panels-empty>div{display:flex;gap:8px;margin-top:8px}
+.quote-panels-empty button{padding:8px 14px;border:1px solid #dce4f0;border-radius:9px;background:#fff;color:#5a7399;font-size:12px;font-weight:600}
+.quote-panels-empty button:hover{background:#edf3ff;border-color:#b8cbed}
+.quote-panels-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:min(272px,calc(100% - 24px));grid-template-rows:auto;gap:12px;max-width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;align-items:stretch;padding:3px 2px 12px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:#d5dce7 transparent}
+.quote-panels-track::-webkit-scrollbar{height:4px}
+.quote-panels-track::-webkit-scrollbar-thumb{border-radius:10px;background:#d5dce7}
+.quote-panel-card{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:244px;padding:16px;border:1px solid #e2e7ef;border-radius:16px;background:linear-gradient(145deg,#f8fafd,#fff 70%);box-shadow:0 2px 4px #17233603}
+.quote-panel-card:focus-within{border-color:#a5bee9;background:#fff;box-shadow:0 2px 6px #1663df08}
+.quote-panel-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.quote-panel-number{display:flex;align-items:center;gap:9px}
+.quote-panel-number>span{display:grid;place-items:center;width:30px;height:30px;background:#edf1f8;border-radius:9px;color:#6583b1;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
+.quote-panel-number>strong{font-size:9px;font-weight:600;letter-spacing:.12em;color:#8b98ad}
+.quote-panel-card-top button{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#9ca7b8}
+.quote-panel-card-top button:hover{color:#bd5757;background:#fff0f0}
+.budget-editor .quote-panel-card .tercis-form-label{font-size:11px;font-weight:500;color:#647186}
+.tercis-main .budget-editor .quote-panel-serial{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.015em;font-size:12px;background:#fff}
+.quote-panel-ready{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:2px;font-size:10px;color:#99a2b1;min-height:16px}
+.quote-panel-ready>span{width:5px;height:5px;margin-inline:3px 2px;border-radius:50%;background:#c8d0dc}
+.quote-panel-ready.is-ready{color:#388266}
+.quote-panel-ready.has-error{color:#b55c52}
+.quote-panel-ready.has-error>span{background:#d8867c}
+.quote-panels-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.tercis-main .budget-editor .quote-panel-add{font-size:11px;min-height:34px;padding:7px 11px;background:#f8fafd;border-color:#e4e9f2;color:#607a9e;box-shadow:none}
+.quote-panels-navigation{display:flex;align-items:center;gap:6px}
+.quote-panels-navigation>span{font-size:10px;color:#98a2b2;margin-right:5px}
+.quote-panels-navigation button{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid #e2e7ef;border-radius:50%;background:#fff;color:#7186a7}
+.quote-panels-navigation button:hover:not(:disabled){background:#f0f5ff;border-color:#bccfeb;color:#3669b5}
+.quote-panels-navigation button:disabled{opacity:.35;cursor:default}
+.quote-panels-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.quote-panels-details>div{padding:12px;background:#f7f9fc;border:1px solid #e4eaf2;border-radius:10px}
+.quote-panels-details dt{font-size:12px;font-weight:650;color:#435c7c}
+.quote-panels-details dd{font-size:13px;font-family:ui-monospace,monospace;margin-top:6px;overflow-wrap:anywhere}
+
+.tercis-main[data-view="editor"]>section[aria-label="Recuperação de rascunhos"]{max-width:1440px;margin:12px auto 0;padding:8px 28px;background:transparent;border:0;display:flex;align-items:center;gap:12px;font-size:11px}
+.tercis-main[data-view="editor"]>.platform-workspace-banner{max-width:1440px;margin:0 auto;background:transparent;border:0}
+@media(min-width:901px){
+  .budget-editor .quote-composer[data-section="items"]>.quote-editor-sidebar{display:grid;grid-template-columns:minmax(0,1fr);position:sticky;top:20px;align-self:start;max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+  .budget-editor .quote-composer[data-section="items"]>.quote-editor-sidebar>*{grid-area:auto}
+}
+@media(max-width:700px){
+  .tercis-main .budget-editor{padding:20px 14px 32px}
+  .budget-editor .quote-editor-heading{gap:18px;flex-wrap:wrap}
+  .budget-editor .quote-editor-actions{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 40px minmax(0,1fr);gap:8px}
+  .budget-editor .quote-editor-meta{gap:12px;margin:16px 0}
+  .budget-editor .quote-workflow-actions{width:100%}
+  .budget-editor .quote-editor-status{gap:5px;margin:0}
+  .budget-editor .quote-editor-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+  .budget-editor .quote-editor-tabs>button{padding:8px 6px;gap:7px;font-size:11px;justify-content:center}
+  .budget-editor .quote-editor-card{padding:17px;border-radius:18px}
+  .budget-editor .quote-editor-card h2,.budget-editor .quote-editor-card h3{font-size:15px}
+  .tercis-main .budget-editor input.tercis-input,.tercis-main .budget-editor select.tercis-input{height:40px;min-height:40px;font-size:14px}
+  .budget-editor .quote-information>.quote-card-icon,.budget-editor .quote-commercial-fields>.quote-card-icon{top:17px;right:17px}
+  .quote-information-heading{gap:16px;margin-bottom:20px;padding-bottom:16px}
+  .quote-information-title{align-items:flex-start;gap:10px}
+  .quote-section-mark{width:34px;height:34px;border-radius:11px}
+  .quote-information-title p{font-size:11px}
+  .budget-editor .quote-information-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quote-information-fields>.tercis-form-field{grid-column:1/-1}
+  .quote-information-fields>.quote-date-field{grid-column:auto}
+  .quote-information-fields .quote-date-field .tercis-input{min-width:0}
+  .quote-information .quote-reference-meta{width:100%;flex-direction:row;align-items:center;gap:10px;padding:8px 10px}
+  .quote-reference-meta>.tercis-form-label{flex:none;font-size:8px}
+  .tercis-main .budget-editor .quote-information .quote-reference-meta .tercis-input{flex:1;min-width:0;width:100%;text-align:right;font-size:10px}
+  .budget-editor .quote-items-card .quote-items-scroll{height:auto;max-height:460px;min-height:0}
+  .quote-panels-title>span{width:32px;height:32px;border-radius:10px}
+  .quote-panels-title{align-items:flex-start;gap:10px}
+  .quote-panels-title p{font-size:11px}
+  .quote-panels-heading{align-items:flex-start;gap:10px}
+  .quote-panels-count{font-size:9px;padding:5px 8px;margin-top:3px}
+  .quote-panels-navigation>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .quote-panels-navigation button{width:38px;height:38px}
+  .quote-panel-card{min-height:254px}
+  .tercis-main[data-view="editor"]>section[aria-label="Recuperação de rascunhos"]>span{display:none}
+}
+@media(max-width:380px){
+  .budget-editor .quote-editor-actions{grid-template-columns:36px minmax(0,1fr) 36px minmax(0,1fr);gap:5px}
+  .tercis-main .budget-editor .quote-editor-actions .tercis-button{font-size:11px;padding:8px 4px;min-width:0}
+  .budget-editor .quote-editor-tabs>button{gap:4px;font-size:10px}
+  .quote-panels-heading{flex-wrap:wrap}
+  .quote-panels-count{margin-left:42px;margin-top:-4px}
+}
+@keyframes quote-section-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+  .budget-editor .quote-composer{animation:quote-section-enter .22s ease-out}
+  .budget-editor .tercis-button,.quote-panel-card-top button,.quote-panels-empty button,.quote-panels-navigation button{transition:background .16s,border-color .16s,box-shadow .16s,color .16s}
+  .budget-editor .tercis-input{transition:border-color .16s,box-shadow .16s,background .16s}
+  .budget-editor .quote-editor-tabs>button{transition:background .18s,box-shadow .18s,color .18s}
+}
+@media(prefers-reduced-motion:reduce){.budget-editor *{transition:none!important;scroll-behavior:auto!important}}

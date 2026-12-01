@@ -8,8 +8,9 @@ import {supabase} from '../lib/supabase';
 import {useAuth} from '../auth/context';
 import {prepareManufacturerBatch,registerManufacturerBatch} from '../lib/manufacturerCatalog';
 import {manufacturerPhoto} from '../lib/manufacturerPhotos';
+import {browseCatalog} from '../lib/catalogBrowse';
 
-const MANUFACTURER_REFERENCES=[...initial,...additional,...expanded].map(row=>({...row,specifications:Object.fromEntries(Object.entries(row.specifications).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))}));
+const MANUFACTURER_REFERENCES=browseCatalog([...initial,...additional,...expanded].map(row=>({...row,specifications:Object.fromEntries(Object.entries(row.specifications).filter((entry):entry is [string,string]=>typeof entry[1]==='string'))})));
 export function ManufacturerLibrary({onClose,onRegistered}:{onClose:()=>void;onRegistered:()=>Promise<void>}){
   const {profile}=useAuth();
   const [query,setQuery]=useState(''),[page,setPage]=useState(0),[brand,setBrand]=useState('');
@@ -19,19 +20,19 @@ export function ManufacturerLibrary({onClose,onRegistered}:{onClose:()=>void;onR
   async function prepareBatch(){
     if(busy||!profile?.active||!profile.organization_id)return;
     setBusy(true);setError('');setNotice('');
-    try{setBatch(await prepareManufacturerBatch(supabase,profile.organization_id,profile.id,MANUFACTURER_REFERENCES));}
+    try{const rows=await prepareManufacturerBatch(supabase,profile.organization_id,profile.id,MANUFACTURER_REFERENCES,null);if(rows.length)setBatch(rows);else setNotice('Todas as referências desta biblioteca já estão no catálogo da empresa.');}
     catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível preparar os artigos.');}
     finally{setBusy(false);}
   }
   async function importBatch(){
     if(busy||!batch||!profile?.active||batch.some(row=>row.organization_id!==profile.organization_id||row.created_by!==profile.id))return;
     setBusy(true);setError('');
-    try{const count=await registerManufacturerBatch(supabase,batch);setBatch(null);setNotice(`${count} novos componentes registados com custo por confirmar.`);try{await onRegistered();}catch{setError('Artigos registados; atualiza a lista para os consultar.');}}
+    try{const count=await registerManufacturerBatch(supabase,batch);setBatch(null);setNotice(`${count} novos componentes registados com custo por confirmar.`);try{await onRegistered();}catch{setError('Artigos registados. A lista será consultada novamente de forma automática.');}}
     catch(cause){setBatch(null);setError(cause instanceof Error?cause.message:'Não foi possível confirmar o lote. Atualiza antes de repetir.');}
     finally{setBusy(false);}
   }
   const matches=useMemo(()=>MANUFACTURER_REFERENCES.filter(r=>(!brand||r.brand===brand)
-    &&(photoFilter==='all'||Boolean(manufacturerPhoto(r).verified)===(photoFilter==='verified'))
+    &&(photoFilter==='all'||(photoFilter==='verified'?manufacturerPhoto(r).verified:photoFilter==='family'?manufacturerPhoto(r).family:!manufacturerPhoto(r).url))
     &&[r.code,r.reference,r.description,r.brand].join(' ').toLocaleLowerCase('pt-PT').includes(query.toLocaleLowerCase('pt-PT'))),[query,brand,photoFilter]);
   async function register(row:typeof MANUFACTURER_REFERENCES[number]){
     if(busy||!profile?.active||!profile.organization_id||!['admin','company_admin'].includes(profile.role))return;
@@ -46,9 +47,9 @@ export function ManufacturerLibrary({onClose,onRegistered}:{onClose:()=>void;onR
     finally{setBusy(false);}
   }
   return <WorkspaceDialog open title="Biblioteca de fabricantes" size="xl" busy={busy} onClose={onClose} description={`${MANUFACTURER_REFERENCES.length} referências publicadas. Os artigos só entram no catálogo da tua empresa quando os registas.`} footer={<button className="tercis-button tercis-button-neutral" disabled={busy} onClick={onClose}>Fechar</button>}>
-    <section className="rounded-xl border border-blue-100 bg-blue-50 p-4 mb-4"><h3 className="text-sm font-bold text-slate-900">Adicionar 500 componentes novos</h3><p className="text-xs text-slate-600 mt-1 mb-3">Verifica os códigos existentes e prepara 500 referências distintas para esta empresa. Os custos existentes são preservados.</p>{!batch?<button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>void prepareBatch()}>Preparar 500 novos componentes</button>:<><p className="text-xs mb-3">{batch.length} artigos novos · de {batch[0].code} a {batch[batch.length-1].code} · custo por confirmar.</p><div className="max-h-40 overflow-auto text-xs mb-3" aria-label="Artigos preparados para registo">{batch.map(row=><p key={row.code}>{row.code} · {row.description}</p>)}</div><div className="flex gap-2"><button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>void importBatch()}>Registar os 500 componentes</button><button disabled={busy} className="tercis-button tercis-button-neutral" onClick={()=>setBatch(null)}>Cancelar lote</button></div></>}</section>
+    <section className="rounded-xl border border-blue-100 bg-blue-50 p-4 mb-4"><h3 className="text-sm font-bold text-slate-900">Completar o catálogo da empresa</h3><p className="text-xs text-slate-600 mt-1 mb-3">Referências de {[...new Set(MANUFACTURER_REFERENCES.map(row=>row.brand))].length} fabricantes. Adicione apenas os componentes em falta, até 500 por lote. Os artigos e custos existentes são preservados.</p>{!batch?<button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>void prepareBatch()}>Ver componentes em falta</button>:<><p className="text-xs mb-3">{batch.length} artigos novos · {[...new Set(batch.map(row=>row.brand))].length} fabricantes · custo por confirmar.</p><div className="max-h-40 overflow-auto text-xs mb-3" aria-label="Artigos preparados para registo">{batch.map(row=><p key={row.code}>{row.brand} · {row.code} · {row.description}</p>)}</div><div className="flex gap-2"><button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>void importBatch()}>Registar {batch.length} componentes</button><button disabled={busy} className="tercis-button tercis-button-neutral" onClick={()=>setBatch(null)}>Cancelar lote</button></div></>}</section>
     <div className="flex gap-3 flex-wrap mb-4"><input className="tercis-input flex-1" type="search" maxLength={100} aria-label="Pesquisar biblioteca de fabricantes" placeholder="Modelo, código ou descrição…" value={query} onChange={e=>{setQuery(e.target.value);setPage(0);}}/><select className="tercis-input w-auto" aria-label="Fabricante da biblioteca" value={brand} onChange={e=>{setBrand(e.target.value);setPage(0);}}><option value="">Todos os fabricantes</option>{[...new Set(MANUFACTURER_REFERENCES.map(r=>r.brand))].sort().map(b=><option key={b}>{b}</option>)}</select></div>
-    <label className="flex items-center gap-3 mb-3 text-xs text-slate-600">Fotografias<select className="tercis-input w-auto" aria-label="Filtrar fotografias da biblioteca" value={photoFilter} onChange={event=>{setPhotoFilter(event.target.value);setPage(0);}}><option value="all">Todas as referências</option><option value="verified">Com fotografia verificada</option><option value="missing">Sem fotografia verificada</option></select></label>
+    <label className="flex items-center gap-3 mb-3 text-xs text-slate-600">Fotografias<select className="tercis-input w-auto" aria-label="Filtrar fotografias da biblioteca" value={photoFilter} onChange={event=>{setPhotoFilter(event.target.value);setPage(0);}}><option value="all">Todas as referências</option><option value="verified">Com fotografia verificada</option><option value="family">Com imagem de família</option><option value="missing">Sem imagem</option></select></label>
     <p className="text-xs text-slate-500 mb-3">{matches.length} resultados · sem preços de compra inventados</p>
     {error&&<p role="alert" className="text-sm text-rose-700 mb-3">{error}</p>}{notice&&<p role="status" className="text-sm text-blue-700 mb-3">{notice}</p>}
     <div className="manufacturer-library-grid">{matches.slice(page*20,page*20+20).map(row=><article key={row.code}><ProductPhoto item={{...row,id:row.code,unit_cost:0,price_pending:true,supplier:row.brand}}/><div><small>{row.brand} · {row.category}</small><h3>{row.description}</h3><code>{row.reference}</code><div className="flex gap-2 mt-3 flex-wrap"><a className="tercis-button tercis-button-neutral" href={row.source_url} target="_blank" rel="noreferrer">Ficha oficial</a><button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>void register(row)}>Registar componente</button></div></div></article>)}</div>

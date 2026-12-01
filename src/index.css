@@ -737,3 +737,14 @@ button:disabled, input:disabled, select:disabled { cursor: not-allowed; }
   .tercis-app .tercis-sidebar { transition:none!important; }
   .tercis-sidebar-backdrop { transition:none!important; }
 }
+/* Native disclosure keeps secondary quote actions keyboard accessible on mobile. */
+.budget-mobile-actions { flex: 1; min-width: 0; }
+.budget-mobile-actions[open] { flex-basis: 100%; }
+.tercis-filterbar-search .tercis-input { padding-left: 2.5rem; }
+.budget-mobile-actions > summary { width: fit-content; }
+.budget-mobile-actions > summary::-webkit-details-marker { display: none; }
+.budget-mobile-actions-panel { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: .75rem; }
+.budget-mobile-actions > summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+@media (min-width: 640px) {
+  .tercis-page .budget-filters-toggle { display: none !important; }
+}

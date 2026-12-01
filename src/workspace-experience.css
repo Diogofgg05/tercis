@@ -1,0 +1,127 @@
+/* Commercial documents, supporting evidence and focused workspace dialogs. */
+.tercis-modal-overlay{padding:24px;background:#0c1d35a6;backdrop-filter:none}
+.tercis-modal-panel{border:1px solid #e3eaf3;border-radius:18px;box-shadow:0 28px 90px #07182e45;max-height:calc(100dvh - 48px)}
+.tercis-modal-header{padding:21px 24px;gap:13px;background:linear-gradient(120deg,#f7faff,#fff 70%);flex:none}
+.tercis-modal-header h2{font-size:19px;line-height:1.35;letter-spacing:-.025em}
+.tercis-modal-header p{font-size:12px;line-height:1.6}
+.tercis-dialog-mark{width:42px;height:42px;border-radius:12px;background:#edf3ff;color:#3261c9;border-color:#dce7fa}
+.tercis-dialog-eyebrow{font-size:9px;letter-spacing:.1em;margin:0 0 5px}
+.tercis-modal-close{width:36px;height:36px;border:1px solid #e4eaf2;border-radius:10px;flex:none}
+.tercis-modal-body{padding:22px 24px;scrollbar-gutter:stable}
+.tercis-modal-footer{padding:15px 24px;gap:9px;flex:none;flex-wrap:wrap;background:#f8fafd}
+.tercis-dialog-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:14px 24px;margin:0;border-bottom:1px solid #e8edf5;background:white;flex:none}
+.tercis-dialog-meta>div{padding:0 14px;border-left:1px solid #e7edf5;min-width:0}
+.tercis-dialog-meta>div:first-child{padding-left:0;border:0}
+.tercis-dialog-meta dt{font-size:10px;color:var(--studio-muted);margin-bottom:5px}
+.tercis-dialog-meta dd{font-size:12px;font-weight:650;line-height:18px;color:#385272;overflow-wrap:anywhere}
+.tercis-dialog-meta>div:last-child dd{color:#2b5cba}
+.tercis-confirm-context{padding:16px;border:1px solid #e2eaf6;border-radius:11px;background:#f7faff;font-size:12px;line-height:1.8;color:#58708e}
+.quote-document-dialog .tercis-modal-body{background:#eef2f7;padding:24px}
+.quote-preview-dialog .quote-live-preview{margin:0;padding:0;border:0;background:none;min-width:0}
+.quote-document-frame{max-width:794px;margin:auto;border:1px solid #dfe6ef;border-radius:6px;overflow:hidden;background:white;box-shadow:0 5px 24px #172d4b0a}
+.quote-issuer-source{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #e7edf5;font-size:10px;color:#8194af}
+.quote-issuer-source>span,.quote-issuer-source>button{display:flex;align-items:center;gap:6px}
+.quote-issuer-source>button{color:#3865bd;font-size:10px;padding:4px 0}
+.organization-commercial-settings{padding:26px}
+.organization-commercial-settings>header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.organization-commercial-settings h2{font-size:19px;font-weight:750;color:#223a59;letter-spacing:-.025em}
+.organization-commercial-settings header p{font-size:12px;line-height:1.7;color:#8698b0;margin-top:5px}
+.organization-commercial-icon,.file-library-mark,.file-empty-mark{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #deE8fa;border-radius:13px;background:#eff5ff;color:#4676cd}
+.organization-commercial-settings .tercis-input{min-height:44px}
+.organization-commercial-settings>footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #e7edf6;margin-top:24px;padding-top:18px}
+.organization-commercial-settings>footer>span{font-size:11px;line-height:1.7;color:var(--studio-muted);max-width:420px}
+.organization-commercial-success{display:flex;align-items:center;gap:8px;padding:12px 14px;border:1px solid #d3eee3;background:#f0faf5;color:#378363;border-radius:9px;font-size:12px;margin-bottom:18px}
+.attachment-library{min-width:0}
+.attachment-library-header{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.attachment-library-header>div{flex:1;min-width:160px}
+.attachment-library-header h2{font-size:17px;font-weight:750;color:#243c5b}
+.attachment-library-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.attachment-library-summary>div{padding:12px 14px;border:1px solid #e4ebf5;border-radius:10px;background:#fbfcff}
+.attachment-library-summary dt{font-size:10px;color:var(--studio-muted)}
+.attachment-library-summary dd{font-size:21px;font-weight:750;color:#35557d;margin-top:5px;font-variant-numeric:tabular-nums}
+.attachment-upload-zone{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:3px;text-align:left;align-items:center;padding:18px;border-radius:12px;min-height:0;background:#f8fbff}
+.attachment-upload-zone>span:first-child{grid-column:1;grid-row:1/5;margin:0!important}
+.attachment-upload-zone>strong,.attachment-upload-zone>span:not(:first-child){grid-column:2;margin:0!important}
+.attachment-library-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.attachment-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.attachment-filters>button{display:flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e4ebf5;border-radius:8px;font-size:10px;font-weight:600;color:#7c90ad;background:white;min-height:32px}
+.attachment-filters>button[aria-pressed=true]{background:#eff4ff;border-color:#dbe5fb;color:#3566c3}
+.attachment-filters span{font-size:9px;color:#91a2b9;background:#f3f6fa;border-radius:5px;padding:2px 4px}
+.attachment-search{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#fbfcff;border:1px solid #e2eaf5;border-radius:8px;color:#91a4be;flex:1 1 170px;max-width:300px}
+.attachment-search input{background:transparent;font-size:12px;outline:none;min-width:0;width:100%;color:#44617f}
+.attachment-file-list{max-height:420px;overflow-y:auto;scrollbar-gutter:stable;padding-right:4px}
+.attachment-file-list .tercis-attachment-row{padding:13px 0;gap:11px;flex-wrap:wrap}
+.attachment-file-list .tercis-attachment-row>div:first-child{flex:1 1 200px;min-width:0}
+.attachment-file-list .tercis-attachment-row>span{font-size:10px;padding:5px 7px;border-radius:6px;background:#f6f8fb}
+.attachment-file-actions{flex:none}
+.attachment-empty{display:flex;align-items:center;flex-direction:column;gap:10px;padding:26px 18px;border:1px dashed #dce7f5;border-radius:11px;background:#fbfcff;color:#8ba2bd;text-align:center}
+.attachment-empty strong{font-size:13px;font-weight:650;color:#577495}
+.attachment-empty p{font-size:11px;line-height:1.8;color:var(--studio-muted);max-width:440px}
+.attachment-search-scope{font-size:10px;color:var(--studio-muted)}
+.attachment-large-photo{display:block;width:100%;max-height:61dvh;min-height:180px;object-fit:contain;background:#f0f3f8;border:1px solid #e1e8f1;border-radius:11px}
+.photo-navigation{display:flex;align-items:center;gap:8px;margin-right:auto}
+.photo-gallery{border-color:#e4ebf5;background:#fbfcff}
+.photo-gallery button:focus-visible{outline:2px solid #7da4eb;outline-offset:2px}
+.budget-editor .quote-file-notice{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:28px}
+.file-empty-mark{width:64px;height:64px;border-radius:17px}
+.quote-file-notice p{max-width:650px}
+.quote-file-notice button{margin-top:18px}
+.file-setup-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;max-width:640px}
+.file-setup-steps>div{padding:13px 15px;border:1px solid #e1e9f5;background:#f8faff;border-radius:10px}
+.file-setup-steps dt{font-size:10px;color:var(--studio-muted)}
+.file-setup-steps dd{font-size:12px;color:#617e9f;margin-top:6px;font-weight:600}
+.file-setup-steps>[data-complete=true]{background:#f2faf6;border-color:#d9ede2}
+.file-setup-steps>[data-complete=true] dd{color:#4b9071}
+.report-kpis .tercis-stat{padding:18px;min-height:0}
+.reports-analysis{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);grid-template-areas:"chart status" "ranking status";gap:16px;align-items:start}
+.reports-main-grid{display:contents}
+.report-monthly{grid-area:chart;min-width:0}
+.report-statuses{grid-area:status;min-width:0}
+.report-ranking{grid-area:ranking;min-width:0}
+.reports-page .tercis-filterbar{gap:14px}
+.reports-page .tercis-filterbar-select{flex:1;min-width:160px}
+.report-month-chart[data-empty=true]{display:none}
+.report-chart-empty{display:grid;place-items:center;min-height:100px;padding:22px;background:#f8faff;border:1px dashed #e0e8f5;border-radius:9px;font-size:12px;line-height:1.8;color:#899cb6;text-align:center}
+.report-chart-caption{flex-wrap:wrap;gap:8px 20px;font-size:11px}
+.report-status-list{max-height:330px;overflow:auto;scrollbar-gutter:stable}
+.report-status-amount{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.report-status-amount strong{font-size:11px;font-weight:650;color:#486280}
+.report-status-amount small{font-size:10px;color:#8b9eb5}
+.report-insights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 16px 16px;padding-top:16px;border-top:1px solid #e6edf6}
+.report-insights dt{font-size:10px;color:#8c9fb5;line-height:1.7}
+.report-insights dd{margin-top:5px;font-size:14px;font-weight:700;color:#355677;overflow-wrap:anywhere}
+.report-empty .tercis-workspace-empty{min-height:210px;padding:28px}
+.report-ranking .tercis-workspace-empty{min-height:140px;padding:22px}
+@media(max-width:1000px){.reports-analysis{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "status" "ranking"}}
+@media(max-width:600px){
+ .tercis-modal-overlay{padding:8px}
+ .tercis-modal-panel{border-radius:15px;max-height:calc(100dvh - 16px)}
+ .tercis-modal-header{padding:17px 16px;gap:10px}
+ .tercis-modal-header h2{font-size:17px}
+ .tercis-dialog-mark{width:35px;height:35px;border-radius:10px}
+ .tercis-modal-body,.quote-document-dialog .tercis-modal-body{padding:16px}
+ .tercis-modal-footer{padding:13px 16px}
+ .tercis-dialog-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 16px}
+ .tercis-dialog-meta>div{padding:0;border:0}
+ .tercis-dialog-meta dt{font-size:9px}
+ .tercis-dialog-meta dd{font-size:11px}
+ .organization-commercial-settings{padding:18px}
+ .organization-commercial-settings>header{align-items:flex-start}
+ .organization-commercial-settings h2{font-size:17px}
+ .organization-commercial-settings>footer .tercis-button{width:100%;justify-content:center}
+ .attachment-library-header .file-library-mark{width:39px;height:39px}
+ .attachment-library-header h2{font-size:15px}
+ .attachment-library-summary{gap:7px}
+ .attachment-library-summary>div{padding:10px 8px}
+ .attachment-library-summary dt{font-size:9px}
+ .attachment-library-summary dd{font-size:18px}
+ .attachment-search{max-width:none;flex-basis:100%}
+ .attachment-file-actions{width:100%;justify-content:flex-end}
+ .attachment-upload-zone{padding:15px;column-gap:10px;grid-template-columns:36px minmax(0,1fr)}
+ .attachment-upload-zone>span:first-child{width:36px;height:36px}
+ .photo-navigation{width:100%;margin-right:0}
+ .photo-navigation>.tercis-button{flex:1}
+ .budget-editor .quote-file-notice{grid-template-columns:minmax(0,1fr);padding:20px}
+ .file-empty-mark{width:48px;height:48px;border-radius:13px}
+ .file-setup-steps{grid-template-columns:minmax(0,1fr)}
+}

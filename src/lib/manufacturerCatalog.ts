@@ -3,8 +3,8 @@ import type {SupabaseClient} from '@supabase/supabase-js';
 export type ManufacturerReference={code:string;description:string;reference:string;brand:string;category:string;sector:string;unit:string;source_url:string;specifications:Record<string,string>;image_url:string;image_caption:string};
 const normalizedCode=(code:string)=>code.trim().toLocaleLowerCase('pt-PT');
 /** Read every active code in the authorized tenant, respecting lower API row caps. */
-export async function prepareManufacturerBatch(client:SupabaseClient,organizationId:string,userId:string,references:ManufacturerReference[],count=500){
-  if(!organizationId||!userId||!Number.isSafeInteger(count)||count<1||count>500)throw new Error('Contexto ou tamanho de importação inválido.');
+export async function prepareManufacturerBatch(client:SupabaseClient,organizationId:string,userId:string,references:ManufacturerReference[],count:number|null=500){
+  if(!organizationId||!userId||count!==null&&(!Number.isSafeInteger(count)||count<1||count>500))throw new Error('Contexto ou tamanho de importação inválido.');
   const codes=new Set<string>();let cursor:string|null=null;
   for(;;){
     let query=client.from('custom_catalog_items').select('id,code').eq('organization_id',organizationId).eq('active',true).order('id').limit(100);
@@ -19,9 +19,9 @@ export async function prepareManufacturerBatch(client:SupabaseClient,organizatio
   for(const reference of references){
     const key=normalizedCode(reference.code);if(codes.has(key))continue;
     codes.add(key);rows.push({...reference,unit_cost:0,price_pending:true,organization_id:organizationId,created_by:userId,supplier:reference.brand});
-    if(rows.length===count)break;
+    if(rows.length===(count??500))break;
   }
-  if(rows.length<count)throw new Error(`Só existem ${rows.length} referências novas disponíveis; o lote de ${count} não foi preparado.`);
+  if(count!==null&&rows.length<count)throw new Error(`Só existem ${rows.length} referências novas disponíveis; o lote de ${count} não foi preparado.`);
   return rows;
 }
 export async function registerManufacturerBatch(client:SupabaseClient,rows:Awaited<ReturnType<typeof prepareManufacturerBatch>>){

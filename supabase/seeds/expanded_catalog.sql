@@ -605,8 +605,8 @@ WITH target AS (
       "Secção máxima": "4 mm²",
       "Tecnologia": "Alavanca CAGE CLAMP"
     },
-    "image_url": "/catalog/wago-221-412.jpg",
-    "image_caption": "Fotografia WAGO 221-412."
+    "image_url": "/catalog/verified/221-412.jpg",
+    "image_caption": "Fotografia verificada: WAGO 221-412. Imagem original da página oficial da referência."
   },
   {
     "code": "WAGO-221-413",
@@ -622,8 +622,8 @@ WITH target AS (
       "Secção máxima": "4 mm²",
       "Tecnologia": "Alavanca CAGE CLAMP"
     },
-    "image_url": "/catalog/wago-221-413.jpg",
-    "image_caption": "Fotografia WAGO 221-413."
+    "image_url": "/catalog/verified/221-413.jpg",
+    "image_caption": "Fotografia verificada: WAGO 221-413. Imagem original da página oficial da referência."
   },
   {
     "code": "WAGO-221-415",
@@ -639,8 +639,8 @@ WITH target AS (
       "Secção máxima": "4 mm²",
       "Tecnologia": "Alavanca CAGE CLAMP"
     },
-    "image_url": "/catalog/wago-221-415.jpg",
-    "image_caption": "Fotografia WAGO 221-415."
+    "image_url": "/catalog/verified/221-415.jpg",
+    "image_caption": "Fotografia verificada: WAGO 221-415. Imagem original da página oficial da referência."
   },
   {
     "code": "WAGO-221-612",
@@ -656,8 +656,8 @@ WITH target AS (
       "Secção máxima": "6 mm²",
       "Tecnologia": "Alavanca CAGE CLAMP"
     },
-    "image_url": "/catalog/wago-221-612.jpg",
-    "image_caption": "Fotografia WAGO 221-612."
+    "image_url": "/catalog/verified/221-612.jpg",
+    "image_caption": "Fotografia verificada: WAGO 221-612. Imagem original da página oficial da referência."
   },
   {
     "code": "WAGO-221-613",
@@ -673,8 +673,8 @@ WITH target AS (
       "Secção máxima": "6 mm²",
       "Tecnologia": "Alavanca CAGE CLAMP"
     },
-    "image_url": "/catalog/wago-221-613.jpg",
-    "image_caption": "Fotografia WAGO 221-613."
+    "image_url": "/catalog/verified/221-613.jpg",
+    "image_caption": "Fotografia verificada: WAGO 221-613. Imagem original da página oficial da referência."
   },
   {
     "code": "PXC-2903147",

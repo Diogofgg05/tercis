@@ -14,6 +14,8 @@ import { formatDatePt } from '../lib/formatDate';
 import { DirectChatView } from './chat/DirectChatView';
 import {readBudgetNoteDirectory} from '../lib/messageSearch';
 import {BudgetConsultationDialog} from '../components/BudgetConsultation';
+import {confirmUnsavedChanges} from '../lib/unsavedChanges';
+import {useAutomaticRead} from '../hooks/useWorkspaceSync';
 
 type Message = {
   id: string; budget_id: string; body: string; visibility: 'internal'|'client'|'both';
@@ -46,7 +48,6 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
   const [mobilePane,setMobilePane]=useState<'list'|'thread'>(initialBudgetId?'thread':'list');
   const [drafts,setDrafts]=useState<Record<string,string>>({});
   const [loading,setLoading]=useState(!demoMode);
-  const [refreshing,setRefreshing]=useState(false);
   const [sending,setSending]=useState(false);
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
@@ -59,8 +60,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
   const reload=useCallback(async(silent=false):Promise<boolean>=>{
     const request=reads.current.begin();
     if(demoMode){setMessages([]);setLoading(false);setLastUpdated(null);return true;}
-    if(silent)setRefreshing(true);
-    else setLoading(true);
+    if(!silent)setLoading(true);
     setError('');
     try {
       const result=await readBudgetNoteDirectory(supabase,query,isClientUser(profile));
@@ -72,11 +72,12 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
       if(reads.current.isCurrent(request))setError(reason instanceof Error?reason.message:'Não foi possível consultar mensagens.');
       return false;
     }finally{
-      if(reads.current.isCurrent(request)){setLoading(false);setRefreshing(false);}
+      if(reads.current.isCurrent(request))setLoading(false);
     }
   },[demoMode,profile,query]);
 
   useEffect(()=>{const guard=reads.current;const timer=window.setTimeout(()=>{void reload();},query?200:0);return()=>{window.clearTimeout(timer);guard.invalidate();};},[reload,query]);
+  useAutomaticRead(JSON.stringify([profile?.id,profile?.organization_id,query]),()=>reload(true),!demoMode,()=>!sending&&!loading);
   useEffect(()=>{setThreadPage(0);setHistoryPage(0);},[query,filter]);
 
   const threads=useMemo(()=>{
@@ -149,22 +150,22 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
       setDrafts(previous=>previous[id]===draft
         ?{...previous,[id]:''}:previous);
       const refreshed=await reload(true);
-      if(!refreshed)setNotice('Nota guardada. Volte a atualizar o histórico para a visualizar.');
+      if(!refreshed)setNotice('Nota guardada. O histórico será consultado novamente de forma automática.');
       else setNotice('Nota interna guardada no orçamento.');
     }catch(reason){
       setError(reason instanceof Error?reason.message:'Não foi possível guardar a nota interna.');
     }finally{setSending(false);}
   }
 
-  return <div className="tercis-page space-y-4">
+  return <div className="tercis-page budget-notes-workspace space-y-4">
     {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
     {error&&<p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">{error}</p>}
     {notice&&<p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-blue-800">{notice}</p>}
 
-    <div className="tercis-card overflow-hidden md:grid md:grid-cols-[minmax(275px,0.37fr)_minmax(0,1fr)] min-h-[560px]">
+    <div className={'budget-notes-layout tercis-card overflow-hidden md:grid md:grid-cols-[minmax(275px,0.37fr)_minmax(0,1fr)] '+(selected?'has-conversation':'is-idle')}>
       <aside className={`bg-[#fafbfe] min-w-0 md:border-r border-slate-100 ${mobilePane==='thread'?'hidden md:block':'block'}`}>
         <div className="p-3.5 border-b border-slate-100 space-y-3">
-          <div className="flex items-center justify-between"><strong className="text-xs text-slate-700">Propostas da equipa</strong><button type="button" aria-label="Atualizar notas" title="Atualizar notas" disabled={loading||refreshing||sending} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100" onClick={()=>{void reload(true);}}><RefreshCw size={15} className={refreshing?'animate-spin':''}/></button></div>
+          <div className="flex items-center justify-between"><strong className="text-xs text-slate-700">Propostas da equipa</strong></div>
           <label className="relative block">
             <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
             <span className="sr-only">Pesquisar conversas</span>
@@ -336,7 +337,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
           </form>
           :<div className="px-4 py-3 border-t border-slate-100 bg-[#fbfcfe] text-[11px] text-slate-500">
             {demoMode?'Notas indisponíveis sem ligação ao servidor.'
-              :isClientUser(profile)?'A comunicação direta com clientes ainda não está ativa.'
+              :isClientUser(profile)?'As notas internas são reservadas à equipa. Para falar com um contacto autorizado, use Conversas.'
               :'Escolha uma proposta não arquivada, com cliente associado, para guardar uma nota.'}
           </div>}
         <footer className="px-4 py-2 border-t border-slate-100 flex justify-between gap-2 text-[10px] text-slate-400">
@@ -352,11 +353,14 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
 }
 
 export function ChatView(props:Props) {
+ const {profile}=useAuth();
  const [area,setArea]=useState<'people'|'budgets'>(props.initialBudgetId?'budgets':'people');
+ function changeArea(next:'people'|'budgets'){if(next===area)return;if(confirmUnsavedChanges(()=>setArea(next)))setArea(next);}
  useEffect(()=>{if(props.initialBudgetId)setArea('budgets');},[props.initialBudgetId]);
  useEffect(()=>{if(props.initialPeerId||props.initialPeerRequest)setArea('people');},[props.initialPeerId,props.initialPeerRequest]);
  return <div className="tercis-page communication-page">
-  <header className="tercis-head"><h1 className="tercis-title">Mensagens</h1><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-pressed={area==='people'} onClick={()=>setArea('people')}>Pessoas</button><button aria-pressed={area==='budgets'} onClick={()=>setArea('budgets')}>Notas de orçamentos</button></div></header>
+  <header className="tercis-head"><div><p className="tercis-eyebrow">Comunicação</p><h1 className="tercis-title">Mensagens</h1></div><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-label="Conversas" aria-pressed={area==='people'} onClick={()=>changeArea('people')}><MessageSquare size={16}/><span>Conversas<small>Pessoas e ficheiros</small></span></button>{!isClientUser(profile)&&<button aria-label="Notas de orçamentos" aria-pressed={area==='budgets'} onClick={()=>changeArea('budgets')}><LockKeyhole size={16}/><span>Notas de orçamentos<small>Apenas a equipa</small></span></button>}</div></header>
+  <section className={'communication-channel '+(area==='budgets'?'is-internal':'')} aria-label="Canal selecionado"><span>{area==='people'?<MessageSquare size={18}/>:<LockKeyhole size={18}/>}</span><div><strong>{area==='people'?'Conversa direta entre participantes':'Notas internas da proposta'}</strong><p>{area==='people'?'Mensagens e anexos para colegas e contactos externos autorizados. Voz e vídeo ficam disponíveis quando existe ligação às chamadas.':'Contexto técnico e decisões associados a um orçamento. Estas notas não são enviadas ao cliente; para contactar uma pessoa, use Conversas.'}</p></div></section>
   {area==='people'?<DirectChatView onOpenTeam={props.onOpenTeam} initialPeerId={props.initialPeerId} initialPeerRequest={props.initialPeerRequest}/>:<BudgetNotesView {...props}/>}
  </div>;
 }

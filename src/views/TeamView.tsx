@@ -11,6 +11,7 @@ import type { Budget, Company, Profile, UserRole } from '../types';
 import { ProfileImage } from '../components/ProfileImage';
 import { CreateAccountDialog } from '../components/CreateAccountDialog';
 import { AccountDirectory } from '../components/AccountDirectory';
+import {accountState,ACCOUNT_STATE_LABELS} from '../lib/teamState';
 
 interface Props { team: Profile[]; budgets: Budget[]; companies?: Company[]; onRefresh: () => void | Promise<void>;onOpenChat?:(member:Profile)=>void }
 type TeamInvite={email:string;recipient_name:string;created_at:string;expires_at:string;status:'pending'|'accepted'|'expired'|'revoked'};
@@ -25,7 +26,19 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
   const canProvision = (profile?.role === 'admin' || profile?.role === 'company_admin') && profile.active && !demoMode;
   const [query,setQuery] = useState('');
   const [directoryRevision,setDirectoryRevision]=useState(0);
-  const [filter,setFilter] = useState<'all'|'pending'|'active'>('all');
+  const [filter,setFilter] = useState<'all'|'pending'|'active'|'disabled'|'inactive'>('all');
+  const [serverCounts,setServerCounts]=useState<Map<string,number>|null>(null);
+  const [countsError,setCountsError]=useState('');
+  useEffect(()=>{
+    if(demoMode)return;
+    let alive=true;setServerCounts(null);setCountsError('');
+    void Promise.resolve(supabase.rpc('tercis_team_budget_counts')).then(({data,error})=>{
+      if(!alive)return;
+      if(error||!Array.isArray(data)||data.some(row=>typeof row.user_id!=='string'||!Number.isSafeInteger(row.quote_count)||row.quote_count<0))throw new Error('Contagens da equipa indisponíveis.');
+      setServerCounts(new Map(data.map(row=>[row.user_id,row.quote_count])));
+    }).catch(()=>{if(alive)setCountsError('Não foi possível consultar as contagens completas.');});
+    return()=>{alive=false;};
+  },[demoMode,profile?.id,profile?.organization_id,team]);
   const [selected,setSelected] = useState<Profile | null>(null);
   const [role,setRole] = useState<EditableRole>('collaborator');
   const [active,setActive] = useState(false);
@@ -75,9 +88,11 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     }
     return counts;
   },[budgets]);
+  const quoteCount=(id:string)=>demoMode?quoteCounts.get(id)||0:serverCounts?serverCounts.get(id)||0:'—';
+  const countLabel=demoMode?'Orçamentos carregados':'Orçamentos não arquivados';
   const filtered = useMemo(() => {
     const term=query.trim().toLocaleLowerCase('pt-PT');
-    return team.filter(member=>(filter==='all'||(filter==='active' ? member.active : !member.active)) &&
+    return team.filter(member=>(filter==='all'||accountState(member)===filter) &&
       (!term || [member.full_name,member.email,labels[member.role]].some(v=>v.toLocaleLowerCase('pt-PT').includes(term))))
       .sort((a,b)=>Number(a.active)-Number(b.active)||a.full_name.localeCompare(b.full_name,'pt-PT'));
   },[team,query,filter]);
@@ -155,7 +170,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     } finally {setInviteBusy(false);}
   }
 
-  return <div className="tercis-page space-y-5">
+  return <div className="tercis-page team-page space-y-5">
     <header className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / Organização</p>
@@ -166,6 +181,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     </header>
 
     {notice && <div role="status" className="tercis-note">{notice}</div>}
+    <p className="team-count-scope" role="status">{demoMode?'Documentos carregados na demonstração.':countsError||'Propostas criadas ou atribuídas a cada pessoa, sem documentos arquivados.'}</p>
     <CreateAccountDialog open={createOpen} onClose={()=>setCreateOpen(false)} onCreated={onRefresh} allowAdministrator={profile?.platform_admin}/>
     {!demoMode && !canProvision && <div className="tercis-note flex items-start gap-2">
       <LockKeyhole size={16} className="mt-0.5 shrink-0"/>
@@ -216,9 +232,9 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
 {canProvision&&profile?.organization_id&&<AccountDirectory key={profile.id+profile.organization_id} organizationId={profile.organization_id} revision={directoryRevision} onSelect={select} canEdit={member=>member.id!==profile.id&&Boolean(profile.platform_admin||member.role!=='admin'&&(profile.role==='admin'||member.role!=='company_admin'))}/>}      </>}
     </WorkspaceDialog>
 
-    <div className="grid grid-cols-3 gap-3">
+    <div className="team-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
       {[
-        ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Inativos',team.filter(member=>!member.active).length],
+        ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Por aprovar',team.filter(member=>accountState(member)==='pending').length],['Desativados',team.filter(member=>accountState(member)==='disabled').length],
       ].map(([label,value])=><div key={label} className="tercis-stat">
         <div className="text-[11px] font-semibold text-slate-500">{label}</div>
         <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">{value}</div>
@@ -234,11 +250,11 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         </label>
         <select aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
           className="tercis-input tercis-filterbar-select">
-          <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Inativos</option>
+          <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Aprovação pendente</option><option value="disabled">Desativados</option><option value="inactive">Inativos sem histórico confirmado</option>
         </select>
       </div>
       {!filtered.length ? <WorkspaceEmptyState icon={<Users size={23}/>}
-        title="Sem utilizadores encontrados" description="Experimente alterar a pesquisa ou o filtro de estado."/> :
+        title="Sem utilizadores encontrados" description={team.length?'Experimente alterar a pesquisa ou o filtro de estado.':'Adicione um colaborador ou envie um convite para começar a trabalhar em equipa.'}/> :
         <>
         <div className="md:hidden divide-y divide-slate-100">
           {filtered.map(member=><article key={member.id} className="p-4 space-y-3">
@@ -250,13 +266,14 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
                   <p className="text-[11px] text-slate-500 break-all mt-1">{member.email}</p>
                 </div>
               </div>
-              <span className={'tercis-badge '+(member.active?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>
-                {member.active?'Ativo':'Pendente'}
+              <span className={'team-access-badge is-'+accountState(member)}>
+                {ACCOUNT_STATE_LABELS[accountState(member)]}
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-[11px]">
               <div><span className="block text-slate-500 mb-1">Papel</span>
                 <strong className="text-slate-800">{labels[member.role]}</strong></div>
+              <div><span className="block text-slate-500 mb-1">{countLabel}</span><strong>{quoteCount(member.id)}</strong></div>
               <div><span className="block text-slate-500 mb-1">Empresa</span>
                 <strong className="text-slate-800">{companies.find(c=>c.id===member.company_id)?.name||'—'}</strong></div>
             </div>
@@ -269,14 +286,14 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
           </article>)}
         </div>
         <div className="hidden md:block overflow-x-auto"><table className="tercis-table min-w-[700px]">
-          <thead><tr><th>Utilizador</th><th>Função</th><th>Empresa</th><th>Orçamentos carregados</th><th>Estado</th><th className="text-right">Acesso</th></tr></thead>
+          <thead><tr><th>Utilizador</th><th>Função</th><th>Empresa</th><th>{countLabel}</th><th>Estado</th><th className="text-right">Acesso</th></tr></thead>
           <tbody>{filtered.map(member=><tr key={member.id}>
             <td><div className="flex items-center gap-3"><span className="w-8 h-8 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center shrink-0"><UserRound size={15} className="text-slate-600"/></span>
               <div className="min-w-0"><button type="button" className="text-left font-semibold text-slate-900 hover:text-blue-700" onClick={()=>setMemberDetails(member)}>{member.full_name||'Sem nome'}</button><div className="text-[11px] text-slate-500">{member.email}</div></div></div></td>
             <td><span className="text-slate-700">{labels[member.role]}</span></td>
             <td className="text-slate-600">{companies.find(c=>c.id===member.company_id)?.name||'—'}</td>
-            <td className="tabular-nums">{quoteCounts.get(member.id)||0}</td>
-            <td><span className={'tercis-badge '+(member.active?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{member.active?'Ativo':'Aprovação pendente'}</span></td>
+            <td className="tabular-nums">{quoteCount(member.id)}</td>
+            <td><span className={'team-access-badge is-'+accountState(member)}>{ACCOUNT_STATE_LABELS[accountState(member)]}</span></td>
             <td className="text-right">
               {canChat(member)&&<button type="button" aria-label={`Abrir conversa com ${member.full_name}`} title="Abrir conversa" className="chat-icon-button mr-2" onClick={()=>onOpenChat?.(member)}><MessageSquare size={18}/></button>}
               {canProvision && member.id!==profile?.id && !['admin','app_admin'].includes(member.role) && (profile?.platform_admin||profile?.role==='admin' || member.role!=='company_admin')
@@ -288,7 +305,12 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     </section>
 
     <WorkspaceDialog open={Boolean(memberDetails)} onClose={()=>setMemberDetails(null)} title="Ficha do elemento" description="Informação da conta associada à tua organização." size="lg" footer={<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setMemberDetails(null)}>Fechar</button>{memberDetails&&canChat(memberDetails)&&<button type="button" className="tercis-button tercis-button-primary" onClick={()=>{const member=memberDetails;setMemberDetails(null);onOpenChat?.(member);}}><MessageSquare size={16}/> Abrir conversa</button>}</>}>
-      {memberDetails&&<div className="team-member-detail"><div className="team-member-hero"><ProfileImage path={memberDetails.avatar_url} name={memberDetails.full_name}/><div><h3>{memberDetails.full_name||'Sem nome'}</h3><p>{memberDetails.job_title||labels[memberDetails.role]}</p><span className={'tercis-badge '+(memberDetails.active?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700')}>{memberDetails.active?'Conta ativa':'Aprovação pendente'}</span></div></div><dl className="team-member-fields"><div><dt><Mail size={15}/> Email</dt><dd>{memberDetails.email}</dd></div><div><dt><Briefcase size={15}/> Departamento</dt><dd>{memberDetails.department||'Não indicado'}</dd></div><div><dt><Shield size={15}/> Papel</dt><dd>{labels[memberDetails.role]}</dd></div><div><dt><Calendar size={15}/> Orçamentos carregados</dt><dd>{quoteCounts.get(memberDetails.id)||0}</dd></div></dl>{!memberDetails.active&&<p className="tercis-note">O chat fica disponível depois da ativação da conta.</p>}{canProvision&&memberDetails.id!==profile?.id&&!['admin','app_admin'].includes(memberDetails.role)&&(profile?.role==='admin'||memberDetails.role!=='company_admin')&&<button type="button" className="tercis-button tercis-button-neutral mt-4" onClick={()=>{const member=memberDetails;setMemberDetails(null);select(member);}}><Shield size={15}/> Gerir permissões</button>}</div>}
+      {memberDetails&&<div className="team-member-detail">
+        <div className="team-member-hero"><ProfileImage path={memberDetails.avatar_url} name={memberDetails.full_name}/><div><h3>{memberDetails.full_name||'Sem nome'}</h3><p>{memberDetails.job_title||labels[memberDetails.role]}</p><span className={'team-access-badge is-'+accountState(memberDetails)}>{ACCOUNT_STATE_LABELS[accountState(memberDetails)]}</span></div></div>
+        <dl className="team-member-fields"><div><dt><Mail size={15}/> Email</dt><dd>{memberDetails.email}</dd></div><div><dt><Briefcase size={15}/> Departamento</dt><dd>{memberDetails.department||'Não indicado'}</dd></div><div><dt><Shield size={15}/> Papel</dt><dd>{labels[memberDetails.role]}</dd></div><div><dt><Calendar size={15}/> {countLabel}</dt><dd>{quoteCount(memberDetails.id)}</dd></div></dl>
+        {!memberDetails.active&&<p className="tercis-note">{accountState(memberDetails)==='pending'?'Esta conta aguarda aprovação da administração.':accountState(memberDetails)==='disabled'?'O acesso desta conta foi desativado pela administração.':'Esta conta está inativa. O histórico anterior não permite confirmar se já foi aprovada.'} O chat requer uma conta ativa.</p>}
+        {canProvision&&memberDetails.id!==profile?.id&&!['admin','app_admin'].includes(memberDetails.role)&&(profile?.role==='admin'||memberDetails.role!=='company_admin')&&<button type="button" className="tercis-button tercis-button-neutral mt-4" onClick={()=>{const member=memberDetails;setMemberDetails(null);select(member);}}><Shield size={15}/> Gerir permissões</button>}
+      </div>}
     </WorkspaceDialog>
     <WorkspaceDialog open={Boolean(selected && canProvision)}
       title="Gerir acesso" description={selected ? selected.full_name + ' · ' + selected.email : undefined}
@@ -316,7 +338,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
             <select value={companyId} onChange={e => setCompanyId(e.target.value)}
               className="tercis-input">
               <option value="">Sem empresa associada</option>
-              {companies.map(company => <option key={company.id} value={company.id}>{company.name}</option>)}
+              {companies.filter(company=>company.active!==false||company.id===companyId).map(company => <option key={company.id} value={company.id}>{company.name}</option>)}
             </select>
           </FormField>
         </FormGrid>

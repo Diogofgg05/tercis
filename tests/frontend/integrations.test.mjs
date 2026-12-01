@@ -7,16 +7,18 @@ const transpile=source=>ts.transpileModule(source,{compilerOptions:{module:ts.Mo
 const source=await readFile(new URL('../../supabase/functions/_shared/integration-config.ts',import.meta.url),'utf8');
 const configuration=await import(`data:text/javascript;base64,${Buffer.from(transpile(source)).toString('base64')}`);
 const bearer=await import('data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/bearer-auth.ts',import.meta.url),'utf8'))).toString('base64'));
+const decimal=await import('data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/decimal.ts',import.meta.url),'utf8'))).toString('base64'));
 const env={EMAIL_WORKER_SECRET:'test-worker',RESEND_API_KEY:'private-provider-key',RESEND_WEBHOOK_SECRET:'private-signature',TERCIS_EMAIL_FROM:'propostas@example.test',TERCIS_APP_URL:'https://example.test'};
 
 async function runtime(file,values=env,{session=true,owner=true,aal2=true}={}){
   const source=(await readFile(new URL(`../../supabase/functions/${file}/index.ts`,import.meta.url),'utf8'))
     .replace(/import\s*\{\s*createClient\s*\}[^;]+;/,'const createClient=globalThis.testCreateClient;')
     .replace(/import\s*\{[^}]+\}[^;]*integration-config.ts';/,'const {emailConfiguration,integrationConfiguration}=globalThis.configuration;')
-    .replace(/import[^;]+bearer-auth.ts';/,'const {bearerAuthorization,verifiedBearerUser}=globalThis.bearer;');
+    .replace(/import[^;]+bearer-auth.ts';/,'const {bearerAuthorization,verifiedBearerUser}=globalThis.bearer;')
+    .replace(/import[^;]+decimal.ts';/,'const {priceLine,addCents,totalAfterTax}=globalThis.decimal;');
   let handler;const calls=[];
   const client={auth:{getUser:async()=>({data:{user:session?{id:'actor'}:null},error:null})},rpc:async name=>{calls.push(name);return {data:aal2?{platform_admin:owner}:null,error:aal2?null:{message:'MFA required'}};}};
-  const context={Request,Response,URL,console,configuration,bearer,Deno:{env:{get:name=>values[name]},serve:fn=>{handler=fn;}},testCreateClient:()=>{calls.push('client');return client;}};
+  const context={Request,Response,URL,console,configuration,bearer,decimal,Deno:{env:{get:name=>values[name]},serve:fn=>{handler=fn;}},testCreateClient:()=>{calls.push('client');return client;}};
   vm.runInNewContext(transpile(source)+'\nif(typeof describeQuote!=="undefined")globalThis.renderQuote=describeQuote;',context);
   return {calls,renderQuote:context.renderQuote,invoke:headers=>handler(new Request('https://example.test/function',{method:'POST',headers}))};
 }
@@ -29,11 +31,35 @@ test('commercial email renders published public conditions, escapes HTML and omi
   assert.ok(!result.html.includes('<script>')&&!result.html.includes('PRIVATE_')&&!result.html.includes('37.25'));
 });
 
+test('email totals match exact application prices at decimal midpoints and after VAT',async()=>{
+  const worker=await runtime('quote-email-worker');
+  for(const [cost,margin,discount,quantity] of [[10.34,74.33,40.89,649],[75.121,87.73,35.49,833],[35.5134,65.58,57.43,122],[100,12.3456,0,100]]){
+    for(const includeTax of [false,true]){
+      const net=decimal.priceLine(cost,margin,discount,quantity).subtotal;
+      const expected=decimal.totalAfterTax(net,23,includeTax).toLocaleString('pt-PT',{style:'currency',currency:'EUR'});
+      const result=worker.renderQuote({budget:{include_tax:includeTax,tax_rate:23},items:[{unit_cost:cost,margin,discount,quantity}]});
+      assert.ok(result.html.includes('<strong>Total: '+expected+'</strong>'),expected);
+    }
+  }
+});
+
 test('email is opt-in; disabling it consumes no jobs and sends no provider request',async()=>{
   const r=await runtime('quote-email-worker');
   const response=await r.invoke({'x-tercis-worker-secret':'test-worker'});
   assert.equal(response.status,200);assert.equal((await response.json()).status,'disabled');assert.equal(r.calls.length,0);
   assert.equal((await r.invoke({})).status,401);
+});
+
+test('unconfigured service endpoints reject absent and guessed credentials before any work',async()=>{
+  for(const name of ['quote-email-worker','quote-email-webhook','attachment-scan-worker','operations-health']){
+    const r=await runtime(name,{});
+    for(const headers of [{},{'x-tercis-worker-secret':'guessed-secret','svix-signature':'v1,invalid'}]){
+      const response=await r.invoke(headers);
+      assert.equal(response.status,401,name);
+      assert.equal(r.calls.length,0,name+' must not touch the database');
+      assert.ok(!(await response.text()).includes('Missing secret'),name);
+    }
+  }
 });
 
 test('incomplete enabled email configuration fails before claiming the queue',async()=>{

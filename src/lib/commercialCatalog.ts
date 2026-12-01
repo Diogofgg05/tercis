@@ -22,13 +22,16 @@ export const DEMO_REFERENCE_CATALOG: CatalogItem[] = CATALOG.map((item,index)=>(
 export type CatalogPage = {items: CatalogItem[];total:number;page:number;pageSize:number};
 
 export async function loadOrganizationCatalogPage({
-  search='',category='',sector='',brand='',page=0,pageSize=25,
+  search='',category='',sector='',brand='',page=0,pageSize=25,extended=false,supplier='',priceStatus='all',updatedFrom='',updatedTo='',sort='balanced',
 }: {
   search?:string;category?:string;sector?:string;brand?:string;page?:number;pageSize?:number;
+  extended?:boolean;supplier?:string;priceStatus?:'all'|'pending'|'confirmed'|'stale';updatedFrom?:string;updatedTo?:string;
+  sort?:'balanced'|'code'|'brand'|'recent';
 } = {}): Promise<CatalogPage> {
-  const {data,error}=await supabase.rpc('tercis_catalog_page_v2',{
+  const {data,error}=await supabase.rpc(extended?'tercis_catalog_page_v4':'tercis_catalog_page_v2',{
     p_query:search.trim().slice(0,80),p_category:category,
     p_sector:catalogSector(sector),p_brand:brand,p_page:page,p_page_size:pageSize,
+    ...(extended?{p_supplier:supplier.trim().slice(0,120),p_price_status:priceStatus,p_updated_from:updatedFrom||null,p_updated_to:updatedTo||null,p_sort:sort}:{}),
   });
   if(error)throw error;
   if(!data || !Array.isArray(data.items) ||

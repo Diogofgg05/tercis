@@ -33,6 +33,13 @@ test('complete directory follows keyset pages beyond 1000 and handles a lower AP
  assert.equal(result.length,1305);assert.equal(new Set(result.map(r=>r.id)).size,1305);assert.ok(result.some(r=>r.name==='Hidden needle'));
  assert.ok(calls.length>30);assert.ok(calls.slice(1).every(url=>url.searchParams.has('id')));
 });
+
+test('history filters include inactive customers while assignment directories stay active only',async()=>{
+ const rows=[...companies,{id:'inactive',name:'Old customer',active:false}];
+ const {client}=backend({companies:rows});
+ assert.equal((await readAllCompanies(client)).some(row=>!row.active),false);
+ assert.equal((await readAllCompanies(client,true)).some(row=>row.id==='inactive'),true);
+});
 test('server search finds a record outside the original page and range pages carry exact totals',async()=>{
  const {client,calls}=backend({companies});
  const hit=await searchCompanies(client,{query:'needle',sector:'all',sort:'name',page:0});
@@ -44,6 +51,15 @@ test('quote-count sorting ranks all matches rather than the current page',async(
  const {client}=backend({companies});
  const result=await searchCompanies(client,{query:'',sector:'all',sort:'quotes',page:0},{'id-01304':300,'id-01000':200});
  assert.equal(result.total,1305);assert.equal(result.items[0].id,'id-01304');assert.equal(result.items[1].id,'id-01000');
+});
+test('all and inactive customer filters retain inactive records in ordinary and commercial-history sorting',async()=>{
+ const {client}=backend({companies:[companies[0],{...companies[1],active:false}]});
+ for(const sort of ['name','quotes']){
+  const all=await searchCompanies(client,{query:'',sector:'all',sort,page:0,status:'all'},{});
+  assert.equal(all.total,2);
+  const inactive=await searchCompanies(client,{query:'',sector:'all',sort,page:0,status:'inactive'},{});
+  assert.equal(inactive.total,1);assert.equal(inactive.items[0].active,false);
+ }
 });
 test('missing count or truncated range pages fail explicitly instead of reporting a complete list',async()=>{
  const noCount=backend({companies},{omitCount:true});

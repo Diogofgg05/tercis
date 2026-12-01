@@ -45,8 +45,9 @@ def package(output):
         if not name:continue
         parts=PurePosixPath(name).parts
         if any(p.startswith('.env') or p in ('node_modules','.temp','__pycache__') or p.endswith('.local') for p in parts) or name.endswith('.pyc'):continue
-        if parts[0] in roots or name.startswith('public/catalog/') or name in config or name.startswith('tsconfig'):
-            entries['source/'+name]=(ROOT/name).read_bytes()
+        if parts[0] in roots or name.startswith(('public/catalog/','public/fonts/','public/preview/')) or name in config or name == 'public/tercis.svg' or name.startswith('tsconfig'):
+            try:entries['source/'+name]=(ROOT/name).read_bytes()
+            except FileNotFoundError:continue  # Tracked deletion awaiting commit.
     for path in build.rglob('*'):
         if path.is_file():entries['web/'+path.relative_to(build).as_posix()]=path.read_bytes()
     manifest={'kind':'local-release-candidate','version':release['version'],'sourceSha256':release['sourceSha256'],

@@ -11,7 +11,7 @@ async function loadTypeScript(relativePath) {
   return import(`data:text/javascript;base64,${Buffer.from(output.outputText).toString('base64')}`);
 }
 
-const { createBudgetDraft, duplicateBudgetDraft } = await loadTypeScript('../../src/domain/budget-drafts.ts');
+const { createBudgetDraft, duplicateBudgetDraft,createRealBudgetFromExample } = await loadTypeScript('../../src/domain/budget-drafts.ts');
 const { canWorkOnBudget, canEditBudget, canDeleteBudget, canDuplicateBudget } =
   await loadTypeScript('../../src/domain/budget-actions.ts');
 
@@ -28,6 +28,11 @@ const otherTenant = {
   organization_id: 'tenant-b',
 };
 const today = new Date(2026, 10, 18, 12);
+test('real proposal from example discards fictional customer links and requires cost confirmation',()=>{
+ const example={id:'example',name:'[Demonstração] Quadro de exemplo',is_example:true,company_id:'fictional',company:{id:'fictional',is_example:true},organization_id:'tenant-a',status:'rascunho',sent_at:null,client_contact:'Fake contact',client_email:'fake@example.test',items:[{id:'old-line',quantity:2,unit_cost:10,price_pending:false}],version:7};
+ const real=createRealBudgetFromExample(example,manager,'new-id','NEW-REF',()=> 'new-line');
+ assert.equal(real.is_example,false);assert.equal(real.id,'new-id');assert.equal(real.company_id,null);assert.equal(real.company,undefined);assert.equal(real.client_email,'');assert.equal(real.client_contact,'');assert.equal(real.name,'Quadro de exemplo');assert.equal(real.version,1);assert.equal(real.items[0].price_pending,true);assert.equal(example.is_example,true);assert.equal(example.company_id,'fictional');
+});
 
 function sampleQuote() {
   return {

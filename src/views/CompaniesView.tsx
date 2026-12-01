@@ -19,13 +19,21 @@ import { ProfileImage } from '../components/ProfileImage';
 import { errorMessage, normalizeProfileImage } from '../lib/messaging';
 import {searchCompanies,searchCompanyBudgets} from '../lib/directorySearch';
 import {BudgetConsultationDialog} from '../components/BudgetConsultation';
+import {ConfirmActionDialog} from '../components/ConfirmActionDialog';
+import {findCompanyDuplicates,normalizeTax,normalizeEmail} from '../lib/companyDuplicates';
+import type {CompanyDuplicate} from '../lib/companyDuplicates';
+import {CompanyCRMPanel} from '../components/CompanyCRMPanel';
+import {CompanyMergeDialog} from '../components/CompanyMergeDialog';
 
 type Props = {
   companies: Company[];
   budgets: Budget[];
   onRefresh: () => void | Promise<void>;
   onOpenInternalNotes?: (budgetId:string) => void;
-  onSeeBudgets?: (companyName: string) => void;
+  onSeeBudgets?: (companyId: string) => void;
+  initialSelection?:Company|null;
+  onSelectionHandled?:()=>void;
+  onNewBudget?:(company:Company)=>void;
 };
 type Fields = {
   name:string;city:string;sector:string;email:string;phone:string;
@@ -36,12 +44,13 @@ const blank:Fields = {
   tax_id:'',address:'',website:'',notes:'',
 };
 
-export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNotes, onSeeBudgets }: Props) {
+export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNotes, onSeeBudgets,initialSelection,onSelectionHandled,onNewBudget }: Props) {
   const { profile, demoMode } = useAuth();
   const canManage = !demoMode && (profile?.role === 'admin' || profile?.role === 'company_admin') && hasPermission(profile, 'manage_clients');
   const [query, setQuery] = useState('');
   const [sectorFilter,setSectorFilter] = useState('all');
   const [sort,setSort] = useState<'name'|'recent'|'quotes'>('name');
+  const [clientStatus,setClientStatus]=useState<'all'|'active'|'inactive'>('all');
   const [page,setPage]=useState(0),[serverPage,setServerPage]=useState<{items:Company[];total:number}>({items:[],total:0});
   const [searchLoading,setSearchLoading]=useState(false),[searchError,setSearchError]=useState('');
   const [historyPage,setHistoryPage]=useState(0),[history,setHistory]=useState<{items:Budget[];total:number}>({items:[],total:0});
@@ -49,14 +58,28 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
   const [retry,setRetry]=useState(0);
   const [detailId,setDetailId] = useState<string|null>(null);
   const [consulting,setConsulting]=useState<string|null>(null);
-  const [detailTab,setDetailTab] = useState<'overview'|'quotes'>('overview');
+  const [detailTab,setDetailTab] = useState<'overview'|'quotes'|'crm'>('overview');
+  const [mergeTarget,setMergeTarget]=useState<Company|null>(null);
   const [selected, setSelected] = useState<Company | null>(null);
   const [form, setForm] = useState<Fields>(blank);
   const [isOpen, setIsOpen] = useState(false);
   const [initialForm,setInitialForm]=useState<Fields>(blank);
   const dirty=isOpen&&JSON.stringify(form)!==JSON.stringify(initialForm);
   useUnsavedChanges(dirty);
-  function closeForm(){if(!dirty||window.confirm('Existem dados por guardar. Descartar as alteracoes?'))setIsOpen(false);}
+  const [discardTarget,setDiscardTarget]=useState<Company|'close'|null>(null);
+  const [detailOverride,setDetailOverride]=useState<Company|null>(null);
+  useEffect(()=>{if(initialSelection){setDetailOverride(initialSelection);setDetailId(initialSelection.id);setDetailTab('overview');onSelectionHandled?.();}},[initialSelection,onSelectionHandled]);
+  const [duplicateReview,setDuplicateReview]=useState<CompanyDuplicate[]|null>(null);
+  const [duplicateCheck,setDuplicateCheck]=useState<{key:string;matches:CompanyDuplicate[];error:string;loading:boolean}>({key:'',matches:[],error:'',loading:false});
+  const duplicateKey=JSON.stringify([selected?.id,normalizeTax(form.tax_id),normalizeEmail(form.email)]);
+  function closeForm(){if(saving)return;if(dirty)setDiscardTarget('close');else setIsOpen(false);}
+  useEffect(()=>{
+    if(!isOpen||!canManage)return;
+    let active=true;setDuplicateCheck({key:duplicateKey,matches:[],error:'',loading:true});
+    const timer=window.setTimeout(()=>{void findCompanyDuplicates(supabase,form.tax_id,form.email,selected?.id).then(matches=>{if(active)setDuplicateCheck({key:duplicateKey,matches,error:'',loading:false});}).catch(cause=>{if(active)setDuplicateCheck({key:duplicateKey,matches:[],error:errorMessage(cause),loading:false});});},350);
+    return()=>{active=false;window.clearTimeout(timer);};
+  },[isOpen,canManage,duplicateKey,form.tax_id,form.email,selected?.id]);
+  function showDuplicate(company:Company){setDuplicateReview(null);if(dirty)setDiscardTarget(company);else{setIsOpen(false);setDetailOverride(company);setDetailId(company.id);setDetailTab('overview');}}
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [uploadingLogo,setUploadingLogo]=useState(false);
@@ -101,6 +124,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
   const localFiltered = useMemo(() => {
     const q=query.toLocaleLowerCase('pt-PT').trim();
     return [...companies].filter(company=>
+      (clientStatus==='all'||(clientStatus==='active')===(company.active!==false))&&
       (sectorFilter==='all'||company.sector===sectorFilter)&&
       (!q||[company.name,company.city,company.sector,company.email,company.phone,company.tax_id]
         .some(value=>(value||'').toLocaleLowerCase('pt-PT').includes(q))))
@@ -109,23 +133,23 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         :sort==='recent'
           ?(second.created_at||'').localeCompare(first.created_at||'')
           :first.name.localeCompare(second.name,'pt-PT'));
-  },[companies,query,sectorFilter,sort,countFor]);
-  useEffect(()=>{setPage(0);},[query,sectorFilter,sort]);
+  },[companies,query,sectorFilter,sort,countFor,clientStatus]);
+  useEffect(()=>{setPage(0);},[query,sectorFilter,sort,clientStatus]);
   useEffect(()=>{
     if(demoMode)return;
     let active=true;setSearchLoading(true);setSearchError('');
     const timer=window.setTimeout(()=>{
-      void searchCompanies(supabase,{query,sector:sectorFilter,sort,page},serverCounts)
+      void searchCompanies(supabase,{query,sector:sectorFilter,sort,page,status:clientStatus},serverCounts)
         .then(result=>{if(active)setServerPage(result);})
         .catch(cause=>{if(active){setServerPage({items:[],total:0});setSearchError(errorMessage(cause));}})
         .finally(()=>{if(active)setSearchLoading(false);});
     },200);
     return()=>{active=false;window.clearTimeout(timer);};
-  },[demoMode,query,sectorFilter,sort,page,serverCounts,companies,retry]);
-  const filtered=demoMode?localFiltered.slice(page*25,(page+1)*25):serverPage.items;
+  },[demoMode,query,sectorFilter,sort,page,serverCounts,companies,retry,clientStatus]);
+  const filtered=searchLoading&&!demoMode?[]:demoMode?localFiltered.slice(page*25,(page+1)*25):serverPage.items;
   const found=demoMode?localFiltered.length:serverPage.total;
   const pages=Math.max(1,Math.ceil(found/25));
-  const detailCompany=companies.find(company=>company.id===detailId)??serverPage.items.find(company=>company.id===detailId)??null;
+  const detailCompany=companies.find(company=>company.id===detailId)??serverPage.items.find(company=>company.id===detailId)??(detailOverride?.id===detailId?detailOverride:null);
   const localDetailBudgets=useMemo(()=>budgets
     .filter(budget=>budget.company_id===detailId)
     .sort((first,second)=>(second.created_at||second.date||'')
@@ -135,7 +159,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
   useEffect(()=>{
     if(demoMode||!detailId)return;
     let active=true;setHistoryLoading(true);setHistoryError('');setHistory({items:[],total:0});
-    void searchCompanyBudgets(supabase,detailId,historyPage)
+      void searchCompanyBudgets(supabase,detailId,historyPage,10,true)
       .then(result=>{if(active)setHistory(result);})
       .catch(cause=>{if(active)setHistoryError(errorMessage(cause));})
       .finally(()=>{if(active)setHistoryLoading(false);});
@@ -144,12 +168,14 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
   const detailBudgets=demoMode?localDetailBudgets.slice(historyPage*10,(historyPage+1)*10):history.items;
   const historyTotal=demoMode?localDetailBudgets.length:history.total;
   function openDetails(company:Company){
+    setDetailOverride(company);
     setDetailId(company.id);
     setDetailTab('overview');
     setError(null);
   }
 
   function open(company: Company | null) {
+    setDuplicateReview(null);setDiscardTarget(null);
     setSelected(company);
     const next=company ? {
       name: company.name, city: company.city || '', sector: company.sector || '',
@@ -162,8 +188,8 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     setIsOpen(true);
   }
 
-  async function save() {
-    if (!canManage || !profile) return;
+  async function save(duplicatesAccepted=false) {
+    if (!canManage || !profile || saving) return;
     const name = form.name.trim();
     if (!name) { setError('Indique o nome do cliente.'); return; }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -183,6 +209,10 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     setSaving(true);
     setError(null);
     try {
+      if(!duplicatesAccepted){
+        const matches=await findCompanyDuplicates(supabase,form.tax_id,form.email,selected?.id);
+        if(matches.length){setDuplicateReview(matches);return;}
+      }
       const fields = {
         name, city:form.city.trim(), sector:form.sector.trim(),
         email:form.email.trim().toLowerCase(), phone:form.phone.trim(),
@@ -193,6 +223,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         ? await supabase.from('companies').update(fields).eq('id',selected.id).select('id').single()
         : await supabase.from('companies').insert({ ...fields, created_by:profile.id }).select('id').single();
       if (result.error) throw result.error;
+      setDuplicateReview(null);
       setIsOpen(false);
       try {
         await onRefresh();
@@ -207,13 +238,14 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     }
   }
 
-  return <div className="tercis-page space-y-4">
+  return <div className="tercis-page clients-page space-y-4">
+    {mergeTarget&&<CompanyMergeDialog target={mergeTarget} onClose={()=>setMergeTarget(null)} onMerged={async()=>{setRetry(v=>v+1);await onRefresh();}}/>}
     {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
     <header className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / CRM</p>
         <h1 className="tercis-title">Clientes</h1>
-        <p className="tercis-subtitle mt-2">{found} clientes encontrados · pesquisa em todos os registos autorizados</p>
+        <p className="tercis-subtitle mt-2">Relações que crescem. Contactos, propostas e histórico numa única ficha.</p>
       </div>
       {canManage && <button onClick={()=>open(null)} className="tercis-button tercis-button-primary inline-flex items-center gap-2"><Plus size={17}/> Novo cliente</button>}
     </header>
@@ -222,25 +254,25 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     {searchError&&<div role="alert" className="chat-error">{searchError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Tentar pesquisar novamente</button></div>}
     {searchLoading&&<p role="status" className="tercis-note">A pesquisar clientes no servidor…</p>}
 
-    <BusinessLinksPanel companies={companies}/>
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Clientes</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{companies.length}</strong></div>
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Com email</div>
+      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Clientes encontrados</div>
+        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':found}</strong></div>
+      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Com email nesta página</div>
         <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">
-          {companies.filter(c=>Boolean(c.email)).length}</strong></div>
-      <div className="tercis-stat col-span-2 sm:col-span-1"><div className="text-[11px] text-slate-500">Setores identificados</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{sectorOptions.length}</strong></div>
+          {searchLoading?'…':filtered.filter(c=>Boolean(c.email)).length}</strong></div>
+      <div className="tercis-stat col-span-2 sm:col-span-1"><div className="text-[11px] text-slate-500">Com telefone nesta página</div>
+        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':filtered.filter(c=>Boolean(c.phone)).length}</strong></div>
     </div>
     <div className="tercis-card overflow-hidden">
-      <WorkspaceFilterBar count={`${filtered.length} clientes`}>
+      <WorkspaceFilterBar count={searchLoading?'A pesquisar…':`${found} clientes`}>
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute top-[13px] left-3 text-slate-400"/>
           <span className="sr-only">Pesquisar clientes</span>
           <input className="tercis-input pl-9" type="search" maxLength={100}
-            placeholder="Pesquisar empresa, setor, localidade ou email…"
+            placeholder="Nome, NIF, email ou telefone…"
             value={query} onChange={event=>setQuery(event.target.value)}/>
         </label>
+        <select className="tercis-input tercis-filterbar-select" aria-label="Estado dos clientes" value={clientStatus} onChange={event=>setClientStatus(event.target.value as typeof clientStatus)}><option value="all">Todos os clientes</option><option value="active">Ativos</option><option value="inactive">Inativos</option></select>
         <label className="tercis-filterbar-select">
           <span className="sr-only">Filtrar por setor</span>
           <select aria-label="Filtrar por setor" value={sectorFilter}
@@ -259,20 +291,21 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
             <option value="quotes">Mais orçamentos</option>
           </select>
         </label>
-        {(query||sectorFilter!=='all'||sort!=='name')&&<button type="button"
-          onClick={()=>{setQuery('');setSectorFilter('all');setSort('name');}}
+        {(query||sectorFilter!=='all'||sort!=='name'||clientStatus!=='all')&&<button type="button"
+          onClick={()=>{setQuery('');setSectorFilter('all');setSort('name');setClientStatus('all');}}
           className="tercis-button tercis-button-neutral"><X size={14}/> Limpar</button>}
       </WorkspaceFilterBar>
     </div>
 
     {!filtered.length&&!searchLoading&&!searchError ? <div className="tercis-card">
       <WorkspaceEmptyState icon={<Building2 size={23}/>}
-        title={companies.length ? 'Não foram encontrados clientes' : 'Ainda não existem clientes'}
-        description={companies.length ? 'Altere o setor, a pesquisa ou a ordenação.' : 'Adicione um cliente para começar a gerir as propostas.'}/>
-    </div> : <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
-      {filtered.map(company => <article key={company.id} className="tercis-card tercis-workspace-interactive p-4 space-y-3 min-w-0">
-        <div className="flex items-start justify-between gap-3">
+        title={query||sectorFilter!=='all'||clientStatus!=='all' ? 'Nenhum cliente para estes filtros' : 'Ainda não existem clientes'}
+        description={query||sectorFilter!=='all'||clientStatus!=='all' ? 'Altere os filtros ou procure por nome, NIF ou contacto.' : 'Adicione um cliente para começar a gerir as propostas.'}/>
+    </div> : <div className="client-directory-grid" aria-busy={searchLoading}>
+      {filtered.map(company => <article key={company.id} className="client-directory-card tercis-card tercis-workspace-interactive min-w-0">
+        <div className="client-row-tools">
           <ProfileImage path={company.logo_path} bucket="tercis-company-media" name={company.name}/>
+          <span className={'client-state '+(company.active===false?'is-inactive':'')}>{company.active===false?'Inativo':'Ativo'}</span>
           <div className="flex items-center gap-1">
             {canManage && <button type="button" aria-label={'Editar ' + company.name}
               onClick={()=>open(company)}
@@ -283,15 +316,16 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
               className="rounded-lg p-2 text-blue-700 hover:bg-blue-50"><ArrowRight size={17}/></button>
           </div>
         </div>
-        <div>
+        <div className="client-row-identity">
           <button type="button" title={company.name} onClick={()=>openDetails(company)}
             className="font-bold text-[15px] text-slate-900 hover:text-blue-700 truncate block max-w-full text-left">
             {company.name}
           </button>
           <p className="text-xs text-slate-500 mt-1">{company.sector || 'Setor não definido'}</p>
+          {company.tax_id&&<small className="client-tax-id">NIF / VAT · {company.tax_id}</small>}
           {company.is_example&&<span className="example-record-badge">Demonstração · empresa fictícia</span>}
         </div>
-        <div className="space-y-2 text-sm text-slate-600">
+        <div className="client-row-contacts text-sm text-slate-600">
           <p className="flex items-center gap-2 truncate"><MapPin size={14} className="text-slate-400 shrink-0"/>{company.city || 'Localização não definida'}</p>
           {company.email && <a href={'mailto:'+company.email}
             className="flex items-center gap-2 truncate hover:text-blue-700"
@@ -301,52 +335,52 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
             className="flex items-center gap-2 truncate hover:text-blue-700">
             <Phone size={14} className="text-slate-400 shrink-0"/>{company.phone}</a>}
         </div>
-        <div className="border-t border-slate-100 pt-3 flex justify-between text-xs">
+        <div className="client-row-history text-xs">
           <span className="text-slate-500">{serverCounts?'Orçamentos associados':'Orçamentos carregados'}</span>
-          <strong>{countFor(company.id)}</strong>
+          <button className="client-history-link" type="button" aria-label={'Histórico comercial de '+company.name} onClick={()=>{openDetails(company);setDetailTab('quotes');}}><strong>{countFor(company.id)}</strong> <ArrowRight size={14}/></button>
         </div>
       </article>)}
     </div>}
 
-    <div className="flex items-center justify-between gap-3 py-3" aria-label="Paginação de clientes">
+    {pages>1&&<div className="client-directory-pagination flex items-center justify-between gap-3 py-3" aria-label="Paginação de clientes">
       <button className="tercis-button tercis-button-neutral" disabled={searchLoading||page===0} onClick={()=>setPage(value=>value-1)}>Clientes anteriores</button>
       <span className="text-xs">Página {page+1} de {pages} · {found} resultados</span>
       <button className="tercis-button tercis-button-neutral" disabled={searchLoading||page+1>=pages} onClick={()=>setPage(value=>value+1)}>Clientes seguintes</button>
-    </div>
+    </div>}
+    <BusinessLinksPanel companies={companies}/>
     <WorkspaceDialog open={Boolean(detailCompany)} onClose={()=>setDetailId(null)}
-      title={detailCompany?.name||'Ficha do cliente'} size="xl"
+      title={detailCompany?.name||'Ficha do cliente'} size="xl" presentation="drawer" className="client-record-drawer"
       description="Informação comercial e orçamentos associados à conta."
       footer={<>
         <button type="button" onClick={()=>setDetailId(null)}
           className="tercis-button tercis-button-neutral">Fechar</button>
+        {detailCompany&&canManage&&<button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setMergeTarget(detailCompany)}>Juntar duplicado</button>}
         {detailCompany&&canManage&&<button type="button" onClick={()=>{
           const target=detailCompany;setDetailId(null);open(target);
         }} className="tercis-button tercis-button-primary"><Pencil size={14}/> Editar cliente</button>}
       </>}>
       {detailCompany&&<>
-        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>FICHA COMERCIAL</span><h3>{detailCompany.name}</h3><p>{detailCompany.sector||'Setor por definir'} · {detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active?'Ativo':'Inativo'}</strong></section>
+        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>CLIENTE · {detailCompany.tax_id||'NIF por indicar'}</span><h3>{detailCompany.sector||'Setor por definir'}</h3><p>{detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active!==false?'Ativo':'Inativo'}</strong>{canManage&&<label className="company-logo-upload" title="JPG, PNG ou WebP · até 5 MB">{uploadingLogo?<Loader2 size={16} className="animate-spin"/>:<UploadCloud size={16}/>}<span>{uploadingLogo?'A enviar…':'Alterar logótipo'}</span><input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void uploadLogo(detailCompany,file);}}/></label>}</section>
         <div className="company-record-metrics"><div><small>Propostas associadas</small><strong>{serverCounts?.[detailCompany.id]??counts.get(detailCompany.id)??0}</strong></div><div><small>Dados preenchidos</small><strong>{[detailCompany.name,detailCompany.tax_id,detailCompany.email,detailCompany.phone,detailCompany.address,detailCompany.city,detailCompany.website].filter(Boolean).length} / 7</strong></div><div><small>Identificação fiscal</small><strong>{detailCompany.tax_id||'Por preencher'}</strong></div></div>
+        <div className="company-quick-actions" aria-label="Ações rápidas do cliente">
+          {detailCompany.email&&<a href={'mailto:'+detailCompany.email}><Mail size={16}/><span>Enviar email<small>{detailCompany.email}</small></span></a>}
+          {detailCompany.phone&&<a href={'tel:'+detailCompany.phone.replace(/[^0-9+]/g,'')}><Phone size={16}/><span>Telefonar<small>{detailCompany.phone}</small></span></a>}
+          {onNewBudget&&detailCompany.active!==false&&<button type="button" onClick={()=>{const company=detailCompany;setDetailId(null);onNewBudget(company);}}><Plus size={16}/><span>Novo orçamento<small>Preparar para este cliente</small></span><ArrowRight size={14}/></button>}
+        </div>
         <div className="flex flex-wrap gap-2 border-b border-slate-100 pt-4 pb-3" role="group"
           aria-label="Secções da ficha de cliente">
           <button type="button" aria-pressed={detailTab==='overview'}
             className="tercis-client-tab"
-            onClick={()=>setDetailTab('overview')}><Users size={14}/> Contactos</button>
+            onClick={()=>setDetailTab('overview')}><Users size={14}/> Visão geral</button>
           <button type="button" aria-pressed={detailTab==='quotes'}
             className="tercis-client-tab"
             onClick={()=>setDetailTab('quotes')}><FileText size={14}/> Orçamentos ({countFor(detailCompany.id)})</button>
+          <button type="button" className="tercis-client-tab" aria-pressed={detailTab==='crm'} onClick={()=>setDetailTab('crm')}>Contactos e tarefas</button>
         </div>
+        {detailTab==='crm'&&<CompanyCRMPanel company={detailCompany} canManage={canManage} onRefresh={async()=>{setRetry(v=>v+1);await onRefresh();}}/>}
         {detailTab==='overview'&&<div className="pt-4 space-y-4">
-          <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name} className="!w-16 !h-16"/>
-            <div><h3 className="text-sm font-semibold text-slate-800">Imagem da empresa</h3><p className="text-xs text-slate-500 mt-1">JPG, PNG ou WebP · até 5 MB</p>
-              {canManage&&<label className="tercis-button tercis-button-neutral inline-flex mt-2">
-                {uploadingLogo?<Loader2 size={15} className="animate-spin"/>:<UploadCloud size={15}/>} {uploadingLogo?'A enviar…':'Carregar logótipo'}
-                <input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void uploadLogo(detailCompany,file);}}/>
-              </label>}
-            </div>
-          </div>
           {logoError&&<p role="alert" className="text-sm text-rose-700">{logoError}</p>}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="client-overview-fields grid grid-cols-1 sm:grid-cols-2 gap-3">
             {([
               ['Setor',detailCompany.sector||'Não definido'],
               ['Localidade',detailCompany.city||'Não definida'],
@@ -359,12 +393,6 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
               <span className="block text-[11px] text-slate-500">{label}</span>
               <strong className="block text-[12px] font-semibold text-slate-800 mt-1 break-words">{value}</strong>
             </div>)}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {detailCompany.email&&<a className="tercis-button tercis-button-neutral"
-              href={'mailto:'+detailCompany.email}><Mail size={14}/> Enviar email</a>}
-            {detailCompany.phone&&<a className="tercis-button tercis-button-neutral"
-              href={'tel:'+detailCompany.phone.replace(/[^0-9+]/g,'')}><Phone size={14}/> Telefonar</a>}
           </div>
           {detailCompany.website&&/^https?:\/\//i.test(detailCompany.website)&&
             <a href={detailCompany.website} target="_blank" rel="noopener noreferrer"
@@ -411,7 +439,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
             <button className="tercis-button tercis-button-neutral" disabled={historyLoading||(historyPage+1)*10>=historyTotal} onClick={()=>setHistoryPage(value=>value+1)}>Orçamentos seguintes</button>
           </div>
           {onSeeBudgets&&<button type="button" onClick={()=>{
-            const name=detailCompany.name;setDetailId(null);onSeeBudgets(name);
+            const id=detailCompany.id;setDetailId(null);onSeeBudgets(id);
           }} className="tercis-button tercis-button-primary mt-3">
             Consultar orçamentos do cliente <ArrowRight size={14}/>
           </button>}
@@ -420,7 +448,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     </WorkspaceDialog>
 
     <WorkspaceDialog open={isOpen && canManage} onClose={closeForm} busy={saving}
-      title={selected ? 'Editar cliente' : 'Novo cliente'} size="lg"
+      title={selected ? 'Editar cliente' : 'Novo cliente'} size="lg" presentation="drawer"
       description="Identificação e contactos do cliente, organizados por assunto."
       footer={<>
         <button type="button" disabled={saving} onClick={closeForm}
@@ -431,6 +459,9 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         </button>
       </>}>
       <fieldset disabled={saving} className="min-w-0">
+      {duplicateCheck.key===duplicateKey&&duplicateCheck.loading&&(form.tax_id.trim()||form.email.trim())&&<p role="status" className="crm-duplicate-status">A verificar NIF e email…</p>}
+      {duplicateCheck.key===duplicateKey&&duplicateCheck.error&&<p role="alert" className="crm-duplicate-notice">{duplicateCheck.error}</p>}
+      {duplicateCheck.key===duplicateKey&&duplicateCheck.matches.length>0&&<section className="crm-duplicate-notice" aria-label="Possíveis clientes repetidos"><strong>Já existem clientes com estes dados</strong><p>Reveja a ficha existente antes de criar outro registo.</p>{duplicateCheck.matches.map(company=><button key={company.id} type="button" onClick={()=>showDuplicate(company)}><Building2 size={15}/><span>{company.name}<small>{[company.matched_tax&&'Mesmo NIF',company.matched_email&&'Mesmo email',!company.active&&'Inativo'].filter(Boolean).join(' · ')}</small></span><ArrowRight size={14}/></button>)}</section>}
       <div className="company-editor-identity"><ProfileImage path={selected?.logo_path} bucket="tercis-company-media" name={form.name||'Empresa'}/><div><h3>{form.name||'Nova ficha comercial'}</h3><p>{selected?'Identificação, imagem e contactos da empresa.':'Preenche os dados da empresa. A imagem pode ser carregada na ficha guardada.'}</p></div></div>
       <FormSection title="Identificação" description="Dados usados nas propostas e nas pesquisas.">
         <FormGrid>
@@ -453,12 +484,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       </FormSection>
       <FormSection title="Contactos" description="Informação para comunicar com a empresa.">
         <FormGrid>
-          <FormField label="Email comercial">
+          <FormField label="Email comercial" size="lg">
             <input className="tercis-input" type="email" autoComplete="email" value={form.email}
               onChange={event => setForm(prev => ({ ...prev, email:event.target.value }))}
               placeholder="contacto@empresa.pt"/>
           </FormField>
-          <FormField label="Telefone">
+          <FormField label="Telefone" size="sm">
             <input className="tercis-input" type="tel" autoComplete="tel" value={form.phone}
               onChange={event => setForm(prev => ({ ...prev, phone:event.target.value }))}
               placeholder="+351 234 000 000"/>
@@ -467,7 +498,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       </FormSection>
       <FormSection title="Identificação fiscal e morada" description="Informação adicional para os documentos comerciais.">
         <FormGrid>
-          <FormField label="NIF / identificação fiscal">
+          <FormField label="NIF / identificação fiscal" size="sm">
             <input className="tercis-input" value={form.tax_id} maxLength={36}
               placeholder="NIF ou VAT ID" onChange={event=>setForm(prev=>({...prev,tax_id:event.target.value}))}/>
           </FormField>
@@ -494,6 +525,14 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       </FormSection>
       {error && <p role="alert" className="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-700">{error}</p>}
     </fieldset>
+    </WorkspaceDialog>
+    <ConfirmActionDialog open={discardTarget!==null} title="Descartar alterações do cliente?" description="Os dados que alterou ainda não foram guardados." confirmLabel={discardTarget==='close'?'Descartar alterações':'Descartar e abrir ficha'} danger onClose={()=>setDiscardTarget(null)} onConfirm={()=>{
+      const target=discardTarget;setDiscardTarget(null);setIsOpen(false);setDuplicateReview(null);
+      if(target&&target!=='close'){setDetailOverride(target);setDetailId(target.id);setDetailTab('overview');}
+    }}><p>Pode cancelar para continuar a editar a ficha do cliente.</p></ConfirmActionDialog>
+    <WorkspaceDialog open={duplicateReview!==null} onClose={()=>{if(!saving)setDuplicateReview(null);}} busy={saving} title="Rever possível cliente repetido" size="md" description="O NIF ou email coincide com uma ficha existente. Pode consultar essa ficha ou guardar um registo separado."
+      footer={<><button type="button" disabled={saving} className="tercis-button tercis-button-neutral" onClick={()=>setDuplicateReview(null)}>Voltar à edição</button><button type="button" disabled={saving} className="tercis-button tercis-button-primary" onClick={()=>{void save(true);}}>Guardar mesmo assim</button></>}>
+      <div className="crm-duplicate-notice">{duplicateReview?.map(company=><button key={company.id} type="button" onClick={()=>showDuplicate(company)}><Building2 size={16}/><span>{company.name}<small>{[company.matched_tax&&'Mesmo NIF',company.matched_email&&'Mesmo email'].filter(Boolean).join(' · ')}</small></span><ArrowRight size={15}/></button>)}</div>{error&&<p role="alert" className="text-sm text-rose-700 mt-3">{error}</p>}
     </WorkspaceDialog>
   </div>;
 }

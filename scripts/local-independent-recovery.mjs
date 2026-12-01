@@ -13,7 +13,7 @@ const started=Date.now();
 const docker=(args,input)=>execFileSync('docker',args,{input,maxBuffer:128*1024*1024,stdio:['pipe','pipe','pipe']});
 const sql=(name,query)=>docker(['exec','-i',name,'psql','-h','/tmp','-X','-qAt','-U','postgres','-v','ON_ERROR_STOP=1','-d','postgres'],query).toString().trim();
 const sha=data=>createHash('sha256').update(data).digest('hex');
-const schemas="'public','auth','storage','tercis_platform','tercis_messaging'";
+const schemas="'public','auth','storage','tercis_platform','tercis_messaging','tercis_portal'";
 const quote=value=>'"'+value.replaceAll('"','""')+'"';
 async function start(name){
   docker(['run','--detach','--network','none','--user','postgres','--label','tercis.recovery-drill='+run,'--name',name,'--entrypoint','bash',image,'-lc',
@@ -31,6 +31,7 @@ function snapshot(name){
     result.tables[table.schema+'.'+table.name]=JSON.parse(sql(name,`select json_build_object('count',count(*),'sha256',encode(sha256(convert_to(coalesce(jsonb_agg(to_jsonb(t) order by to_jsonb(t)::text),'[]'::jsonb)::text,'UTF8')),'hex')) from ${quote(table.schema)}.${quote(table.name)} t`));
   }
   const inventories={
+    schemas:`select coalesce(jsonb_agg(jsonb_build_object('name',n.nspname,'owner',pg_get_userbyid(n.nspowner),'acl',(select jsonb_agg(jsonb_build_object('grantor',pg_get_userbyid(a.grantor),'grantee',case when a.grantee=0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end,'privilege',a.privilege_type,'grantable',a.is_grantable) order by pg_get_userbyid(a.grantor),a.grantee=0,pg_get_userbyid(a.grantee),a.privilege_type,a.is_grantable) from aclexplode(coalesce(n.nspacl,acldefault('n',n.nspowner))) a)) order by n.nspname),'[]') from pg_namespace n where n.nspname in (${schemas})`,
     policies:`select coalesce(jsonb_agg(to_jsonb(p) order by schemaname,tablename,policyname),'[]') from pg_policies p where schemaname in (${schemas})`,
     functions:`select coalesce(jsonb_agg(jsonb_build_object('schema',n.nspname,'signature',p.oid::regprocedure::text,'definition',pg_get_functiondef(p.oid),'acl',p.proacl::text) order by n.nspname,p.oid::regprocedure::text),'[]') from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname in (${schemas}) and p.prokind='f'`,
     tableSecurity:`select coalesce(jsonb_agg(jsonb_build_object('schema',n.nspname,'name',c.relname,'owner',pg_get_userbyid(c.relowner),'rls',c.relrowsecurity,'forceRls',c.relforcerowsecurity,'acl',(select jsonb_agg(jsonb_build_object('grantor',pg_get_userbyid(a.grantor),'grantee',case when a.grantee=0 then 'PUBLIC' else pg_get_userbyid(a.grantee) end,'privilege',a.privilege_type,'grantable',a.is_grantable) order by pg_get_userbyid(a.grantor),a.grantee=0,pg_get_userbyid(a.grantee),a.privilege_type,a.is_grantable) from aclexplode(coalesce(c.relacl,acldefault(case when c.relkind='S' then 'S'::"char" else 'r'::"char" end,c.relowner))) a)) order by n.nspname,c.relname),'[]') from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in (${schemas}) and c.relkind in ('r','v','S')`,
@@ -53,6 +54,14 @@ try{
   await mkdir('.tools.local/performance',{recursive:true});
   await writeFile('.tools.local/performance/conversation-previews.json',JSON.stringify(performance,null,2)+'\n');
   console.log('PASS: 200 conversation previews over 10000 synthetic messages, SQL execution '+performance.executionMs+' ms');
+  docker(['exec','-i',source,'sh','-c','cat > /tmp/tenant-read-load.sql'],await readFile('tests/perf/tenant_read_load.sql'));
+  const loadOutput=docker(['exec',source,'pgbench','-h','/tmp','-U','postgres','-d','postgres','-n','-c','30','-j','4','-T','12','-f','/tmp/tenant-read-load.sql']).toString();
+  const transactions=Number(/number of transactions actually processed:\s*(\d+)/.exec(loadOutput)?.[1]);
+  const failures=Number(/number of failed transactions:\s*(\d+)/.exec(loadOutput)?.[1]);
+  assert.ok(transactions>0,'Concurrent load did not execute transactions');assert.equal(failures,0,'Concurrent RLS reads failed');
+  const concurrentLoad={scope:'local PostgreSQL, synthetic users and JWT settings; no hosted Auth',clients:30,durationSeconds:12,transactions,failures,output:loadOutput};
+  await writeFile('.tools.local/performance/concurrent-tenant-readers.json',JSON.stringify(concurrentLoad,null,2)+'\n');
+  console.log(`PASS: 30 simultaneous tenant readers, ${transactions} transactions and zero failures`);
   const before=snapshot(source);
   assert.ok(before.tables['public.budgets'].count>0,'Recovery source must contain quotations');
   const backup=docker(['exec',source,'pg_dump','-h','/tmp','-U','postgres','-d','postgres','--format=custom']);
@@ -60,6 +69,10 @@ try{
   docker(['exec','-i',target,'sh','-c','cat > /tmp/recovery.dump'],backup);
   docker(['exec',target,'pg_restore','-h','/tmp','-U','postgres','--dbname=postgres','--exit-on-error','/tmp/recovery.dump']);
   assert.deepEqual(snapshot(target),before,'Restored data, policies, functions, owners or ACLs changed');
+  sql(target,'REVOKE USAGE ON SCHEMA tercis_portal FROM authenticated;');
+  assert.notEqual(snapshot(target).schemas,before.schemas,'Changed private schema grant was not detected');
+  sql(target,'GRANT USAGE ON SCHEMA tercis_portal TO authenticated;');
+  assert.deepEqual(snapshot(target),before,'Private portal grant was not restored');
   // Test real archive bytes separately from Storage metadata. No API claim.
   docker(['exec',source,'sh','-c','mkdir -p /tmp/file-fixtures/private/nested; printf "recovery document" > /tmp/file-fixtures/private/quote.txt; printf "second document" > /tmp/file-fixtures/private/nested/attachment.txt']);
   const archive=docker(['exec',source,'tar','-C','/tmp/file-fixtures','-cf','-','.']);
@@ -74,7 +87,7 @@ try{
   // RLS remains effective after restore for an unauthenticated identity.
   const denied=sql(target,"BEGIN READ ONLY; SET LOCAL ROLE authenticated; SELECT count(*) FROM public.budgets; ROLLBACK;");
   assert.equal(denied,'0','Unauthenticated identity can read restored budgets');
-  const report={scope:'two-local-postgres-clusters',generatedAt:new Date().toISOString(),image,migrations:migrations.length,sqlRegressions:regressions.length,tables:Object.keys(before.tables).length,budgetRows:before.tables['public.budgets'].count,backupSha256:sha(backup),policiesFunctionsOwnersAndAclsMatch:true,rlsDenialAfterRestore:true,archiveFiles:files.length,corruptFileDetected:true,durationMs:Date.now()-started,independentClusters:true,independentHost:false,realAuthService:false,realStorageApi:false,productionValidated:false};
+  const report={scope:'two-local-postgres-clusters',generatedAt:new Date().toISOString(),image,migrations:migrations.length,sqlRegressions:regressions.length,tables:Object.keys(before.tables).length,budgetRows:before.tables['public.budgets'].count,backupSha256:sha(backup),policiesFunctionsOwnersAndAclsMatch:true,privateSchemaGrantCorruptionDetected:true,concurrentLoad:{clients:30,transactions,failures},rlsDenialAfterRestore:true,archiveFiles:files.length,corruptFileDetected:true,durationMs:Date.now()-started,independentClusters:true,independentHost:false,realAuthService:false,realStorageApi:false,productionValidated:false};
   await mkdir('.tools.local/recovery',{recursive:true});
   await writeFile('.tools.local/recovery/independent-clusters.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));

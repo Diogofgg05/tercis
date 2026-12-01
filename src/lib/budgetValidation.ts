@@ -1,0 +1,42 @@
+import type {Budget,EditorBudget} from '../types';
+import {panelIssues} from './budgetPanels';
+import {roundDecimal} from '../domain/decimal';
+export type BudgetIssue={field:string;message:string;section:'info'|'items';itemId?:string};
+export const commercialRequirements=[
+  {key:'issuer_name',label:'Nome legal do emitente'},
+  {key:'issuer_tax_id',label:'NIF / VAT do emitente'},
+  {key:'issuer_address',label:'Morada do emitente'},
+  {key:'payment_terms',label:'Condições de pagamento'},
+] as const;
+export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
+ const issues:BudgetIssue[]=[];
+ const add=(field:string,message:string,section:'info'|'items'='info',itemId?:string)=>issues.push({field,message,section,itemId});
+ if(!b.name.trim())add('name','Indique a referência / assunto da proposta.');
+ if(!b.date)add('date','Indique a data de emissão.');
+ if(!b.valid_until||Boolean(b.date&&b.valid_until<b.date))add('valid_until','A validade deve ser igual ou posterior à emissão.');
+ if(b.tax_rate!=null&&(!Number.isFinite(b.tax_rate)||b.tax_rate<0||b.tax_rate>100))add('tax_rate','A taxa de IVA deve estar entre 0 e 100%.');
+ for(const issue of panelIssues(b.panels,submission))add('panel-'+issue.id,issue.message);
+ if(submission){
+  if(!b.company_id)add('company_id','Associe um cliente antes de submeter a proposta.');
+  if(!b.items?.length)add('items','Adicione pelo menos um artigo ou serviço.','items');
+  for(const {key,label} of commercialRequirements)if(!b.commercial_document?.[key]?.trim())add('commercial_document.'+key,`Preencha: ${label}.`);
+ }
+ const email=b.commercial_document?.issuer_email?.trim();
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))add('commercial_document.issuer_email','Indique um email válido para o emitente.');
+ (b.items||[]).forEach((item,index)=>{
+  const title=`Artigo ${index+1}`;
+  if(!item.description?.trim())add('description',`${title}: indique a descrição.`,'items',item.id);
+  if(!Number.isFinite(item.quantity)||item.quantity<=0)add('quantity',`${title}: a quantidade deve ser maior que zero.`,'items',item.id);
+  if(item.price_pending||!Number.isFinite(item.unit_cost??item.unit_price)||Number(item.unit_cost??item.unit_price)<0)add('unit_cost',`${title}: confirme um custo de compra válido.`,'items',item.id);
+  if(!Number.isFinite(item.margin??0)||Number(item.margin??0)<0)add('margin',`${title}: o acréscimo não pode ser negativo.`,'items',item.id);
+  if(!Number.isFinite(item.discount??0)||Number(item.discount??0)<0||Number(item.discount??0)>100)add('discount',`${title}: o desconto deve estar entre 0 e 100%.`,'items',item.id);
+  for(const field of ['margin','discount'] as const){
+   const value=item[field]??0;
+   if(Number.isFinite(value)&&roundDecimal(value,4)!==value)add(field,`${title}: use até quatro casas decimais na percentagem.`,'items',item.id);
+  }
+ });
+ return issues;
+}
+export function normaliseEditorBudget(source:Budget):EditorBudget{
+ return {...source,date:typeof source.date==='string'?source.date.slice(0,10):'',valid_until:typeof source.valid_until==='string'?source.valid_until.slice(0,10):'',items:(source.items||[]).map(item=>({...item,price_pending:item.price_pending??(item.unit_cost==null&&item.unit_price==null),id:item.id||crypto.randomUUID(),code:item.code||'',description:item.description||'',unit:item.unit||'un',unit_cost:item.unit_cost??item.unit_price??0,quantity:item.quantity??1,margin:item.margin??0,discount:item.discount??0,notes:item.notes||''}))};
+}

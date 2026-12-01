@@ -11,12 +11,13 @@ import { MFASettings } from '../components/MFASettings';
  * The backend must ALSO enforce aal2 RLS for sensitive resources where needed.
  */
 export function MFAGate({ children }: { children: ReactNode }) {
-  const { session, profile } = useAuth();
+  const { session, profile,signOut } = useAuth();
   const privileged = profile?.active === true && (profile.platform_admin===true||['admin','company_admin','app_admin'].includes(profile.role));
   const [needsSetup,setNeedsSetup] = useState(false);
   const [recheckKey,setRecheckKey] = useState(0);
   const [required, setRequired] = useState<boolean | null>(null);
   const [factorId, setFactorId] = useState('');
+  const [factors,setFactors]=useState<{id:string;name:string}[]>([]);
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [verifying, setVerifying] = useState(false);
@@ -26,6 +27,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
     setRequired(null);
     setNeedsSetup(false);
     setFactorId('');
+    setFactors([]);
     setError('');
     (async () => {
       const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -48,7 +50,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
         if (active) { setNeedsSetup(true); setRequired(true); }
         return;
       }
-      if (active) { setFactorId(first.id); setRequired(true); }
+      if (active) { setFactors(factors.data.totp.filter(item=>item.status==='verified').map(item=>({id:item.id,name:item.friendly_name||'Aplicação autenticadora'})));setFactorId(first.id); setRequired(true); }
     })().catch(cause => {
       if (active) { setRequired(true); setError(cause instanceof Error ? cause.message : 'Não foi possível verificar o estado de segurança.'); }
     });
@@ -81,6 +83,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
       <MFASettings demoMode={false}/>
       <button type="button" onClick={()=>setRecheckKey(key=>key+1)}
         className="tercis-button tercis-button-neutral">Já configurei o 2FA — verificar novamente</button>
+      <button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{void signOut();}}>Terminar sessão</button>
     </section>
   </main>;
 
@@ -94,6 +97,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
       <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 mb-6"><KeyRound size={27}/></div>
       <h1 className="font-bold text-2xl tracking-tight text-slate-900">Verificação de segurança</h1>
       <p className="text-sm text-slate-500 mt-3 mb-6">Introduza o código de 6 dígitos da aplicação autenticadora associada à sua conta Tercis.</p>
+      {factors.length>1&&<label className="block text-sm font-semibold mb-4">Fator de autenticação<select aria-label="Fator de autenticação" className="tercis-input mt-2" value={factorId} disabled={verifying} onChange={event=>{setFactorId(event.target.value);setCode('');setError('');}}>{factors.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
       <label className="block text-sm font-semibold text-slate-700">
         Código TOTP
         <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6}
@@ -106,6 +110,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
         {verifying ? 'A verificar…' : 'Confirmar código'}
       </button>
       <button type="button" onClick={()=>setRecheckKey(key=>key+1)} className="mt-4 w-full text-xs text-blue-700 underline">Verificar segurança novamente</button>
+      <button type="button" disabled={verifying} onClick={()=>{void signOut();}} className="tercis-button tercis-button-neutral mt-4 w-full">Terminar sessão</button>
       <p className="mt-5 text-center text-xs text-slate-500">Não partilhe o código com ninguém. Se perdeu o autenticador, contacte o administrador da sua organização.</p>
     </section>
   </main>;

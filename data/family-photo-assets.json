@@ -1,0 +1,141 @@
+[
+  {
+    "path": "/catalog/family/finder-relay-0.jpeg",
+    "family": "40.31 / 40.51",
+    "codes": [
+      "FINDER-40.31",
+      "FINDER-40.51"
+    ],
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.31; original embedded image, page 3, PDF xref 42",
+    "width": 305,
+    "height": 258
+  },
+  {
+    "path": "/catalog/family/finder-relay-1.jpeg",
+    "family": "40.52",
+    "codes": [
+      "FINDER-40.52"
+    ],
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.52; original embedded image, page 3, PDF xref 44",
+    "width": 305,
+    "height": 258
+  },
+  {
+    "path": "/catalog/family/finder-relay-2.jpeg",
+    "family": "40.61",
+    "codes": [
+      "FINDER-40.61"
+    ],
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.61; original embedded image, page 3, PDF xref 46",
+    "width": 305,
+    "height": 258
+  },
+  {
+    "path": "/catalog/family/phoenix-trio.jpg",
+    "family": "TRIO POWER 2G",
+    "codes": [
+      "PXC-2903147",
+      "PXC-2903148",
+      "PXC-2903149",
+      "PXC-2903144"
+    ],
+    "source_url": "https://caas.phoenixcontact.com/caas/v1/stable/media/117000/full/b1500?format=jpg",
+    "product_url": "https://www.phoenixcontact.com/en-no/products/power-supply-unit-trio-ps-2g-1ac-24dc-3-c2lps-2903147",
+    "source_model": null,
+    "width": 1500,
+    "height": 1500
+  },
+  {
+    "path": "/catalog/family/phoenix-ut.jpg",
+    "family": "UT",
+    "codes": [
+      "PXC-3044076"
+    ],
+    "source_url": "https://caas.phoenixcontact.com/caas/v1/stable/media/209542/full/b1500?format=jpg",
+    "product_url": "https://www.phoenixcontact.com/en-de/products/feed-through-terminal-block-ut-25-3044076",
+    "source_model": null,
+    "width": 1500,
+    "height": 1500
+  },
+  {
+    "path": "/catalog/family/nord-base.webp",
+    "family": "NORDAC BASE SK 180E",
+    "codes": [
+      "NORD-275234356"
+    ],
+    "source_url": "https://media.nord.com/res/605x377-WEBP/37049.webp",
+    "product_url": "https://www.nord.com/de/produkte/antriebselektronik/dezentrale-antriebstechnik/nordac-base-sk-180e-frequenzumrichter.jsp",
+    "source_model": null,
+    "width": 605,
+    "height": 363
+  },
+  {
+    "path": "/catalog/family/omron-my.jpg",
+    "family": "MY",
+    "codes": [
+      "OMRON-MY2N",
+      "OMRON-MY4N",
+      "OMRON-MY2N-D2",
+      "OMRON-MY4N-D2"
+    ],
+    "source_url": "https://public-bucket-stored-files.s3.ap-southeast-2.amazonaws.com/4943ea7f7ab8c5e2347df0c7d8c0cc8f2659e2be1f8f0ff72b5a9226ce5a9654.jpg",
+    "product_url": "https://store.omron.com.au/product/my2-1712f",
+    "source_model": "MY2N-D2 DC24",
+    "width": 480,
+    "height": 480
+  },
+  {
+    "path": "/catalog/family/omron-pyf.jpg",
+    "family": "PYF",
+    "codes": [
+      "OMRON-PYF08A"
+    ],
+    "source_url": "https://assets.omron.eu/images/products/PYF08A-N.jpg",
+    "product_url": "https://www.ia.omron.com/support/faq/answer/36/faq02198/",
+    "source_model": "PYF08A-N",
+    "width": 1300,
+    "height": 1300
+  },
+  {
+    "path": "/catalog/family/finder-0.jpeg",
+    "family": "95.05",
+    "codes": [
+      "FINDER-95.05"
+    ],
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=14",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=14",
+    "source_model": "95.05; original embedded image, page 14, PDF xref 284",
+    "width": 188,
+    "height": 185
+  },
+  {
+    "path": "/catalog/family/siemens-plc-2.jpeg",
+    "family": "SIMATIC S7-1200 CPU 1214C",
+    "codes": [
+      "SIE-6ES7214-1AG40-0XB0"
+    ],
+    "source_url": "https://apim.industry.siemens.cloud/ted/datasheet?caller=SiePortal&format=PDF&language=en&mlfbs=6ES7214-1AG40-0XB0",
+    "product_url": "https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0",
+    "source_model": "CPU 1214C; original illustrative embedded image, page 1, PDF xref 14",
+    "width": 300,
+    "height": 325
+  },
+  {
+    "path": "/catalog/family/siemens-power-1.jpeg",
+    "family": "SIMATIC PM1207",
+    "codes": [
+      "SIE-6EP1332-1SH71"
+    ],
+    "source_url": "https://apim.industry.siemens.cloud/ted/datasheet?caller=SiePortal&format=PDF&language=en&mlfbs=6EP1332-1SH71",
+    "product_url": "https://i.siemens.com/1P6EP1332-1SH71",
+    "source_model": "PM1207; original embedded image, page 1, PDF xref 15",
+    "width": 300,
+    "height": 300
+  }
+]

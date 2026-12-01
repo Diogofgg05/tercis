@@ -21,7 +21,7 @@ def main():
             page.get_by_role("button",name="Iniciar Sessão",exact=True).click()
             page.get_by_role("heading",name="Visão geral",exact=True).wait_for()
             page.get_by_role("button",name="Novo orçamento").first.click()
-            page.get_by_label("Guardar rascunho automaticamente").check()
+            assert page.get_by_label("Guardar rascunho automaticamente").count()==0
             name=page.get_by_placeholder("Ex.: Quadro geral de baixa tensão")
             name.fill("Autosave TERCIS 29")
             page.get_by_text(re.compile("^Guardado às ")).wait_for(timeout=10000)

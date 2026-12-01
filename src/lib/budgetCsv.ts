@@ -1,6 +1,6 @@
 import type {BudgetStatus} from '../types';
 import {STATUS_LABELS as labels} from '../domain/workflow';
-function csvCell(value: string | number) {
+export function csvCell(value: string | number) {
   const valueText = String(value);
   // Excel/LibreOffice can interpret formula prefixes even after leading spaces.
   const safe = /^[\s\uFEFF]*[=+@-]/u.test(valueText) ? "'" + valueText : valueText;
@@ -18,6 +18,9 @@ export function downloadCompleteCsv(rows:CsvBudgetRow[], filename='tercis-orcame
       row.date||'',row.valid_until||'',Number(row.amount).toFixed(2),
     ]),
   ];
+  downloadCsv(contents,filename);
+}
+export function downloadCsv(contents:(string|number)[][],filename:string){
   const csv='\uFEFF'+contents.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');

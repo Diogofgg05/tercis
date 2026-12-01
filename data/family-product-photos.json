@@ -1,0 +1,2485 @@
+[
+  {
+    "manufacturer": "ABB",
+    "family": "S201",
+    "path": "/catalog/abb-s201-540.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003068_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS251001R0164/s201-c16",
+    "source_model": "S201-C16",
+    "width": 540,
+    "height": 540,
+    "sha256": "6f785b8f51ca926db27465d1174f9f96dd80d0c098b7f16efd557037bc4f8a7e",
+    "references": [
+      {
+        "code": "ABB-S201-C10",
+        "reference": "2CDS251001R0104"
+      },
+      {
+        "code": "ABB-S201-B63",
+        "reference": "2CDS251001R0635"
+      },
+      {
+        "code": "ABB-S201-D2",
+        "reference": "2CDS251001R0021"
+      },
+      {
+        "code": "ABB-S201-D13",
+        "reference": "2CDS251001R0131"
+      },
+      {
+        "code": "ABB-S201-D50",
+        "reference": "2CDS251001R0501"
+      },
+      {
+        "code": "ABB-S201-K40",
+        "reference": "2CDS251001R0557"
+      },
+      {
+        "code": "ABB-S201-K50",
+        "reference": "2CDS251001R0577"
+      },
+      {
+        "code": "ABB-S201-Z13",
+        "reference": "2CDS251001R0448"
+      },
+      {
+        "code": "ABB-S201-Z20",
+        "reference": "2CDS251001R0488"
+      },
+      {
+        "code": "ABB-S201-Z50",
+        "reference": "2CDS251001R0578"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S203",
+    "path": "/catalog/abb-s203-540.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167682_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS253001R0164/s203-c16",
+    "source_model": "S203-C16",
+    "width": 540,
+    "height": 540,
+    "sha256": "c04fd881fde730ab4f84948066959d98eb79baa77b1b5f639e6e4e328bfc705d",
+    "references": [
+      {
+        "code": "ABB-S203-C32",
+        "reference": "2CDS253001R0324"
+      },
+      {
+        "code": "ABB-S203-B50",
+        "reference": "2CDS253001R0505"
+      },
+      {
+        "code": "ABB-S203-C2",
+        "reference": "2CDS253001R0024"
+      },
+      {
+        "code": "ABB-S203-C3",
+        "reference": "2CDS253001R0034"
+      },
+      {
+        "code": "ABB-S203-C4",
+        "reference": "2CDS253001R0044"
+      },
+      {
+        "code": "ABB-S203-C8",
+        "reference": "2CDS253001R0084"
+      },
+      {
+        "code": "ABB-S203-C13",
+        "reference": "2CDS253001R0134"
+      },
+      {
+        "code": "ABB-S203-D1",
+        "reference": "2CDS253001R0011"
+      },
+      {
+        "code": "ABB-S203-D2",
+        "reference": "2CDS253001R0021"
+      },
+      {
+        "code": "ABB-S203-D3",
+        "reference": "2CDS253001R0031"
+      },
+      {
+        "code": "ABB-S203-D4",
+        "reference": "2CDS253001R0041"
+      },
+      {
+        "code": "ABB-S203-D8",
+        "reference": "2CDS253001R0081"
+      },
+      {
+        "code": "ABB-S203-D16",
+        "reference": "2CDS253001R0161"
+      },
+      {
+        "code": "ABB-S203-D20",
+        "reference": "2CDS253001R0201"
+      },
+      {
+        "code": "ABB-S203-D32",
+        "reference": "2CDS253001R0321"
+      },
+      {
+        "code": "ABB-S203-D40",
+        "reference": "2CDS253001R0401"
+      },
+      {
+        "code": "ABB-S203-D63",
+        "reference": "2CDS253001R0631"
+      },
+      {
+        "code": "ABB-S203-K2",
+        "reference": "2CDS253001R0277"
+      },
+      {
+        "code": "ABB-S203-K4",
+        "reference": "2CDS253001R0337"
+      },
+      {
+        "code": "ABB-S203-K8",
+        "reference": "2CDS253001R0407"
+      },
+      {
+        "code": "ABB-S203-K25",
+        "reference": "2CDS253001R0517"
+      },
+      {
+        "code": "ABB-S203-Z20",
+        "reference": "2CDS253001R0488"
+      }
+    ]
+  },
+  {
+    "manufacturer": "NORD",
+    "family": "NORDAC BASE SK 180E",
+    "path": "/catalog/family/nord-base.webp",
+    "source_url": "https://media.nord.com/res/605x377-WEBP/37049.webp",
+    "product_url": "https://www.nord.com/de/produkte/antriebselektronik/dezentrale-antriebstechnik/nordac-base-sk-180e-frequenzumrichter.jsp",
+    "source_model": null,
+    "width": 605,
+    "height": 363,
+    "sha256": "a7627bac0abdd19485168578ab4c6b2e6d240854c7b3322e51064a2c59ed8ae2",
+    "references": [
+      {
+        "code": "NORD-275234356",
+        "reference": "275234356"
+      }
+    ]
+  },
+  {
+    "manufacturer": "NORD",
+    "family": "NORDAC PRO SK 500P",
+    "path": "/catalog/nordac-pro-family.webp",
+    "source_url": "https://media.nord.com/res/403x251-WEBP/49957.webp",
+    "product_url": "https://www.nord.com/de/produkte/antriebselektronik/frequenzumrichter-zur-schaltschrank-installation/nordac-pro-sk-500p-frequenzumrichter.jsp",
+    "source_model": null,
+    "width": 403,
+    "height": 242,
+    "sha256": "06ce0b9e7f6e806e3081b7c33ba31f89daec4a9edfa2348a736a6d0a01ec6d36",
+    "references": [
+      {
+        "code": "NORD-SK500P",
+        "reference": "SK 500P"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Schneider Electric",
+    "family": "TeSys D",
+    "path": "/catalog/verified/lc1d12bd.jpg",
+    "source_url": "https://download.se.com/files?default_image=DefaultProductImage.png&p_Doc_Ref=LC1D12BD_Image&p_File_Type=rendition_369_jpg",
+    "product_url": "https://www.se.com/in/en/product/LC1D12BD/tesys-d-contactor-3p3-no-ac3-440-v-12-a-24-v-dc-coil/",
+    "source_model": "LC1D12BD",
+    "width": 369,
+    "height": 369,
+    "sha256": "6c72ff1f1024d72f331a7eeff2170920635685c7fac795b72913f26627942422",
+    "references": [
+      {
+        "code": "SCH-LC1D09BD",
+        "reference": "LC1D09BD"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Siemens",
+    "family": "SIMATIC S7-1200 CPU 1214C",
+    "path": "/catalog/family/siemens-plc-2.jpeg",
+    "source_url": "https://apim.industry.siemens.cloud/ted/datasheet?caller=SiePortal&format=PDF&language=en&mlfbs=6ES7214-1AG40-0XB0",
+    "product_url": "https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0",
+    "source_model": "CPU 1214C; original illustrative embedded image, page 1, PDF xref 14",
+    "width": 300,
+    "height": 325,
+    "sha256": "4a4270ea201065fd703c9bd7ed11f2fedb3cff1f8f957a49697efe5fa91898d3",
+    "references": [
+      {
+        "code": "SIE-6ES7214-1AG40-0XB0",
+        "reference": "6ES7214-1AG40-0XB0"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Siemens",
+    "family": "SIMATIC PM1207",
+    "path": "/catalog/family/siemens-power-1.jpeg",
+    "source_url": "https://apim.industry.siemens.cloud/ted/datasheet?caller=SiePortal&format=PDF&language=en&mlfbs=6EP1332-1SH71",
+    "product_url": "https://i.siemens.com/1P6EP1332-1SH71",
+    "source_model": "PM1207; original embedded image, page 1, PDF xref 15",
+    "width": 300,
+    "height": 300,
+    "sha256": "7a5784fc045ed02b208ff4748053dc8f5774dbea38f8c134f861fe6815fc11ca",
+    "references": [
+      {
+        "code": "SIE-6EP1332-1SH71",
+        "reference": "6EP1332-1SH71"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Phoenix Contact",
+    "family": "TRIO POWER 2G",
+    "path": "/catalog/family/phoenix-trio.jpg",
+    "source_url": "https://caas.phoenixcontact.com/caas/v1/stable/media/117000/full/b1500?format=jpg",
+    "product_url": "https://www.phoenixcontact.com/en-no/products/power-supply-unit-trio-ps-2g-1ac-24dc-3-c2lps-2903147",
+    "source_model": null,
+    "width": 1500,
+    "height": 1500,
+    "sha256": "ebad5a743819e7f45720a20106d7abe84239fac6498cc76ef69b36243da535cc",
+    "references": [
+      {
+        "code": "PXC-2903147",
+        "reference": "2903147"
+      },
+      {
+        "code": "PXC-2903148",
+        "reference": "2903148"
+      },
+      {
+        "code": "PXC-2903149",
+        "reference": "2903149"
+      },
+      {
+        "code": "PXC-2903144",
+        "reference": "2903144"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Phoenix Contact",
+    "family": "UT",
+    "path": "/catalog/family/phoenix-ut.jpg",
+    "source_url": "https://caas.phoenixcontact.com/caas/v1/stable/media/209542/full/b1500?format=jpg",
+    "product_url": "https://www.phoenixcontact.com/en-de/products/feed-through-terminal-block-ut-25-3044076",
+    "source_model": null,
+    "width": 1500,
+    "height": 1500,
+    "sha256": "d9a6f82b79a3673c649eee354011add0bf23adaa605541c0dd8b20552502e6ca",
+    "references": [
+      {
+        "code": "PXC-3044076",
+        "reference": "3044076"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Omron",
+    "family": "MY",
+    "path": "/catalog/family/omron-my.jpg",
+    "source_url": "https://public-bucket-stored-files.s3.ap-southeast-2.amazonaws.com/4943ea7f7ab8c5e2347df0c7d8c0cc8f2659e2be1f8f0ff72b5a9226ce5a9654.jpg",
+    "product_url": "https://store.omron.com.au/product/my2-1712f",
+    "source_model": "MY2N-D2 DC24",
+    "width": 480,
+    "height": 480,
+    "sha256": "76c1d2fc1e33ee79e831cee59ed1711e8ba37acfeb1e80cb448a60141f231964",
+    "references": [
+      {
+        "code": "OMRON-MY2N",
+        "reference": "MY2N"
+      },
+      {
+        "code": "OMRON-MY4N",
+        "reference": "MY4N"
+      },
+      {
+        "code": "OMRON-MY2N-D2",
+        "reference": "MY2N-D2"
+      },
+      {
+        "code": "OMRON-MY4N-D2",
+        "reference": "MY4N-D2"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Omron",
+    "family": "PYF",
+    "path": "/catalog/family/omron-pyf.jpg",
+    "source_url": "https://assets.omron.eu/images/products/PYF08A-N.jpg",
+    "product_url": "https://www.ia.omron.com/support/faq/answer/36/faq02198/",
+    "source_model": "PYF08A-N",
+    "width": 1300,
+    "height": 1300,
+    "sha256": "0a7d6be472cc33f61f34b54ee7e0846666a5efbea0c35f799b66ff3d642bf5b5",
+    "references": [
+      {
+        "code": "OMRON-PYF08A",
+        "reference": "PYF08A"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Eaton",
+    "family": "Contactor DILM9-10",
+    "path": "/catalog/eaton-276690.jpg",
+    "source_url": "https://dynamicmedia.eaton.com/is/image/eaton/276677_L?wid=600&hei=600&printRes=96&bfc=off",
+    "product_url": "https://www.eaton.com/us/en-us/skuPage.276690.html",
+    "source_model": null,
+    "width": 600,
+    "height": 600,
+    "sha256": "07073e7b4eb2891ea032e6e1ab214021a911e683094503d87ec59553254b6d5e",
+    "references": [
+      {
+        "code": "EATON-276690",
+        "reference": "276690"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Eaton",
+    "family": "Contactor DILM12-10",
+    "path": "/catalog/eaton-276845.jpg",
+    "source_url": "https://dynamicmedia.eaton.com/is/image/eaton/158191_L?wid=600&hei=600&printRes=96&bfc=off",
+    "product_url": "https://www.eaton.com/us/en-us/skuPage.276845.html",
+    "source_model": null,
+    "width": 600,
+    "height": 600,
+    "sha256": "e3383686f1aa07764b820e4cf4ec2730d54ccd3f55655e5b9b5b95047e275720",
+    "references": [
+      {
+        "code": "EATON-276845",
+        "reference": "276845"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Eaton",
+    "family": "DILM",
+    "path": "/catalog/eaton-276690.jpg",
+    "source_url": "https://dynamicmedia.eaton.com/is/image/eaton/276677_L?wid=600&hei=600&printRes=96&bfc=off",
+    "product_url": "https://www.eaton.com/content/dam/eaton/support/catalog/eaton-xpole-accessories-ca019015de-de-de.pdf",
+    "source_model": null,
+    "width": 600,
+    "height": 600,
+    "sha256": "07073e7b4eb2891ea032e6e1ab214021a911e683094503d87ec59553254b6d5e",
+    "references": [
+      {
+        "code": "EATON-277018",
+        "reference": "277018"
+      },
+      {
+        "code": "EATON-276554",
+        "reference": "276554"
+      },
+      {
+        "code": "EATON-277136",
+        "reference": "277136"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Finder",
+    "family": "40.31 / 40.51",
+    "path": "/catalog/family/finder-relay-0.jpeg",
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.31; original embedded image, page 3, PDF xref 42",
+    "width": 305,
+    "height": 258,
+    "sha256": "fa61b784b7c7e7f26d47cfd9bb7eedd74d4435d01ab83db5ff0f1862725a6579",
+    "references": [
+      {
+        "code": "FINDER-40.31",
+        "reference": "40.31"
+      },
+      {
+        "code": "FINDER-40.51",
+        "reference": "40.51"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Finder",
+    "family": "40.52",
+    "path": "/catalog/family/finder-relay-1.jpeg",
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.52; original embedded image, page 3, PDF xref 44",
+    "width": 305,
+    "height": 258,
+    "sha256": "77809f8b0a0a36022229df218698a8dfb6265bd7c758f18fdb9f2ffb5bd0781a",
+    "references": [
+      {
+        "code": "FINDER-40.52",
+        "reference": "40.52"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Finder",
+    "family": "40.61",
+    "path": "/catalog/family/finder-relay-2.jpeg",
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=3",
+    "source_model": "40.61; original embedded image, page 3, PDF xref 46",
+    "width": 305,
+    "height": 258,
+    "sha256": "ba8fadefb3af73803ff5db8cb0f511a823c9cc35a9e15544622b54f00e4fe383",
+    "references": [
+      {
+        "code": "FINDER-40.61",
+        "reference": "40.61"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Finder",
+    "family": "95.05",
+    "path": "/catalog/family/finder-0.jpeg",
+    "source_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=14",
+    "product_url": "https://cdn.findernet.com/app/uploads/S40EN.pdf#page=14",
+    "source_model": "95.05; original embedded image, page 14, PDF xref 284",
+    "width": 188,
+    "height": 185,
+    "sha256": "fe93ca55d3c5f6e9fb1f54efca0d748e8f18306d4423f8821bc0f2b794a78ac5",
+    "references": [
+      {
+        "code": "FINDER-95.05",
+        "reference": "95.05"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Mean Well",
+    "family": "Fonte DIN HDR-15-24",
+    "path": "/catalog/meanwell-hdr15-family.jpg",
+    "source_url": "https://www.meanwell.com/Upload/PDF/HDR-15/HDR-15-SPEC.PDF",
+    "product_url": "https://www.meanwell.com/Upload/PDF/HDR-15/HDR-15-SPEC.PDF",
+    "source_model": null,
+    "width": 512,
+    "height": 448,
+    "sha256": "5f116aceab172ab0e3c49e70a17692d2bd6006eee2983183320883a3da210085",
+    "references": [
+      {
+        "code": "MW-HDR-15-24",
+        "reference": "HDR-15-24"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Mean Well",
+    "family": "Fonte DIN HDR-30-12",
+    "path": "/catalog/meanwell-hdr30-family.jpg",
+    "source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
+    "product_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
+    "source_model": null,
+    "width": 512,
+    "height": 455,
+    "sha256": "1b04b54442afbff1361d003a21ff49dc07248e71609b53bf6a6a72f2e46413d2",
+    "references": [
+      {
+        "code": "MW-HDR-30-12",
+        "reference": "HDR-30-12"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Mean Well",
+    "family": "Fonte DIN HDR-30-24",
+    "path": "/catalog/meanwell-hdr30-family.jpg",
+    "source_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
+    "product_url": "https://www.meanwell.com/Upload/PDF/HDR-30/HDR-30-SPEC.PDF",
+    "source_model": null,
+    "width": 512,
+    "height": 455,
+    "sha256": "1b04b54442afbff1361d003a21ff49dc07248e71609b53bf6a6a72f2e46413d2",
+    "references": [
+      {
+        "code": "MW-HDR-30-24",
+        "reference": "HDR-30-24"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Mean Well",
+    "family": "Fonte DIN HDR-60-12",
+    "path": "/catalog/meanwell-hdr60-family.jpg",
+    "source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+    "product_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+    "source_model": null,
+    "width": 512,
+    "height": 472,
+    "sha256": "cdbd606cb7e5299b8a654e6037f182f736383be9d0cb522bfc80cc3f14027ae9",
+    "references": [
+      {
+        "code": "MW-HDR-60-12",
+        "reference": "HDR-60-12"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Mean Well",
+    "family": "Fonte DIN HDR-60-24",
+    "path": "/catalog/meanwell-hdr60-family.jpg",
+    "source_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+    "product_url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+    "source_model": null,
+    "width": 512,
+    "height": 472,
+    "sha256": "cdbd606cb7e5299b8a654e6037f182f736383be9d0cb522bfc80cc3f14027ae9",
+    "references": [
+      {
+        "code": "MW-HDR-60-24",
+        "reference": "HDR-60-24"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 2.5",
+    "path": "/catalog/weidmuller-1020000000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/39e06f09-d8ee-4912-beb4-700715a2acf1/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-2-5/p/1020000000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "a07384f87dc2076541f9eb80011ddc8571aa900fb186d7f0e84844bcfd96383d",
+    "references": [
+      {
+        "code": "WEID-1020000000",
+        "reference": "1020000000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 2.5 BL",
+    "path": "/catalog/weidmuller-1020080000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/953044f8-26dc-4809-87f3-3d76eee0107b/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-2-5-bl/p/1020080000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "d9103a1663305ba35bc93090ef5bda7f75d49a360ea3415c16810a4af8dda3c5",
+    "references": [
+      {
+        "code": "WEID-1020080000",
+        "reference": "1020080000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 4",
+    "path": "/catalog/weidmuller-1020100000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/14db5102-fbfb-4b13-bcd3-afb8cdf5e16d/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-4/p/1020100000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "44a416221d7103283ab16df52ec6b4aacfa5ec3cef378dfc57d8a8fe089c2f59",
+    "references": [
+      {
+        "code": "WEID-1020100000",
+        "reference": "1020100000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 4 BL",
+    "path": "/catalog/weidmuller-1020180000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/243b3997-cbb2-4996-8161-77f5ab935a69/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-4-bl/p/1020180000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "a9783002527fa176d7828ae2bcbb5dc3c2c98dbad020e84ec69820bca0844152",
+    "references": [
+      {
+        "code": "WEID-1020180000",
+        "reference": "1020180000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 6",
+    "path": "/catalog/weidmuller-1020200000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/748df442-2268-4cc8-a823-c247cb16b75c/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-6/p/1020200000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "3b6ef340fde81f3bf05f18549ba4dcbde64b1473ee519e9eab1f0f14ba209973",
+    "references": [
+      {
+        "code": "WEID-1020200000",
+        "reference": "1020200000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "Weidmüller",
+    "family": "Borne de passagem WDU 6 BL",
+    "path": "/catalog/weidmuller-1020280000.jpg",
+    "source_url": "https://assets.dam.weidmueller.com/assets/api/e72e19b8-7e0e-4772-b47d-88004db03a7f/DAP_Master_PP,w_800,q_80",
+    "product_url": "https://eshop.weidmueller.com/en/wdu-6-bl/p/1020280000",
+    "source_model": null,
+    "width": 800,
+    "height": 800,
+    "sha256": "2b8823087feb43fc9220a4117b7c8f291232f56559f2cdac5c75869ece68dba8",
+    "references": [
+      {
+        "code": "WEID-1020280000",
+        "reference": "1020280000"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S204",
+    "path": "/catalog/verified/2cds254001r0105.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356155_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS254001R0105/s204-b10",
+    "source_model": "S204-B10",
+    "width": 540,
+    "height": 540,
+    "sha256": "92bfc617a2bd965dd6140487ed170d83031af6ba756871311e728c80b2123bac",
+    "references": [
+      {
+        "code": "ABB-S204-B6",
+        "reference": "2CDS254001R0065"
+      },
+      {
+        "code": "ABB-S204-B25",
+        "reference": "2CDS254001R0255"
+      },
+      {
+        "code": "ABB-S204-B40",
+        "reference": "2CDS254001R0405"
+      },
+      {
+        "code": "ABB-S204-B50",
+        "reference": "2CDS254001R0505"
+      },
+      {
+        "code": "ABB-S204-B63",
+        "reference": "2CDS254001R0635"
+      },
+      {
+        "code": "ABB-S204-C1",
+        "reference": "2CDS254001R0014"
+      },
+      {
+        "code": "ABB-S204-C3",
+        "reference": "2CDS254001R0034"
+      },
+      {
+        "code": "ABB-S204-C4",
+        "reference": "2CDS254001R0044"
+      },
+      {
+        "code": "ABB-S204-C6",
+        "reference": "2CDS254001R0064"
+      },
+      {
+        "code": "ABB-S204-C8",
+        "reference": "2CDS254001R0084"
+      },
+      {
+        "code": "ABB-S204-C13",
+        "reference": "2CDS254001R0134"
+      },
+      {
+        "code": "ABB-S204-C25",
+        "reference": "2CDS254001R0254"
+      },
+      {
+        "code": "ABB-S204-D1",
+        "reference": "2CDS254001R0011"
+      },
+      {
+        "code": "ABB-S204-D2",
+        "reference": "2CDS254001R0021"
+      },
+      {
+        "code": "ABB-S204-D3",
+        "reference": "2CDS254001R0031"
+      },
+      {
+        "code": "ABB-S204-D4",
+        "reference": "2CDS254001R0041"
+      },
+      {
+        "code": "ABB-S204-D6",
+        "reference": "2CDS254001R0061"
+      },
+      {
+        "code": "ABB-S204-D8",
+        "reference": "2CDS254001R0081"
+      },
+      {
+        "code": "ABB-S204-D10",
+        "reference": "2CDS254001R0101"
+      },
+      {
+        "code": "ABB-S204-D13",
+        "reference": "2CDS254001R0131"
+      },
+      {
+        "code": "ABB-S204-D63",
+        "reference": "2CDS254001R0631"
+      },
+      {
+        "code": "ABB-S204-K2",
+        "reference": "2CDS254001R0277"
+      },
+      {
+        "code": "ABB-S204-K4",
+        "reference": "2CDS254001R0337"
+      },
+      {
+        "code": "ABB-S204-K13",
+        "reference": "2CDS254001R0447"
+      },
+      {
+        "code": "ABB-S204-K40",
+        "reference": "2CDS254001R0557"
+      },
+      {
+        "code": "ABB-S204-Z8",
+        "reference": "2CDS254001R0408"
+      },
+      {
+        "code": "ABB-S204-Z13",
+        "reference": "2CDS254001R0448"
+      },
+      {
+        "code": "ABB-S204-Z40",
+        "reference": "2CDS254001R0558"
+      },
+      {
+        "code": "ABB-S204-Z50",
+        "reference": "2CDS254001R0578"
+      },
+      {
+        "code": "ABB-S204-Z63",
+        "reference": "2CDS254001R0608"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S202",
+    "path": "/catalog/abb-s202-540.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010080_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS252001R0064/s202-c6",
+    "source_model": "S202-C6",
+    "width": 540,
+    "height": 540,
+    "sha256": "bdcb5266007b25509a618b9a20d55c03364444de5294046a5472d1b3491cfbe7",
+    "references": [
+      {
+        "code": "ABB-S202-B20",
+        "reference": "2CDS252001R0205"
+      },
+      {
+        "code": "ABB-S202-B32",
+        "reference": "2CDS252001R0325"
+      },
+      {
+        "code": "ABB-S202-B63",
+        "reference": "2CDS252001R0635"
+      },
+      {
+        "code": "ABB-S202-C3",
+        "reference": "2CDS252001R0034"
+      },
+      {
+        "code": "ABB-S202-C4",
+        "reference": "2CDS252001R0044"
+      },
+      {
+        "code": "ABB-S202-C8",
+        "reference": "2CDS252001R0084"
+      },
+      {
+        "code": "ABB-S202-C13",
+        "reference": "2CDS252001R0134"
+      },
+      {
+        "code": "ABB-S202-C16",
+        "reference": "2CDS252001R0164"
+      },
+      {
+        "code": "ABB-S202-C32",
+        "reference": "2CDS252001R0324"
+      },
+      {
+        "code": "ABB-S202-D1",
+        "reference": "2CDS252001R0011"
+      },
+      {
+        "code": "ABB-S202-D2",
+        "reference": "2CDS252001R0021"
+      },
+      {
+        "code": "ABB-S202-D3",
+        "reference": "2CDS252001R0031"
+      },
+      {
+        "code": "ABB-S202-D4",
+        "reference": "2CDS252001R0041"
+      },
+      {
+        "code": "ABB-S202-D10",
+        "reference": "2CDS252001R0101"
+      },
+      {
+        "code": "ABB-S202-D13",
+        "reference": "2CDS252001R0131"
+      },
+      {
+        "code": "ABB-S202-D32",
+        "reference": "2CDS252001R0321"
+      },
+      {
+        "code": "ABB-S202-D40",
+        "reference": "2CDS252001R0401"
+      },
+      {
+        "code": "ABB-S202-D50",
+        "reference": "2CDS252001R0501"
+      },
+      {
+        "code": "ABB-S202-D63",
+        "reference": "2CDS252001R0631"
+      },
+      {
+        "code": "ABB-S202-Z13",
+        "reference": "2CDS252001R0448"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S201M",
+    "path": "/catalog/verified/2cds271001r0065.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002918_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS271001R0065/s201m-b6",
+    "source_model": "S201M-B6",
+    "width": 540,
+    "height": 540,
+    "sha256": "05639d7595791d1c4d9e0125d1f3cf5766956218c1bba0be3d264e237ea2fd95",
+    "references": [
+      {
+        "code": "ABB-S201M-B16",
+        "reference": "2CDS271001R0165"
+      },
+      {
+        "code": "ABB-S201M-C1",
+        "reference": "2CDS271001R0014"
+      },
+      {
+        "code": "ABB-S201M-C13",
+        "reference": "2CDS271001R0134"
+      },
+      {
+        "code": "ABB-S201M-D3",
+        "reference": "2CDS271001R0031"
+      },
+      {
+        "code": "ABB-S201M-D6",
+        "reference": "2CDS271001R0061"
+      },
+      {
+        "code": "ABB-S201M-D13",
+        "reference": "2CDS271001R0131"
+      },
+      {
+        "code": "ABB-S201M-D16",
+        "reference": "2CDS271001R0161"
+      },
+      {
+        "code": "ABB-S201M-D63",
+        "reference": "2CDS271001R0631"
+      },
+      {
+        "code": "ABB-S201M-Z0.5",
+        "reference": "2CDS271001R0158"
+      },
+      {
+        "code": "ABB-S201M-Z10",
+        "reference": "2CDS271001R0428"
+      },
+      {
+        "code": "ABB-S201M-Z16",
+        "reference": "2CDS271001R0468"
+      },
+      {
+        "code": "ABB-S201M-Z20",
+        "reference": "2CDS271001R0488"
+      },
+      {
+        "code": "ABB-S201M-Z50",
+        "reference": "2CDS271001R0578"
+      },
+      {
+        "code": "ABB-S201M-Z63",
+        "reference": "2CDS271001R0608"
+      },
+      {
+        "code": "ABB-S201M-K1",
+        "reference": "2CDS271001R0217"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S204M",
+    "path": "/catalog/verified/2cds274001r0065.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105192_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS274001R0065/s204m-b6",
+    "source_model": "S204M-B6",
+    "width": 540,
+    "height": 540,
+    "sha256": "ded16b3ab4007f2121e0b3dff8b154435662d0fc96ff68edcd75995165f71310",
+    "references": [
+      {
+        "code": "ABB-S204M-B16",
+        "reference": "2CDS274001R0165"
+      },
+      {
+        "code": "ABB-S204M-D3",
+        "reference": "2CDS274001R0031"
+      },
+      {
+        "code": "ABB-S204M-D4",
+        "reference": "2CDS274001R0041"
+      },
+      {
+        "code": "ABB-S204M-D6",
+        "reference": "2CDS274001R0061"
+      },
+      {
+        "code": "ABB-S204M-D16",
+        "reference": "2CDS274001R0161"
+      },
+      {
+        "code": "ABB-S204M-D32",
+        "reference": "2CDS274001R0321"
+      },
+      {
+        "code": "ABB-S204M-Z0.5",
+        "reference": "2CDS274001R0158"
+      },
+      {
+        "code": "ABB-S204M-Z1",
+        "reference": "2CDS274001R0218"
+      },
+      {
+        "code": "ABB-S204M-Z3",
+        "reference": "2CDS274001R0318"
+      },
+      {
+        "code": "ABB-S204M-Z6",
+        "reference": "2CDS274001R0378"
+      },
+      {
+        "code": "ABB-S204M-Z8",
+        "reference": "2CDS274001R0408"
+      },
+      {
+        "code": "ABB-S204M-Z10",
+        "reference": "2CDS274001R0428"
+      },
+      {
+        "code": "ABB-S204M-Z16",
+        "reference": "2CDS274001R0468"
+      },
+      {
+        "code": "ABB-S204M-Z25",
+        "reference": "2CDS274001R0518"
+      },
+      {
+        "code": "ABB-S204M-Z32",
+        "reference": "2CDS274001R0538"
+      },
+      {
+        "code": "ABB-S204M-Z40",
+        "reference": "2CDS274001R0558"
+      },
+      {
+        "code": "ABB-S204M-Z50",
+        "reference": "2CDS274001R0578"
+      },
+      {
+        "code": "ABB-S204M-Z63",
+        "reference": "2CDS274001R0608"
+      },
+      {
+        "code": "ABB-S204M-K1",
+        "reference": "2CDS274001R0217"
+      },
+      {
+        "code": "ABB-S204M-K2",
+        "reference": "2CDS274001R0277"
+      },
+      {
+        "code": "ABB-S204M-K3",
+        "reference": "2CDS274001R0317"
+      },
+      {
+        "code": "ABB-S204M-K6",
+        "reference": "2CDS274001R0377"
+      },
+      {
+        "code": "ABB-S204M-K8",
+        "reference": "2CDS274001R0407"
+      },
+      {
+        "code": "ABB-S204M-K13",
+        "reference": "2CDS274001R0447"
+      },
+      {
+        "code": "ABB-S204M-K20",
+        "reference": "2CDS274001R0487"
+      },
+      {
+        "code": "ABB-S204M-K25",
+        "reference": "2CDS274001R0517"
+      },
+      {
+        "code": "ABB-S204M-K32",
+        "reference": "2CDS274001R0537"
+      },
+      {
+        "code": "ABB-S204M-K40",
+        "reference": "2CDS274001R0557"
+      },
+      {
+        "code": "ABB-S204M-K50",
+        "reference": "2CDS274001R0577"
+      },
+      {
+        "code": "ABB-S204M-K63",
+        "reference": "2CDS274001R0607"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S203M",
+    "path": "/catalog/verified/2cds273001r0065.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167711_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS273001R0065/s203m-b6",
+    "source_model": "S203M-B6",
+    "width": 540,
+    "height": 540,
+    "sha256": "42f812c52a4784d65f8d3dc5c851f623192aa639617e372f264a84afe5ae9804",
+    "references": [
+      {
+        "code": "ABB-S203M-B20",
+        "reference": "2CDS273001R0205"
+      },
+      {
+        "code": "ABB-S203M-D1",
+        "reference": "2CDS273001R0011"
+      },
+      {
+        "code": "ABB-S203M-D4",
+        "reference": "2CDS273001R0041"
+      },
+      {
+        "code": "ABB-S203M-D8",
+        "reference": "2CDS273001R0081"
+      },
+      {
+        "code": "ABB-S203M-D20",
+        "reference": "2CDS273001R0201"
+      },
+      {
+        "code": "ABB-S203M-Z0.5",
+        "reference": "2CDS273001R0158"
+      },
+      {
+        "code": "ABB-S203M-Z1",
+        "reference": "2CDS273001R0218"
+      },
+      {
+        "code": "ABB-S203M-Z2",
+        "reference": "2CDS273001R0278"
+      },
+      {
+        "code": "ABB-S203M-Z3",
+        "reference": "2CDS273001R0318"
+      },
+      {
+        "code": "ABB-S203M-Z4",
+        "reference": "2CDS273001R0338"
+      },
+      {
+        "code": "ABB-S203M-Z10",
+        "reference": "2CDS273001R0428"
+      },
+      {
+        "code": "ABB-S203M-Z16",
+        "reference": "2CDS273001R0468"
+      },
+      {
+        "code": "ABB-S203M-Z20",
+        "reference": "2CDS273001R0488"
+      },
+      {
+        "code": "ABB-S203M-Z25",
+        "reference": "2CDS273001R0518"
+      },
+      {
+        "code": "ABB-S203M-Z40",
+        "reference": "2CDS273001R0558"
+      },
+      {
+        "code": "ABB-S203M-Z50",
+        "reference": "2CDS273001R0578"
+      },
+      {
+        "code": "ABB-S203M-K2",
+        "reference": "2CDS273001R0277"
+      },
+      {
+        "code": "ABB-S203M-K3",
+        "reference": "2CDS273001R0317"
+      },
+      {
+        "code": "ABB-S203M-K8",
+        "reference": "2CDS273001R0407"
+      },
+      {
+        "code": "ABB-S203M-K32",
+        "reference": "2CDS273001R0537"
+      },
+      {
+        "code": "ABB-S203M-K40",
+        "reference": "2CDS273001R0557"
+      },
+      {
+        "code": "ABB-S203M-K50",
+        "reference": "2CDS273001R0577"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S202M",
+    "path": "/catalog/verified/2cds272001r0065.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172217_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS272001R0065/s202m-b6",
+    "source_model": "S202M-B6",
+    "width": 540,
+    "height": 540,
+    "sha256": "15e459c50b293e11574936c97ff502b65f79cfef95d78aa5375fe6f115ae98fb",
+    "references": [
+      {
+        "code": "ABB-S202M-C2",
+        "reference": "2CDS272001R0024"
+      },
+      {
+        "code": "ABB-S202M-D3",
+        "reference": "2CDS272001R0031"
+      },
+      {
+        "code": "ABB-S202M-D6",
+        "reference": "2CDS272001R0061"
+      },
+      {
+        "code": "ABB-S202M-D10",
+        "reference": "2CDS272001R0101"
+      },
+      {
+        "code": "ABB-S202M-D50",
+        "reference": "2CDS272001R0501"
+      },
+      {
+        "code": "ABB-S202M-Z0.5",
+        "reference": "2CDS272001R0158"
+      },
+      {
+        "code": "ABB-S202M-Z1",
+        "reference": "2CDS272001R0218"
+      },
+      {
+        "code": "ABB-S202M-Z3",
+        "reference": "2CDS272001R0318"
+      },
+      {
+        "code": "ABB-S202M-Z4",
+        "reference": "2CDS272001R0338"
+      },
+      {
+        "code": "ABB-S202M-Z6",
+        "reference": "2CDS272001R0378"
+      },
+      {
+        "code": "ABB-S202M-Z10",
+        "reference": "2CDS272001R0428"
+      },
+      {
+        "code": "ABB-S202M-Z16",
+        "reference": "2CDS272001R0468"
+      },
+      {
+        "code": "ABB-S202M-Z20",
+        "reference": "2CDS272001R0488"
+      },
+      {
+        "code": "ABB-S202M-Z50",
+        "reference": "2CDS272001R0578"
+      },
+      {
+        "code": "ABB-S202M-K1",
+        "reference": "2CDS272001R0217"
+      },
+      {
+        "code": "ABB-S202M-K4",
+        "reference": "2CDS272001R0337"
+      },
+      {
+        "code": "ABB-S202M-K6",
+        "reference": "2CDS272001R0377"
+      },
+      {
+        "code": "ABB-S202M-K10",
+        "reference": "2CDS272001R0427"
+      },
+      {
+        "code": "ABB-S202M-K13",
+        "reference": "2CDS272001R0447"
+      },
+      {
+        "code": "ABB-S202M-K16",
+        "reference": "2CDS272001R0467"
+      },
+      {
+        "code": "ABB-S202M-K25",
+        "reference": "2CDS272001R0517"
+      },
+      {
+        "code": "ABB-S202M-K32",
+        "reference": "2CDS272001R0537"
+      },
+      {
+        "code": "ABB-S202M-K50",
+        "reference": "2CDS272001R0577"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S201P",
+    "path": "/catalog/verified/2cds281001r0014.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000078883_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS281001R0014/s201p-c1",
+    "source_model": "S201P-C1",
+    "width": 540,
+    "height": 540,
+    "sha256": "dc8bd5ac8c0a35af2ce29d4a73b993937348cc68e41efe29ce5f969e773a92f6",
+    "references": [
+      {
+        "code": "ABB-S201P-B6",
+        "reference": "2CDS281001R0065"
+      },
+      {
+        "code": "ABB-S201P-B10",
+        "reference": "2CDS281001R0105"
+      },
+      {
+        "code": "ABB-S201P-B13",
+        "reference": "2CDS281001R0135"
+      },
+      {
+        "code": "ABB-S201P-B20",
+        "reference": "2CDS281001R0205"
+      },
+      {
+        "code": "ABB-S201P-B25",
+        "reference": "2CDS281001R0255"
+      },
+      {
+        "code": "ABB-S201P-B32",
+        "reference": "2CDS281001R0325"
+      },
+      {
+        "code": "ABB-S201P-B40",
+        "reference": "2CDS281001R0405"
+      },
+      {
+        "code": "ABB-S201P-B50",
+        "reference": "2CDS281001R0505"
+      },
+      {
+        "code": "ABB-S201P-B63",
+        "reference": "2CDS281001R0635"
+      },
+      {
+        "code": "ABB-S201P-C0.5",
+        "reference": "2CDS281001R0984"
+      },
+      {
+        "code": "ABB-S201P-C1.6",
+        "reference": "2CDS281001R0974"
+      },
+      {
+        "code": "ABB-S201P-C2",
+        "reference": "2CDS281001R0024"
+      },
+      {
+        "code": "ABB-S201P-C3",
+        "reference": "2CDS281001R0034"
+      },
+      {
+        "code": "ABB-S201P-C6",
+        "reference": "2CDS281001R0064"
+      },
+      {
+        "code": "ABB-S201P-C16",
+        "reference": "2CDS281001R0164"
+      },
+      {
+        "code": "ABB-S201P-C20",
+        "reference": "2CDS281001R0204"
+      },
+      {
+        "code": "ABB-S201P-C25",
+        "reference": "2CDS281001R0254"
+      },
+      {
+        "code": "ABB-S201P-C32",
+        "reference": "2CDS281001R0324"
+      },
+      {
+        "code": "ABB-S201P-C40",
+        "reference": "2CDS281001R0404"
+      },
+      {
+        "code": "ABB-S201P-C50",
+        "reference": "2CDS281001R0504"
+      },
+      {
+        "code": "ABB-S201P-C63",
+        "reference": "2CDS281001R0634"
+      },
+      {
+        "code": "ABB-S201P-D0.5",
+        "reference": "2CDS281001R0981"
+      },
+      {
+        "code": "ABB-S201P-D1",
+        "reference": "2CDS281001R0011"
+      },
+      {
+        "code": "ABB-S201P-D1.6",
+        "reference": "2CDS281001R0971"
+      },
+      {
+        "code": "ABB-S201P-D2",
+        "reference": "2CDS281001R0021"
+      },
+      {
+        "code": "ABB-S201P-D3",
+        "reference": "2CDS281001R0031"
+      },
+      {
+        "code": "ABB-S201P-D6",
+        "reference": "2CDS281001R0061"
+      },
+      {
+        "code": "ABB-S201P-D10",
+        "reference": "2CDS281001R0101"
+      },
+      {
+        "code": "ABB-S201P-D13",
+        "reference": "2CDS281001R0131"
+      },
+      {
+        "code": "ABB-S201P-D16",
+        "reference": "2CDS281001R0161"
+      },
+      {
+        "code": "ABB-S201P-D20",
+        "reference": "2CDS281001R0201"
+      },
+      {
+        "code": "ABB-S201P-D25",
+        "reference": "2CDS281001R0251"
+      },
+      {
+        "code": "ABB-S201P-D32",
+        "reference": "2CDS281001R0321"
+      },
+      {
+        "code": "ABB-S201P-D40",
+        "reference": "2CDS281001R0401"
+      },
+      {
+        "code": "ABB-S201P-D50",
+        "reference": "2CDS281001R0501"
+      },
+      {
+        "code": "ABB-S201P-D63",
+        "reference": "2CDS281001R0631"
+      },
+      {
+        "code": "ABB-S201P-K0.2",
+        "reference": "2CDS281001R0087"
+      },
+      {
+        "code": "ABB-S201P-K0.3",
+        "reference": "2CDS281001R0117"
+      },
+      {
+        "code": "ABB-S201P-K0.5",
+        "reference": "2CDS281001R0157"
+      },
+      {
+        "code": "ABB-S201P-K0.75",
+        "reference": "2CDS281001R0187"
+      },
+      {
+        "code": "ABB-S201P-K1",
+        "reference": "2CDS281001R0217"
+      },
+      {
+        "code": "ABB-S201P-K3",
+        "reference": "2CDS281001R0317"
+      },
+      {
+        "code": "ABB-S201P-K4",
+        "reference": "2CDS281001R0337"
+      },
+      {
+        "code": "ABB-S201P-K6",
+        "reference": "2CDS281001R0377"
+      },
+      {
+        "code": "ABB-S201P-K8",
+        "reference": "2CDS281001R0407"
+      },
+      {
+        "code": "ABB-S201P-K13",
+        "reference": "2CDS281001R0427"
+      },
+      {
+        "code": "ABB-S201P-K10",
+        "reference": "2CDS281001R0447"
+      },
+      {
+        "code": "ABB-S201P-K20",
+        "reference": "2CDS281001R0487"
+      },
+      {
+        "code": "ABB-S201P-K25",
+        "reference": "2CDS281001R0517"
+      },
+      {
+        "code": "ABB-S201P-K32",
+        "reference": "2CDS281001R0537"
+      },
+      {
+        "code": "ABB-S201P-K40",
+        "reference": "2CDS281001R0557"
+      },
+      {
+        "code": "ABB-S201P-K50",
+        "reference": "2CDS281001R0577"
+      },
+      {
+        "code": "ABB-S201P-K63",
+        "reference": "2CDS281001R0607"
+      },
+      {
+        "code": "ABB-S201P-Z0.5",
+        "reference": "2CDS281001R0158"
+      },
+      {
+        "code": "ABB-S201P-Z1",
+        "reference": "2CDS281001R0218"
+      },
+      {
+        "code": "ABB-S201P-Z1.6",
+        "reference": "2CDS281001R0258"
+      },
+      {
+        "code": "ABB-S201P-Z2",
+        "reference": "2CDS281001R0278"
+      },
+      {
+        "code": "ABB-S201P-Z3",
+        "reference": "2CDS281001R0318"
+      },
+      {
+        "code": "ABB-S201P-Z6",
+        "reference": "2CDS281001R0378"
+      },
+      {
+        "code": "ABB-S201P-Z8",
+        "reference": "2CDS281001R0408"
+      },
+      {
+        "code": "ABB-S201P-Z10",
+        "reference": "2CDS281001R0428"
+      },
+      {
+        "code": "ABB-S201P-Z16",
+        "reference": "2CDS281001R0468"
+      },
+      {
+        "code": "ABB-S201P-Z20",
+        "reference": "2CDS281001R0488"
+      },
+      {
+        "code": "ABB-S201P-Z25",
+        "reference": "2CDS281001R0518"
+      },
+      {
+        "code": "ABB-S201P-Z32",
+        "reference": "2CDS281001R0538"
+      },
+      {
+        "code": "ABB-S201P-Z40",
+        "reference": "2CDS281001R0558"
+      },
+      {
+        "code": "ABB-S201P-Z50",
+        "reference": "2CDS281001R0578"
+      },
+      {
+        "code": "ABB-S201P-Z63",
+        "reference": "2CDS281001R0608"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S203P",
+    "path": "/catalog/verified/2cds283001r0104.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127799_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS283001R0104/s203p-c10",
+    "source_model": "S203P-C10",
+    "width": 540,
+    "height": 540,
+    "sha256": "b17d17f60f039bb53e999262f23a84fbe42f714e979a9d909457e0bd0e348bea",
+    "references": [
+      {
+        "code": "ABB-S203P-B6",
+        "reference": "2CDS283001R0065"
+      },
+      {
+        "code": "ABB-S203P-B13",
+        "reference": "2CDS283001R0135"
+      },
+      {
+        "code": "ABB-S203P-B16",
+        "reference": "2CDS283001R0165"
+      },
+      {
+        "code": "ABB-S203P-B20",
+        "reference": "2CDS283001R0205"
+      },
+      {
+        "code": "ABB-S203P-B25",
+        "reference": "2CDS283001R0255"
+      },
+      {
+        "code": "ABB-S203P-B32",
+        "reference": "2CDS283001R0325"
+      },
+      {
+        "code": "ABB-S203P-B40",
+        "reference": "2CDS283001R0405"
+      },
+      {
+        "code": "ABB-S203P-B50",
+        "reference": "2CDS283001R0505"
+      },
+      {
+        "code": "ABB-S203P-B63",
+        "reference": "2CDS283001R0635"
+      },
+      {
+        "code": "ABB-S203P-C0.5",
+        "reference": "2CDS283001R0984"
+      },
+      {
+        "code": "ABB-S203P-C1",
+        "reference": "2CDS283001R0014"
+      },
+      {
+        "code": "ABB-S203P-C1.6",
+        "reference": "2CDS283001R0974"
+      },
+      {
+        "code": "ABB-S203P-C2",
+        "reference": "2CDS283001R0024"
+      },
+      {
+        "code": "ABB-S203P-C3",
+        "reference": "2CDS283001R0034"
+      },
+      {
+        "code": "ABB-S203P-C4",
+        "reference": "2CDS283001R0044"
+      },
+      {
+        "code": "ABB-S203P-C6",
+        "reference": "2CDS283001R0064"
+      },
+      {
+        "code": "ABB-S203P-C8",
+        "reference": "2CDS283001R0084"
+      },
+      {
+        "code": "ABB-S203P-C16",
+        "reference": "2CDS283001R0164"
+      },
+      {
+        "code": "ABB-S203P-C20",
+        "reference": "2CDS283001R0204"
+      },
+      {
+        "code": "ABB-S203P-C32",
+        "reference": "2CDS283001R0324"
+      },
+      {
+        "code": "ABB-S203P-C40",
+        "reference": "2CDS283001R0404"
+      },
+      {
+        "code": "ABB-S203P-C50",
+        "reference": "2CDS283001R0504"
+      },
+      {
+        "code": "ABB-S203P-C63",
+        "reference": "2CDS283001R0634"
+      },
+      {
+        "code": "ABB-S203P-D0.5",
+        "reference": "2CDS283001R0981"
+      },
+      {
+        "code": "ABB-S203P-D1",
+        "reference": "2CDS283001R0011"
+      },
+      {
+        "code": "ABB-S203P-D1.6",
+        "reference": "2CDS283001R0971"
+      },
+      {
+        "code": "ABB-S203P-D2",
+        "reference": "2CDS283001R0021"
+      },
+      {
+        "code": "ABB-S203P-D3",
+        "reference": "2CDS283001R0031"
+      },
+      {
+        "code": "ABB-S203P-D4",
+        "reference": "2CDS283001R0041"
+      },
+      {
+        "code": "ABB-S203P-D6",
+        "reference": "2CDS283001R0061"
+      },
+      {
+        "code": "ABB-S203P-D8",
+        "reference": "2CDS283001R0081"
+      },
+      {
+        "code": "ABB-S203P-D10",
+        "reference": "2CDS283001R0101"
+      },
+      {
+        "code": "ABB-S203P-D13",
+        "reference": "2CDS283001R0131"
+      },
+      {
+        "code": "ABB-S203P-D16",
+        "reference": "2CDS283001R0161"
+      },
+      {
+        "code": "ABB-S203P-D20",
+        "reference": "2CDS283001R0201"
+      },
+      {
+        "code": "ABB-S203P-D25",
+        "reference": "2CDS283001R0251"
+      },
+      {
+        "code": "ABB-S203P-D32",
+        "reference": "2CDS283001R0321"
+      },
+      {
+        "code": "ABB-S203P-D40",
+        "reference": "2CDS283001R0401"
+      },
+      {
+        "code": "ABB-S203P-D50",
+        "reference": "2CDS283001R0501"
+      },
+      {
+        "code": "ABB-S203P-D63",
+        "reference": "2CDS283001R0631"
+      },
+      {
+        "code": "ABB-S203P-K0.2",
+        "reference": "2CDS283001R0087"
+      },
+      {
+        "code": "ABB-S203P-K0.3",
+        "reference": "2CDS283001R0117"
+      },
+      {
+        "code": "ABB-S203P-K0.5",
+        "reference": "2CDS283001R0157"
+      },
+      {
+        "code": "ABB-S203P-K0.75",
+        "reference": "2CDS283001R0187"
+      },
+      {
+        "code": "ABB-S203P-K1",
+        "reference": "2CDS283001R0217"
+      },
+      {
+        "code": "ABB-S203P-K2",
+        "reference": "2CDS283001R0277"
+      },
+      {
+        "code": "ABB-S203P-K3",
+        "reference": "2CDS283001R0317"
+      },
+      {
+        "code": "ABB-S203P-K4",
+        "reference": "2CDS283001R0337"
+      },
+      {
+        "code": "ABB-S203P-K6",
+        "reference": "2CDS283001R0377"
+      },
+      {
+        "code": "ABB-S203P-K8",
+        "reference": "2CDS283001R0407"
+      },
+      {
+        "code": "ABB-S203P-K13",
+        "reference": "2CDS283001R0427"
+      },
+      {
+        "code": "ABB-S203P-K10",
+        "reference": "2CDS283001R0447"
+      },
+      {
+        "code": "ABB-S203P-K20",
+        "reference": "2CDS283001R0487"
+      },
+      {
+        "code": "ABB-S203P-K25",
+        "reference": "2CDS283001R0517"
+      },
+      {
+        "code": "ABB-S203P-K32",
+        "reference": "2CDS283001R0537"
+      },
+      {
+        "code": "ABB-S203P-K40",
+        "reference": "2CDS283001R0557"
+      },
+      {
+        "code": "ABB-S203P-K50",
+        "reference": "2CDS283001R0577"
+      },
+      {
+        "code": "ABB-S203P-K63",
+        "reference": "2CDS283001R0607"
+      },
+      {
+        "code": "ABB-S203P-Z0.5",
+        "reference": "2CDS283001R0158"
+      },
+      {
+        "code": "ABB-S203P-Z1",
+        "reference": "2CDS283001R0218"
+      },
+      {
+        "code": "ABB-S203P-Z1.6",
+        "reference": "2CDS283001R0258"
+      },
+      {
+        "code": "ABB-S203P-Z2",
+        "reference": "2CDS283001R0278"
+      },
+      {
+        "code": "ABB-S203P-Z3",
+        "reference": "2CDS283001R0318"
+      },
+      {
+        "code": "ABB-S203P-Z6",
+        "reference": "2CDS283001R0378"
+      },
+      {
+        "code": "ABB-S203P-Z8",
+        "reference": "2CDS283001R0408"
+      },
+      {
+        "code": "ABB-S203P-Z10",
+        "reference": "2CDS283001R0428"
+      },
+      {
+        "code": "ABB-S203P-Z16",
+        "reference": "2CDS283001R0468"
+      },
+      {
+        "code": "ABB-S203P-Z20",
+        "reference": "2CDS283001R0488"
+      },
+      {
+        "code": "ABB-S203P-Z25",
+        "reference": "2CDS283001R0518"
+      },
+      {
+        "code": "ABB-S203P-Z32",
+        "reference": "2CDS283001R0538"
+      },
+      {
+        "code": "ABB-S203P-Z40",
+        "reference": "2CDS283001R0558"
+      },
+      {
+        "code": "ABB-S203P-Z50",
+        "reference": "2CDS283001R0578"
+      },
+      {
+        "code": "ABB-S203P-Z63",
+        "reference": "2CDS283001R0608"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S204P",
+    "path": "/catalog/verified/2cds284001r0378.png",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000085113_720x540.png",
+    "product_url": "https://new.abb.com/products/2CDS284001R0378/s204p-z6",
+    "source_model": "S204P-Z6",
+    "width": 540,
+    "height": 540,
+    "sha256": "2bd5d6180978173ba2bf0cc1cde062a7e3694eef8816e6b0ae42218533fcfaf9",
+    "references": [
+      {
+        "code": "ABB-S204P-B6",
+        "reference": "2CDS284001R0065"
+      },
+      {
+        "code": "ABB-S204P-B13",
+        "reference": "2CDS284001R0135"
+      },
+      {
+        "code": "ABB-S204P-B16",
+        "reference": "2CDS284001R0165"
+      },
+      {
+        "code": "ABB-S204P-B20",
+        "reference": "2CDS284001R0205"
+      },
+      {
+        "code": "ABB-S204P-B25",
+        "reference": "2CDS284001R0255"
+      },
+      {
+        "code": "ABB-S204P-B32",
+        "reference": "2CDS284001R0325"
+      },
+      {
+        "code": "ABB-S204P-B40",
+        "reference": "2CDS284001R0405"
+      },
+      {
+        "code": "ABB-S204P-B50",
+        "reference": "2CDS284001R0505"
+      },
+      {
+        "code": "ABB-S204P-B63",
+        "reference": "2CDS284001R0635"
+      },
+      {
+        "code": "ABB-S204P-C0.5",
+        "reference": "2CDS284001R0984"
+      },
+      {
+        "code": "ABB-S204P-C1",
+        "reference": "2CDS284001R0014"
+      },
+      {
+        "code": "ABB-S204P-C1.6",
+        "reference": "2CDS284001R0974"
+      },
+      {
+        "code": "ABB-S204P-C2",
+        "reference": "2CDS284001R0024"
+      },
+      {
+        "code": "ABB-S204P-C3",
+        "reference": "2CDS284001R0034"
+      },
+      {
+        "code": "ABB-S204P-C4",
+        "reference": "2CDS284001R0044"
+      },
+      {
+        "code": "ABB-S204P-C6",
+        "reference": "2CDS284001R0064"
+      },
+      {
+        "code": "ABB-S204P-C8",
+        "reference": "2CDS284001R0084"
+      },
+      {
+        "code": "ABB-S204P-C10",
+        "reference": "2CDS284001R0104"
+      },
+      {
+        "code": "ABB-S204P-C16",
+        "reference": "2CDS284001R0164"
+      },
+      {
+        "code": "ABB-S204P-C20",
+        "reference": "2CDS284001R0204"
+      },
+      {
+        "code": "ABB-S204P-C25",
+        "reference": "2CDS284001R0254"
+      },
+      {
+        "code": "ABB-S204P-C32",
+        "reference": "2CDS284001R0324"
+      },
+      {
+        "code": "ABB-S204P-C40",
+        "reference": "2CDS284001R0404"
+      },
+      {
+        "code": "ABB-S204P-C50",
+        "reference": "2CDS284001R0504"
+      },
+      {
+        "code": "ABB-S204P-C63",
+        "reference": "2CDS284001R0634"
+      },
+      {
+        "code": "ABB-S204P-D0.5",
+        "reference": "2CDS284001R0981"
+      },
+      {
+        "code": "ABB-S204P-D1",
+        "reference": "2CDS284001R0011"
+      },
+      {
+        "code": "ABB-S204P-D1.6",
+        "reference": "2CDS284001R0971"
+      },
+      {
+        "code": "ABB-S204P-D2",
+        "reference": "2CDS284001R0021"
+      },
+      {
+        "code": "ABB-S204P-D3",
+        "reference": "2CDS284001R0031"
+      },
+      {
+        "code": "ABB-S204P-D4",
+        "reference": "2CDS284001R0041"
+      },
+      {
+        "code": "ABB-S204P-D6",
+        "reference": "2CDS284001R0061"
+      },
+      {
+        "code": "ABB-S204P-D8",
+        "reference": "2CDS284001R0081"
+      },
+      {
+        "code": "ABB-S204P-D10",
+        "reference": "2CDS284001R0101"
+      },
+      {
+        "code": "ABB-S204P-D13",
+        "reference": "2CDS284001R0131"
+      },
+      {
+        "code": "ABB-S204P-D16",
+        "reference": "2CDS284001R0161"
+      },
+      {
+        "code": "ABB-S204P-D20",
+        "reference": "2CDS284001R0201"
+      },
+      {
+        "code": "ABB-S204P-D25",
+        "reference": "2CDS284001R0251"
+      },
+      {
+        "code": "ABB-S204P-D32",
+        "reference": "2CDS284001R0321"
+      },
+      {
+        "code": "ABB-S204P-D40",
+        "reference": "2CDS284001R0401"
+      },
+      {
+        "code": "ABB-S204P-D50",
+        "reference": "2CDS284001R0501"
+      },
+      {
+        "code": "ABB-S204P-D63",
+        "reference": "2CDS284001R0631"
+      },
+      {
+        "code": "ABB-S204P-K0.2",
+        "reference": "2CDS284001R0087"
+      },
+      {
+        "code": "ABB-S204P-K0.3",
+        "reference": "2CDS284001R0117"
+      },
+      {
+        "code": "ABB-S204P-K0.5",
+        "reference": "2CDS284001R0157"
+      },
+      {
+        "code": "ABB-S204P-K0.75",
+        "reference": "2CDS284001R0187"
+      },
+      {
+        "code": "ABB-S204P-K1",
+        "reference": "2CDS284001R0217"
+      },
+      {
+        "code": "ABB-S204P-K2",
+        "reference": "2CDS284001R0277"
+      },
+      {
+        "code": "ABB-S204P-K3",
+        "reference": "2CDS284001R0317"
+      },
+      {
+        "code": "ABB-S204P-K4",
+        "reference": "2CDS284001R0337"
+      },
+      {
+        "code": "ABB-S204P-K6",
+        "reference": "2CDS284001R0377"
+      },
+      {
+        "code": "ABB-S204P-K8",
+        "reference": "2CDS284001R0407"
+      },
+      {
+        "code": "ABB-S204P-K13",
+        "reference": "2CDS284001R0427"
+      },
+      {
+        "code": "ABB-S204P-K10",
+        "reference": "2CDS284001R0447"
+      },
+      {
+        "code": "ABB-S204P-K20",
+        "reference": "2CDS284001R0487"
+      },
+      {
+        "code": "ABB-S204P-K25",
+        "reference": "2CDS284001R0517"
+      },
+      {
+        "code": "ABB-S204P-K32",
+        "reference": "2CDS284001R0537"
+      },
+      {
+        "code": "ABB-S204P-K40",
+        "reference": "2CDS284001R0557"
+      },
+      {
+        "code": "ABB-S204P-K50",
+        "reference": "2CDS284001R0577"
+      },
+      {
+        "code": "ABB-S204P-K63",
+        "reference": "2CDS284001R0607"
+      },
+      {
+        "code": "ABB-S204P-Z0.5",
+        "reference": "2CDS284001R0158"
+      },
+      {
+        "code": "ABB-S204P-Z1",
+        "reference": "2CDS284001R0218"
+      },
+      {
+        "code": "ABB-S204P-Z1.6",
+        "reference": "2CDS284001R0258"
+      },
+      {
+        "code": "ABB-S204P-Z2",
+        "reference": "2CDS284001R0278"
+      },
+      {
+        "code": "ABB-S204P-Z3",
+        "reference": "2CDS284001R0318"
+      },
+      {
+        "code": "ABB-S204P-Z8",
+        "reference": "2CDS284001R0408"
+      },
+      {
+        "code": "ABB-S204P-Z10",
+        "reference": "2CDS284001R0428"
+      },
+      {
+        "code": "ABB-S204P-Z16",
+        "reference": "2CDS284001R0468"
+      },
+      {
+        "code": "ABB-S204P-Z20",
+        "reference": "2CDS284001R0488"
+      },
+      {
+        "code": "ABB-S204P-Z25",
+        "reference": "2CDS284001R0518"
+      },
+      {
+        "code": "ABB-S204P-Z32",
+        "reference": "2CDS284001R0538"
+      },
+      {
+        "code": "ABB-S204P-Z40",
+        "reference": "2CDS284001R0558"
+      },
+      {
+        "code": "ABB-S204P-Z50",
+        "reference": "2CDS284001R0578"
+      },
+      {
+        "code": "ABB-S204P-Z63",
+        "reference": "2CDS284001R0608"
+      }
+    ]
+  },
+  {
+    "manufacturer": "ABB",
+    "family": "S202P",
+    "path": "/catalog/verified/2cds282001r0065.jpg",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105261_720x540.jpg",
+    "product_url": "https://new.abb.com/products/2CDS282001R0065/s202p-b6",
+    "source_model": "S202P-B6",
+    "width": 540,
+    "height": 540,
+    "sha256": "a41873515764007b6b0d8bdc4855fcff7c96c4d63809da9432b5c76de42d6fe5",
+    "references": [
+      {
+        "code": "ABB-S202P-B13",
+        "reference": "2CDS282001R0135"
+      },
+      {
+        "code": "ABB-S202P-B16",
+        "reference": "2CDS282001R0165"
+      },
+      {
+        "code": "ABB-S202P-B20",
+        "reference": "2CDS282001R0205"
+      },
+      {
+        "code": "ABB-S202P-B25",
+        "reference": "2CDS282001R0255"
+      },
+      {
+        "code": "ABB-S202P-B32",
+        "reference": "2CDS282001R0325"
+      },
+      {
+        "code": "ABB-S202P-B40",
+        "reference": "2CDS282001R0405"
+      },
+      {
+        "code": "ABB-S202P-B50",
+        "reference": "2CDS282001R0505"
+      },
+      {
+        "code": "ABB-S202P-B63",
+        "reference": "2CDS282001R0635"
+      },
+      {
+        "code": "ABB-S202P-C0.5",
+        "reference": "2CDS282001R0984"
+      },
+      {
+        "code": "ABB-S202P-C1",
+        "reference": "2CDS282001R0014"
+      },
+      {
+        "code": "ABB-S202P-C1.6",
+        "reference": "2CDS282001R0974"
+      },
+      {
+        "code": "ABB-S202P-C2",
+        "reference": "2CDS282001R0024"
+      },
+      {
+        "code": "ABB-S202P-C3",
+        "reference": "2CDS282001R0034"
+      },
+      {
+        "code": "ABB-S202P-C4",
+        "reference": "2CDS282001R0044"
+      },
+      {
+        "code": "ABB-S202P-C6",
+        "reference": "2CDS282001R0064"
+      },
+      {
+        "code": "ABB-S202P-C8",
+        "reference": "2CDS282001R0084"
+      },
+      {
+        "code": "ABB-S202P-C10",
+        "reference": "2CDS282001R0104"
+      },
+      {
+        "code": "ABB-S202P-C16",
+        "reference": "2CDS282001R0164"
+      },
+      {
+        "code": "ABB-S202P-C40",
+        "reference": "2CDS282001R0404"
+      },
+      {
+        "code": "ABB-S202P-C50",
+        "reference": "2CDS282001R0504"
+      },
+      {
+        "code": "ABB-S202P-C63",
+        "reference": "2CDS282001R0634"
+      },
+      {
+        "code": "ABB-S202P-D0.5",
+        "reference": "2CDS282001R0981"
+      },
+      {
+        "code": "ABB-S202P-D1",
+        "reference": "2CDS282001R0011"
+      },
+      {
+        "code": "ABB-S202P-D1.6",
+        "reference": "2CDS282001R0971"
+      },
+      {
+        "code": "ABB-S202P-D2",
+        "reference": "2CDS282001R0021"
+      },
+      {
+        "code": "ABB-S202P-D3",
+        "reference": "2CDS282001R0031"
+      },
+      {
+        "code": "ABB-S202P-D4",
+        "reference": "2CDS282001R0041"
+      },
+      {
+        "code": "ABB-S202P-D6",
+        "reference": "2CDS282001R0061"
+      },
+      {
+        "code": "ABB-S202P-D8",
+        "reference": "2CDS282001R0081"
+      },
+      {
+        "code": "ABB-S202P-D10",
+        "reference": "2CDS282001R0101"
+      },
+      {
+        "code": "ABB-S202P-D13",
+        "reference": "2CDS282001R0131"
+      },
+      {
+        "code": "ABB-S202P-D16",
+        "reference": "2CDS282001R0161"
+      },
+      {
+        "code": "ABB-S202P-D20",
+        "reference": "2CDS282001R0201"
+      },
+      {
+        "code": "ABB-S202P-D25",
+        "reference": "2CDS282001R0251"
+      },
+      {
+        "code": "ABB-S202P-D32",
+        "reference": "2CDS282001R0321"
+      },
+      {
+        "code": "ABB-S202P-D40",
+        "reference": "2CDS282001R0401"
+      },
+      {
+        "code": "ABB-S202P-D50",
+        "reference": "2CDS282001R0501"
+      },
+      {
+        "code": "ABB-S202P-D63",
+        "reference": "2CDS282001R0631"
+      },
+      {
+        "code": "ABB-S202P-K0.2",
+        "reference": "2CDS282001R0087"
+      },
+      {
+        "code": "ABB-S202P-K0.3",
+        "reference": "2CDS282001R0117"
+      },
+      {
+        "code": "ABB-S202P-K0.5",
+        "reference": "2CDS282001R0157"
+      },
+      {
+        "code": "ABB-S202P-K0.75",
+        "reference": "2CDS282001R0187"
+      },
+      {
+        "code": "ABB-S202P-K1",
+        "reference": "2CDS282001R0217"
+      },
+      {
+        "code": "ABB-S202P-K2",
+        "reference": "2CDS282001R0277"
+      },
+      {
+        "code": "ABB-S202P-K3",
+        "reference": "2CDS282001R0317"
+      },
+      {
+        "code": "ABB-S202P-K4",
+        "reference": "2CDS282001R0337"
+      },
+      {
+        "code": "ABB-S202P-K6",
+        "reference": "2CDS282001R0377"
+      },
+      {
+        "code": "ABB-S202P-K8",
+        "reference": "2CDS282001R0407"
+      },
+      {
+        "code": "ABB-S202P-K13",
+        "reference": "2CDS282001R0427"
+      },
+      {
+        "code": "ABB-S202P-K10",
+        "reference": "2CDS282001R0447"
+      },
+      {
+        "code": "ABB-S202P-K20",
+        "reference": "2CDS282001R0487"
+      },
+      {
+        "code": "ABB-S202P-K25",
+        "reference": "2CDS282001R0517"
+      },
+      {
+        "code": "ABB-S202P-K32",
+        "reference": "2CDS282001R0537"
+      },
+      {
+        "code": "ABB-S202P-K40",
+        "reference": "2CDS282001R0557"
+      },
+      {
+        "code": "ABB-S202P-K50",
+        "reference": "2CDS282001R0577"
+      },
+      {
+        "code": "ABB-S202P-K63",
+        "reference": "2CDS282001R0607"
+      },
+      {
+        "code": "ABB-S202P-Z0.5",
+        "reference": "2CDS282001R0158"
+      },
+      {
+        "code": "ABB-S202P-Z1",
+        "reference": "2CDS282001R0218"
+      },
+      {
+        "code": "ABB-S202P-Z1.6",
+        "reference": "2CDS282001R0258"
+      },
+      {
+        "code": "ABB-S202P-Z2",
+        "reference": "2CDS282001R0278"
+      },
+      {
+        "code": "ABB-S202P-Z3",
+        "reference": "2CDS282001R0318"
+      },
+      {
+        "code": "ABB-S202P-Z6",
+        "reference": "2CDS282001R0378"
+      },
+      {
+        "code": "ABB-S202P-Z8",
+        "reference": "2CDS282001R0408"
+      },
+      {
+        "code": "ABB-S202P-Z10",
+        "reference": "2CDS282001R0428"
+      },
+      {
+        "code": "ABB-S202P-Z16",
+        "reference": "2CDS282001R0468"
+      },
+      {
+        "code": "ABB-S202P-Z20",
+        "reference": "2CDS282001R0488"
+      },
+      {
+        "code": "ABB-S202P-Z25",
+        "reference": "2CDS282001R0518"
+      },
+      {
+        "code": "ABB-S202P-Z32",
+        "reference": "2CDS282001R0538"
+      },
+      {
+        "code": "ABB-S202P-Z40",
+        "reference": "2CDS282001R0558"
+      },
+      {
+        "code": "ABB-S202P-Z50",
+        "reference": "2CDS282001R0578"
+      },
+      {
+        "code": "ABB-S202P-Z63",
+        "reference": "2CDS282001R0608"
+      }
+    ]
+  }
+]

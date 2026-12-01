@@ -33,6 +33,8 @@ jobs:
         shell: bash
         run: |
           node --check scripts/staging-smoke.mjs
+          node --check scripts/staging-write-smoke.mjs
+          node --check scripts/lib/staging-session.mjs
           node --check scripts/staging-storage-recovery.mjs
           node --check scripts/staging-service-preflight.mjs
           node --check scripts/staging-clamav-smoke.mjs
@@ -48,6 +50,19 @@ jobs:
           python -m py_compile tests/e2e/sidebar_navigation_phase27.py
           python -m py_compile tests/e2e/autosave_phase29.py
           python -m py_compile tests/e2e/notification_flow_phase30.py
+          python -m py_compile tests/e2e/dashboard_workspace.py
+          python -m py_compile tests/e2e/quotes_workspace.py
+          python -m py_compile tests/e2e/quote_experience.py
+          python -m py_compile tests/e2e/quote_studio.py
+          python -m py_compile tests/e2e/quote_panels.py
+          python -m py_compile tests/e2e/quote_financial_consistency.py
+          python -m py_compile tests/e2e/resilience_mfa.py
+          python -m py_compile tests/e2e/maintenance_regressions.py
+          python -m py_compile tests/e2e/crm_catalog.py tests/e2e/crm_quality.py
+          python -m py_compile tests/e2e/workspace_data_recovery.py
+          python -m py_compile tests/e2e/catalog_clients_redesign.py tests/e2e/pdf_pagination.py
+          python -m py_compile tests/e2e/communication_team_reports.py
+          python -m py_compile tests/e2e/real_quote_from_example.py
           python -m py_compile tests/e2e/session_phase30.py tests/e2e/module_integration_phase30.py
           python -m py_compile tests/e2e/recovery_pagination_phase30.py
           python -m py_compile tests/e2e/quote_catalog_design_phase30.py
@@ -64,6 +79,8 @@ jobs:
           node --check scripts/benchmark-workspace.mjs
           python -m py_compile scripts/collect-hager-photos.py tests/e2e/recovery_operations_phase31.py
           node --check tests/e2e/build-notification-fixture.mjs
+          node --check tests/e2e/build-resilience-fixture.mjs
+          node --check scripts/build-family-photo-registry.mjs
           node --check tests/e2e/build-session-fixture.mjs
       - name: Audit production dependencies (required)
         run: npm audit --omit=dev --audit-level=high
@@ -108,7 +125,7 @@ jobs:
       - name: Smoke test demo login and main screens
         shell: bash
         run: |
-          python -m pip install --quiet playwright
+          python -m pip install --quiet playwright PyMuPDF
           python - <<'PY'
           import re, shutil
           from pathlib import Path
@@ -363,6 +380,23 @@ jobs:
       - name: Verify notification refresh and concurrent quote navigation
         run: |
           node tests/e2e/build-notification-fixture.mjs
+          python tests/e2e/dashboard_workspace.py
+          python tests/e2e/quotes_workspace.py
+          python tests/e2e/quote_experience.py
+          python tests/e2e/quote_studio.py
+          python tests/e2e/quote_panels.py
+          python tests/e2e/quote_financial_consistency.py
+          python tests/e2e/maintenance_regressions.py
+          npm install --prefix .tools.local/accessibility --no-save --package-lock=false axe-core@4.11.0
+          node tests/e2e/build-design-states-fixture.mjs
+          TERCIS_DESIGN_PASS=after python tests/e2e/redesign_review.py
+          TERCIS_DESIGN_PASS=empty TERCIS_DESIGN_SCENARIO=empty python tests/e2e/redesign_review.py
+          python tests/e2e/design_states.py
+          python tests/e2e/design_v2_interactions.py
+          python tests/e2e/automatic_workspace_notifications.py
+          node tests/e2e/build-resilience-fixture.mjs
+          python tests/e2e/resilience_mfa.py
+          python tests/e2e/real_quote_from_example.py
           python tests/e2e/notification_flow_phase30.py
           python tests/e2e/module_integration_phase30.py
           python tests/e2e/recovery_pagination_phase30.py
@@ -370,6 +404,16 @@ jobs:
           python tests/e2e/page_fixes_phase30.py
           TERCIS_BASE_URL=http://127.0.0.1:5173 python tests/e2e/blocked_storage_phase30.py
           python tests/e2e/quote_catalog_design_phase30.py
+          python tests/e2e/quote_editor_refinements_phase32.py
+          python tests/e2e/quote_items_phase33.py
+          python tests/e2e/commercial_experience_phase34.py
+          python tests/e2e/crm_catalog.py
+          python tests/e2e/crm_quality.py
+          python tests/e2e/workspace_data_recovery.py
+          python tests/e2e/catalog_clients_redesign.py
+          python tests/e2e/communication_team_reports.py
+          node tests/e2e/build-pdf-fixture.mjs
+          python tests/e2e/pdf_pagination.py
           python tests/e2e/messages_batch_phase30.py
           python tests/e2e/recovery_operations_phase31.py
           python tests/e2e/consultation_modal_phase30.py
@@ -442,6 +486,8 @@ jobs:
 
       - name: Account approval and isolation regression
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/account_approval_regression.sql
+      - name: Verify organization commercial identity, permissions and MFA
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/organization_commercial_regression.sql
       - name: Verify personal chat contact consent
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/personal_chat_contacts_regression.sql
       - name: Verify manufacturer references, pending prices and catalog privacy
@@ -522,6 +568,16 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/budget_cursor_pagination_regression.sql
       - name: Confirm full dashboard KPIs honor tenant RLS
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/dashboard_kpi_regression.sql
+      - name: Verify dashboard scope, advanced filters, ordering and complete CSV
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/dashboard_workspace_regression.sql
+      - name: Verify customer responses, required reasons and safe history
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_response_history_regression.sql
+      - name: Verify multiple panels, unique serial numbers and published snapshots
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_panels_regression.sql
+      - name: Verify saved percentages and published quote totals agree
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_money_consistency_regression.sql
+      - name: Verify complete customer history and literal quote search
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/portal_pagination_literal_search_regression.sql
       - name: Verify client directory counts include all scoped quotes
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/company_budget_counts_regression.sql
       - name: Verify complete server reports
@@ -538,6 +594,14 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/conversation_previews_regression.sql
       - name: Verify private catalog purchase price history
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/catalog_price_history_regression.sql
+      - name: Verify duplicate customers and combined catalog price filters
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/crm_catalog_regression.sql
+      - name: Verify all manufacturers remain visible across catalog pages
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/catalog_browse_regression.sql
+      - name: Verify custom report export and team account lifecycle
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/communication_team_reports_regression.sql
+      - name: Verify reviewed CRM merge and catalog price quality
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/crm_merge_quality_regression.sql
       - name: Verify atomic catalog CSV imports
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/catalog_csv_import_regression.sql
       - name: Verify anonymous and service-only RPC authorization

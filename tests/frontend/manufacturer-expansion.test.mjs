@@ -17,7 +17,8 @@ test('ABB photos match the exact reference and markings, never just the pole fam
   const manifest=await json('abb-product-photos.json');
   const shared=await json('unverified-family-photos.json');
   const vendors=await json('vendor-product-photos.json');
-  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText.replace(/import officialPhotos from [^;]+;/,'const officialPhotos='+JSON.stringify([...manifest,...vendors])+';').replace(/import vendorPhotos from [^;]+;/,'const vendorPhotos='+JSON.stringify(vendors)+';').replace(/import unverifiedFamilyPhotos from [^;]+;/,'const unverifiedFamilyPhotos='+JSON.stringify(shared)+';');
+  const families=await json('family-product-photos.json');
+  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText.replace(/import officialPhotos from [^;]+;/,'const officialPhotos='+JSON.stringify([...manifest,...vendors])+';').replace(/import vendorPhotos from [^;]+;/,'const vendorPhotos='+JSON.stringify(vendors)+';').replace(/import unverifiedFamilyPhotos from [^;]+;/,'const unverifiedFamilyPhotos='+JSON.stringify(shared)+';').replace(/import familyPhotos from [^;]+;/,'const familyPhotos='+JSON.stringify(families)+';');
   const {manufacturerPhoto}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
   for(const entry of manifest){
     const photo=manufacturerPhoto({brand:'ABB',code:'ABB-'+entry.model,reference:entry.reference,image_url:'/catalog/abb-s201-family.jpg'});
@@ -31,7 +32,8 @@ test('ABB photos match the exact reference and markings, never just the pole fam
   assert.equal(b25.url,'/catalog/abb-2cds251001r0255.jpg');assert.ok(!b25.caption.includes('C16'));
   assert.equal(manufacturerPhoto({brand:'ABB',code:'ABB-S201-C16',reference:'2CDS251001R0255',image_url:'/catalog/abb-s201-540.png'}).url,undefined);
   assert.ok(manufacturerPhoto({brand:'ABB',code:'ABB-S201-B32',reference:'2CDS251001R0325',image_url:'/catalog/abb-s201-540.png'}).url?.includes('2cds251001r0325'));
-  assert.equal(manufacturerPhoto({brand:'ABB',code:'ABB-S201-D13',reference:'2CDS251001R0131',image_url:'/catalog/abb-s201-540.png'}).url,undefined);
+  const illustrated=manufacturerPhoto({brand:'ABB',code:'ABB-S201-D13',reference:'2CDS251001R0131',image_url:'/catalog/abb-s201-540.png'});
+  assert.equal(illustrated.family,true);assert.equal(illustrated.verified,false);assert.match(illustrated.caption,/Imagem de família/);
   assert.equal(manufacturerPhoto({brand:'ABB',code:'ABB-S201-C16',reference:'2CDS251001R0325',image_url:'/catalog/verified/2cds251001r0325.png'}).url,undefined);
   assert.equal(manufacturerPhoto({brand:'Hager',code:'HAGER-MBN106',reference:'MBN106',image_url:'/catalog/hager-mbn-family.jpg'}).url,'/catalog/verified/mbn106.webp');
   assert.equal(manufacturerPhoto({brand:'Hager',code:'HAGER-UNKNOWN',reference:'UNKNOWN',image_url:'/catalog/hager-mbn-family.jpg'}).url,undefined);
@@ -42,4 +44,9 @@ test('ABB photos match the exact reference and markings, never just the pole fam
     const photo=manufacturerPhoto({brand:entry.manufacturer,code:'SCH-'+entry.model,reference:entry.reference,image_url:entry.path});
     assert.equal(photo.url,entry.path);assert.ok(photo.caption.includes(entry.manufacturer));
   }
+  const rows=(await Promise.all(['reference-details.json','additional-components.json','abb-expanded-components.json'].map(json))).flat();
+  const missing=rows.filter(row=>!row.image_url);assert.equal(missing.length,494);
+  for(const row of missing){const photo=manufacturerPhoto(row);assert.ok(photo.url,row.code);assert.equal(photo.family,true);assert.equal(photo.verified,false);assert.match(photo.caption,/Imagem de família/);}
+  assert.equal(manufacturerPhoto({...missing[0],reference:'unknown'}).url,undefined);
+  assert.equal(manufacturerPhoto({...missing[0],image_url:'https://own.example/family.jpg'}).url,'https://own.example/family.jpg');
 });

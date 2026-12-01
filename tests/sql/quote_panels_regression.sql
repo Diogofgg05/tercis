@@ -1,0 +1,35 @@
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+SET LOCAL request.jwt.claims='{"aal":"aal2"}';
+DO $$ DECLARE q uuid:=gen_random_uuid(); header jsonb; v_panels jsonb; saved record; v integer; failed boolean:=false;
+BEGIN
+ SELECT jsonb_agg(jsonb_build_object('id',gen_random_uuid(),'name','Quadro '||n,'serial_number','SN-2026-'||n)) INTO v_panels FROM generate_series(1,4) n;
+ header:=jsonb_build_object('id',q,'name','Four panels test','status','rascunho','version',1,'date',CURRENT_DATE,'valid_until',CURRENT_DATE+30,'company_id','00000000-0000-4000-8000-000000000100','commercial_document',jsonb_build_object('issuer_name','Issuer','issuer_tax_id','PT500000001','issuer_address','Street','payment_terms','30 days'),'panels',v_panels);
+ SELECT * INTO saved FROM public.save_budget_with_panels(header,jsonb_build_array(jsonb_build_object('id',gen_random_uuid(),'description','Quadros','quantity',4,'unit_cost',100,'margin',20,'discount',0)));
+ header:=header||jsonb_build_object('ref',saved.ref);
+ IF NOT EXISTS(SELECT 1 FROM public.budgets WHERE id=q AND budgets.panels=v_panels AND version=1) THEN RAISE EXCEPTION 'Panels not persisted'; END IF;
+ BEGIN
+  PERFORM public.save_budget_with_panels(jsonb_set(jsonb_set(header,'{version}','1'),'{panels,1,serial_number}','"sn-2026-1"'),'[]');
+ EXCEPTION WHEN SQLSTATE '22023' THEN failed:=true; END;
+ IF NOT failed OR (SELECT version FROM public.budgets WHERE id=q)<>1 OR (SELECT count(*) FROM public.budget_items WHERE budget_id=q)<>1 THEN RAISE EXCEPTION 'Duplicate accepted or atomic rollback failed'; END IF;
+ UPDATE public.budgets SET panels=jsonb_set(v_panels,'{3,serial_number}','""') WHERE id=q;
+ BEGIN PERFORM public.tercis_transition_quote(q,'pendente_aprovacao',1);RAISE EXCEPTION 'Missing panel serial accepted on submission';EXCEPTION WHEN SQLSTATE '22023' THEN NULL;END;
+ UPDATE public.budgets SET panels=v_panels WHERE id=q;
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'pendente_aprovacao',1);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'aprovado',v);
+ PERFORM public.tercis_transition_quote(q,'enviado',v);
+ BEGIN UPDATE public.budgets SET panels='[]' WHERE id=q;RAISE EXCEPTION 'Published panels editable';EXCEPTION WHEN insufficient_privilege THEN NULL;END;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(public.tercis_client_quote_feed()) entry WHERE entry->>'id'=q::text AND entry->'panels'=v_panels) THEN RAISE EXCEPTION 'Public panel snapshot absent'; END IF;
+ IF EXISTS(SELECT 1 FROM public.budgets WHERE id=q) THEN RAISE EXCEPTION 'Client read raw budget'; END IF;
+ SELECT (entry->>'version')::integer INTO v FROM jsonb_array_elements(public.tercis_client_quote_feed()) entry WHERE entry->>'id'=q::text;
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'pedido_alteracoes',v,'Rever a instalação');
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
+ PERFORM public.tercis_transition_quote(q,'rascunho',v);
+ UPDATE public.budgets SET panels=jsonb_set(v_panels,'{0,serial_number}','"PRIVATE-UNPUBLISHED-SERIES"') WHERE id=q;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(public.tercis_client_quote_feed()) entry WHERE entry->>'id'=q::text AND entry->'panels'=v_panels) THEN RAISE EXCEPTION 'Unpublished panel revisions leaked to customer'; END IF;
+END $$;
+ROLLBACK;
+SELECT 'Four panel save, duplicate protection, rollback and published client snapshot PASSED' AS result;

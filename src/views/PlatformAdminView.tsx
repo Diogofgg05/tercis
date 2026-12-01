@@ -3,6 +3,7 @@ import {ArrowUpRight,Building2,FileText,Package,Plus,Search,ShieldCheck,Users,Us
 import {useAuth} from '../auth/context';
 import {supabase} from '../lib/supabase';
 import {WorkspaceDialog} from '../components/WorkspaceDialog';
+import {useWorkspacePulse} from '../hooks/useWorkspaceSync';
 import {CreateAccountDialog} from '../components/CreateAccountDialog';
 import {PlatformDataPage} from './PlatformDataPage';
 import {PlatformOperationsPage} from './PlatformOperationsPage';
@@ -10,13 +11,14 @@ import type {PlatformSection} from './PlatformDataPage';
 
 type Organization={id:string;name:string;slug:string;users:number;budgets:number;components:number;companies:number};
 export function PlatformAdminView({onWorkspace}:{onWorkspace:(id:string,budgetId?:string)=>void}){
+ const pulse=useWorkspacePulse();
  const {profile,refreshProfile}=useAuth();const [organizations,setOrganizations]=useState<Organization[]>([]);
  const [error,setError]=useState('');const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [query,setQuery]=useState('');
  const [create,setCreate]=useState(false);const [name,setName]=useState('');const [accountOrg,setAccountOrg]=useState<Organization|null>(null);
  const [section,setSection]=useState<PlatformSection|'services'>('overview');const [initialRole,setInitialRole]=useState<'collaborator'|'company_admin'>('company_admin');
  const sections:{id:PlatformSection|'services';label:string;description:string}[]=[{id:'overview',label:'Resumo',description:'Indicadores globais e acesso à administração.'},{id:'companies',label:'Empresas',description:'Empresas registadas e respetivas contas de administração.'},{id:'users',label:'Utilizadores',description:'Contas da plataforma, papéis e estado de acesso.'},{id:'budgets',label:'Orçamentos',description:'Orçamentos de todas as empresas e respetivos estados.'},{id:'catalog',label:'Catálogo',description:'Componentes e custos por empresa.'},{id:'activity',label:'Atividade',description:'Histórico das operações e respetivos responsáveis.'},{id:'services',label:'Serviços',description:'Configuração de email, pagamentos, anexos, chamadas e versão da plataforma.'}];
  const load=useCallback(async()=>{setLoading(true);const {data,error:failure}=await supabase.rpc('tercis_platform_organizations');if(failure)setError(failure.message);else setOrganizations(data||[]);setLoading(false);},[]);
- useEffect(()=>{void load();},[load]);
+ useEffect(()=>{void load();},[load,pulse]);
  async function enter(org:Organization,budgetId?:string){setBusy(true);setError('');try{const {error:failure}=await supabase.rpc('tercis_enter_organization',{p_organization_id:org.id});if(failure)throw failure;onWorkspace(org.id,budgetId);await refreshProfile();}catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível abrir a empresa.');}finally{setBusy(false);}}
  async function createOrganization(){if(busy)return;setBusy(true);setError('');try{const {data:id,error:failure}=await supabase.rpc('tercis_platform_create_organization',{p_name:name});if(failure)throw failure;setCreate(false);setInitialRole('company_admin');setAccountOrg({id,name:name.trim(),slug:'',users:0,budgets:0,components:0,companies:0});setName('');setSection('companies');await load();}catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível criar a empresa.');}finally{setBusy(false);}}
  const totals=organizations.reduce((n,o)=>({users:n.users+o.users,budgets:n.budgets+o.budgets,components:n.components+o.components}),{users:0,budgets:0,components:0});
@@ -24,7 +26,7 @@ export function PlatformAdminView({onWorkspace}:{onWorkspace:(id:string,budgetId
   <header className="tercis-head"><div><p className="tercis-eyebrow">Tercis / Administração global</p><h1 className="tercis-title">A tua plataforma</h1><p className="tercis-subtitle">Empresas, contas e acesso a todos os espaços de trabalho.</p></div><button className="tercis-button tercis-button-primary" onClick={()=>setCreate(true)}><Plus size={17}/> Nova empresa</button></header>
   <nav className="platform-sections" aria-label="Páginas da administração">{sections.map(tab=><button key={tab.id} aria-current={section===tab.id?'page':undefined} onClick={()=>setSection(tab.id)}>{tab.label}</button>)}</nav>
   <div><h2 className="text-lg font-bold text-slate-800">{sections.find(s=>s.id===section)?.label}</h2><p className="text-sm text-slate-500 mt-2">{sections.find(s=>s.id===section)?.description}</p></div>
-  {section==='overview'&&<><section className="platform-owner-card"><span><ShieldCheck size={29}/></span><div><h2>Administrador da plataforma</h2><p>{profile?.email} · Sessão reconhecida neste dispositivo, protegida por dois fatores.</p><small>Os dados globais estão separados dos espaços de trabalho das empresas. Abre uma empresa apenas quando quiseres gerir os seus dados.</small><div className="flex gap-3 mt-4"><button className="tercis-button tercis-button-primary" onClick={()=>setSection('companies')}>Gerir empresas</button><button className="tercis-button tercis-button-neutral" onClick={()=>setSection('users')}>Consultar utilizadores</button></div></div></section>
+  {section==='overview'&&<><section className="platform-owner-card"><span><ShieldCheck size={24}/></span><div><h2>Administração da plataforma</h2><p>{profile?.email} · Sessão protegida por dois fatores.</p><small>Empresas e contas globais, com acesso separado a cada espaço de trabalho.</small></div></section>
   <div className="platform-metrics">{[[Building2,organizations.length,'Empresas'],[Users,totals.users,'Contas'],[FileText,totals.budgets,'Orçamentos'],[Package,totals.components,'Componentes']].map(([Icon,count,label])=>{const Mark=Icon as typeof Building2;return <div key={String(label)}><Mark size={22}/><strong>{Number(count)}</strong><span>{String(label)}</span></div>;})}</div>
   </>}
   {error&&<p className="chat-error" role="alert">{error}</p>}

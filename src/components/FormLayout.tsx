@@ -1,3 +1,4 @@
+import {Children,cloneElement,isValidElement,useId} from 'react';
 import type { ReactNode } from 'react';
 
 export function FormSection({
@@ -13,15 +14,25 @@ export function FormSection({
 }
 
 export function FormGrid({children,className=''}: {children: ReactNode;className?:string}) {
-  return <div className={`grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-4 ${className}`}>{children}</div>;
+  return <div className={`tercis-form-grid ${className}`}>{children}</div>;
 }
 
 export function FormField({
-  label, hint, required, wide, children,className='',
-}: {label: string; hint?: string; required?: boolean; wide?: boolean; children: ReactNode;className?:string}) {
-  return <label className={`tercis-form-field ${wide ? 'sm:col-span-2' : ''} ${className}`}>
-    <span className="tercis-form-label">{label}{required && <span className="ml-1 text-blue-700" aria-hidden="true">*</span>}</span>
-    {children}
+  label, hint, required, wide, size='md', children,className='',error,field,
+}: {label: string; hint?: string; required?: boolean; wide?: boolean; size?:'xs'|'sm'|'md'|'lg'|'full'; children: ReactNode;className?:string;error?:string;field?:string}) {
+  const errorId=useId();
+  const labelId=useId();
+  return <label data-validation-field={field} data-field-size={wide?'full':size} className={`tercis-form-field ${className}`}>
+    <span id={labelId} className="tercis-form-label">{label}{required && <span className="ml-1 text-blue-700" aria-hidden="true">*</span>}</span>
+    {Children.map(children,child=>{
+      if(!isValidElement(child)||typeof child.type!=='string'||!['input','select','textarea'].includes(child.type))return child;
+      const control=child as React.ReactElement<{'aria-label'?:string;'aria-labelledby'?:string;'aria-invalid'?:boolean;'aria-describedby'?:string}>;
+      return cloneElement(control,{
+        ...(!control.props['aria-label']&&!control.props['aria-labelledby']?{'aria-labelledby':labelId}:{}),
+        ...(error?{'aria-invalid':true,'aria-describedby':[control.props['aria-describedby'],errorId].filter(Boolean).join(' ')}:{}),
+      });
+    })}
+    {error&&<span id={errorId} role="alert" className="text-xs text-rose-700 mt-1">{error}</span>}
     {hint && <span className="tercis-form-hint">{hint}</span>}
   </label>;
 }

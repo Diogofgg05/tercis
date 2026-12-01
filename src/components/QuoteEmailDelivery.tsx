@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Mail, RefreshCw } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mail } from 'lucide-react';
 import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import type { Budget } from '../types';
 import { ConfirmActionDialog } from './ConfirmActionDialog';
 import {quoteEmailEnabled} from '../lib/features';
+import {useAutomaticRead} from '../hooks/useWorkspaceSync';
+import {createRequestGuard} from '../lib/requestGuard';
 
 type Delivery = {
   id: string;
@@ -29,18 +31,22 @@ export function QuoteEmailDelivery({ budget }: { budget: Budget }) {
   const [error,setError] = useState('');
   const [notice,setNotice] = useState('');
   const [confirmedRecipient,setConfirmedRecipient] = useState('');
+  const reads=useRef(createRequestGuard());
   const manager = Boolean(!demoMode && profile?.active
     && ['admin','company_admin'].includes(profile.role));
 
   const load = useCallback(async () => {
     if (!manager) return;
+    const request=reads.current.begin();
     const {data,error:failure}=await supabase.from('quote_email_outbox')
       .select('id,recipient_email,state,created_at,delivered_at,last_error')
       .eq('budget_id',budget.id).order('created_at',{ascending:false}).limit(5);
+    if(!reads.current.isCurrent(request))return;
     if (failure) setError(failure.message);
-    else setEvents((data||[]) as Delivery[]);
+    else {setEvents((data||[]) as Delivery[]);setError('');}
   },[budget.id,manager]);
-  useEffect(()=>{void load();},[load]);
+  useEffect(()=>{const guard=reads.current;setEvents([]);void load();return()=>{guard.invalidate();};},[load]);
+  useAutomaticRead(JSON.stringify([budget.id,profile?.id,profile?.organization_id]),load,manager,()=>!busy&&!confirmedRecipient);
 
   function promptDelivery() {
     if (!quoteEmailEnabled || !manager || busy || budget.archived_at || budget.status!=='enviado' || !budget.version) return;
@@ -75,9 +81,6 @@ export function QuoteEmailDelivery({ budget }: { budget: Budget }) {
       <h2 className="font-semibold text-slate-900 flex items-center gap-2">
         <Mail size={17}/> Email ao cliente
       </h2>
-      <button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{void load()}}>
-        <RefreshCw size={14}/> Atualizar estado
-      </button>
     </div>
     <p className="text-xs text-slate-600">A publicação no portal não significa que o email foi entregue.</p>
     {!quoteEmailEnabled&&<p role="status" className="text-xs text-slate-500">O envio de email ainda não está configurado. A proposta continua disponível no portal.</p>}

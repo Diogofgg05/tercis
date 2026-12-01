@@ -1,6 +1,9 @@
 import {readPreference,writePreference} from '../lib/browserStorage';
 import {confirmUnsavedChanges} from '../lib/unsavedChanges';
 import { useEffect, useRef, useState } from 'react';
+import {motion,useReducedMotion} from 'framer-motion';
+import {studioSpring} from '../design/motionTokens';
+import {BrandMark} from '../design/BrandMark';
 import {
   BarChart3, BookOpen, Building2, ChevronLeft, FileText, LayoutDashboard,
   LogOut, Menu, MessageSquare, PanelLeft, Settings, ShieldCheck, Users, X,
@@ -9,6 +12,7 @@ import { useAuth } from '../auth/context';
 import { canAccessView } from '../domain/access';
 import type { View } from '../domain/access';
 import type { UserRole } from '../types';
+import {isClientUser} from '../domain/workflow';
 
 export type { View } from '../domain/access';
 
@@ -17,6 +21,7 @@ type Props = {
   onChange: (view: View) => void;
   budgetCount?: number;
   messageCount?: number;
+  organizationName?:string;
 };
 
 const ROLE_LABELS: Record<UserRole, string> = {
@@ -45,8 +50,9 @@ const sections = ['Principal', 'Gestão', 'Administração'] as const;
 /** One responsive navigation surface: desktop rail + accessible mobile drawer.
  * This controls navigation visibility, not database authorization (RLS).
  */
-export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
+export function Sidebar({ current, onChange, budgetCount = 0,organizationName }: Props) {
   const { profile, signOut } = useAuth();
+  const reduced=useReducedMotion();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(
     () => readPreference('tercis:sidebar:compact') === 'true',
@@ -112,7 +118,8 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
   }, [drawerOpen, isMobile]);
 
   const platformOnly=profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id;
-  const visible = entries.filter(entry => canAccessView(profile, entry.id)&&(!platformOnly||['platform','settings','access'].includes(entry.id)));
+  const clientPortal=isClientUser(profile);
+  const visible = entries.filter(entry => canAccessView(profile, entry.id)&&(!clientPortal||entry.id!=='access')&&(!platformOnly||['platform','settings','access'].includes(entry.id)));
   const initials = (profile?.full_name || 'T').trim().split(/\s+/)
     .slice(0, 2).map(word => word[0] || '').join('').toUpperCase();
   const activeView = current === 'editor' || current === 'viewer' ? 'budgets' : current;
@@ -157,10 +164,10 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
         drawerOpen ? 'translate-x-0 w-[252px]' : '-translate-x-full lg:translate-x-0 w-[252px]',
       ].join(' ')}>
       <div className="tercis-sidebar-brand border-b border-slate-200/80">
-        <div className="tercis-brand-symbol" aria-hidden="true">T</div>
+        <BrandMark className="tercis-brand-symbol"/>
         <div className={'tercis-brand-copy min-w-0 flex-1 '+(collapsed?'lg:hidden':'')}>
-          <strong className="block text-[15px] font-bold tracking-tight">Tercis</strong>
-          <span className="block text-[10px] text-slate-500 font-medium">Workspace empresarial</span>
+          <strong className="block text-[15px] font-bold tracking-tight">TERCIS<span className="tercis-brand-period">.</span></strong>
+          <span className="block text-[10px] text-slate-500 font-medium">Espaço comercial</span>
         </div>
         <button ref={closeRef} type="button" aria-label="Fechar navegação"
           onClick={() => closeDrawer(true)}
@@ -168,6 +175,8 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
           <X size={18} aria-hidden="true"/>
         </button>
       </div>
+
+      <div className={'tercis-organization '+(collapsed?'is-compact':'')} title={organizationName||'Organização atual'}><span aria-hidden="true">{(organizationName||'T').slice(0,1).toUpperCase()}</span><div><strong>{organizationName||'Organização atual'}</strong><small>{profile?.platform_admin?'Administração':'Área de trabalho'}</small></div></div>
 
       <nav className="tercis-sidebar-nav flex-1 overflow-y-auto px-3 py-4"
         aria-label="Navegação principal">
@@ -177,7 +186,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
           return <section key={section} className="tercis-sidebar-section"
             aria-label={section}>
             <p className={'tercis-sidebar-section-title '+(collapsed?'lg:sr-only':'')}>
-              {section}
+              {clientPortal&&section==='Administração'?'Conta':section}
             </p>
             <div className="space-y-0.5">
               {items.map(({id,label,icon:Icon}) => {
@@ -188,8 +197,9 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
                   className={'tercis-nav-link w-full flex items-center text-left gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors ' +
                     (active ? 'tercis-nav-active bg-blue-50 text-blue-700 font-semibold'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')}>
-                  <Icon size={18} className="shrink-0" aria-hidden="true"/>
-                  <span className={'truncate flex-1 '+(collapsed?'lg:sr-only':'')}>{label}</span>
+                  {active&&<motion.span className="studio-nav-selection" layoutId="workspace-navigation" transition={reduced?{duration:0}:studioSpring} aria-hidden="true"/>}
+                  <Icon size={19} className="shrink-0" aria-hidden="true"/>
+                  <span className={'truncate flex-1 '+(collapsed?'tercis-rail-label':'')}>{label}</span>
                   {id === 'budgets' && budgetCount > 0 &&
                     <span aria-hidden="true" title="Orçamentos carregados"
                       className={'tercis-sidebar-count tabular-nums '+(collapsed?'lg:sr-only':'')}>
@@ -216,7 +226,7 @@ export function Sidebar({ current, onChange, budgetCount = 0 }: Props) {
             </span>
           </button>
           <button type="button" title="Terminar sessão" aria-label="Terminar sessão"
-            onClick={() => {if(confirmUnsavedChanges())void signOut();}}
+            onClick={() => {const leave=()=>{if(confirmUnsavedChanges(leave))void signOut();};leave();}}
             className="tercis-sidebar-signout">
             <LogOut size={16} aria-hidden="true"/>
           </button>

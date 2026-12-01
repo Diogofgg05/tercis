@@ -5373,5 +5373,65 @@
     "product_url": "https://hager.com/de/katalog/produkt/mbn140-ls-schalter-1-polig-6ka-b-40a-1m",
     "manufacturer": "Hager",
     "checked_on": "2026-11-23"
+  },
+  {
+    "path": "/catalog/verified/221-412.jpg",
+    "codes": [
+      "WAGO-221-412"
+    ],
+    "reference": "221-412",
+    "caption": "Fotografia verificada 221-412",
+    "source_url": "https://www.wago.com/medias/768-7852353-DE.jpg?context=bWFzdGVyfGltYWdlc3w5MTYzOHxpbWFnZS9qcGVnfGFHSmxMMmc1Wmk4eE5qYzBPRFl5TXpBek5qUTBOaTgzTmpoZk56ZzFNak0xTTE5RVJTNXFjR2N8MDBmNjgyMGUyZjdlMDM3YjYyODFlZDA2MmVjYTZmNzgwYmRhYTg2MjE0NDliZWM4MDgxMjM5ZDMyYjhiZjUxZA",
+    "product_url": "https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-412",
+    "manufacturer": "WAGO",
+    "checked_on": "2026-11-26"
+  },
+  {
+    "path": "/catalog/verified/221-413.jpg",
+    "codes": [
+      "WAGO-221-413"
+    ],
+    "reference": "221-413",
+    "caption": "Fotografia verificada 221-413",
+    "source_url": "https://www.wago.com/medias/768-7852350-DE.jpg?context=bWFzdGVyfGltYWdlc3w4ODEyNHxpbWFnZS9qcGVnfGFEVTBMMmhrWmk4eE5qUXdOamMyTkRZMU1EVXlOaTgzTmpoZk56ZzFNak0xTUY5RVJTNXFjR2N8YTY3OWJhNTkzYWRiZDg5NjcxZmQwYzM2MmJmN2Y5NjlhZTBjMDk5N2VkYjg2MTFhMzFkMmIyMDhkOThlZjcyZg",
+    "product_url": "https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-413",
+    "manufacturer": "WAGO",
+    "checked_on": "2026-11-26"
+  },
+  {
+    "path": "/catalog/verified/221-415.jpg",
+    "codes": [
+      "WAGO-221-415"
+    ],
+    "reference": "221-415",
+    "caption": "Fotografia verificada 221-415",
+    "source_url": "https://www.wago.com/medias/768-7852351-DE.jpg?context=bWFzdGVyfGltYWdlc3w4MDQwMXxpbWFnZS9qcGVnfGFERTNMMmhrTlM4eE5qWXdNVEkxTURRMk16YzNOQzgzTmpoZk56ZzFNak0xTVY5RVJTNXFjR2N8ODllNjhiZmE2OWRlNGU3NzQwY2JjNmU0MDg4NDBlZWQzZDVmZTE0M2VkOWY5ODZjNTNhNDg2YjA0ZDVlYWE2Mw",
+    "product_url": "https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-415",
+    "manufacturer": "WAGO",
+    "checked_on": "2026-11-26"
+  },
+  {
+    "path": "/catalog/verified/221-612.jpg",
+    "codes": [
+      "WAGO-221-612"
+    ],
+    "reference": "221-612",
+    "caption": "Fotografia verificada 221-612",
+    "source_url": "https://www.wago.com/medias/768-7852358-DE.jpg?context=bWFzdGVyfGltYWdlc3w5MDMxN3xpbWFnZS9qcGVnfGFEUTVMMmhsWVM4eE5qSTBNRGczTnpBM05qVXhNQzgzTmpoZk56ZzFNak0xT0Y5RVJTNXFjR2N8ZDc3ZDY5NDE4OTVkNTA2ZGUzMzVjMzRkZmNkODk0YzY3Y2NkZWQ3ZTdkZTc5NDNjMjI4ZWNmNGY2NDYzZWQ4Yg",
+    "product_url": "https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-612",
+    "manufacturer": "WAGO",
+    "checked_on": "2026-11-26"
+  },
+  {
+    "path": "/catalog/verified/221-613.jpg",
+    "codes": [
+      "WAGO-221-613"
+    ],
+    "reference": "221-613",
+    "caption": "Fotografia verificada 221-613",
+    "source_url": "https://www.wago.com/medias/768-7852357-DE.jpg?context=bWFzdGVyfGltYWdlc3w4NzAxOHxpbWFnZS9qcGVnfGFERXhMMmcxTlM4eE5qVTBOall3TmpJNE5EZ3pNQzgzTmpoZk56ZzFNak0xTjE5RVJTNXFjR2N8ZThkZGE3MzM5Mzc0ZDI3Y2ZhNWY1YzE3N2MxOTRhZDRkYTNjYWJkNDg3ZWNmY2EwYWMwNWVhOWFlMzU0ODBkYw",
+    "product_url": "https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-613",
+    "manufacturer": "WAGO",
+    "checked_on": "2026-11-26"
   }
 ]

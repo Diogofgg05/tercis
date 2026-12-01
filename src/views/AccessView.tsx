@@ -36,7 +36,7 @@ export function AccessView() {
   const [selectedRole,setSelectedRole] = useState<UserRole>(profile?.platform_admin?'app_admin':profile?.role ?? 'company_admin');
   const [selectedStatus,setSelectedStatus] = useState<BudgetStatus>('rascunho');
   const activeRole=roles.find(role=>role.id===selectedRole) ?? roles[1];
-  return <div className="tercis-page space-y-5">
+  return <div className="tercis-page access-page space-y-4">
     <header className="tercis-head">
       <div><div className="tercis-eyebrow">Tercis / Segurança</div>
         <h1 className="tercis-title">Perfis e permissões</h1>
@@ -45,34 +45,33 @@ export function AccessView() {
       <div className="tercis-badge bg-blue-50 text-blue-700 border border-blue-100 inline-flex items-center gap-2"><ShieldCheck size={14}/> Política de base</div>
     </header>
 
-    <div className="tercis-note flex gap-3 items-start">
+    <details className="tercis-note access-policy-note"><summary><Info size={15}/> Como funcionam as permissões</summary><div className="flex gap-3 items-start mt-2">
       <Info size={17} className="shrink-0 mt-0.5"/>
       <div><strong>Regra fundamental:</strong> os controlos desta página mostram a política prevista na aplicação.
-        A autorização real depende também das políticas RLS do PostgreSQL.
-        Os dados comerciais passam a estar associados a uma organização proprietária, distinta da empresa cliente. A migração exige validação num Supabase de testes antes da entrada em produção.
+        O acesso depende do papel, das permissões individuais e da empresa a que a conta pertence.
         {demoMode && ' Nesta sessão os dados são de demonstração.'}
       </div>
-    </div>
+    </div></details>
 
     <section aria-label="Escolher papel para consultar permissões">
       <div className="mb-3 flex items-center justify-between gap-2">
         <div><h2 className="tercis-card-title">Papéis de utilizador</h2>
           <p className="text-[11px] text-slate-500 mt-1">Selecione um papel para consultar as capacidades e o fluxo de trabalho.</p></div>
       </div>
-      <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+      <div className="access-role-picker hidden md:grid gap-2">
         {roles.map(role=><button type="button" key={role.id}
           onClick={()=>setSelectedRole(role.id)} aria-pressed={selectedRole===role.id}
-          className={'tercis-card tercis-workspace-interactive p-4 text-left flex flex-col gap-2 min-h-[145px] '+(selectedRole===role.id?'ring-2 ring-blue-300 bg-blue-50/40':'')}>
+          className={'tercis-card tercis-workspace-interactive access-role-option p-3 text-left '+(selectedRole===role.id?'ring-2 ring-blue-300 bg-blue-50/40':'')}>
           <div className="flex items-center justify-between gap-2">
             <strong className="text-xs text-slate-900">{role.title}</strong>
             {profile?.role===role.id && <span className="tercis-badge bg-blue-50 text-blue-700">O teu papel</span>}
           </div>
-          <p className="text-[12px] leading-5 text-slate-600 flex-1">{role.description}</p>
           <span className="text-[11px] text-blue-700 font-semibold inline-flex items-center gap-1">
             {ROLE_PERMISSIONS[role.id].length} capacidades <ChevronRight size={14}/>
           </span>
         </button>)}
       </div>
+      <p className="hidden md:block text-xs text-slate-600 mt-2">{activeRole.description}</p>
       <div className="md:hidden tercis-card p-3">
         <label htmlFor="access-role" className="tercis-form-label">Papel a consultar</label>
         <select id="access-role" className="tercis-input mt-2" value={selectedRole}
@@ -104,7 +103,7 @@ export function AccessView() {
           })}
         </div>
       </div>
-      <div className="hidden md:block overflow-x-auto">
+      <div className="hidden md:block overflow-x-auto" tabIndex={0} role="region" aria-label="Comparação de permissões por papel">
         <table className="tercis-table min-w-[860px]">
           <thead><tr><th scope="col" className="min-w-[230px]">Funcionalidade</th>
             {roles.map(role=><th scope="col" key={role.id}
@@ -123,9 +122,9 @@ export function AccessView() {
       </div>
     </section>
 
-    <section className="tercis-card overflow-hidden">
-      <div className="tercis-card-header"><h2 className="tercis-card-title">Ciclo de vida dos orçamentos</h2>
-        <p className="text-xs text-slate-500 mt-1">Os estados mudam por transições válidas, não por atribuição livre.</p></div>
+    <details className="tercis-card access-lifecycle overflow-hidden">
+      <summary className="tercis-card-header"><h2 className="tercis-card-title">Ciclo de vida dos orçamentos</h2>
+        </summary>
       <div className="p-4 sm:p-5">
         <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Consultar estado do orçamento">
           {lifecycle.map(status=><button type="button" key={status}
@@ -155,7 +154,7 @@ export function AccessView() {
           </div>)}
         </div>
       </div>
-    </section>
+    </details>
 
     <div className="tercis-note flex gap-2 items-start"><LockKeyhole size={16} className="shrink-0 mt-0.5"/>
       <span>Apenas administradores autorizados podem aprovar contas novas. Clientes só respondem a propostas enviadas e a equipa interna não deve alterar estados sem um evento validado.</span>

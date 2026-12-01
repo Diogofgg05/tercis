@@ -11,7 +11,7 @@ async function loadTypeScript(relativePath) {
   return import(`data:text/javascript;base64,${Buffer.from(output.outputText).toString('base64')}`);
 }
 const { roundDecimal, priceLine, addCents, totalAfterTax } =
-  await loadTypeScript('../../src/domain/decimal.ts');
+  await loadTypeScript('../../supabase/functions/_shared/decimal.ts');
 
 test('exact round-half-away-from-zero agrees with PostgreSQL numeric', () => {
   assert.equal(roundDecimal(1.005), 1.01);

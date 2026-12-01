@@ -3142,5 +3142,45 @@
     "model": "MBN140",
     "width": 2160,
     "height": 2160
+  },
+  {
+    "path": "/catalog/verified/221-412.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-412",
+    "model": "221-412",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-413.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-413",
+    "model": "221-413",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-415.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-415",
+    "model": "221-415",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-612.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-612",
+    "model": "221-612",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-613.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-613",
+    "model": "221-613",
+    "width": 768,
+    "height": 768
   }
 ]

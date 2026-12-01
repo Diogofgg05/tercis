@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Eye, FileText, FileUp, Image, RefreshCw, UploadCloud, X } from 'lucide-react';
+import { CheckCircle2, Eye, FileText, FileUp, Image, UploadCloud, X,Search,FolderOpen,Download } from 'lucide-react';
 import { useAuth } from '../auth/context';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from './WorkspaceDialog';
@@ -7,10 +7,12 @@ import { BudgetPhotoGallery } from './BudgetPhotoGallery';
 import {uploadPrivateFile} from '../lib/uploadProgress';
 import type { Budget } from '../types';
 import {readAttachmentPage} from '../lib/attachmentPages';
+import {useAutomaticRead} from '../hooks/useWorkspaceSync';
 
 import type {PrivateAttachment} from '../lib/attachmentPages';
 
-type Preview = { url:string; name:string; budgetId:string };
+type Preview = { url:string; name:string; budgetId:string;item:PrivateAttachment };
+const fileSize=(size:number)=>size>=1024*1024?(size/1024/1024).toLocaleString('pt-PT',{maximumFractionDigits:2})+' MB':Math.ceil(size/1024)+' KB';
 const BUCKET = 'tercis-private-attachments';
 const ACCEPTED = ['application/pdf','image/png','image/jpeg','image/webp','text/plain'];
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -50,6 +52,11 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
   const [viewing,setViewing] = useState<Preview|null>(null);
   const activeViewing=viewing?.budgetId===budget.id?viewing:null;
   const [dragging,setDragging] = useState(false);
+  const [filter,setFilter]=useState<'all'|'documents'|'photos'|'review'>('all');
+  const [query,setQuery]=useState('');
+  const photoCount=items.filter(item=>item.mime_type.startsWith('image/')).length;
+  const readyCount=items.filter(item=>item.scan_status==='clean').length;
+  const filteredItems=items.filter(item=>(filter==='all'||filter==='photos'&&item.mime_type.startsWith('image/')||filter==='documents'&&!item.mime_type.startsWith('image/')||filter==='review'&&item.scan_status!=='clean')&&item.file_name.toLocaleLowerCase('pt-PT').includes(query.toLocaleLowerCase('pt-PT')));
   const uploadController=useRef<AbortController|null>(null);
   const [progress,setProgress]=useState<{budgetId:string;entries:{name:string;percent:number;state:'waiting'|'uploading'|'complete'|'error'}[]}>({budgetId:budget.id,entries:[]});
   useEffect(()=>()=>{uploadController.current?.abort();},[budget.id]);
@@ -59,13 +66,23 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
   ));
   const canUpload = Boolean(!readOnly && staff && !demoMode && budget.organization_id && budget.company_id);
 
-  const refresh = useCallback(async () => {
+  const windowSize=useRef(items.length);windowSize.current=items.length;
+  const refresh = useCallback(async (silent=false) => {
     if (!staff || demoMode || !budget.organization_id) return;
     const requestId=++requestRef.current;
-    moreRequest.current++;setLoadingMore(false);setLoading(true);setError('');
+    moreRequest.current++;setLoadingMore(false);if(!silent)setLoading(true);setError('');
     try {
-      const page=await readAttachmentPage(supabase,budget.id);
-      if(requestId===requestRef.current){setRows({budgetId:budget.id,items:page.items});setMore(page.more);}
+      const target=silent?windowSize.current:0;
+      let page=await readAttachmentPage(supabase,budget.id);
+      const collected=[...page.items];
+      const seen=new Set(collected.map(row=>row.id));
+      while(page.more&&collected.length<target){
+        if(requestId!==requestRef.current)return;
+        page=await readAttachmentPage(supabase,budget.id,collected[collected.length-1]);
+        if(page.items.some(row=>seen.has(row.id)))throw new Error('A lista de anexos mudou durante a consulta. Tente novamente.');
+        page.items.forEach(row=>seen.add(row.id));collected.push(...page.items);
+      }
+      if(requestId===requestRef.current){setRows({budgetId:budget.id,items:collected});setMore(page.more);}
     } catch (cause) {
       if(requestId===requestRef.current)
         setError(cause instanceof Error ? cause.message : 'Erro ao consultar anexos.');
@@ -91,6 +108,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
     void refresh();
     return ()=>{requestRef.current+=1;moreRequest.current+=1;};
   },[refresh]);
+  useAutomaticRead(JSON.stringify([budget.id,profile?.id,profile?.organization_id]),()=>refresh(true),Boolean(staff&&!demoMode&&budget.organization_id),()=>!busy&&!loading&&!loadingMore&&!pendingSelection&&!viewing);
 
   useEffect(()=>{
     setPendingSelection(null);
@@ -98,6 +116,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
     setNotice('');
     setError('');
     setDragging(false);
+    setQuery('');setFilter('all');
   },[budget.id]);
 
   useEffect(() => {
@@ -232,7 +251,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       }
       const url=URL.createObjectURL(blob);
       if(currentBudgetRef.current===budget.id)
-        setViewing({url,name:item.file_name,budgetId:budget.id});
+        setViewing({url,name:item.file_name,budgetId:budget.id,item});
       else URL.revokeObjectURL(url);
     } catch(cause) {
       if(currentBudgetRef.current===budget.id)
@@ -241,22 +260,27 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
   }
 
   if (!staff || demoMode || !budget.organization_id) return null;
-  return <section className="tercis-card p-4 sm:p-5 space-y-4">
-    <header className="flex flex-wrap items-center justify-between gap-3">
+  return <section className="tercis-card attachment-library p-4 sm:p-5 space-y-4">
+    <header className="attachment-library-header">
+      <span className="file-library-mark"><FolderOpen size={23}/></span>
       <div>
-        <h2 className="tercis-card-title flex gap-2 items-center"><FileText size={17}/> Ficheiros e fotografias</h2>
-        <p className="text-xs text-slate-500 mt-1">Anexos privados · controlo de acesso e quarentena antes da consulta.</p>
+        <h2 className="tercis-card-title">Ficheiros e fotografias</h2>
+        <p className="text-xs text-slate-500 mt-1">{budget.ref} · Documentação técnica da proposta</p>
       </div>
-      <button type="button" disabled={loading} onClick={() => {void refresh();}}
-        className="tercis-button tercis-button-neutral"><RefreshCw size={14}/> Atualizar</button>
     </header>
+    <dl className="attachment-library-summary" aria-label="Resumo dos anexos">
+      <div><dt>Ficheiros{more?' carregados':''}</dt><dd>{items.length}</dd></div>
+      <div><dt>Fotografias</dt><dd>{photoCount}</dd></div>
+      <div><dt>Validados</dt><dd>{readyCount}</dd></div>
+      <div><dt>Por validar</dt><dd>{items.length-readyCount}</dd></div>
+    </dl>
 
     {!readOnly&&!budget.company_id && <p role="status" className="tercis-note">
       Associe primeiro um cliente ao orçamento e guarde-o para poder enviar fotografias ou documentos.
     </p>}
 
     {canUpload && <>
-      <label className="tercis-upload-zone" data-dragging={dragging}
+      <label className="tercis-upload-zone attachment-upload-zone" data-dragging={dragging}
         onDragOver={event => {event.preventDefault();setDragging(true);}}
         onDragLeave={event => {event.preventDefault();setDragging(false);}}
         onDrop={event => {event.preventDefault();setDragging(false);selectFiles(Array.from(event.dataTransfer.files||[]));}}>
@@ -301,19 +325,23 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       </div>}
     </>}
 
-    {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}</p>}
+    {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}<button type="button" disabled={busy||loading} className="tercis-button tercis-button-neutral ml-2" onClick={()=>{void refresh();}}>Tentar novamente</button></p>}
     {progress.budgetId===budget.id&&progress.entries.length>0&&<ul className="upload-progress-list" aria-label="Progresso dos ficheiros">{progress.entries.map((entry,index)=><li key={index}><span>{entry.name}</span><progress max={100} value={entry.percent} aria-label={'Progresso de '+entry.name}/><small>{entry.state==='error'?'Falhou — tenta novamente':entry.state==='complete'?'Em quarentena':entry.state==='waiting'?'A aguardar':entry.percent+'%'}</small></li>)}</ul>}
     {notice && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-700">{notice}</p>}
 
-    <div>
+    <div className="attachment-inventory">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <h3 className="text-[12px] font-bold text-slate-800">Anexos do orçamento</h3>
-        <span className="text-[11px] text-slate-500">{items.length} ficheiros</span>
+        <span className="text-[11px] text-slate-500">{fileSize(items.reduce((sum,item)=>sum+item.size_bytes,0))}{more?' carregados':''}</span>
       </div>
+      {items.length>0&&<div className="attachment-library-tools">
+        <div className="attachment-filters" role="group" aria-label="Tipos de anexos">{([['all','Todos',items.length],['documents','Documentos',items.length-photoCount],['photos','Fotografias',photoCount],['review','Por validar',items.length-readyCount]] as const).map(([key,label,count])=><button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label}<span>{count}</span></button>)}</div>
+        <label className="attachment-search"><Search size={15}/><input type="search" aria-label="Pesquisar anexos carregados" placeholder="Pesquisar ficheiros…" value={query} onChange={event=>setQuery(event.target.value)}/></label>
+      </div>}
       {loading ? <p className="text-xs text-slate-500 p-3">A atualizar anexos…</p> :
-        items.length === 0 ? <p className="text-xs text-slate-500 bg-slate-50 p-4 rounded-xl">Ainda não existem anexos neste orçamento.</p> :
-        <ul>
-          {items.map(item => <li key={item.id} className="tercis-attachment-row">
+        filteredItems.length === 0 ? <div className="attachment-empty"><FolderOpen size={25}/><strong>{items.length?'Nenhum ficheiro encontrado':'Ainda não existem anexos neste orçamento.'}</strong><p>{items.length?'Experimenta outro nome ou tipo de ficheiro.':'Adiciona esquemas, fichas técnicas ou fotografias para reunir a documentação desta proposta.'}</p>{items.length>0&&<button type="button" onClick={()=>{setQuery('');setFilter('all');}} className="tercis-button tercis-button-neutral">Limpar pesquisa</button>}</div> :
+        <ul className="attachment-file-list">
+          {filteredItems.map(item => <li key={item.id} className="tercis-attachment-row">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="tercis-attachment-icon shrink-0">
                 {item.mime_type.startsWith('image/') ? <Image size={19}/> : <FileText size={19}/>}
@@ -329,7 +357,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
               {item.scan_status==='clean' && <CheckCircle2 size={14}/>}
               {LABELS[item.scan_status] || 'Em quarentena'}
             </span>
-            <div className="flex items-center gap-1">
+            <div className="attachment-file-actions flex items-center gap-1">
               {item.scan_status==='clean' && item.mime_type.startsWith('image/') && <button type="button"
                 onClick={() => {void showImage(item);}} className="tercis-button tercis-button-neutral">
                 <Eye size={14}/> Ver
@@ -343,12 +371,15 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
           </li>)}
         </ul>}
     </div>
+    {more&&query&&<p className="attachment-search-scope">A pesquisa inclui os ficheiros carregados. Carrega mais anexos para consultar os restantes.</p>}
     {more&&!loading&&<button type="button" className="tercis-button tercis-button-neutral" disabled={loadingMore} onClick={()=>{void loadMore();}}>{loadingMore?'A consultar…':'Carregar mais anexos'}</button>}
     <BudgetPhotoGallery budgetId={budget.id} items={items}/>
     <WorkspaceDialog open={Boolean(activeViewing)} onClose={() => setViewing(null)}
-      title={activeViewing?.name || 'Fotografia'} description="Imagem privada validada pelo antivírus." size="lg">
+      title={activeViewing?.name || 'Fotografia'} description="Fotografia do orçamento, validada e disponível para consulta." size="wide" icon={<Image size={23}/>} eyebrow="Fotografias da proposta"
+      meta={activeViewing?[{label:'Orçamento',value:budget.ref},{label:'Formato',value:activeViewing.item.mime_type.replace('image/','').toUpperCase()},{label:'Tamanho',value:fileSize(activeViewing.item.size_bytes)},{label:'Estado',value:'Validado'}]:undefined}
+      footer={activeViewing?<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setViewing(null)}>Fechar fotografia</button><button type="button" className="tercis-button tercis-button-primary" onClick={()=>{void downloadPrivate(activeViewing.item);}}><Download size={15}/> Descarregar fotografia</button></>:undefined}>
       {activeViewing && <img src={activeViewing.url} alt={activeViewing.name}
-        className="w-full max-h-[68dvh] object-contain rounded-xl mt-3 bg-slate-50"/>}
+        className="attachment-large-photo"/>}
     </WorkspaceDialog>
   </section>;
 }

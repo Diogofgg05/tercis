@@ -1,25 +1,27 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, KeyRound, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import {ConfirmActionDialog} from './ConfirmActionDialog';
 
 type PendingFactor = { id: string; qrCode: string; secret: string };
 type VerifiedFactor = { id: string; name: string };
 export function MFASettings({ demoMode }: { demoMode: boolean }) {
-  const [factor, setFactor] = useState<VerifiedFactor | null>(null);
+  const [factors,setFactors] = useState<VerifiedFactor[]>([]);
+  const [factor,setFactor] = useState<VerifiedFactor|null>(null);
   const [pending, setPending] = useState<PendingFactor | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(!demoMode);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [confirmRemove,setConfirmRemove]=useState(false);
 
   async function load() {
     if (demoMode) { setLoading(false); return; }
     try {
       const { data, error } = await supabase.auth.mfa.listFactors();
       if (error) throw error;
-      const current = data.totp.find(item => item.status === 'verified') || null;
-      setFactor(current ? { id: current.id, name: current.friendly_name || 'Aplicação autenticadora' } : null);
+      setFactors(data.totp.filter(item=>item.status==='verified').map(item=>({id:item.id,name:item.friendly_name||'Aplicação autenticadora'})));
     } finally {
       // Always restore controls after a network error.
       setLoading(false);
@@ -33,8 +35,7 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
       if (!active) return;
       if (error) setError(error.message);
       else {
-        const item = data.totp.find(x => x.status === 'verified');
-        setFactor(item ? { id: item.id, name: item.friendly_name || 'Aplicação autenticadora' } : null);
+        setFactors(data.totp.filter(item=>item.status==='verified').map(item=>({id:item.id,name:item.friendly_name||'Aplicação autenticadora'})));
       }
     }).catch(cause => {
       if (active) setError(cause instanceof Error ? cause.message : 'Não foi possível verificar o 2FA.');
@@ -45,10 +46,10 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
   }, [demoMode]);
 
   async function enroll() {
-    if (demoMode) return;
+    if (demoMode||busy) return;
     setBusy(true); setError(''); setMessage('');
     try {
-      const { data, error } = await supabase.auth.mfa.enroll({factorType: 'totp', friendlyName: 'Tercis TOTP'});
+      const { data, error } = await supabase.auth.mfa.enroll({factorType: 'totp', friendlyName: 'Tercis TOTP '+crypto.randomUUID().slice(0,8)});
       if (error) throw error;
       setPending({id: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret});
       setCode('');
@@ -73,19 +74,29 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
 
   async function remove() {
     if (!factor || demoMode) return;
-    if (!window.confirm('Desativar a autenticação de dois fatores nesta conta?')) return;
+    if(busy)return;
     setBusy(true); setError(''); setMessage('');
     try {
       const {error} = await supabase.auth.mfa.unenroll({factorId:factor.id});
       if (error) throw error;
       await load();
-      setMessage('Autenticação de dois fatores desativada.');
+      setMessage(factors.length>1?'Fator removido. Os restantes continuam ativos.':'Autenticação de dois fatores desativada.');
+      setConfirmRemove(false);setFactor(null);
     } catch(cause) {
       setError(cause instanceof Error ? cause.message : 'Não foi possível desativar. Pode ser necessário autenticar novamente com 2FA.');
     } finally {setBusy(false);}
   }
 
+  async function cancelEnrollment(){
+    if(!pending||busy)return;
+    setBusy(true);setError('');
+    try{const {error}=await supabase.auth.mfa.unenroll({factorId:pending.id});if(error)throw error;setPending(null);setCode('');}
+    catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível cancelar a configuração. Tente novamente.');}
+    finally{setBusy(false);}
+  }
+
   return <div className="space-y-5">
+    <ConfirmActionDialog open={confirmRemove} busy={busy} title={factors.length>1?'Remover fator de autenticação?':'Desativar autenticação de dois fatores?'} description={factors.length>1?'Os restantes fatores continuam disponíveis para verificar a conta.':'Esta conta deixará de ter um fator ativo. Contas administrativas terão de configurar o 2FA novamente.'} confirmLabel={factors.length>1?'Remover fator':'Desativar 2FA'} danger onClose={()=>setConfirmRemove(false)} onConfirm={()=>{void remove();}}><p>Fator: {factor?.name}</p>{error&&<p role="alert" className="text-rose-700 mt-2">{error}</p>}</ConfirmActionDialog>
     <div className="flex gap-3">
       <div className="rounded-xl bg-blue-50 text-blue-700 p-3 h-fit"><ShieldCheck size={21}/></div>
       <div>
@@ -95,13 +106,12 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
     </div>
     {demoMode ? <p className="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">Modo demonstração: a autenticação de dois fatores requer uma conta real do Supabase e não pode ser ativada aqui.</p> :
     loading ? <p className="text-sm text-slate-500">A verificar a segurança da conta…</p> :
-    factor ? <div className="rounded-xl p-4 bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div className="flex gap-2 items-center text-sm text-emerald-800">
-        <CheckCircle2 size={19}/> <span><strong>2FA ativo</strong><span className="block text-xs mt-1">{factor.name}</span></span>
-      </div>
-      <button type="button" onClick={()=>{void remove()}} disabled={busy} className="tercis-button tercis-button-neutral disabled:opacity-50">Desativar 2FA</button>
-    </div> :
-    pending ? <div className="border border-slate-200 rounded-xl p-4 space-y-4">
+    <>
+      {factors.map(item=><div key={item.id} className="rounded-xl p-4 bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between gap-3">
+        <div className="flex gap-2 items-center text-sm text-emerald-800"><CheckCircle2 size={19}/><span><strong>2FA ativo</strong><span className="block text-xs mt-1">{item.name}</span></span></div>
+        <button type="button" onClick={()=>{setFactor(item);setError('');setConfirmRemove(true);}} disabled={busy} className="tercis-button tercis-button-neutral">{factors.length>1?'Remover fator':'Desativar 2FA'}</button>
+      </div>)}
+      {pending ? <div className="border border-slate-200 rounded-xl p-4 space-y-4">
       <p className="text-sm font-semibold">1. Leia o QR na aplicação autenticadora.</p>
       <div className="rounded-xl bg-white p-3 inline-block border border-slate-200">
         <img src={pending.qrCode} alt="Código QR de autenticação TOTP do Tercis" width={180} height={180}/>
@@ -115,9 +125,10 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
       </label>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={()=>{void verify()}} disabled={busy || code.length !== 6} className="tercis-button tercis-button-primary disabled:opacity-50">Confirmar 2FA</button>
-        <button type="button" onClick={()=>{setPending(null);setCode('')}} className="tercis-button tercis-button-neutral">Cancelar</button>
+        <button type="button" disabled={busy} onClick={()=>{void cancelEnrollment();}} className="tercis-button tercis-button-neutral">Cancelar</button>
       </div>
-    </div> : <button type="button" onClick={()=>{void enroll()}} disabled={busy} className="px-4 py-2.5 bg-blue-700 text-white rounded-xl text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-50"><KeyRound size={17}/> Configurar 2FA</button>}
+    </div> : <button type="button" onClick={()=>{void enroll()}} disabled={busy} className="px-4 py-2.5 bg-blue-700 text-white rounded-xl text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-50"><KeyRound size={17}/> {factors.length?'Adicionar outro fator':'Configurar 2FA'}</button>}
+    </>}
     {!demoMode && <p className="text-xs text-slate-500 flex items-start gap-2"><LockKeyhole size={14} className="shrink-0 mt-0.5"/>O Supabase não fornece códigos de recuperação TOTP; adicione outro fator para recuperação, se necessário.</p>}
     {error && <p role="alert" className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">{error}</p>}
     {message && <p role="status" className="text-sm text-emerald-700">{message}</p>}

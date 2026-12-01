@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import type {ReactNode} from 'react';
 import type {Budget,Profile} from '../types';
 import {canCreateBudget,canEditBudget,canDuplicateBudget} from '../domain/budget-actions';
 import {listDrafts,removeDraft} from '../lib/draftRecovery';
@@ -7,22 +8,27 @@ import {readBudgetForOpen} from '../lib/budgetRead';
 import {supabase} from '../lib/supabase';
 import {WorkspaceDialog} from './WorkspaceDialog';
 import {ConfirmActionDialog} from './ConfirmActionDialog';
+import {DraftRecoveryContext} from './draftRecoveryContext';
 
-export function DraftRecovery({scope,writer,profile,demoBudgets,onRestore,onOpenServer}:{
-  scope:DraftScope;writer:string;profile:Profile;demoBudgets:Budget[];
-  onRestore:(budget:Budget,baseVersion:number|null,clone:boolean)=>boolean;
+export function DraftRecovery({scope,writer,profile,demoBudgets,onRestore,onOpenServer,enabled,children,backupError='',current}:{
+  scope:DraftScope;writer:string;profile:Profile|null;demoBudgets:Budget[];enabled:boolean;children:ReactNode;
+  backupError?:string;current?:{name:string;detail?:string;onOpen:()=>void};
+  onRestore:(budget:Budget,baseVersion:number|null,clone:boolean)=>boolean|Promise<boolean>;
   onOpenServer:(id:string)=>void;
 }){
   const [rows,setRows]=useState<RecoveredDraft[]>([]),[open,setOpen]=useState(false),[error,setError]=useState('');
+  const [readError,setReadError]=useState('');
   const [busy,setBusy]=useState(false);
   const [discarding,setDiscarding]=useState<RecoveredDraft|null>(null);
   const [checked,setChecked]=useState<{entry:RecoveredDraft;server:Budget|null;conflict:boolean}|null>(null);
   useEffect(()=>{
-    const refresh=()=>{try{setRows(listDrafts(localStorage,scope).filter(row=>row.writer!==writer));}catch{setError('Não foi possível consultar as cópias locais deste dispositivo.');}};
+    if(!enabled){setRows([]);setReadError('');setOpen(false);return;}
+    const refresh=()=>{try{setRows(listDrafts(localStorage,scope).filter(row=>row.writer!==writer));setReadError('');}catch{setRows([]);setReadError('Não foi possível consultar as cópias locais deste dispositivo.');}};
     refresh();window.addEventListener('storage',refresh);window.addEventListener('tercis:drafts-changed',refresh);
     return()=>{window.removeEventListener('storage',refresh);window.removeEventListener('tercis:drafts-changed',refresh);};
-  },[scope,writer]);
+  },[scope,writer,enabled]);
   async function verify(entry:RecoveredDraft){
+    if(!enabled||!profile)return;
     setBusy(true);setError('');setChecked(null);
     try{
       let server:Budget|null=null;
@@ -42,25 +48,24 @@ export function DraftRecovery({scope,writer,profile,demoBudgets,onRestore,onOpen
       setRows(previous=>previous.filter(row=>row.key!==entry.key));setChecked(null);
     }catch(cause){setError(cause instanceof Error?cause.message:'Não foi possível eliminar a cópia local.');}
   }
-  function recover(clone:boolean){
-    if(!checked)return;
+  async function recover(clone:boolean){
+    if(!checked||!enabled||!profile)return;
     const {entry,server}=checked;
     const budget=server?{...server,...entry.budget,version:server.version,ref:server.ref,created_at:server.created_at}:{...entry.budget};
     if(!['admin','company_admin'].includes(profile.role)){
       budget.company_id=server?.company_id??null;
       budget.assigned_to=server?.assigned_to??profile.id;
     }
-    if(!onRestore(budget,server?.version??null,clone))return;
+    if(!await onRestore(budget,server?.version??null,clone))return;
     discard(entry);setOpen(false);
   }
-  if(!rows.length&&!error)return null;
-  return <section className="tercis-note m-3" aria-label="Recuperação de rascunhos">
-    <button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setOpen(true)}>Recuperar rascunhos ({rows.length})</button>
-    <span className="text-xs ml-2">Cópias locais deste utilizador e empresa, neste dispositivo.</span>
-    {error&&!open&&<p role="alert">{error}</p>}
-    <WorkspaceDialog open={open} onClose={()=>{if(!busy)setOpen(false);}} busy={busy} title="Recuperar trabalho não guardado" size="lg">
+  return <DraftRecoveryContext.Provider value={enabled?{count:rows.length,error:backupError||readError,onOpen:()=>{setError('');setChecked(null);setOpen(true);},current}:null}>
+    {children}
+    <WorkspaceDialog open={enabled&&open} onClose={()=>{if(!busy)setOpen(false);}} busy={busy} title="Recuperar trabalho não guardado" size="lg">
       <p className="text-xs text-slate-600 mb-3">A recuperação não grava automaticamente no servidor. Primeiro verificamos o documento e as permissões atuais.</p>
       {error&&<p role="alert" className="chat-error">{error}</p>}
+      {readError&&<p role="alert" className="chat-error">{readError}</p>}
+      {!rows.length&&!readError&&<p className="text-sm text-slate-500">Não existem outras cópias locais para recuperar.</p>}
       {rows.map((row,index)=><div key={row.key} className="py-3 border-b flex items-center gap-2 flex-wrap">
         <span className="flex-1 text-sm">Cópia local {index+1} · {new Date(row.updatedAt).toLocaleString('pt-PT')}</span>
         <button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>{void verify(row);}}>Verificar e recuperar</button>
@@ -78,5 +83,5 @@ export function DraftRecovery({scope,writer,profile,demoBudgets,onRestore,onOpen
       </div>}
     </WorkspaceDialog>
     <ConfirmActionDialog open={discarding!==null} title="Eliminar cópia de recuperação?" description="Esta ação elimina apenas a cópia local selecionada. O trabalho que não foi gravado no servidor será perdido." danger confirmLabel="Eliminar cópia" onClose={()=>setDiscarding(null)} onConfirm={()=>{if(discarding)discard(discarding);setDiscarding(null);}}/>
-  </section>;
+  </DraftRecoveryContext.Provider>;
 }

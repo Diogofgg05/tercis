@@ -1,11 +1,17 @@
 import {useBudgetFeed} from './hooks/useBudgetFeed';
+import {validateBudget} from './lib/budgetValidation';
+import {transitionQuote} from './lib/quoteWorkflow';
+import {BudgetConflictDialog} from './components/BudgetConflictDialog';
+import {WorkspaceDialog} from './components/WorkspaceDialog';
+import {DEFAULT_BUDGET_FILTERS,budgetFilterArgs} from './lib/budgetFilters';
+import type {BudgetFilters} from './lib/budgetFilters';
 import {readDemoBudgets,saveDemoBudgets} from './lib/demoBudgets';
 import {readPreference,writePreference} from './lib/browserStorage';
-import {confirmUnsavedChanges} from './lib/unsavedChanges';
+import {confirmUnsavedChanges,confirmUnsavedChangesAsync} from './lib/unsavedChanges';
+import {UnsavedChangesDialog} from './components/UnsavedChangesDialog';
 import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
 import { AuthProvider } from './auth/AuthContext';
 import {useAuth} from './auth/context';
-import { LoginView } from './auth/LoginView';
 import {PasswordRecoveryView} from './auth/PasswordRecoveryView';
 import { MFAGate } from './auth/MFAGate';
 import { PendingApprovalView } from './auth/PendingApprovalView';
@@ -16,27 +22,33 @@ import { Toast } from './components/Toast';
 import { ConfirmActionDialog } from './components/ConfirmActionDialog';
 import type { ToastType } from './components/Toast';
 import { Dashboard } from './views/Dashboard';
-import { BudgetList } from './views/BudgetList';
 import {downloadCompleteCsv} from './lib/budgetCsv';
 import type { CsvBudgetRow } from './lib/budgetCsv';
 import { CallProvider } from './components/CallProvider';
 import { isDemoAllowed, isSupabaseConfigured, supabase } from './lib/supabase';
-import type { Budget, BudgetStatus, Company, Profile } from './types';
+import type { Budget, BudgetStatus, Company, Profile,CatalogItem } from './types';
 import { DEMO_COMPANIES, DEMO_PROFILES } from './demoData';
 import { isClientUser, nextBudgetStatuses } from './domain/workflow';
 import { canAccessView } from './domain/access';
-import { canCreateBudget, canEditBudget, canDeleteBudget, canDuplicateBudget } from './domain/budget-actions';
-import { createBudgetDraft, duplicateBudgetDraft } from './domain/budget-drafts';
+import { canCreateBudget, canEditBudget, canDeleteBudget, canDuplicateBudget,canWorkOnBudget } from './domain/budget-actions';
+import { createBudgetDraft, duplicateBudgetDraft,createRealBudgetFromExample } from './domain/budget-drafts';
 import { createRequestGuard } from './lib/requestGuard';
 import { readBudgetForOpen } from './lib/budgetRead';
-import {confirmBudgetSave,confirmBudgetTransition,confirmBudgetArchive} from './lib/commercialReceipts';
+import {confirmBudgetSave,confirmBudgetArchive} from './lib/commercialReceipts';
 import {saveBudgetCompatible} from './lib/budgetSave';
 import {writeDraft,removeDraft} from './lib/draftRecovery';
 import type {RecoveredDraft} from './lib/draftRecovery';
 import {DraftRecovery} from './components/DraftRecovery';
+import {NotificationCenter} from './components/NotificationCenter';
 import {readAllCompanies} from './lib/directorySearch';
+import {dataErrorMessage} from './lib/dataError';
+import {WorkspaceDataStatus} from './components/WorkspaceDataStatus';
+import {PageScene,StudioMotion} from './design/motion';
+import {useWorkspaceSync} from './hooks/useWorkspaceSync';
+import type {WorkspaceResourceState} from './components/WorkspaceDataStatus';
 
 const BudgetEditor=lazy(()=>import('./views/BudgetEditor').then(module=>({default:module.BudgetEditor})));
+const BudgetList=lazy(()=>import('./views/BudgetList').then(module=>({default:module.BudgetList})));
 const BudgetDetail=lazy(()=>import('./views/BudgetDetail').then(module=>({default:module.BudgetDetail})));
 const AccessView=lazy(()=>import('./views/AccessView').then(module=>({default:module.AccessView})));
 const CatalogView=lazy(()=>import('./views/CatalogView').then(module=>({default:module.CatalogView})));
@@ -46,6 +58,7 @@ const ReportsView=lazy(()=>import('./views/ReportsView').then(module=>({default:
 const SettingsView=lazy(()=>import('./views/SettingsView').then(module=>({default:module.SettingsView})));
 const ChatView=lazy(()=>import('./views/ChatView').then(module=>({default:module.ChatView})));
 const PlatformAdminView=lazy(()=>import('./views/PlatformAdminView').then(module=>({default:module.PlatformAdminView})));
+const PublicView=lazy(()=>import('./views/PublicView').then(module=>({default:module.PublicView})));
 
 // ----------------------------------------------
 // Helpers
@@ -75,8 +88,10 @@ type PendingAction =
 function AppInner() {
   const { profile, demoMode } = useAuth();
   const [view, setView] = useState<View>(()=>profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id?'platform':'dashboard');
+  const [searchedCompany,setSearchedCompany]=useState<Company|null>(null);
+  const [searchedProduct,setSearchedProduct]=useState<CatalogItem|null>(null);
   const companyWorkspace = !profile?.platform_admin || readPreference('tercis:open-company',true) === profile.organization_id;
-  const {budgets,setBudgets,hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets}=useBudgetFeed(profile,demoMode);
+  const {budgets,setBudgets,hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets,budgetLoading,budgetLoadingMore,budgetError,budgetMoreError,budgetTotal,loadedFilterKey,budgetFailureKey,budgetUpdatedAt}=useBudgetFeed(profile,demoMode);
   const companyRequest=useRef(createRequestGuard());
   const teamRequest=useRef(createRequestGuard());
   const openRequest=useRef(createRequestGuard());
@@ -87,11 +102,24 @@ function AppInner() {
   const [chatOpenRequest,setChatOpenRequest]=useState(0);
   const [budgetStatus,setBudgetStatus]=useState<BudgetStatus|'todos'>('todos');
   const [budgetArchived,setBudgetArchived]=useState(false);
+  const [budgetExtra,setBudgetExtra]=useState<BudgetFilters>(DEFAULT_BUDGET_FILTERS);
+  const budgetFilters=useMemo(()=>({...budgetExtra,query:budgetQuery,status:budgetStatus,archived:budgetArchived}),[budgetExtra,budgetQuery,budgetStatus,budgetArchived]);
+  const [budgetRetry,setBudgetRetry]=useState(0);
   const [companies, setCompanies] = useState<Company[]>([]);
+  const dashboardCompanies=useMemo(()=>companies.filter(c=>!c.is_example&&c.active!==false),[companies]);
   const [organizationName,setOrganizationName]=useState('');
   useEffect(()=>{let alive=true;if(profile?.platform_admin&&profile.organization_id)void supabase.from('organizations').select('name').eq('id',profile.organization_id).single().then(({data})=>{if(alive)setOrganizationName(data?.name||'Empresa selecionada');});return()=>{alive=false;};},[profile?.platform_admin,profile?.organization_id]);
   const [team, setTeam] = useState<Profile[]>([]);
+  const [companyState,setCompanyState]=useState<WorkspaceResourceState>({loading:false,error:''});
+  const [teamState,setTeamState]=useState<WorkspaceResourceState>({loading:false,error:''});
   const [activeBudget, setActiveBudget] = useState<Budget | null>(null);
+  const [conflictId,setConflictId]=useState<string|null>(null);
+  const [conflictRemote,setConflictRemote]=useState<Budget|null>(null);
+  const [conflictOpen,setConflictOpen]=useState(false);
+  const [conflictLoading,setConflictLoading]=useState(false);
+  const [conflictError,setConflictError]=useState('');
+  const conflictReads=useRef(createRequestGuard());
+  const [editorRevision,setEditorRevision]=useState(0);
   const budgetOrigin=useRef<View>('budgets');
   const [unsaved, setUnsaved] = useState(false);
   // A user can keep typing while a save is in flight. A committed snapshot
@@ -141,10 +169,9 @@ function AppInner() {
   },[unsaved,view]);
   const [saving, setSaving] = useState(false);
   const saveInFlight=useRef(false);
-  const [autosaveEnabled,setAutosaveEnabled]=useState(()=>readPreference('tercis:autosave')!=='false');
   const [autosaveError,setAutosaveError]=useState('');
   const [lastSaved,setLastSaved]=useState('');
-  useEffect(()=>{setAutosaveError(recoveredId.current===activeBudget?.id?'Rascunho recuperado. Reveja e guarde manualmente para confirmar.':'');setLastSaved('');},[activeBudget?.id]);
+  useEffect(()=>{setAutosaveError('');setLastSaved('');},[activeBudget?.id]);
   const [toast, setToast] = useState<ToastState>(null);
   const [pendingAction,setPendingAction]=useState<PendingAction|null>(null);
   const [confirmingAction,setConfirmingAction]=useState(false);
@@ -155,6 +182,8 @@ function AppInner() {
   // -- Load data ------------------------------------------------------
   const loadCompanies=useCallback(async() => {
     const request=companyRequest.current.begin();
+    setCompanyState(previous=>({...previous,loading:true}));
+    try{
     if (demoMode) {
       // Demo data must obey the same customer visibility as Supabase RLS.
       const visible = isClientUser(profile)
@@ -165,20 +194,30 @@ function AppInner() {
               (b.created_by === profile.id || b.assigned_to === profile.id)))
           : DEMO_COMPANIES;
       setCompanies(visible);
+      setCompanyState({loading:false,error:''});
       return;
     }
-    const data=await readAllCompanies(supabase);
+    const data=await readAllCompanies(supabase,true);
     if(!companyRequest.current.isCurrent(request))return;
     setCompanies(data);
+    setCompanyState({loading:false,error:''});
+    }catch(reason){
+      if(!companyRequest.current.isCurrent(request))return;
+      setCompanyState({loading:false,error:dataErrorMessage(reason,'Não foi possível consultar os clientes.')});
+      throw reason;
+    }
   },[demoMode,profile]);
 
   const loadTeam=useCallback(async() => {
     const request=teamRequest.current.begin();
+    setTeamState(previous=>({...previous,loading:true}));
+    try{
     // The company directory RPC intentionally rejects portal customers.
-    if(isClientUser(profile)){setTeam([]);return;}
+    if(isClientUser(profile)){setTeam([]);setTeamState({loading:false,error:''});return;}
     if (demoMode) {
       setTeam(profile?.role === 'admin' ? DEMO_PROFILES
         : DEMO_PROFILES.filter(member => member.id === profile?.id));
+      setTeamState({loading:false,error:''});
       return;
     }
     // Approval would be impossible if the admin list filtered out inactive users.
@@ -186,40 +225,65 @@ function AppInner() {
     const {data,error}=await supabase.rpc('tercis_company_team');
     if(!teamRequest.current.isCurrent(request))return;
     if (error) throw error;
-    setTeam((data || []) as Profile[]);
+    if(!Array.isArray(data))throw new Error('O servidor não confirmou a lista da equipa.');
+    setTeam(data as Profile[]);
+    setTeamState({loading:false,error:''});
+    }catch(reason){
+      if(!teamRequest.current.isCurrent(request))return;
+      setTeamState({loading:false,error:dataErrorMessage(reason,'Não foi possível consultar a equipa.')});
+      throw reason;
+    }
   },[demoMode,profile]);
+
+  const workspaceSync=useWorkspaceSync(JSON.stringify([profile?.id,profile?.organization_id,profile?.role,profile?.company_id]),profile?.organization_id,Boolean(profile?.active&&!demoMode),async()=>{
+    if(companyWorkspace){
+      const tasks:Promise<unknown>[]=[loadCompanies(),loadTeam()];
+      if(view==='budgets')tasks.push(loadBudgets(false,budgetFilters,true));
+      await Promise.all(tasks);
+    }else if(view==='platform'){
+      const {error}=await supabase.rpc('tercis_platform_organizations');if(error)throw error;
+    }
+    window.dispatchEvent(new Event('tercis:workspace-refresh'));
+  },()=>!saving&&!unsaved&&!openingBudget&&!budgetLoading&&!budgetLoadingMore&&!['editor','viewer'].includes(view)
+    &&!document.querySelector('[role="dialog"], [role="menu"]'));
 
   useEffect(() => {
     const companiesGuard=companyRequest.current,teamGuard=teamRequest.current,budgetRequests=budgetRequestRef;
     if (!profile?.active || !companyWorkspace) {
       budgetRequestRef.current++;
       setBudgets([]);setCompanies([]);setTeam([]);setHasMoreBudgets(false);
+      setCompanyState({loading:false,error:''});setTeamState({loading:false,error:''});
       return;
     }
-    let active=true;
-    Promise.all([loadBudgets(),loadCompanies(),loadTeam()]).catch(error => {
-      if(active)notify(error instanceof Error ? error.message : 'Falha ao carregar dados do Tercis.', 'error');
-    });
-    return()=>{active=false;budgetRequests.current++;companiesGuard.invalidate();teamGuard.invalidate();};
-  }, [profile, companyWorkspace, loadBudgets, loadCompanies, loadTeam, notify, budgetRequestRef, setBudgets, setHasMoreBudgets]);
+    // Each resource owns its failure and retry. One directory must not hide
+    // valid proposals or replace the list's specific failure with a toast.
+    void loadBudgets().catch(()=>{});
+    void loadCompanies().catch(()=>{});
+    void loadTeam().catch(()=>{});
+    return()=>{budgetRequests.current++;companiesGuard.invalidate();teamGuard.invalidate();};
+  }, [profile, companyWorkspace, loadBudgets, loadCompanies, loadTeam, budgetRequestRef, setBudgets, setHasMoreBudgets]);
 
   // Refresh server-side filters and use a token to discard stale results.
   useEffect(()=>{
     if(!companyWorkspace||view!=='budgets'||demoMode||isClientUser(profile))return;
+    const requests=budgetRequestRef;
+    requests.current++;
+    if(budgetFilters.dateFrom&&budgetFilters.dateTo&&budgetFilters.dateFrom>budgetFilters.dateTo)return;
     const timeout=window.setTimeout(()=>{
-      void loadBudgets(false,{query:budgetQuery,status:budgetStatus,archived:budgetArchived})
-        .catch(error=>notify(error instanceof Error?error.message:'Falha ao pesquisar orçamentos.','error'));
+      void loadBudgets(false,budgetFilters,true)
+        .catch(()=>{}); // The feed renders the search failure and retry action inline.
     },250);
-    return ()=>window.clearTimeout(timeout);
-  },[view,budgetQuery,budgetStatus,budgetArchived,profile,companyWorkspace,demoMode,loadBudgets,notify]);
+    return ()=>{window.clearTimeout(timeout);requests.current++;};
+  },[view,budgetFilters,budgetRetry,profile,companyWorkspace,demoMode,loadBudgets,notify,budgetRequestRef]);
+  useEffect(()=>{
+    const refresh=()=>{void loadBudgets(false,budgetFilters,true).catch(()=>{});};
+    window.addEventListener('tercis:quotes-changed',refresh);
+    return()=>window.removeEventListener('tercis:quotes-changed',refresh);
+  },[loadBudgets,budgetFilters]);
 
     async function exportAllBudgets(){
     if(demoMode||isClientUser(profile))throw new Error('Exportação disponível apenas para a equipa autorizada.');
-    const {data,error}=await supabase.rpc('tercis_export_budget_csv_rows',{
-      p_query:budgetQuery.trim().slice(0,100),
-      p_status:budgetStatus==='todos'?'':budgetStatus,
-      p_archived:budgetArchived,
-    });
+    const {data,error}=await supabase.rpc('tercis_budget_workspace_export',budgetFilterArgs(budgetFilters));
     if(error)throw new Error(error.message);
     if(!Array.isArray(data))throw new Error('Resposta inválida na exportação dos orçamentos.');
     const rows=(data as CsvBudgetRow[]).map(row=>({
@@ -232,8 +296,26 @@ function AppInner() {
   }
 
     // -- Budget CRUD ----------------------------
+  async function compareConflict(id:string){
+    const request=conflictReads.current.begin();
+    setConflictId(id);setConflictOpen(true);setConflictLoading(true);setConflictError('');
+    try{
+      const remote=demoMode?readDemoBudgets().find(b=>b.id===id):await readBudgetForOpen(supabase,id,false);
+      if(!remote)throw new Error('A proposta já não está disponível.');
+      if(conflictReads.current.isCurrent(request))setConflictRemote(remote);
+    }catch(error){if(conflictReads.current.isCurrent(request))setConflictError(dataErrorMessage(error,'Não foi possível consultar a versão do servidor.'));}
+    finally{if(conflictReads.current.isCurrent(request))setConflictLoading(false);}
+  }
   async function handleSave(automatic=false) {
     if (!activeBudget || !profile) return;
+    // Recovery requires a manual confirmation, independently of its bell notice.
+    if(automatic&&recoveredId.current===activeBudget.id)return;
+    if(conflictId===activeBudget.id){if(!automatic)setConflictOpen(true);return;}
+    const validation=validateBudget(activeBudget);
+    if(validation.length){setAutosaveError(validation[0].message);if(!automatic)notify(validation[0].message,'error');return;}
+    if(!demoMode&&!activeBudget.is_example&&companies.some(c=>c.id===activeBudget.company_id&&c.is_example)){
+      setAutosaveError('O cliente selecionado é de demonstração. Selecione um cliente real antes de guardar esta proposta.');return;
+    }
     if (!canEditBudget(profile, activeBudget)) { notify('Este orçamento não permite edição comercial pelo seu papel ou estado.', 'error'); return; }
     if (!activeBudget.name.trim()) { notify('Indique uma designação para o orçamento.', 'error'); return; }
     if (saving||saveInFlight.current) return;
@@ -249,6 +331,8 @@ function AppInner() {
     setSaving(true);
     let confirmedVersion: number | null = null;
     let confirmedRef: string | null = null;
+    let confirmedBudget: Budget | null = null;
+    let reconciliationError = '';
     try {
       if (demoMode) {
         const all = readDemoBudgets();
@@ -260,9 +344,9 @@ function AppInner() {
         // One PostgreSQL transaction (migration 20261117112500_atomic_budget_save.sql).
         // Never delete line items in the client before the replacement succeeds.
         const { id, ref, name, company_id, assigned_to, status, sector, date, valid_until,
-          notes, commercial_document, client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
+          notes, commercial_document, panels,client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
         const p_budget = { id, ref, name, company_id, assigned_to, status, sector, date,
-          valid_until, notes, commercial_document:commercial_document??{}, client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
+          valid_until, notes, commercial_document:commercial_document??{},...(panels!==undefined?{panels}:{}), client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
         const p_items = (activeBudget.items ?? []).map((item, index) => ({
           id: item.id, code: item.code ?? '', description: item.description ?? '',
           reference: item.reference ?? '', brand: item.brand ?? '',
@@ -273,6 +357,7 @@ function AppInner() {
           notes: item.notes ?? '', sort_order: index,
         }));
         const { data, error } = await saveBudgetCompatible(supabase,p_budget,p_items,commercial_document===undefined);
+        if(error?.code==='40001'){void compareConflict(activeBudget.id);throw Object.assign(new Error('Existe uma versão mais recente. Compare as alterações antes de guardar.'),{code:'40001'});}
         if (error) throw new Error(error.code === 'PGRST202'
           ? 'A gravação deste documento ainda não está disponível nesta instalação. Contacte a administração.'
           : error.message);
@@ -287,30 +372,41 @@ function AppInner() {
       if (savedVersion === null)
         throw new Error('A versão do orçamento não foi confirmada. Reabra o documento.');
       serverVersions.current.set(activeBudget.id,savedVersion);
+      if(!demoMode){
+        try{
+          const persisted=await readBudgetForOpen(supabase,activeBudget.id,false);
+          if(persisted.version!==savedVersion)throw new Error('A proposta foi alterada noutra sessão após a gravação. Reabra-a para consultar a versão atual.');
+          confirmedBudget=persisted;
+        }catch(reason){
+          reconciliationError=dataErrorMessage(reason,'Não foi possível confirmar os valores gravados. Reabra a proposta antes de continuar.');
+        }
+      }
       recoveredId.current=null;
       if(draftRevisionRef.current===saveRevision)clearOwnDraft();
       else if(latestDraft.current?.id===activeBudget.id)preserveDraft({...latestDraft.current,version:savedVersion,ref:confirmedRef??activeBudget.ref});
       setActiveBudget(current => current?.id === activeBudget.id
-        ? { ...current, version: savedVersion, ref: confirmedRef ?? current.ref } : current);
+        ? draftRevisionRef.current===saveRevision&&confirmedBudget
+          ? confirmedBudget : { ...current, version: savedVersion, ref: confirmedRef ?? current.ref }
+        : current);
       setUnsaved(draftRevisionRef.current !== saveRevision);
-      setAutosaveError('');setLastSaved(new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}));
+      setAutosaveError(reconciliationError);setLastSaved(new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}));
       if(!automatic)notify(demoMode
         ? 'Rascunho local guardado.'
         : 'Orçamento guardado com todos os itens.');
       if(automatic){
         setBudgets(previous=>{
-          const saved={...activeBudget,version:savedVersion,ref:confirmedRef??activeBudget.ref};
+          const saved=confirmedBudget??{...activeBudget,version:savedVersion,ref:confirmedRef??activeBudget.ref};
           return previous.some(b=>b.id===saved.id)?previous.map(b=>b.id===saved.id?saved:b):[saved,...previous];
         });
       }else try {
-        await loadBudgets(false,{query:budgetQuery,status:budgetStatus,archived:budgetArchived});
+        await loadBudgets(false,budgetFilters);
       } catch {
         notify('Orçamento guardado. A lista não atualizou devido a um problema de ligação; pode voltar a carregar a página.', 'info');
       }
     } catch (error) {
-      const message=error instanceof Error ? error.message : 'Erro ao guardar orçamento.';
+      const message=dataErrorMessage(error,'Erro ao guardar orçamento.');
       setAutosaveError(message);
-      if(!automatic)notify(message,'error');
+      if(!automatic&&(error as {code?:string})?.code!=='40001')notify(message,'error');
     } finally {
       saveInFlight.current=false;
       setSaving(false);
@@ -322,24 +418,22 @@ function AppInner() {
   // or overwriting another session's changes.
   const latestSave=useRef(handleSave);latestSave.current=handleSave;
   useEffect(()=>{
-    if(!autosaveEnabled||autosaveError||!online||!unsaved||saving||pendingAction!==null||view!=='editor'
+    if(autosaveError||recoveredId.current===activeBudget?.id||!online||!unsaved||saving||pendingAction!==null||view!=='editor'
       ||!activeBudget?.name.trim()||activeBudget.status!=='rascunho'||activeBudget.sent_at
       ||!canEditBudget(profile,activeBudget))return;
-    const invalid=(activeBudget.items||[]).some(item=>
-      !Number.isFinite(item.quantity)||item.quantity<=0||
-      !Number.isFinite(item.unit_cost??0)||(item.unit_cost??0)<0||
-      !Number.isFinite(item.margin??0)||(item.margin??0)<0||
-      !Number.isFinite(item.discount??0)||(item.discount??0)<0||(item.discount??0)>100);
-    if(invalid)return;
+    if(validateBudget(activeBudget).length)return;
     const timer=window.setTimeout(()=>{void latestSave.current(true);},1800);
     return()=>window.clearTimeout(timer);
-  },[activeBudget,autosaveEnabled,autosaveError,online,unsaved,saving,pendingAction,view,profile]);
+  },[activeBudget,autosaveError,online,unsaved,saving,pendingAction,view,profile]);
 
-  async function handleTransition(target: BudgetStatus): Promise<void> {
+  async function handleTransition(target: BudgetStatus,reason=''): Promise<void> {
     if(!activeBudget || !profile) throw new Error('O orçamento não está disponível.');
     if(saveInFlight.current)throw new Error('Aguarde a confirmação da operação em curso.');
     if(activeBudget.is_example)throw new Error('Os orçamentos de demonstração não podem ser enviados ou submetidos.');
     if(unsaved) throw new Error('Guarde as alterações pendentes antes de mudar o estado.');
+    if(['pendente_aprovacao','aprovado','enviado'].includes(target)){
+      const issues=validateBudget(activeBudget,true);if(issues.length)throw new Error(issues[0].message);
+    }
     if(!nextBudgetStatuses(profile,activeBudget.status).includes(target))
       throw new Error('Não tem permissão para esta transição de estado.');
     if(isClientUser(profile) && activeBudget.can_respond === false)
@@ -371,30 +465,30 @@ function AppInner() {
         all[index]={...all[index],status:target,version};
         saveDemoBudgets(all);
       } else {
-        const {data,error}=await supabase.rpc('tercis_transition_budget',{
-          p_budget_id:activeBudget.id,p_to:target,p_expected_version:activeBudget.version??1,
-        }).single();
-        if(error)throw new Error(error.code==='PGRST202'
-          ? 'A migração de transições de estado ainda não está aplicada no Supabase.'
-          : error.message);
-        version=confirmBudgetTransition(data,activeBudget.id,activeBudget.version??1,target).version;
+        version=(await transitionQuote(supabase,activeBudget,target,reason)).version;
       }
       serverVersions.current.set(activeBudget.id,version);
-      setActiveBudget(current=>current?.id===activeBudget.id ? {...current,status:target,version}:current);
+      const transitioned:Budget={...activeBudget,status:target,version:isClientUser(profile)?activeBudget.version:version,
+        ...(isClientUser(profile)?{can_respond:false}:{}),
+        ...(target==='enviado'?{sent_at:new Date().toISOString()}:{}),
+      };
+      setActiveBudget(transitioned);
+      setView(canEditBudget(profile,transitioned)?'editor':'viewer');
       notify('O estado do orçamento foi atualizado.');
       try {
-        await loadBudgets(false,{query:budgetQuery,status:budgetStatus,archived:budgetArchived});
+        await loadBudgets(false,budgetFilters);
       } catch {
         notify('Estado alterado com sucesso. A lista não atualizou por falha de ligação.', 'info');
       }
     } catch(reason) {
-      notify(reason instanceof Error?reason.message:'Falha ao alterar o estado.','error');
+      if(reason instanceof Error&&reason.message.toLocaleLowerCase('pt-PT').includes('demonstração'))setActiveBudget(current=>current?.id===activeBudget.id?{...current,is_example:true}:current);
+      notify(dataErrorMessage(reason,'Falha ao alterar o estado.'),'error');
       throw reason;
     } finally {saveInFlight.current=false;setSaving(false);}
   }
 
   async function openBudget(b: Pick<Budget,'id'>) {
-    if(!confirmUnsavedChanges())return;
+    if(!confirmUnsavedChanges(()=>{void openBudget(b);}))return;
     const origin=view==='editor'||view==='viewer'?budgetOrigin.current:view;
     const request=openRequest.current.begin();
     setOpeningBudget(true);
@@ -407,17 +501,17 @@ function AppInner() {
       budgetOrigin.current=origin;
       serverVersions.current.set(loaded.id,loaded.version??1);recoveredId.current=null;
       setActiveBudget({...loaded,items:(loaded.items??[]).map(item=>({...item}))});
+      conflictReads.current.invalidate();setConflictId(null);setConflictRemote(null);setConflictOpen(false);
       setUnsaved(false);
       setView(canEditBudget(profile,loaded) ? 'editor' : 'viewer');
     } catch(error) {
-      if(openRequest.current.isCurrent(request))notify(error instanceof Error?error.message:
-        (error as {message?:string})?.message||'Não foi possível abrir o orçamento.','error');
+      if(openRequest.current.isCurrent(request))notify(dataErrorMessage(error,'Não foi possível abrir o orçamento.'),'error');
     } finally {
       if(openRequest.current.isCurrent(request))setOpeningBudget(false);
     }
   }
 
-  useEffect(()=>{const guard=openRequest.current;return()=>{guard.invalidate();};},[]);
+  useEffect(()=>{const guard=openRequest.current,conflicts=conflictReads.current;return()=>{guard.invalidate();conflicts.invalidate();};},[]);
 
   useEffect(()=>{
     const raw=readPreference('tercis:open-budget',true);if(!raw||view==='platform')return;
@@ -435,6 +529,16 @@ function AppInner() {
     setActiveBudget(createBudgetDraft(profile, newId(), buildRef(budgets)));
     setUnsaved(false);
     setView('editor');
+  }
+  function openNewForCompany(company:Company){
+    if(!profile||!canCreateBudget(profile)||!['admin','company_admin'].includes(profile.role)||company.active===false||company.organization_id&&company.organization_id!==profile.organization_id)return;
+    const create=()=>{
+      if(!confirmUnsavedChanges(create))return;
+      const draft=createBudgetDraft(profile,newId(),buildRef(budgets));
+      openRequest.current.invalidate();setOpeningBudget(false);budgetOrigin.current='companies';
+      const next={...draft,company_id:company.id,company,client_contact:'',client_email:company.email||'',is_example:Boolean(company.is_example)};
+      setActiveBudget(next);setUnsaved(true);preserveDraft(next);setView('editor');
+    };create();
   }
 
   function duplicateBudget(b: Budget) {
@@ -467,13 +571,13 @@ function AppInner() {
       if (activeBudget?.id === id) { setActiveBudget(null); setUnsaved(false); }
       notify('Orçamento eliminado.', 'info');
       try {
-        await loadBudgets(false,{query:budgetQuery,status:budgetStatus,archived:budgetArchived});
+        await loadBudgets(false,budgetFilters);
       } catch {
         notify('Orçamento eliminado, mas não foi possível atualizar a lista. Volte a carregar a página.', 'info');
       }
       return true;
     } catch (error) {
-      notify(error instanceof Error ? error.message : 'Erro ao eliminar.', 'error');
+      notify(dataErrorMessage(error,'Erro ao eliminar.'), 'error');
       return false;
     }
   }
@@ -490,13 +594,13 @@ function AppInner() {
         ? {...item,version:result.version,archived_at:result.archived_at} : item));
       notify(archive?'Orçamento arquivado com sucesso.':'Orçamento recuperado do arquivo.');
       try {
-        await loadBudgets(false,{query:budgetQuery,status:budgetStatus,archived:budgetArchived});
+        await loadBudgets(false,budgetFilters);
       } catch {
         notify('Arquivo atualizado. A lista pode estar desatualizada; atualize-a.','info');
       }
       return true;
     } catch(reason){
-      notify(reason instanceof Error?reason.message:'Falha ao alterar o arquivo.','error');
+      notify(dataErrorMessage(reason,'Falha ao alterar o arquivo.'),'error');
       return false;
     }
   }
@@ -512,10 +616,6 @@ function AppInner() {
       setUnsaved(false);
     }
     setView(next);
-    if(next==='dashboard'&&!demoMode&&!isClientUser(profile)){
-      void loadBudgets().catch(error=>
-        notify(error instanceof Error?error.message:'Falha ao atualizar o painel.','error'));
-    }
   }
 
   function handleBack(){
@@ -540,7 +640,7 @@ function AppInner() {
   const isEditor = view === 'editor';
 
   function navigateTo(next:View) {
-    if(next!==view&&!confirmUnsavedChanges())return;
+    if(next!==view&&!confirmUnsavedChanges(()=>navigateTo(next)))return;
     if(saving){notify('Aguarde a confirmação da operação em curso.','info');return;}
     if(!canAccessView(profile,next)){
       notify('Não tem acesso a esta página.','error');
@@ -598,34 +698,41 @@ function AppInner() {
         ? 'A proposta deixará de aparecer na lista normal e ficará disponível no arquivo.'
         : 'A proposta regressará à lista de documentos ativos.';
 
+  function showDrafts(){setBudgetQuery('');setBudgetStatus('rascunho');setBudgetArchived(false);setBudgetExtra(DEFAULT_BUDGET_FILTERS);navigateTo('budgets');}
+
   return (
+    <DraftRecovery scope={draftScope} writer={draftWriter.current} profile={profile} demoBudgets={budgets}
+      enabled={Boolean(profile&&companyWorkspace&&canCreateBudget(profile))} backupError={backupError}
+      current={unsaved&&activeBudget?.status==='rascunho'?{name:activeBudget.name||'Orçamento sem assunto',detail:recoveredId.current===activeBudget.id?'Rascunho recuperado. Reveja o documento e guarde manualmente para confirmar.':undefined,onOpen:()=>navigateTo('editor')}:undefined}
+      onOpenServer={id=>{void openBudget({id});}}
+      onRestore={async(budget,baseVersion,clone)=>{
+        if(!profile||!await confirmUnsavedChangesAsync())return false;
+        if(unsaved||saving){notify('Guarde ou descarte o trabalho atual antes de recuperar outro rascunho.','error');return false;}
+        const source=clone?duplicateBudgetDraft(budget,profile,newId(),buildRef(budgets),newId):budget;
+        const candidate={...source,company:companies.find(company=>company.id===source.company_id)??(source.company?.id===source.company_id?source.company:undefined)};
+        if(baseVersion!==null&&!clone)serverVersions.current.set(candidate.id,baseVersion);
+        if(!canEditBudget(profile,candidate)){notify('As permissões atuais não permitem editar este rascunho.','error');return false;}
+        if(!preserveDraft(candidate))return false;
+        recoveredId.current=candidate.id;draftRevisionRef.current++;
+        setActiveBudget(candidate);setUnsaved(true);setAutosaveError('');setView('editor');return true;
+      }}>
     <div className="tercis-app flex bg-[#f5f6f8] min-h-screen">
       {!isEditor && (
         <Sidebar
           current={view}
           budgetCount={budgets.length}
+          organizationName={organizationName}
           onChange={navigateTo}
         />
       )}
 
-      <main className="tercis-main flex-1 min-w-0 overflow-x-hidden" data-view={view} data-redesigned={!['dashboard','team','access'].includes(view)}>
-        {profile&&companyWorkspace&&canCreateBudget(profile)&&<DraftRecovery scope={draftScope} writer={draftWriter.current} profile={profile} demoBudgets={budgets}
-          onOpenServer={id=>{void openBudget({id});}}
-          onRestore={(budget,baseVersion,clone)=>{
-            if(!confirmUnsavedChanges())return false;
-            if(unsaved||saving){notify('Guarde ou descarte o trabalho atual antes de recuperar outro rascunho.','error');return false;}
-            const source=clone?duplicateBudgetDraft(budget,profile,newId(),buildRef(budgets),newId):budget;
-            const candidate={...source,company:companies.find(company=>company.id===source.company_id)??(source.company?.id===source.company_id?source.company:undefined)};
-            if(baseVersion!==null&&!clone)serverVersions.current.set(candidate.id,baseVersion);
-            if(!canEditBudget(profile,candidate)){notify('As permissões atuais não permitem editar este rascunho.','error');return false;}
-            if(!preserveDraft(candidate))return false;
-            recoveredId.current=candidate.id;draftRevisionRef.current++;
-            setActiveBudget(candidate);setUnsaved(true);setAutosaveError('Rascunho recuperado. Reveja e guarde manualmente para confirmar.');setView('editor');return true;
-          }}/>}
-        {backupError&&<p role="alert" className="tercis-note m-3">{backupError}</p>}
-        {unsaved&&activeBudget?.status==='rascunho'&&!backupError&&<p role="status" className="tercis-note m-3">Alterações protegidas por uma cópia local neste dispositivo.</p>}
+      <main className="tercis-main flex-1 min-w-0 overflow-x-hidden" data-view={view} data-redesigned="true">
         {!isEditor && <WorkspaceTopbar
-          current={view} onChange={navigateTo} online={online} demoMode={demoMode}
+          current={view} onChange={navigateTo} online={online} demoMode={demoMode} sync={demoMode?undefined:workspaceSync}
+          onDrafts={showDrafts}
+          budgets={budgets} companies={companies}
+          onCompany={company=>{if(canAccessView(profile,'companies')){setSearchedCompany(company);navigateTo('companies');}}}
+          onProduct={item=>{if(canAccessView(profile,'catalog')){setSearchedProduct(item);navigateTo('catalog');}}}
           onChat={peer=>{setChatPeerId(peer||null);setChatOpenRequest(value=>value+1);setChatBudgetId(null);navigateTo('chat');}}
           onBudget={id=>{void openBudget({id});}}/>}
         {openingBudget&&<p role="status" className="tercis-note">A abrir orçamento…</p>}
@@ -634,19 +741,43 @@ function AppInner() {
           Sem ligação à Internet. Não guarde nem altere estados de propostas até recuperar a ligação.
           As alterações em edição não são sincronizadas automaticamente.
         </div>}
-        <Suspense fallback={<div className="p-6 text-sm text-slate-500" role="status">A carregar página…</div>}>
+        {companyWorkspace&&view!=='platform'&&<WorkspaceDataStatus resources={[
+          {id:'companies',label:'Clientes',state:companyState,retry:()=>{void loadCompanies().catch(()=>{});}},
+          {id:'team',label:'Equipa',state:teamState,retry:()=>{void loadTeam().catch(()=>{});}},
+        ]}/>}
+        <PageScene view={view}>
+        <Suspense fallback={<div className="studio-skeleton" role="status" aria-label="A carregar página…"><span/><span/><span/><span/></div>}>
         {view === 'dashboard' && (
           <Dashboard
-            budgets={budgets.filter(b=>!b.archived_at&&!b.is_example)}
-            companies={companies.filter(c=>!c.is_example)}
+            onShowMessages={()=>navigateTo('chat')}
+            companies={dashboardCompanies}
+            onShowCompanies={canAccessView(profile,'companies')?()=>navigateTo('companies'):undefined}
             onNew={openNew}
             onOpen={openBudget}
-            onShowBudgets={() => navigateTo('budgets')}
+            onShowBudgets={() => {
+              setBudgetQuery('');setBudgetStatus('todos');setBudgetArchived(false);setBudgetExtra(DEFAULT_BUDGET_FILTERS);
+              navigateTo('budgets');
+            }}
+            onShortcut={shortcut=>{
+              setBudgetQuery('');setBudgetArchived(false);
+              setBudgetStatus(shortcut==='approval'?'pendente_aprovacao':'todos');
+              setBudgetExtra({...DEFAULT_BUDGET_FILTERS,validity:shortcut==='soon'?'soon':'all',sort:shortcut==='soon'?'validity_asc':'date_desc'});
+              navigateTo('budgets');
+            }}
             canCreate={canCreateBudget(profile)}
           />
         )}
         {view === 'budgets' && (
           <BudgetList
+            filters={budgetFilters}
+            onFilters={next=>{setBudgetExtra(next);setBudgetQuery(next.query);setBudgetStatus(next.status);setBudgetArchived(next.archived);}}
+            loading={budgetLoading||(!demoMode&&!isClientUser(profile)&&loadedFilterKey!==JSON.stringify(budgetFilters)&&budgetFailureKey!==JSON.stringify(budgetFilters))}
+            loadingMore={budgetLoadingMore}
+            error={demoMode||isClientUser(profile)||budgetFailureKey===JSON.stringify(budgetFilters)?budgetError:undefined}
+            moreError={budgetMoreError}
+            updatedAt={budgetUpdatedAt}
+            total={budgetTotal}
+            onRetry={()=>{if(demoMode||isClientUser(profile))void loadBudgets(false,budgetFilters).catch(()=>{});else setBudgetRetry(value=>value+1);}}
             budgets={budgets}
             companies={companies}
             team={team}
@@ -658,6 +789,7 @@ function AppInner() {
             canDuplicate={b => canDuplicateBudget(profile,b)}
             canDelete={b => canDeleteBudget(profile,b)}
             canEdit={b => canEditBudget(profile,b)}
+            canManage={b => canWorkOnBudget(profile,b)}
             canArchive={!demoMode && Boolean(profile?.active && ['admin','company_admin'].includes(profile.role))}
             onArchive={requestArchive}
             hasMore={hasMoreBudgets}
@@ -668,14 +800,13 @@ function AppInner() {
             onSelectedStatus={demoMode?undefined:setBudgetStatus}
             archivedOnly={demoMode?undefined:budgetArchived}
             onArchivedOnly={demoMode?undefined:setBudgetArchived}
-            onExportAll={demoMode?undefined:exportAllBudgets}
-                        onLoadMore={()=>{void loadBudgets(true,{query:budgetQuery,status:budgetStatus,archived:budgetArchived}).catch(error =>
-              notify(error instanceof Error ? error.message : 'Falha na paginação.','error'));}}
+            onExportAll={demoMode||isClientUser(profile)?undefined:exportAllBudgets}
+            onLoadMore={()=>{void loadBudgets(true,budgetFilters).catch(()=>{});}}
           />
         )}
         {view === 'platform' && profile?.platform_admin && <PlatformAdminView onWorkspace={(id,budgetId)=>{writePreference('tercis:open-company',id,true);if(budgetId)writePreference('tercis:open-budget',JSON.stringify({organization:id,id:budgetId}),true);if(id===profile.organization_id)performNavigation(budgetId?'budgets':'dashboard');}}/>}
         {view === 'editor' && activeBudget && (
-          <BudgetEditor key={activeBudget.id}
+          <BudgetEditor key={activeBudget.id+':'+editorRevision}
             budget={activeBudget}
             companies={companies}
             team={team}
@@ -683,18 +814,27 @@ function AppInner() {
             onSave={handleSave}
             onTransition={handleTransition}
             onBack={handleBack}
+            notifications={<NotificationCenter onDrafts={showDrafts} onChat={peer=>{setChatPeerId(peer||null);setChatOpenRequest(value=>value+1);setChatBudgetId(null);navigateTo('chat');}} onBudget={id=>{void openBudget({id});}}/>}
             saving={saving}
             unsaved={unsaved}
             canChangeAssignment={profile?.role === 'admin' || profile?.role === 'company_admin'}
-            autosaveEnabled={autosaveEnabled}
-            onAutosaveEnabledChange={enabled=>{setAutosaveEnabled(enabled);writePreference('tercis:autosave',String(enabled));}}
             autosaveError={autosaveError}
             lastSaved={lastSaved}
+            onCreateReal={profile&&activeBudget.is_example&&canDuplicateBudget(profile,activeBudget)?()=>{
+              const copy=createRealBudgetFromExample(activeBudget,profile,newId(),buildRef(budgets),newId);
+              clearOwnDraft();setActiveBudget(copy);setUnsaved(true);preserveDraft(copy);setEditorRevision(n=>n+1);
+              setAutosaveError('Selecione um cliente real e confirme os custos de cada artigo antes de guardar.');
+              setConflictId(null);setConflictOpen(false);
+            }:undefined}
+            onCompareConflict={conflictId===activeBudget.id?()=>{void compareConflict(activeBudget.id);}:undefined}
           />
         )}
-        {view === 'catalog' && <CatalogView />}
+        {view === 'catalog' && <CatalogView initialSelection={searchedProduct} onSelectionHandled={()=>setSearchedProduct(null)}/>}
         {view === 'companies' && (
           <CompaniesView
+            initialSelection={searchedCompany}
+            onSelectionHandled={()=>setSearchedCompany(null)}
+            onNewBudget={profile&&['admin','company_admin'].includes(profile.role)&&canCreateBudget(profile)?openNewForCompany:undefined}
             companies={companies}
             budgets={budgets}
             onRefresh={async () => { await Promise.all([loadCompanies(), loadBudgets()]); }}
@@ -702,10 +842,11 @@ function AppInner() {
               setChatBudgetId(budgetId);
               navigateTo('chat');
             }}
-            onSeeBudgets={companyName=>{
-              setBudgetQuery(companyName);
+            onSeeBudgets={companyId=>{
+              setBudgetQuery('');
               setBudgetStatus('todos');
               setBudgetArchived(false);
+              setBudgetExtra({...DEFAULT_BUDGET_FILTERS,companyId});
               navigateTo('budgets');
             }}
           />
@@ -727,7 +868,7 @@ function AppInner() {
             partial={hasMoreBudgets}
           />
         )}
-        {view === 'settings' && <SettingsView onOpenAccess={() => navigateTo('access')}/>}
+        {view === 'settings' && <SettingsView onOpenAccess={isClientUser(profile)?undefined:() => navigateTo('access')}/>}
         {view === 'access' && <AccessView/>}
         {view === 'viewer' && activeBudget && <BudgetDetail budget={activeBudget}
           onBack={handleBack} onTransition={handleTransition} transitionBusy={saving}/>}
@@ -745,8 +886,21 @@ function AppInner() {
           />
         )}
         </Suspense>
+        </PageScene>
       </main>
 
+      {view==='editor'&&activeBudget&&conflictOpen&&conflictId===activeBudget.id&&(
+        conflictRemote&&!conflictLoading&&!conflictError?<BudgetConflictDialog local={activeBudget} remote={conflictRemote} onClose={()=>setConflictOpen(false)} onRecoverLocal={profile&&canDuplicateBudget(profile,conflictRemote)?()=>{
+          const copy=duplicateBudgetDraft(activeBudget,profile,newId(),buildRef(budgets),newId);
+          draftRevisionRef.current++;setActiveBudget(copy);setUnsaved(true);preserveDraft(copy);setEditorRevision(value=>value+1);
+          setConflictId(null);setConflictRemote(null);setConflictOpen(false);setAutosaveError('Alterações recuperadas num novo rascunho. Reveja e guarde manualmente.');
+        }:undefined} onResolve={merged=>{
+          if(!canEditBudget(profile,merged)){notify('A proposta já não permite edição. As suas alterações continuam no editor.','error');return;}
+          clearOwnDraft();serverVersions.current.set(merged.id,merged.version??1);draftRevisionRef.current++;
+          setActiveBudget(merged);setUnsaved(true);preserveDraft(merged);setEditorRevision(value=>value+1);
+          setConflictId(null);setConflictRemote(null);setConflictOpen(false);setAutosaveError('Comparação concluída. Reveja e guarde manualmente a versão preparada.');
+        }}/>:<WorkspaceDialog open onClose={()=>setConflictOpen(false)} title="Comparar alterações" size="lg"><p role={conflictError?'alert':'status'}>{conflictError||'A consultar a versão atual do servidor…'}</p>{conflictError&&<button type="button" className="tercis-button tercis-button-neutral mt-3" onClick={()=>{void compareConflict(activeBudget.id);}}>Tentar consultar novamente</button>}</WorkspaceDialog>
+      )}
       <ConfirmActionDialog open={pendingAction!==null}
         title={confirmationTitle} description={confirmationDescription}
         danger={pendingAction?.kind==='delete'||pendingAction?.kind==='leave'}
@@ -765,6 +919,7 @@ function AppInner() {
         <Toast message={toast.message} type={toast.type} onDismiss={() => setToast(null)} />
       )}
     </div>
+    </DraftRecovery>
   );
 }
 
@@ -795,7 +950,7 @@ function AppRoot() {
     );
   }
 
-  if (!session) return <LoginView />;
+  if (!session) return <Suspense fallback={<div className="studio-skeleton" role="status" aria-label="A abrir Tercis"><span/><span/></div>}><PublicView/></Suspense>;
   if (!demoMode && (!profile || profile.active !== true)) return <PendingApprovalView />;
   // Reset all cached customers, budgets and editor drafts when the identity
   // changes; a previous account must never flash on another account's screen.
@@ -807,8 +962,9 @@ function AppRoot() {
 
 export default function App() {
   return (
-    <AuthProvider>
+    <StudioMotion><AuthProvider>
       <AppRoot />
-    </AuthProvider>
+      <UnsavedChangesDialog />
+    </AuthProvider></StudioMotion>
   );
 }

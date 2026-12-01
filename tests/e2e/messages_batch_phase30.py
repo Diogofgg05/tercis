@@ -39,9 +39,9 @@ def main():
             expect(page.locator('.catalog-metrics').get_by_text('64',exact=True)).to_be_visible()
             page.get_by_role('button',name='Biblioteca de fabricantes',exact=True).click()
             dialog=page.get_by_role('dialog',name='Biblioteca de fabricantes',exact=True)
-            dialog.get_by_role('button',name='Preparar 500 novos componentes',exact=True).click()
+            dialog.get_by_role('button',name='Ver componentes em falta',exact=True).click()
             expect(dialog.get_by_label('Artigos preparados para registo').locator('p')).to_have_count(500)
-            dialog.get_by_role('button',name='Registar os 500 componentes',exact=True).click()
+            dialog.get_by_role('button',name='Registar 500 componentes',exact=True).click()
             expect(dialog.get_by_text('500 novos componentes registados com custo por confirmar.',exact=True)).to_be_visible()
             assert page.evaluate('window.__qa.catalogItems.length')==564
             assert page.evaluate('window.__qa.catalogItems.slice(0,64).every(row=>row.unit_cost===42&&!row.price_pending)')
@@ -49,7 +49,7 @@ def main():
             expect(page.locator('.catalog-metrics').get_by_text('564',exact=True)).to_be_visible()
             expect(page.locator('.catalog-metrics').get_by_text('500',exact=True)).to_be_visible()
             page.evaluate("window.__qa.catalogItems.pop()")
-            page.get_by_role('button',name='Atualizar catálogo',exact=True).click()
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
             expect(page.locator('.catalog-metrics').get_by_text('563',exact=True)).to_be_visible()
             assert not errors,errors
         finally:browser.close()

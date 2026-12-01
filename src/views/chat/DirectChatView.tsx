@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useRef,useState } from 'react';
-import { ArrowLeft,Building2,Check,CheckCheck,Download,FileText,Loader2,MessageCircle,Paperclip,Phone,RefreshCw,Search,Send,Users,Video,X } from 'lucide-react';
+import { ArrowLeft,Building2,Check,CheckCheck,Download,FileText,Loader2,MessageCircle,Paperclip,Phone,Search,Send,Users,Video,X } from 'lucide-react';
 import { useAuth } from '../../auth/context';
 import { supabase } from '../../lib/supabase';
 import { CHAT_BUCKET,downloadChatFile,errorMessage,FILE_TYPES } from '../../lib/messaging';
@@ -11,6 +11,7 @@ import { ChatContactsDialog } from '../../components/ChatContactsDialog';
 import {readConversationPreviews} from '../../lib/messageSearch';
 import {readChatDraft,writeChatDraft,clearSentChatDraft} from '../../lib/chatDrafts';
 import {useUnsavedChanges} from '../../lib/unsavedChanges';
+import {ConfirmActionDialog} from '../../components/ConfirmActionDialog';
 
 const PAGE_SIZE=50;
 export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{onOpenTeam?:()=>void;initialPeerId?:string|null;initialPeerRequest?:number}) {
@@ -27,6 +28,7 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
  const [sending,setSending]=useState(false);const [error,setError]=useState('');const [connected,setConnected]=useState(false);
  const [previews,setPreviews]=useState<Record<string,DirectMessage>>({});
  const [contactsOpen,setContactsOpen]=useState(false);
+ const [discard,setDiscard]=useState<{action:()=>void;kind:'leave'|'switch'|'remove'|'replace';cancel?:()=>void}|null>(null);
  const [contactRequests,setContactRequests]=useState(0);
  const endRef=useRef<HTMLDivElement>(null);const selectedRef=useRef(selected);selectedRef.current=selected;
  const inputRef=useRef<HTMLInputElement>(null);const request=useRef(0);const contactRequest=useRef(0);
@@ -35,7 +37,11 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
  const userId=profile?.id;
  const current=contacts.find(c=>c.id===selected);const draft=selected?drafts[selected]||'':'';
  const draftScope={userId:profile?.id??'',organizationId:profile?.organization_id??''};
- useUnsavedChanges(Boolean(file)||Object.keys(draftFailures).some(peer=>draftFailures[peer]&&Boolean(drafts[peer])));
+ function requestDiscard(action:()=>void,kind:'leave'|'switch'|'remove'|'replace',cancel?:()=>void){
+  if(sending){setError('Aguarde a conclusão do envio antes de mudar de conversa.');cancel?.();return;}
+  if(file||kind==='leave'&&Object.keys(draftFailures).some(peer=>draftFailures[peer]&&Boolean(drafts[peer])))setDiscard({action,kind,cancel});else action();
+ }
+ useUnsavedChanges(Boolean(file)||Object.keys(draftFailures).some(peer=>draftFailures[peer]&&Boolean(drafts[peer])),(resume,cancel)=>requestDiscard(resume,'leave',cancel));
  useEffect(()=>{
   if(!selected||demoMode||!profile?.organization_id||!profile.id)return;
   try {
@@ -172,28 +178,30 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
  function chooseFile(candidate?:File){
   if(!candidate)return;
   if(!FILE_TYPES.includes(candidate.type)||candidate.size>10*1024*1024){setError('Envia PDF, JPG, PNG, WebP ou TXT até 10 MB.');return;}
-  setFile(candidate);setError('');
+  requestDiscard(()=>{setFile(candidate);setError('');},'replace');
  }
  const filtered=contacts.filter(c=>(scope==='all'||c.external===(scope==='external'))&&`${c.full_name} ${c.organization_name}`.toLocaleLowerCase('pt-PT').includes(query.toLocaleLowerCase('pt-PT')))
   .sort((a,b)=>(previews[b.id]?.created_at||'').localeCompare(previews[a.id]?.created_at||''));
- return <div className="direct-chat">
+ const emptyInbox=!loading&&!error&&contacts.length===0;
+ return <div className={'direct-chat '+(emptyInbox?'is-empty-inbox':current?'has-conversation':'is-idle')}>
+  <ConfirmActionDialog open={discard!==null} busy={sending} title={file?'Descartar anexo por enviar?':'Sair sem guardar a mensagem?'} description={file?'Este ficheiro ainda não foi enviado e será retirado desta conversa.':'A cópia local falhou. Copie ou envie o texto antes de sair para o preservar.'} confirmLabel={discard?.kind==='replace'?'Substituir anexo':discard?.kind==='remove'?'Retirar anexo':'Descartar e continuar'} danger onClose={()=>{discard?.cancel?.();setDiscard(null);}} onConfirm={()=>{if(sending)return;const action=discard?.action;setDiscard(null);setFile(null);action?.();}}><p>{file?.name||'O texto não guardado pode perder-se ao sair.'}</p><p className="mt-2">Cancelar mantém a conversa e o anexo atuais.</p></ConfirmActionDialog>
   <ChatContactsDialog open={contactsOpen} onClose={()=>setContactsOpen(false)} onChanged={loadContacts}/>
   <aside className={`chat-directory ${selected?'chat-mobile-hide':''}`}>
-   <div className="chat-directory-heading"><div><h2>A tua caixa de entrada</h2><p>{contacts.length} contactos disponíveis</p></div><button type="button" onClick={()=>{void loadContacts();}} aria-label="Atualizar contactos" className="chat-icon-button"><RefreshCw size={18}/></button></div>
+   <div className="chat-directory-heading"><div><h2>A tua caixa de entrada</h2><p>{contacts.length} contactos disponíveis</p></div></div>
    <button type="button" className="chat-add-contact" disabled={demoMode} onClick={()=>setContactsOpen(true)}><Users size={16}/> Contactos e pedidos{contactRequests>0&&<strong className="chat-contact-count">{contactRequests}</strong>}</button>
    <label className="chat-search"><Search size={18}/><input type="search" placeholder="Procurar pessoa ou empresa" aria-label="Procurar contactos" value={query} onChange={e=>setQuery(e.target.value)}/></label>
    <div className="chat-filters" role="group" aria-label="Filtrar contactos">{([['all','Todos'],['internal','A minha empresa'],['external','Outras empresas']] as const).map(([value,label])=><button key={value} aria-pressed={scope===value} onClick={()=>setScope(value)}>{label}</button>)}</div>
    <div className="chat-contacts">
     {loading?<p className="chat-placeholder" role="status">A carregar contactos…</p>:filtered.length===0?<div className="chat-placeholder"><Users size={28}/><strong>{query?'Nenhum contacto encontrado':'Ainda sem contactos'}</strong><p>Os colegas ativos aparecem aqui. Para conversar com outra empresa, um administrador deve aceitar a ligação em Clientes e fornecedores.</p></div>:
-     filtered.map(contact=><button key={contact.id} type="button" onClick={()=>{if(file&&selected!==contact.id&&!window.confirm('O anexo ainda nao foi enviado. Mudar de conversa e descartar o ficheiro?'))return;setSelected(contact.id);}} className={`chat-contact ${selected===contact.id?'is-selected':''}`}>
+     filtered.map(contact=><button key={contact.id} type="button" onClick={()=>{if(selected!==contact.id)requestDiscard(()=>setSelected(contact.id),'switch');}} className={`chat-contact ${selected===contact.id?'is-selected':''}`}>
       <ProfileImage path={contact.avatar_url} name={contact.full_name}/><span className="chat-contact-copy"><strong>{contact.full_name}</strong><span>{contact.external?<Building2 size={12}/>:<Users size={12}/>} {contact.organization_name}</span><small>{previews[contact.id]?.body|| (previews[contact.id]?.attachment_name?`Anexo: ${previews[contact.id].attachment_name}`:contact.job_title||'Iniciar conversa')}</small></span>
      </button>)}
    </div>
    <div className="chat-connection"><span className={connected?'is-connected':''}/>{demoMode?'Disponível na conta real':connected?'Mensagens em tempo real':'A ligar às mensagens…'}</div>
   </aside>
-  <section className={`chat-conversation ${!selected?'chat-mobile-hide':''}`}>
+  <section className={`chat-conversation ${!selected&&!emptyInbox?'chat-mobile-hide':''}`}>
    {current?<>
-    <header className="chat-conversation-heading"><button className="chat-icon-button md:hidden" aria-label="Voltar aos contactos" onClick={()=>setSelected(null)}><ArrowLeft size={20}/></button><ProfileImage path={current.avatar_url} name={current.full_name}/><div className="min-w-0 flex-1"><h2>{current.full_name}</h2><p>{current.organization_name} · {current.external?'Empresa parceira':'A tua empresa'}</p></div>
+    <header className="chat-conversation-heading"><button className="chat-icon-button md:hidden" aria-label="Voltar aos contactos" onClick={()=>requestDiscard(()=>setSelected(null),'switch')}><ArrowLeft size={20}/></button><ProfileImage path={current.avatar_url} name={current.full_name}/><div className="min-w-0 flex-1"><h2>{current.full_name}</h2><p>{current.organization_name} · {current.external?'Empresa parceira':'A tua empresa'}</p></div>
      <button type="button" className="chat-icon-button" title={calls.available?'Chamada de voz':'A aguardar ligação às chamadas'} aria-label="Iniciar chamada de voz" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'audio');}}><Phone size={20}/></button>
      <button type="button" className="chat-icon-button" title="Videochamada" aria-label="Iniciar videochamada" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'video');}}><Video size={21}/></button>
     </header>
@@ -210,14 +218,14 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
     <form className="chat-composer" onSubmit={e=>{e.preventDefault();void send();}} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();chooseFile(e.dataTransfer.files[0]);}}>
      {draftWarning&&<p role="alert" className="chat-error">{draftWarning}</p>}
    {error&&<p className="chat-error" role="alert">{error}</p>}
-     {file&&<div className="chat-file-selection"><FileText size={18}/><span>{file.name} · {(file.size/1024).toFixed(0)} KB</span><button type="button" aria-label="Retirar anexo" onClick={()=>setFile(null)} disabled={sending}><X size={17}/></button></div>}
+     {file&&<div className="chat-file-selection"><FileText size={18}/><span>{file.name} · {(file.size/1024).toFixed(0)} KB</span><button type="button" aria-label="Retirar anexo" onClick={()=>requestDiscard(()=>setFile(null),'remove')} disabled={sending}><X size={17}/></button></div>}
      <div className="chat-composer-row"><input ref={inputRef} type="file" className="sr-only" tabIndex={-1} accept={FILE_TYPES.join(',')} onChange={e=>{chooseFile(e.target.files?.[0]);e.target.value='';}}/>
       <button type="button" disabled={sending} className="chat-icon-button" aria-label="Anexar ficheiro" onClick={()=>inputRef.current?.click()}><Paperclip size={21}/></button>
       <textarea aria-label="Mensagem" placeholder="Escreve uma mensagem…" rows={2} maxLength={4000} disabled={demoMode} value={draft} onChange={e=>changeDraft(current.id,e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}}/>
       <button type="submit" aria-label="Enviar mensagem" disabled={sending||(!draft.trim()&&!file)||demoMode} className="chat-send">{sending?<Loader2 size={20} className="animate-spin"/>:<Send size={20}/>}</button>
      </div><div className="chat-composer-hint"><span>Enter para enviar · Shift + Enter para nova linha</span><span>{draft.length}/4000</span></div>
     </form>
-   </>:<div className="chat-welcome"><div><MessageCircle size={42}/></div><span className="tercis-eyebrow">CONVERSAS QUE APROXIMAM</span><h2>O próximo passo começa<br/>com uma conversa.</h2><p>Fala com a tua equipa, troca ficheiros e liga-te aos teus clientes e fornecedores.</p><div className="chat-welcome-features"><span><Paperclip size={17}/> Ficheiros</span><span><Phone size={17}/> Voz</span><span><Video size={18}/> Vídeo</span></div>{!loading&&contacts.length===0&&<div className="chat-first-contact"><p>Para fazer uma chamada, precisas de outro utilizador ativo. Os dois devem ter a plataforma aberta.</p>{onOpenTeam&&['admin','company_admin'].includes(profile?.role||'')&&<button type="button" className="tercis-button tercis-button-primary" onClick={onOpenTeam}><Users size={17}/> Gerir colegas e convites</button>}</div>}{error&&<p role="alert" className="chat-error">{error}</p>}</div>}
+   </>:<div className="chat-welcome"><div><MessageCircle size={42}/></div><span className="tercis-eyebrow">CONVERSAS QUE APROXIMAM</span><h2>O próximo passo começa<br/> com uma conversa.</h2><p>Fala com a tua equipa, troca ficheiros e liga-te aos teus clientes e fornecedores.</p><div className="chat-welcome-features"><span><Paperclip size={17}/> Ficheiros</span><span><Phone size={17}/> Voz</span><span><Video size={18}/> Vídeo</span></div>{!loading&&contacts.length===0&&<div className="chat-first-contact"><p>Para fazer uma chamada, precisas de outro utilizador ativo. Os dois devem ter a plataforma aberta.</p>{onOpenTeam&&['admin','company_admin'].includes(profile?.role||'')&&<button type="button" className="tercis-button tercis-button-primary" onClick={onOpenTeam}><Users size={17}/> Gerir colegas e convites</button>}</div>}{error&&<p role="alert" className="chat-error">{error}</p>}</div>}
   </section>
  </div>;
 }

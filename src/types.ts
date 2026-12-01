@@ -20,6 +20,7 @@ export type Permission =
   | 'manage_attachments';
 
 export interface Profile {
+  access_state?:'active'|'pending'|'disabled'|'inactive';
   platform_admin?: boolean;
   managed_accounts?: boolean;
   id: string;
@@ -47,6 +48,7 @@ export interface Profile {
 // Companies
 // -------------------------------------------------------
 export interface Company {
+  merged_into_id?:string|null;
   id: string;
   is_example?: boolean;
   name: string;
@@ -83,6 +85,8 @@ export interface CustomerType {
 // Catalog
 // -------------------------------------------------------
 export interface CatalogItem {
+  price_review_version?:number;
+  price_updated_at?:string|null;
   id: string;
   source_url?: string;
   price_pending?: boolean;
@@ -131,6 +135,7 @@ export type BudgetStatus =
   | 'concluido';
 
 export interface BudgetItem {
+  price_pending?: boolean;
   id?: string;
   budget_id?: string;
   code?: string;
@@ -164,7 +169,9 @@ export interface CommercialDocument {
   payment_terms?:string;
   public_notes?:string;
 }
+export interface BudgetPanel {id:string;name:string;serial_number:string}
 export interface Budget {
+  panels?:BudgetPanel[];
   commercial_document?:CommercialDocument;
   is_example?: boolean;
   id: string;
@@ -197,6 +204,12 @@ export interface Budget {
   updated_at?: string;
   items?: BudgetItem[];
 }
+
+/** Concrete editor defaults derived from the shared database model. */
+export type EditorCatalogItem = Required<Pick<BudgetItem,'code'|'description'|'unit'|'unit_cost'>> & Partial<Pick<BudgetItem,'id'|'reference'|'brand'|'category'|'sector'>> & {price_pending?:boolean;is_custom?:boolean};
+export type EditorBudgetItem = BudgetItem & Required<Pick<BudgetItem,'id'|'code'|'description'|'unit'|'unit_cost'|'quantity'|'margin'|'discount'>>;
+export type EditorBudget = Omit<Budget,'items'> & {items:EditorBudgetItem[]};
+export type EditorCalculatedItem = EditorBudgetItem & Pick<CalculatedItem,'pvp'|'finalPrice'|'subtotal'|'totalPrice'>;
 
 export type CommunicationChannel = 'email' | 'sms' | 'whatsapp' | 'portal';
 export type TimelineVisibility = 'internal' | 'client' | 'both';

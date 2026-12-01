@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, Eye, EyeOff, FileText, LockKeyhole, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft,ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import {ProjectScene} from '../design/ProjectScene';
+import {BrandMark} from '../design/BrandMark';
 import { useAuth } from './context';
 import { supabase } from '../lib/supabase';
 
-export function LoginView() {
+export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'register'|'reset';onBack?:()=>void}={}) {
   const {signIn,signUp,demoMode}=useAuth();
-  const [mode,setMode]=useState<'login'|'register'|'reset'>('login');
+  const [mode,setMode]=useState<'login'|'register'|'reset'>(initialMode);
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
   const [showPassword,setShowPassword]=useState(false);
@@ -43,8 +45,9 @@ export function LoginView() {
   return <main className="tercis-auth min-h-dvh bg-[#f5f7fa] flex items-center justify-center px-4 py-8 sm:p-8">
     <div className="w-full max-w-[1040px] grid lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,.95fr)] overflow-hidden bg-white border border-[#e4e7eb] rounded-[24px] shadow-[0_14px_50px_rgba(30,41,59,.07)]">
       <section className="px-6 py-8 sm:p-10 lg:p-12 flex flex-col">
+        {onBack&&<button type="button" className="auth-public-back" onClick={onBack}><ArrowLeft size={14}/> Conhecer o Tercis</button>}
         <div className="flex items-center gap-3 mb-10">
-          <span className="w-10 h-10 rounded-xl bg-[#1673e6] text-white font-black text-xl flex items-center justify-center">T</span>
+          <BrandMark className="tercis-login-mark"/>
           <span className="font-bold tracking-tight text-xl text-slate-900">Tercis</span>
           <span className="ml-auto text-[10px] uppercase tracking-[.14em] font-bold text-slate-400">Workspace</span>
         </div>
@@ -98,20 +101,11 @@ export function LoginView() {
       </section>
       <aside className="hidden lg:flex flex-col bg-[#f7f9fc] border-l border-slate-100 p-9">
         <div className="flex items-center gap-2 text-[#1673e6] text-xs font-bold tracking-wide"><ShieldCheck size={17}/> Workspace organizado</div>
-        <h2 className="mt-8 text-[31px] font-bold tracking-[-.045em] text-slate-900 leading-[1.14]">Mais clareza.<br/>Menos trabalho repetido.</h2>
-        <p className="text-sm text-slate-500 leading-6 mt-4 max-w-sm">Estruture propostas e acompanhe o trabalho num painel simples, com informação contextual e permissões explícitas.</p>
-        <div className="mt-9 space-y-3">
-          {[
-            {label:'Orçamentos',detail:'Da proposta ao acompanhamento',icon:FileText},
-            {label:'Catálogo',detail:'Materiais e referências organizados',icon:BookOpen},
-            {label:'Equipa',detail:'Responsabilidades e acesso por papel',icon:Users},
-            {label:'Segurança',detail:'Autenticação e dados protegidos por políticas',icon:LockKeyhole},
-          ].map(({label,detail,icon:Icon})=><div key={label} className="tercis-auth-feature bg-white border border-slate-200 rounded-xl px-4 py-3.5 flex items-center gap-3">
-            <span className="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 shrink-0"><Icon size={18}/></span>
-            <div><h3 className="text-xs font-bold text-slate-900">{label}</h3><p className="text-[11px] text-slate-500 mt-1">{detail}</p></div>
-          </div>)}
-        </div>
-        <div className="mt-auto pt-7 border-t border-slate-200 text-xs text-slate-500">Interface compacta · Português (Portugal)</div>
+        <h2 className="mt-8">O detalhe faz<br/>a diferença.</h2>
+        <p className="leading-6 mt-4 max-w-sm">As referências certas. Uma proposta clara.<br/>Tudo o que precisa para dar o próximo passo.</p>
+        <ProjectScene presentation/>
+        <div className="tercis-auth-steps" aria-label="Do projeto à proposta"><span><i>01</i> Preparar</span><ArrowRight size={13}/><span><i>02</i> Orçamentar</span><ArrowRight size={13}/><span><i>03</i> Avançar</span></div>
+        <div className="mt-auto pt-6 border-t">O seu trabalho, num espaço pensado ao pormenor.<br/>Tercis · Plataforma de propostas comerciais</div>
       </aside>
     </div>
   </main>;

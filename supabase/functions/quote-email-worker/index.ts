@@ -3,6 +3,7 @@
 // Uses service credentials ONLY inside the trusted Edge runtime.
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 import {emailConfiguration} from '../_shared/integration-config.ts';
+import {priceLine,addCents,totalAfterTax} from '../_shared/decimal.ts';
 
 function env(name: string): string {
   const value = Deno.env.get(name);
@@ -19,23 +20,16 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
   const items = Array.isArray(snapshot.items) ? snapshot.items as Record<string, unknown>[] : [];
   const includeTax = header.include_tax === true;
   const taxRate = Math.max(0, Math.min(100, Number(header.tax_rate) || 0));
-  // Match src/calc.ts (four decimal sale prices, cent-rounded line totals,
-  // cent-rounded VAT) so customers cannot receive a different email amount.
-  const round = (n: number, decimals = 2) => {
-    const factor = 10 ** decimals;
-    return Math.round((n + Number.EPSILON) * factor) / factor;
-  };
   const rows = items.map(item => {
     const cost = Math.max(0, Number(item.unit_cost) || 0);
     const markup = Math.max(0, Number(item.margin) || 0);
     const discount = Math.max(0, Math.min(100, Number(item.discount) || 0));
     const qty = Math.max(0, Number(item.quantity) || 0);
-    const salePrice = round(round(cost * (1 + markup / 100), 4) * (1 - discount / 100), 4);
-    const subtotal = round(qty * salePrice);
+    const {subtotal} = priceLine(cost,markup,discount,qty);
     return { description: htmlEscape(item.description), qty, subtotal };
   });
-  const total = round(rows.reduce((sum, row) => sum + row.subtotal, 0));
-  const gross = round(total + (includeTax ? round(total * taxRate / 100) : 0));
+  const total = addCents(rows.map(row=>row.subtotal));
+  const gross = totalAfterTax(total,taxRate,includeTax);
   const money = (value: number) => new Intl.NumberFormat('pt-PT', {
     style: 'currency', currency: 'EUR',
   }).format(value);
@@ -68,7 +62,8 @@ Deno.serve(async request => {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const supplied = request.headers.get('x-tercis-worker-secret');
-    if (!supplied || supplied !== env('EMAIL_WORKER_SECRET')) {
+    const expected=Deno.env.get('EMAIL_WORKER_SECRET');
+    if (!expected || !supplied || supplied !== expected) {
       return json({ error: 'Unauthorized' }, 401);
     }
     const configuration=emailConfiguration(name=>Deno.env.get(name));

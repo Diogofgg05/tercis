@@ -43,3 +43,9 @@ test('concurrent duplicates reject the whole batch and incomplete receipts never
  await assert.rejects(registerManufacturerBatch(b.client,[...rows.slice(0,1),{...rows[1],organization_id:'other'}]),/mistura/);
  await assert.rejects(prepareManufacturerBatch(b.client,'tenant','actor',original),/Só existem 0/);
 });
+test('catalog completion accepts fewer than 500 missing references and an already complete library',async()=>{
+ const b=backend();
+ const missing=await prepareManufacturerBatch(b.client,'tenant','actor',references.slice(0,70),null);
+ assert.equal(missing.length,6);
+ assert.deepEqual(await prepareManufacturerBatch(b.client,'tenant','actor',original,null),[]);
+});

@@ -34,9 +34,10 @@ Deno.serve(async request => {
   const signingSecret = Deno.env.get('RESEND_WEBHOOK_SECRET');
   const url = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!signingSecret || !url || !serviceKey) return reply(503, { error: 'Webhook not configured' });
+  if (!signingSecret) return reply(401, { error: 'Invalid signature' });
   const rawBody = await request.text();
   if (!(await verify(request,rawBody,signingSecret))) return reply(401,{ error:'Invalid signature' });
+  if (!url || !serviceKey) return reply(503, { error: 'Webhook not configured' });
   let event: { type?: string; data?: { email_id?: string; id?: string } };
   try {
     event=JSON.parse(rawBody) as typeof event;

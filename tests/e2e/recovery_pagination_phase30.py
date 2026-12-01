@@ -18,10 +18,10 @@ def backups(page):
 
 def new_draft(page,title):
     page.get_by_role('button',name='Novo orçamento').first.click()
-    page.get_by_label('Guardar rascunho automaticamente').uncheck()
     page.get_by_placeholder(NAME).fill(title)
 
 def recover_dialog(page):
+    page.get_by_role('button',name=re.compile('^Notificações')).click()
     page.get_by_role('button',name=re.compile('^Recuperar rascunhos')).click()
     dialog=page.get_by_role('dialog',name='Recuperar trabalho não guardado',exact=True)
     dialog.get_by_role('button',name='Verificar e recuperar',exact=True).first.click()
@@ -70,7 +70,9 @@ def main():
             page.wait_for_function('window.__qa.saveResolvers.length===1')
             page.evaluate("()=>{const original=Storage.prototype.setItem;let fail=true;Storage.prototype.setItem=function(key,value){if(fail&&String(key).startsWith('tercis:recovery:')){fail=false;throw new DOMException('Quota exceeded','QuotaExceededError');}return original.call(this,key,value);};}")
             page.get_by_placeholder(NAME).fill('New edits during delayed save')
-            expect(page.get_by_text(re.compile('Não foi possível guardar a cópia de recuperação'))).to_be_visible()
+            page.get_by_role('button',name=re.compile('^Notificações')).click()
+            expect(page.get_by_role('dialog',name='Notificações',exact=True).get_by_text(re.compile('Não foi possível guardar a cópia de recuperação'))).to_be_visible()
+            page.get_by_role('dialog',name='Notificações',exact=True).get_by_role('button',name='Fechar janela',exact=True).click()
             page.evaluate('window.__qa.saveResolvers.shift()()')
             expect(page.get_by_text('Alterações por guardar',exact=True)).to_be_visible()
             page.wait_for_function("Object.keys(localStorage).filter(key=>key.startsWith('tercis:recovery:')).some(key=>JSON.parse(localStorage[key]).baseVersion===1)")
@@ -85,7 +87,9 @@ def main():
             page=start(browser)
             page.evaluate("()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(String(key).startsWith('tercis:recovery:'))throw new DOMException('Quota exceeded','QuotaExceededError');return original.call(this,key,value);};}")
             new_draft(page,'Work preserved in editor after quota error')
-            expect(page.get_by_text(re.compile('Não foi possível guardar a cópia de recuperação'))).to_be_visible()
+            page.get_by_role('button',name=re.compile('^Notificações')).click()
+            expect(page.get_by_role('dialog',name='Notificações',exact=True).get_by_text(re.compile('Não foi possível guardar a cópia de recuperação'))).to_be_visible()
+            page.get_by_role('dialog',name='Notificações',exact=True).get_by_role('button',name='Fechar janela',exact=True).click()
             expect(page.get_by_placeholder(NAME)).to_have_value('Work preserved in editor after quota error')
             assert backups(page)==[]
             page.close()
@@ -93,7 +97,6 @@ def main():
             page=start(browser)
             page.get_by_role('button',name=re.compile('^Notificações')).click()
             page.get_by_role('dialog',name='Notificações',exact=True).get_by_role('button',name=re.compile('^QUOTE-A')).click()
-            page.get_by_label('Guardar rascunho automaticamente').uncheck()
             page.get_by_placeholder(NAME).fill('Local revision before conflict')
             assert backups(page)[0]['baseVersion']==9
             page.reload();page.evaluate("window.__qa.versions['quote-a']=10")
@@ -117,8 +120,8 @@ def main():
             page=start(browser)
             page.evaluate("""window.__qa.companies=Array.from({length:1305},(_,i)=>({id:'c'+String(i).padStart(5,'0'),name:i===1304?'Hidden needle':'Client '+String(i).padStart(5,'0'),active:true,sector:'Industrial',created_at:'2026-11-20'}));window.__qa.changeProfile({full_name:'Refresh directory'});""")
             page.locator('aside.tercis-sidebar').get_by_role('button',name='Clientes',exact=True).click()
-            expect(page.get_by_text(re.compile('^1305 clientes encontrados'))).to_be_visible()
-            search=page.get_by_placeholder('Pesquisar empresa, setor, localidade ou email…')
+            expect(page.get_by_text(re.compile('1305 resultados'))).to_be_visible()
+            search=page.get_by_role('searchbox',name='Pesquisar clientes')
             search.fill('needle')
             expect(page.get_by_role('button',name='Hidden needle',exact=True)).to_be_visible()
             search.fill('')

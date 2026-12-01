@@ -31,6 +31,7 @@ export function createBudgetDraft(
     notes: '', client_contact: '', client_email: '',
     include_tax: false, tax_rate: 23,
     created_by: profile.id, version: 1, items: [],
+    panels:[],
   };
 }
 
@@ -63,8 +64,17 @@ export function duplicateBudgetDraft(
     can_respond: false, version: 1,
     created_by: profile.id,
     created_at: undefined, updated_at: undefined,
+    panels:source.panels?.map(panel=>({...panel,id:newItemId()})),
     items: (source.items ?? []).map(item => ({
       ...item, id: newItemId(), budget_id: undefined,
     })),
   };
+}
+
+/** Reuse an example as a new proposal; never promote fictional customer data. */
+export function createRealBudgetFromExample(source:Budget,profile:Profile,id:string,ref:string,newItemId:()=>string):Budget{
+ const copy=duplicateBudgetDraft(source,profile,id,ref,newItemId);
+ return {...copy,is_example:false,panels:copy.panels?.map(panel=>({...panel,serial_number:''})),name:source.name.replace(/^\[Demonstração\]\s*/i,'').replace(/\s*\(cópia\)$/i,'').trim(),
+  company_id:null,company:undefined,client_profile_id:null,customer_type_id:null,client_contact:'',client_email:'',
+  items:(copy.items||[]).map(item=>({...item,price_pending:true}))};
 }

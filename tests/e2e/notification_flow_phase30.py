@@ -39,12 +39,12 @@ def main():
             dialog=notifications(page)
             dialog.get_by_text('Original notification',exact=True).wait_for()
             page.evaluate("window.__qa.message='New notification';window.__qa.failContacts=true")
-            dialog.get_by_role('button',name='Atualizar',exact=True).click()
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
             dialog.get_by_role('alert').wait_for()
             assert dialog.get_by_text('Original notification',exact=True).count()==1
             assert dialog.get_by_text('New notification',exact=True).count()==0
             page.evaluate('window.__qa.failContacts=false')
-            dialog.get_by_role('button',name='Atualizar',exact=True).click()
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
             dialog.get_by_text('New notification',exact=True).wait_for()
             assert dialog.get_by_role('alert').count()==0
 

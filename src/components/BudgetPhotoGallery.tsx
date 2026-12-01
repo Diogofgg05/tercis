@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, Images, RefreshCw } from 'lucide-react';
+import { Images, RefreshCw,ChevronLeft,ChevronRight,Download } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { WorkspaceDialog } from './WorkspaceDialog';
 
@@ -26,13 +26,15 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState('');
   const [selected,setSelected]=useState<string|null>(null);
+  const [revision,setRevision]=useState(0);
   const photos=useMemo(()=>items.filter(item=>
     item.scan_status==='clean'
     && ['image/png','image/jpeg','image/webp'].includes(item.mime_type)
   ),[items]);
   const visible=photos.slice(0,showCount);
   const urls=thumbnails.budgetId===budgetId?thumbnails.rows:[];
-  const selectedPhoto=urls.find(img=>img.id===selected)||null;
+  const selectedPhoto=open?urls.find(img=>img.id===selected)||null:null;
+  const selectedIndex=urls.findIndex(img=>img.id===selected);
   const visibleKey=visible.map(item=>item.id+':'+item.file_path).join('|');
 
   useEffect(()=>{
@@ -65,7 +67,9 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
       }
     })).then(()=>{
       if(disposed)return;
+      downloaded.sort((a,b)=>visible.findIndex(item=>item.id===a.id)-visible.findIndex(item=>item.id===b.id));
       setThumbnails({budgetId,rows:downloaded});
+      if(downloaded.length<visible.length)setError('Algumas fotografias não estão disponíveis. Tenta carregar novamente.');
       setLoading(false);
     });
     return ()=>{
@@ -75,10 +79,10 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
   // visibleKey captures file identity while avoiding repeated async work
   // on equivalent array references from fresh DB responses.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[open,budgetId,visibleKey]);
+  },[open,budgetId,visibleKey,revision]);
 
   if(photos.length===0)return null;
-  return <section className="rounded-xl border border-slate-200 bg-[#fbfcfe] p-3.5">
+  return <section className="photo-gallery rounded-xl border border-slate-200 bg-[#fbfcfe] p-3.5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h3 className="flex items-center gap-2 text-[12px] font-bold text-slate-800">
@@ -89,7 +93,7 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
         </p>
       </div>
       <button type="button" className="tercis-button tercis-button-neutral"
-        onClick={()=>setOpen(value=>!value)}>
+        onClick={()=>{setSelected(null);setOpen(value=>!value);}}>
         <Images size={14}/> {open?'Ocultar galeria':'Ver galeria'}
       </button>
     </div>
@@ -121,16 +125,15 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
         className="tercis-button tercis-button-neutral mt-3" onClick={()=>setShowCount(v=>v+6)}>
         Mostrar mais fotografias
       </button>}
-      {error&&<p role="alert" className="text-xs text-rose-700 mt-2">{error}</p>}
+      {error&&<p role="alert" className="text-xs text-rose-700 mt-2">{error} <button type="button" className="underline" onClick={()=>setRevision(value=>value+1)}>Voltar a carregar</button></p>}
     </div>}
     <WorkspaceDialog open={Boolean(selectedPhoto)} onClose={()=>setSelected(null)}
-      title={selectedPhoto?.name||'Fotografia'} size="xl"
-      description="Fotografia privada, acessível apenas após aprovação do antivírus.">
+      title={selectedPhoto?.name||'Fotografia'} size="wide" icon={<Images size={23}/>} eyebrow="Galeria técnica"
+      description="Fotografias validadas associadas à documentação da proposta."
+      meta={selectedPhoto?[{label:'Fotografia',value:(selectedIndex+1)+' de '+urls.length},{label:'Formato',value:photos.find(photo=>photo.id===selected)?.mime_type.replace('image/','').toUpperCase()||'Imagem'},{label:'Estado',value:'Validada'},{label:'Acesso',value:'Privado'}]:undefined}
+      footer={selectedPhoto?<><div className="photo-navigation"><button type="button" aria-label="Fotografia anterior" disabled={selectedIndex<=0} className="tercis-button tercis-button-neutral" onClick={()=>setSelected(urls[selectedIndex-1].id)}><ChevronLeft size={16}/> Anterior</button><button type="button" aria-label="Fotografia seguinte" disabled={selectedIndex<0||selectedIndex>=urls.length-1} className="tercis-button tercis-button-neutral" onClick={()=>setSelected(urls[selectedIndex+1].id)}>Seguinte <ChevronRight size={16}/></button></div><a className="tercis-button tercis-button-primary" href={selectedPhoto.url} download={selectedPhoto.name}><Download size={15}/> Descarregar imagem</a></>:undefined}>
       {selectedPhoto&&<img src={selectedPhoto.url} alt={selectedPhoto.name}
-        className="w-full max-h-[75dvh] object-contain bg-slate-50 rounded-xl mt-2"/>}
-      <p className="text-[11px] text-slate-500 mt-3 inline-flex gap-2 items-center">
-        <Eye size={13}/> Visualização privada · sem ligação pública
-      </p>
+        className="attachment-large-photo"/>}
     </WorkspaceDialog>
   </section>;
 }

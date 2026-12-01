@@ -9,11 +9,11 @@ const scopeKey=(scope:DraftScope)=>prefix+encodeURIComponent(JSON.stringify([sco
 /** Persist only editable fields, never joined customer/profile records or tokens. */
 export function draftFields(budget:Budget):Budget{
   const {id,ref,name,organization_id,company_id,assigned_to,status,sector,date,valid_until,notes,
-    commercial_document,client_contact,client_email,include_tax,tax_rate,created_by,version,items,is_example}=budget;
+    commercial_document,panels,client_contact,client_email,include_tax,tax_rate,created_by,version,items,is_example}=budget;
   return {id,ref,name,organization_id,company_id,assigned_to,status,sector,date,valid_until,notes,
-    commercial_document,client_contact,client_email,include_tax,tax_rate,created_by,version,is_example,
-    items:(items??[]).map(({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,quantity,margin,discount,notes,sort_order})=>
-      ({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,quantity,margin,discount,notes,sort_order}))};
+    commercial_document,panels,client_contact,client_email,include_tax,tax_rate,created_by,version,is_example,
+    items:(items??[]).map(({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,price_pending,quantity,margin,discount,notes,sort_order})=>
+      ({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,price_pending,quantity,margin,discount,notes,sort_order}))};
 }
 function sameScope(a:DraftScope,b:DraftScope){return a.userId===b.userId&&a.organizationId===b.organizationId&&a.demo===b.demo;}
 function parse(raw:string,key:string,scope:DraftScope):RecoveredDraft|null{

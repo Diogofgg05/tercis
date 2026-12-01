@@ -1,30 +1,60 @@
 import {useCallback,useRef,useState} from 'react';
-import type {Budget,BudgetItem,BudgetStatus,Profile} from '../types';
+import type {Budget,Profile} from '../types';
 import {readDemoBudgets} from '../lib/demoBudgets';
 import {hydrateDemoBudget} from '../demoData';
 import {isClientUser} from '../domain/workflow';
 import {calcItem} from '../calc';
 import {supabase} from '../lib/supabase';
-import {searchBudgetCursorPage} from '../lib/directorySearch';
+import {searchBudgetWorkspace} from '../lib/budgetWorkspace';
+import type {WorkspaceCursor} from '../lib/budgetWorkspace';
+import {DEFAULT_BUDGET_FILTERS} from '../lib/budgetFilters';
+import type {BudgetFilters} from '../lib/budgetFilters';
+import {readClientQuoteFeed,readBudgetPage} from '../lib/budgetRead';
+import {dataErrorMessage,dataErrorDiagnostic} from '../lib/dataError';
+const noBudgets:Budget[]=[];
 
 /** Owns quote pagination and stale-request guards for one mounted workspace. */
 export function useBudgetFeed(profile:Profile|null,demoMode:boolean){
+  const scope=JSON.stringify([profile?.id,profile?.organization_id,profile?.role,profile?.company_id,profile?.active,isClientUser(profile),demoMode]);
+  const scopeRef=useRef(scope);scopeRef.current=scope;
+  const [dataScope,setDataScope]=useState(''),[errorScope,setErrorScope]=useState('');
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [hasMoreBudgets,setHasMoreBudgets] = useState(false);
-  const budgetCursorRef = useRef<{ created_at: string | null; id: string } | null>(null);
+  const budgetCursorRef = useRef<WorkspaceCursor | null>(null);
+  const [budgetLoading,setBudgetLoading]=useState(false);
+  const [budgetLoadingMore,setBudgetLoadingMore]=useState(false);
+  const [budgetError,setBudgetError]=useState('');
+  const [budgetMoreError,setBudgetMoreError]=useState('');
+  const [budgetFailureKey,setBudgetFailureKey]=useState('');
+  const [budgetUpdatedAt,setBudgetUpdatedAt]=useState<number|null>(null);
+  const [budgetTotal,setBudgetTotal]=useState<number|null>(null);
+  const [loadedFilterKey,setLoadedFilterKey]=useState('');
   const budgetCursorFilterRef = useRef('');
-  const budgetAppendInFlightRef = useRef(false);
+  const budgetAppendRequestRef = useRef<number|null>(null);
   const budgetRequestRef = useRef(0);
-  const loadBudgets=useCallback(async(append = false, filters: {query:string;status:BudgetStatus|'todos';archived:boolean} = {query:'',status:'todos',archived:false}) => {
+  const reading=useRef<number|null>(null);
+  const windowRef=useRef({size:0,key:''});windowRef.current={size:dataScope===scope?budgets.length:0,key:loadedFilterKey};
+  const loadBudgets=useCallback(async(append = false, input: Partial<BudgetFilters> = DEFAULT_BUDGET_FILTERS,preserveWindow=false) => {
+    if(!profile?.active)return [];
+    const filters={...DEFAULT_BUDGET_FILTERS,...input};
     // Reject duplicate append and a cursor from a different filter set.
     // Neither should cancel a request that is already in progress.
-    const filterKey=JSON.stringify([filters.query.trim().slice(0,100),filters.status,filters.archived]);
-    if (append && budgetAppendInFlightRef.current) return [];
+    const filterKey=JSON.stringify(filters);
+    if(preserveWindow&&reading.current===budgetRequestRef.current)return [];
+    const keepWindow=preserveWindow&&windowRef.current.key===filterKey;
+    const target=keepWindow?windowRef.current.size:0;
+    if (append && budgetAppendRequestRef.current!==null) return [];
     if (append && budgetCursorFilterRef.current !== filterKey) {
       setHasMoreBudgets(false);
       return [];
     }
     const requestId=++budgetRequestRef.current;
+    reading.current=requestId;
+    const isCurrent=()=>requestId===budgetRequestRef.current&&scopeRef.current===scope;
+    setBudgetError('');setBudgetMoreError('');setBudgetFailureKey('');
+    if(append){budgetAppendRequestRef.current=requestId;setBudgetLoadingMore(true);}
+    else {budgetAppendRequestRef.current=null;setBudgetLoading(true);setBudgetLoadingMore(false);if(!keepWindow)setBudgetTotal(null);}
+    try {
     if (!append) budgetCursorFilterRef.current=filterKey;
     if (demoMode) {
       const records = readDemoBudgets();
@@ -49,57 +79,67 @@ export function useBudgetFeed(profile:Profile|null,demoMode:boolean){
       setHasMoreBudgets(false);
       budgetCursorRef.current=null;
       setBudgets(loaded);
+      setBudgetTotal(loaded.length);setLoadedFilterKey(filterKey);
+      setDataScope(scope);setBudgetUpdatedAt(Date.now());
       return loaded;
     }
     // Customer-facing data is sourced from a dedicated server-side redacted
     // feed; PostgREST raw tables intentionally deny clients access to margins.
     if(isClientUser(profile)) {
-      const {data,error}=await supabase.rpc('tercis_client_quote_feed');
-      if(requestId!==budgetRequestRef.current)return [];
-      if(error) throw new Error(error.code==='PGRST202'
-        ? 'A migração do portal de cliente ainda não está instalada no Supabase.'
-        : error.message);
-      const loaded=(Array.isArray(data)?data:[]) as Budget[];
+      const loaded=await readClientQuoteFeed(supabase,isCurrent);
+      if(!isCurrent())return [];
       setHasMoreBudgets(false);
       budgetCursorRef.current=null;
       setBudgets(loaded);
+      setBudgetTotal(loaded.length);setLoadedFilterKey(filterKey);
+      setDataScope(scope);setBudgetUpdatedAt(Date.now());
       return loaded;
     }
-    // Keyset pagination uses the last displayed (created_at, id) tuple.
+    // Keyset pagination uses the selected sort value and the last displayed ID.
     // A concurrent insertion/deletion before the cursor cannot shift pages.
     // Reject repeated "load more" requests while the previous one is pending.
-    if (append) budgetAppendInFlightRef.current = true;
     try {
-      const cursor = append ? budgetCursorRef.current : null;
-      const result=await searchBudgetCursorPage(supabase,{...filters,after:cursor});
-      if(requestId!==budgetRequestRef.current)return [];
-      const pageRows=result.items;
-      const ids=pageRows.map(row=>row.id);
-      let loaded:Budget[]=[];
-      if(ids.length){
-        const {data,error}=await supabase.from('budgets')
-          .select('*, budget_items(*), company:companies(id,name,sector,city,email,phone), assignee:profiles!budgets_assigned_to_fkey(id,full_name,email,role), creator:profiles!budgets_created_by_fkey(id,full_name)')
-          .in('id',ids);
-        if(requestId!==budgetRequestRef.current)return [];
-        if(error)throw error;
-        const position=new Map(ids.map((id,i)=>[id,i]));
-        loaded=(data||[]).map(row=>{
-          const {budget_items,...budget}=row;
-          return {...budget,items:(budget_items||[]) as BudgetItem[]} as Budget;
-        }).sort((a,b)=>(position.get(a.id)??0)-(position.get(b.id)??0));
-      }
-      if(requestId!==budgetRequestRef.current)return loaded;
-      const last=pageRows[pageRows.length-1];
-      budgetCursorRef.current=last?{created_at:last.created_at,id:last.id}:null;
+      let cursor = append ? budgetCursorRef.current : null;
+      let result:Awaited<ReturnType<typeof searchBudgetWorkspace>>;
+      const loaded:Budget[]=[];
+      const seen=new Set<string>();
+      do {
+        result=await searchBudgetWorkspace(supabase,filters,cursor);
+        if(!isCurrent())return [];
+        const ids=result.items.map(row=>row.id);
+        if(ids.some(id=>seen.has(id)))throw new Error('A lista mudou durante a atualização. Tente novamente.');
+        ids.forEach(id=>seen.add(id));
+        if(ids.length)loaded.push(...await readBudgetPage(supabase,ids));
+        if(!isCurrent())return [];
+        cursor=result.next;
+      }while(!append&&result.hasMore&&loaded.length<target);
+      if(!isCurrent())return [];
+      budgetCursorRef.current=result.next;
       setHasMoreBudgets(result.hasMore);
+      setBudgetTotal(result.total);setLoadedFilterKey(filterKey);
+      setDataScope(scope);setBudgetUpdatedAt(Date.now());
       setBudgets(previous=>append
         ? [...previous.filter(old=>!loaded.some(next=>next.id===old.id)),...loaded]
         : loaded);
       return loaded;
     } finally {
-      if(append)budgetAppendInFlightRef.current=false;
+      if(budgetAppendRequestRef.current===requestId)budgetAppendRequestRef.current=null;
     }
-  },[demoMode,profile]);
+    }catch(error){
+      if(!isCurrent())return [];
+      console.error('Falha na consulta de orçamentos',dataErrorDiagnostic(error));
+      const message=dataErrorMessage(error,'Não foi possível consultar os orçamentos. Tente novamente.');
+      setErrorScope(scope);
+      if(append)setBudgetMoreError(message);
+      else {setBudgetError(message);setBudgetFailureKey(filterKey);setBudgets([]);setHasMoreBudgets(false);setLoadedFilterKey('');}
+      throw error;
+    }finally{
+      if(reading.current===requestId)reading.current=null;
+      if(isCurrent()){setBudgetLoading(false);setBudgetLoadingMore(false);}
+    }
+  },[demoMode,profile,scope]);
 
-  return {budgets,setBudgets,hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets};
+  return {budgets:dataScope===scope?budgets:noBudgets,setBudgets,hasMoreBudgets:dataScope===scope&&hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets,
+    budgetLoading,budgetLoadingMore:dataScope===scope&&budgetLoadingMore,budgetError:errorScope===scope?budgetError:'',budgetMoreError:errorScope===scope?budgetMoreError:'',
+    budgetTotal:dataScope===scope?budgetTotal:null,loadedFilterKey:dataScope===scope?loadedFilterKey:'',budgetFailureKey:errorScope===scope?budgetFailureKey:'',budgetUpdatedAt:dataScope===scope?budgetUpdatedAt:null};
 }

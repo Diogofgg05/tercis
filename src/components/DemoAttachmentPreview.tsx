@@ -29,7 +29,7 @@ export function DemoAttachmentPreview() {
     setFile(next);
   }
 
-  return <section className="tercis-card p-4 sm:p-6 max-w-4xl space-y-4">
+  return <section className="tercis-card attachment-library attachment-demo p-4 sm:p-6 space-y-4">
     <div>
       <h2 className="tercis-card-title">Ficheiros e fotografias</h2>
       <p className="text-xs text-slate-500 mt-1">
@@ -40,7 +40,7 @@ export function DemoAttachmentPreview() {
       Pré-visualização local: o ficheiro não é enviado nem analisado pelo antivírus.
       O carregamento privado só está disponível numa organização real configurada.
     </p>
-    <label className="tercis-upload-zone">
+    <label className="tercis-upload-zone attachment-upload-zone">
       <span className="w-11 h-11 bg-white border border-blue-100 rounded-xl grid place-items-center text-blue-700 mb-3">
         <UploadCloud size={21}/>
       </span>

@@ -1,92 +1,37 @@
-import {StatusBadge,SummaryCard,ComponentSelect,ItemsTable,QuantityField} from '../components/budget-editor/EditorFields';
+import {StatusBadge,ComponentSelect,ItemsTable,QuantityField} from '../components/budget-editor/EditorFields';
 import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
+import {motion,useReducedMotion} from 'framer-motion';
 import {
-  ArrowLeft, Save, Download, Plus, Info,
-  ReceiptText, Tag, FileText, Percent, DollarSign,
-  AlertCircle, Layers, Paperclip,
+  ArrowLeft, Save, Download, Plus, Info, ReceiptText, FileText, Eye, ChevronRight, PackagePlus, Search,
 } from 'lucide-react';
 import { exportToPDF } from '../pdf';
 import { BudgetAttachments } from '../components/BudgetAttachments';
 import { DemoAttachmentPreview } from '../components/DemoAttachmentPreview';
 import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
 import { FormSection, FormGrid, FormField } from '../components/FormLayout';
-import { roundCurrency, calcItem as sharedCalcItem, grandTotal as sharedGrandTotal, totalWithTax as sharedTotalWithTax, avgMargin as sharedAvgMargin, formatCurrency as sharedFormatCurrency } from '../calc';
-import type { Budget as SharedBudget, BudgetItem as SharedBudgetItem } from '../types';
+import { calcItem as sharedCalcItem, grandTotal as sharedGrandTotal, totalWithTax as sharedTotalWithTax, avgMargin as sharedAvgMargin, formatCurrency as sharedFormatCurrency } from '../calc';
+import type { Budget as SharedBudget } from '../types';
 import { useAuth } from '../auth/context';
 import { nextBudgetStatuses, STATUS_LABELS } from '../domain/workflow';
 import { DEMO_REFERENCE_CATALOG, loadOrganizationCatalogPage } from '../lib/commercialCatalog';
 import {QuotePreview} from '../components/QuotePreview';
 import {CommercialDocumentFields} from '../components/CommercialDocumentFields';
+import {FinancialSummary} from '../components/budget-editor/FinancialSummary';
+import {WorkspaceDialog} from '../components/WorkspaceDialog';
+import {prepareBudgetItem} from '../lib/budgetItems';
+import {useOrganizationCommercial} from '../hooks/useOrganizationCommercial';
+import {withIssuerDefaults} from '../lib/organizationCommercial';
+import {QuotePanels} from '../components/QuotePanels';
 
 
-// ==================== TIPOS ====================
-export type BudgetStatus =
-  | 'rascunho'
-  | 'em_analise_tecnica'
-  | 'aprovado'
-  | 'rejeitado'
-  | 'em_execucao'
-  | 'enviado'
-  | 'concluido'
-  | 'pendente_aprovacao'
-  | 'pedido_alteracoes'
-  | 'aceite'
-  | 'expirado';
-
-export interface CatalogItem {
-  id?: string;
-  price_pending?: boolean;
-  code: string;
-  description: string;
-  reference?: string;
-  brand?: string;
-  category?: string;
-  sector?: string;
-  unit: string;
-  unit_cost: number;
-  is_custom?: boolean;
-}
-
-export interface BudgetItem extends CatalogItem {
-  id: string;
-  quantity: number;
-  margin: number;
-  discount: number;
-  notes?: string;
-}
-
-export interface Budget {
-  commercial_document?:import('../types').CommercialDocument;
-  is_example?: boolean;
-  id: string;
-  ref: string;
-  name: string;
-  sector: string;
-  company_id: string | null;
-  assigned_to: string | null;
-  date: string;
-  valid_until: string;
-  client_contact: string;
-  client_email: string;
-  notes: string;
-  tax_rate: number;
-  include_tax: boolean;
-  status: BudgetStatus;
-  version?: number;
-  items: BudgetItem[];
-}
-
-export interface CalculatedItem extends BudgetItem {
-  pvp: number;
-  finalPrice: number;
-  totalPrice: number;
-}
+export type {BudgetStatus} from '../types';
+import type {BudgetStatus,EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget,EditorCalculatedItem as CalculatedItem} from '../types';
+export type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget,EditorCalculatedItem as CalculatedItem} from '../types';
+import {normaliseEditorBudget,validateBudget} from '../lib/budgetValidation';
+import type {BudgetIssue} from '../lib/budgetValidation';
 
 // ==================== DADOS EXTERNOS ====================
-type ExternalCompany = {
-  address?:string;
-  tax_id?:string;
-  email?:string;
+type ExternalCompany = Omit<Partial<NonNullable<SharedBudget['company']>>,'id'> & {
   id?: string | number;
   ID?: string | number;
   name?: string;
@@ -107,7 +52,7 @@ type ExternalTeamMember = {
 // Keeping these compatibility exports avoids separate rounding rules in the editor.
 const calcItem = (item: BudgetItem): CalculatedItem => {
   const computed = sharedCalcItem(item);
-  return { ...item, pvp: computed.pvp, finalPrice: computed.finalPrice, totalPrice: computed.totalPrice };
+  return { ...item, ...computed, id:item.id, unit_cost:item.unit_cost, pvp: computed.pvp, finalPrice: computed.finalPrice, subtotal:computed.subtotal,totalPrice: computed.totalPrice };
 };
 const grandTotal = (items: CalculatedItem[]): number => sharedGrandTotal(items);
 const totalWithTax = (budget: Budget, items: CalculatedItem[]): number =>
@@ -142,26 +87,27 @@ const useBudgetCalculations = (items: BudgetItem[], budget: Budget) => {
 
 // ==================== COMPONENTE PRINCIPAL ====================
 interface BudgetEditorProps {
+  notifications?:React.ReactNode;
   budget: SharedBudget;
   companies?: ExternalCompany[];
   team?: ExternalTeamMember[];
   onChange: (b: SharedBudget) => void;
   onBack: () => void;
   onSave: () => Promise<void> | void;
-  onTransition?: (status:BudgetStatus)=>Promise<void>;
+  onTransition?: (status:BudgetStatus,reason?:string)=>Promise<void>;
   saving?: boolean;
   unsaved?: boolean;
   canChangeAssignment?: boolean;
-  autosaveEnabled?: boolean;
-  onAutosaveEnabledChange?: (enabled:boolean)=>void;
   autosaveError?: string;
   lastSaved?: string;
+  onCompareConflict?:()=>void;
+  onCreateReal?:()=>void;
 }
 
 export const BudgetEditor: React.FC<BudgetEditorProps> = ({
+  notifications,
   budget: initialBudget,
   companies: externalCompanies,
-  team: externalTeam,
   onChange,
   onBack,
   onSave,
@@ -169,40 +115,37 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   saving = false,
   unsaved = false,
   canChangeAssignment = false,
-  autosaveEnabled = false,
-  onAutosaveEnabledChange,
   autosaveError = '',
   lastSaved = '',
+  onCompareConflict,
+  onCreateReal,
 }) => {
   const { profile, demoMode } = useAuth();
-  const [targetStatus, setTargetStatus] = useState<BudgetStatus | ''>('');
+  const reducedMotion=useReducedMotion();
+  const [previewOpen,setPreviewOpen]=useState(false);
+  const [validationMode,setValidationMode]=useState<'save'|'submit'|null>(null);
   const [statusError, setStatusError] = useState('');
   const [confirmStatus,setConfirmStatus] = useState<BudgetStatus|null>(null);
+  const [transitionReason,setTransitionReason]=useState('');
   const [transitioning,setTransitioning] = useState(false);
   // Normalise the shared database model once at the editor boundary.
   // The local editor needs concrete defaults, whereas Supabase rows can be nullable.
-  const normalise = (source: SharedBudget): Budget => ({
-    ...source,
-    items: (source.items ?? []).map((item: SharedBudgetItem) => ({
-      id: item.id || crypto.randomUUID(),
-      code: item.code || '',
-      description: item.description || '',
-      reference: item.reference || '',
-      brand: item.brand || '',
-      category: item.category || '',
-      sector: item.sector || '',
-      unit: item.unit || 'un',
-      unit_cost: item.unit_cost ?? item.unit_price ?? 0,
-      quantity: item.quantity ?? 1,
-      margin: item.margin ?? 0,
-      discount: item.discount ?? 0,
-      notes: item.notes || '',
-    })),
-  });
-  const [budget, setBudget] = useState<Budget>(() => normalise(initialBudget));
+  const [budget, setBudget] = useState<Budget>(() => normaliseEditorBudget(initialBudget));
+  const persisted=Boolean(initialBudget.created_at||lastSaved);
+  const issuer=useOrganizationCommercial();
+  useEffect(()=>{
+    if(!issuer.source||initialBudget.sent_at||budget.status!=='rascunho')return;
+    const document=withIssuerDefaults(budget.commercial_document,issuer.source.document);
+    if(JSON.stringify(document)===JSON.stringify(budget.commercial_document??{}))return;
+    const updated={...budget,commercial_document:document};
+    setBudget(updated);onChange(updated);
+  },[issuer.source,budget,initialBudget.sent_at,onChange]);
 
   const [activeSection, setActiveSection] = useState<'info' | 'items' | 'files'>('info');
   const [selectedComponent, setSelectedComponent] = useState<CatalogItem | null>(null);
+  const [pendingCost,setPendingCost]=useState('');
+  const [itemError,setItemError]=useState('');
+  const [catalogRetry,setCatalogRetry]=useState(0);
   const [itemForm, dispatchItemForm] = useReducer(
     (s: { quantity: number; margin: number; discount: number; notes: string },
      a: { type: 'RESET' } | { type: 'SET_FIELD'; field: 'quantity'|'margin'|'discount'|'notes'; value: string | number }) => {
@@ -214,27 +157,21 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const [catalogItems, setCatalogItems] = useState<CatalogItem[]>([]);
   const [isLoadingCatalog, setIsLoadingCatalog] = useState(true);
   const [catalogLoadError,setCatalogLoadError] = useState('');
-  const [catalogTruncated,setCatalogTruncated] = useState(false);
   const [catalogSearch,setCatalogSearch] = useState('');
-  const [catalogPage,setCatalogPage]=useState(0);
-  const [catalogTotal,setCatalogTotal]=useState(0);
-  const [catalogSectorOnly,setCatalogSectorOnly]=useState(false);
 
   useEffect(() => {
     let active=true;
-    setSelectedComponent(null);setCatalogItems([]);setIsLoadingCatalog(true);
+    setSelectedComponent(null);setCatalogItems([]);setCatalogLoadError('');setIsLoadingCatalog(true);
     const load=async()=>{
       setIsLoadingCatalog(true);
       try {
         if(demoMode) {
-          if(active) {setCatalogItems(ALL_CATALOG_ITEMS.filter(item=>!catalogSearch||[item.code,item.description,item.brand].join(' ').toLowerCase().includes(catalogSearch.toLowerCase())));setCatalogLoadError('');setCatalogTruncated(false);}
+          if(active) {setCatalogItems(ALL_CATALOG_ITEMS.filter(item=>!catalogSearch||[item.code,item.description,item.brand].join(' ').toLowerCase().includes(catalogSearch.toLowerCase())));setCatalogLoadError('');}
           return;
         }
-        const result=await loadOrganizationCatalogPage({search:catalogSearch,sector:catalogSectorOnly?budget.sector:'',page:catalogPage,pageSize:50});
+        const result=await loadOrganizationCatalogPage({search:catalogSearch,page:0,pageSize:50,extended:true});
         if(active) {
           setCatalogLoadError('');
-          setCatalogTruncated(result.total>result.items.length);
-          setCatalogTotal(result.total);
           setCatalogItems(result.items);
         }
       } catch (cause) {
@@ -246,49 +183,85 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     };
     const timer=window.setTimeout(()=>{void load();},demoMode?0:200);
     return ()=>{active=false;window.clearTimeout(timer);};
-  }, [demoMode,profile?.id,profile?.organization_id,catalogSearch,budget.sector,catalogSectorOnly,catalogPage]);
+  }, [demoMode,profile?.id,profile?.organization_id,catalogSearch,catalogRetry]);
 
   useEffect(() => {
-    // After an atomic save, the parent receives a fresh database version.
-    // Only update the optimistic-lock token; do not discard unsaved field edits.
+    // Adopt confirmed server fields only when no edits were made during save.
     setBudget(current => current.id === initialBudget.id &&
-      (current.version !== initialBudget.version || current.status !== initialBudget.status)
-      ? { ...current, version: initialBudget.version, status: initialBudget.status }
+      (current.version !== initialBudget.version || current.status !== initialBudget.status || current.ref !== initialBudget.ref || current.is_example!==initialBudget.is_example)
+      ? !unsaved ? normaliseEditorBudget(initialBudget)
+        : { ...current, version: initialBudget.version, status: initialBudget.status, ref:initialBudget.ref,is_example:initialBudget.is_example }
       : current
     );
-    setTargetStatus('');
     setStatusError('');
     setConfirmStatus(null);
-  }, [initialBudget.id, initialBudget.version, initialBudget.status]);
+  }, [initialBudget,unsaved]);
 
   // Save to the authenticated source of truth via App.handleSave.
   // No simulated approvals or delayed status transitions.
-  const saveBudget = useCallback(() => { void onSave(); }, [onSave]);
+  const saveBudget = () => {
+    if(saving||transitioning)return;
+    setValidationMode('save');
+    const issues=validateBudget(budget);
+    if(issues.length){focusIssue(issues[0],'save');return;}
+    void onSave();
+  };
+  const shortcutSave=React.useRef(saveBudget);shortcutSave.current=saveBudget;
+  useEffect(()=>{
+    function shortcut(event:KeyboardEvent){
+      if(event.key.toLowerCase()==='s'&&(event.ctrlKey||event.metaKey)){
+        event.preventDefault();
+        if(!saving&&!transitioning&&!document.querySelector('[role="dialog"]')){
+          if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+          requestAnimationFrame(()=>shortcutSave.current());
+        }
+      }
+      if(event.altKey&&event.key.toLowerCase()==='i'&&!document.querySelector('[role="dialog"]')){
+        event.preventDefault();setActiveSection('items');
+        requestAnimationFrame(()=>document.querySelector<HTMLInputElement>('[aria-label="Pesquisar artigos no servidor"]')?.focus());
+      }
+    }
+    document.addEventListener('keydown',shortcut);return()=>document.removeEventListener('keydown',shortcut);
+  });
+  function duplicateItem(id:string){
+    const index=budget.items.findIndex(item=>item.id===id);if(index<0)return;
+    const items=[...budget.items];items.splice(index+1,0,{...items[index],id:crypto.randomUUID()});
+    const next={...budget,items:items.map((item,sort_order)=>({...item,sort_order}))};setBudget(next);onChange(next);
+  }
+  function moveItem(id:string,direction:-1|1){
+    const index=budget.items.findIndex(item=>item.id===id),target=index+direction;
+    if(index<0||target<0||target>=budget.items.length)return;
+    const items=[...budget.items];[items[index],items[target]]=[items[target],items[index]];
+    const next={...budget,items:items.map((item,sort_order)=>({...item,sort_order}))};setBudget(next);onChange(next);
+  }
 
-  const effectiveCompanies = useMemo(() => (externalCompanies||[]).map(c => ({
-    id: String(c.id ?? c.ID), name:c.name ?? c.nome ?? c.designacao ?? 'Cliente',address:c.address,tax_id:c.tax_id,email:c.email,
-  })),[externalCompanies]);
-
-  const effectiveTeam = useMemo(() => (externalTeam||[]).map(t => ({
-    id: String(t.id ?? t.ID), full_name:t.full_name ?? t.nome_completo ?? t.name ?? t.nome ?? 'Responsável',
-  })),[externalTeam]);
+  const effectiveCompanies = useMemo(() => (externalCompanies||[]).filter(c=>(c.active!==false||c.id===budget.company_id)&&(demoMode||budget.is_example||!c.is_example)).map(c => ({
+    ...c,id: String(c.id ?? c.ID), name:c.name ?? c.nome ?? c.designacao ?? 'Cliente',created_at:c.created_at??'',
+  })),[externalCompanies,demoMode,budget.is_example,budget.company_id]);
+  const selectedCustomer=effectiveCompanies.find(company=>company.id===budget.company_id)
+    ??(budget.company?.id===budget.company_id?budget.company:undefined);
+  const customerDetails=([
+    ['NIF',selectedCustomer?.tax_id],['Email',selectedCustomer?.email],['Telefone',selectedCustomer?.phone],
+    ['Morada',[selectedCustomer?.address,selectedCustomer?.city,selectedCustomer?.country].filter(Boolean).join(' · ')],
+  ] as const).filter(([,value])=>value);
 
   const { calcItems, total, totalTax, costTotal, marginAvg, discountTotal, itemCount } = useBudgetCalculations(budget.items, budget);
   const hasItems = itemCount > 0;
+  const submissionIssues=validateBudget(budget,true);
 
-  const filteredCatalog = useMemo(() => {
-    return catalogItems;
-  }, [catalogItems]);
+  const issues=validationMode||autosaveError?validateBudget(budget,validationMode==='submit'):[];
+  const fieldErrors=Object.fromEntries(issues.filter(issue=>!issue.itemId).map(issue=>[issue.field,issue.message]));
+  function focusIssue(issue:BudgetIssue,mode:'save'|'submit'='submit'){
+    setValidationMode(mode);setActiveSection(issue.section);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const field=document.querySelector(`[data-validation-field="${issue.itemId?'item-'+issue.itemId:issue.field}"]`);
+      field?.scrollIntoView({behavior:'smooth',block:'center'});
+      (field?.querySelector<HTMLElement>('[aria-invalid="true"]')??field?.querySelector<HTMLElement>('input,select,textarea'))?.focus();
+    }));
+  }
 
 
-  const expiresIn = useMemo(() => {
-    if (!budget.valid_until) return null;
-    return Math.round((new Date(budget.valid_until).getTime() - Date.now()) / 86400000);
-  }, [budget.valid_until]);
 
-  const expiresLabel = expiresIn !== null
-    ? expiresIn >= 0 ? `Vence em ${expiresIn} dia${expiresIn === 1 ? '' : 's'}` : `Vencido há ${Math.abs(expiresIn)} dia(s)`
-    : 'Data indefinida';
 
   const updateBudget = useCallback(<K extends keyof Budget>(key: K, value: Budget[K]) => {
     const updated = { ...budget, [key]: value };
@@ -296,23 +269,32 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     onChange(updated);
   }, [budget, onChange]);
 
+  function selectCustomer(id:string){
+    if(!canChangeAssignment||id===budget.company_id)return;
+    const company=effectiveCompanies.find(row=>row.id===id);
+    // One selection supplies the customer snapshot; never retain the previous
+    // customer's contact/email when associating a different company.
+    const updated={...budget,company_id:id||null,company,client_contact:'',client_email:company?.email??''};
+    setBudget(updated);onChange(updated);
+  }
+
   const addItem = useCallback(() => {
-    if (!selectedComponent || selectedComponent.price_pending || !Number.isFinite(itemForm.quantity) || itemForm.quantity <= 0) return;
-    const newItem: BudgetItem = {
-      ...selectedComponent,
-      id: crypto.randomUUID(),
-      quantity: itemForm.quantity,
-      margin: itemForm.margin,
-      discount: itemForm.discount,
-      notes: itemForm.notes,
-    };
+    if(!selectedComponent){setItemError('Seleciona primeiro um artigo ou serviço.');return;}
+    let newItem:BudgetItem;
+    try{newItem=prepareBudgetItem(selectedComponent,itemForm,pendingCost,crypto.randomUUID());}
+    catch(cause){setItemError(cause instanceof Error?cause.message:'Verifica os dados do produto.');return;}
     const updated = { ...budget, items: [...budget.items, newItem] };
     setBudget(updated);
     onChange(updated);
     setSelectedComponent(null);
+    setPendingCost('');setItemError('');
     dispatchItemForm({ type: 'RESET' });
     setActiveSection('items');
-  }, [selectedComponent, itemForm, budget, onChange]);
+  }, [selectedComponent, itemForm, pendingCost, budget, onChange]);
+
+  function selectComponent(component:CatalogItem|null){
+    setSelectedComponent(component);setPendingCost('');setItemError('');
+  }
 
   const removeItem = useCallback((id: string) => {
     const updated = { ...budget, items: budget.items.filter(i => i.id !== id) };
@@ -323,7 +305,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const updateItem = useCallback((id: string, field: keyof BudgetItem, value: string | number) => {
     const updated = {
       ...budget,
-      items: budget.items.map(i => i.id === id ? { ...i, [field]: value } : i),
+      items: budget.items.map(i => i.id === id ? { ...i, [field]: field==='unit_cost'&&value===''?0:value,...(field==='unit_cost'?{price_pending:value===''}:{}) } : i),
     };
     setBudget(updated);
     onChange(updated);
@@ -331,265 +313,156 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
   const previewPrice = useMemo(() => {
     if (!selectedComponent) return null;
-    const pvp = roundCurrency(selectedComponent.unit_cost * (1 + itemForm.margin / 100), 4);
-    const final = roundCurrency(roundCurrency(pvp * (1 - itemForm.discount / 100), 4) * itemForm.quantity);
-    return { pvp, final };
-  }, [selectedComponent, itemForm]);
+    try {
+      const price=sharedCalcItem(prepareBudgetItem(selectedComponent,itemForm,pendingCost,'preview'));
+      return {pvp:price.pvp,final:price.totalPrice};
+    } catch {return null;}
+  }, [selectedComponent, itemForm, pendingCost]);
+
+  const exportDocument=()=>{
+    setStatusError('');
+    try{exportToPDF({...budget,company:selectedCustomer});}catch(cause){setStatusError(cause instanceof Error?cause.message:'Não foi possível exportar o orçamento.');}
+  };
+  const availableStatuses=nextBudgetStatuses(profile,budget.status);
 
   return (
-    <div className="budget-editor flex flex-col min-h-screen bg-[#f5f6f8] w-full overflow-x-hidden">
-      {budget.is_example&&<div className="example-record-notice"><Info size={18}/><span>Orçamento de demonstração. Os valores são ilustrativos e este documento não pode ser enviado a clientes.</span></div>}
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-sm">
-        <div className="max-w-[1660px] mx-auto px-3 sm:px-5 py-3">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <button onClick={onBack} className="flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-sm font-medium transition-colors px-2 py-1.5 rounded-lg hover:bg-slate-100">
-                <ArrowLeft size={15} />
-                <span className="hidden sm:inline">Voltar</span>
-              </button>
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <span className="font-mono text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded">{budget.ref}</span>
-                <span className="font-bold text-slate-800 truncate text-sm">{budget.name || 'Sem nome'}</span>
-                {saving ? <span className="text-xs text-blue-700 font-medium">A guardar…</span> : unsaved ? <span className="text-xs text-amber-700 font-medium">Alterações por guardar</span> : <span className="text-xs text-emerald-700 font-medium">{lastSaved?'Guardado às '+lastSaved:'Sem alterações pendentes'}</span>}
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <StatusBadge status={budget.status} size="sm" />
-              {!budget.is_example&&onTransition && nextBudgetStatuses(profile,budget.status).length>0 && <div className="flex items-center gap-1.5">
-                <label className="sr-only" htmlFor="budget-next-status">Próximo estado</label>
-                <select id="budget-next-status" value={targetStatus} onChange={e=>setTargetStatus(e.target.value as BudgetStatus | '')}
-                  className="tercis-input py-2 px-2 max-w-44 text-[11px]">
-                  <option value="">Alterar estado…</option>
-                  {nextBudgetStatuses(profile,budget.status).map(to=><option key={to} value={to}>{STATUS_LABELS[to]}</option>)}
-                </select>
-                <button type="button" disabled={saving || unsaved || !targetStatus}
-                  title={unsaved?'Guarde as alterações antes de mudar o estado':'Confirmar alteração de estado'}
-                  onClick={()=>{
-                    if(!targetStatus || !onTransition || saving || unsaved)return;
-                    setStatusError('');
-                    setConfirmStatus(targetStatus);
-                  }} className="tercis-button tercis-button-neutral disabled:opacity-40">Aplicar</button>
-              </div>}
-              <button
-                onClick={() => {setStatusError('');try{exportToPDF(budget);}catch(cause){setStatusError(cause instanceof Error?cause.message:'Não foi possível exportar o orçamento.');}}}
-                disabled={!hasItems}
-                className={`p-2 border border-slate-200 rounded-xl ${hasItems ? 'text-blue-600 hover:bg-blue-50' : 'text-slate-300 opacity-40'}`}
-                title={hasItems ? "Exportar orçamento para o cliente (sem custos internos)" : "Adicione itens"}
-              >
-                <Download size={15} />
-              </button>
-              <button onClick={saveBudget} disabled={saving} className="tercis-button tercis-button-primary disabled:cursor-wait">
-                <Save size={14} />
-                <span className="hidden sm:inline">Guardar</span>
-              </button>
-            </div>
+    <div className="budget-editor">
+      {budget.is_example&&<div className="example-record-notice"><Info size={18}/><span>Este é um exemplo e não pode ser enviado. Crie uma proposta real, associe um cliente real e confirme os custos.</span>{onCreateReal&&<button type="button" className="tercis-button tercis-button-neutral" onClick={onCreateReal}>Criar proposta real a partir deste exemplo</button>}</div>}
+      <header className="quote-editor-header">
+        <div className="quote-editor-heading">
+          <div className="quote-editor-title">
+            <nav className="quote-breadcrumbs" aria-label="Localização do orçamento"><button type="button" onClick={onBack}>Orçamentos</button><ChevronRight size={12}/><span>{persisted?'Editar orçamento':'Novo orçamento'}</span></nav>
+            <div className="quote-title-line"><h1>{persisted?'Editar orçamento':'Novo orçamento'}</h1>{budget.status!=='rascunho'&&<StatusBadge status={budget.status} size="sm"/>}</div>
+            <p>Dados, condições e valores da tua proposta.</p>
+          </div>
+          <div className="quote-editor-actions">
+            {notifications}
+            <button type="button" onClick={onBack} aria-label="Voltar" className="tercis-button tercis-button-neutral quote-back"><ArrowLeft size={16}/><span>Voltar</span></button>
+            <button type="button" onClick={()=>setPreviewOpen(true)} className="tercis-button tercis-button-neutral"><Eye size={16}/><span>Pré-visualizar</span></button>
+            <button type="button" onClick={exportDocument} disabled={!hasItems} className="tercis-button tercis-button-neutral quote-export"
+              aria-label="Exportar PDF" title={hasItems?'Exportar orçamento para o cliente (sem custos internos)':'Adicione itens'}><Download size={16}/></button>
+            <button type="button" onClick={saveBudget} disabled={saving} className="tercis-button tercis-button-primary"><Save size={16}/><span>{saving?'A guardar…':'Guardar'}</span></button>
           </div>
         </div>
-        {onAutosaveEnabledChange&&budget.status==='rascunho'&&<div className="budget-autosave"><label><input type="checkbox" checked={autosaveEnabled} onChange={e=>onAutosaveEnabledChange(e.target.checked)}/> Guardar rascunho automaticamente</label>{autosaveError&&<p role="alert">Gravação automática em pausa: {autosaveError} As alterações continuam no editor. Revê o documento antes de guardar.</p>}</div>}
-        {statusError && <p role="alert" className="max-w-7xl mx-auto px-4 py-2 text-xs text-rose-700">{statusError}</p>}
-        <div className="max-w-[1660px] mx-auto px-3 sm:px-5 flex border-t border-slate-50">
-          <button onClick={() => setActiveSection('info')} className={`px-4 py-2 text-xs font-semibold border-b-2 inline-flex items-center gap-1.5 ${activeSection === 'info' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400'}`}>
-            <FileText size={13} /> Dados
-          </button>
-          <button onClick={() => setActiveSection('items')} className={`px-4 py-2 text-xs font-semibold border-b-2 inline-flex items-center gap-1.5 ${activeSection === 'items' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400'}`}>
-            <Layers size={13} /> Itens {hasItems && `(${itemCount})`}
-          </button>
-          <button type="button" onClick={() => setActiveSection('files')}
-            className={`px-4 py-2 text-xs font-semibold border-b-2 inline-flex items-center gap-1.5 ${activeSection === 'files' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500'}`}>
-            <Paperclip size={13}/> Ficheiros e fotos
-          </button>
+        <div className="quote-editor-meta">
+        <div className="quote-editor-status">
+          <span className={saving?'is-saving':unsaved?'is-unsaved':'is-saved'} role="status">{saving?'A guardar…':unsaved?'Alterações por guardar':demoMode?'Documento disponível neste dispositivo':lastSaved?'Guardado às '+lastSaved+' · confirmado no servidor':persisted?'Versão '+(initialBudget.version||1)+' carregada do servidor':'Novo documento'}</span>
         </div>
+        {onTransition&&availableStatuses.length>0&&!budget.is_example&&<div className="quote-workflow-actions">{availableStatuses.map(target=><button key={target} type="button" disabled={saving||transitioning||unsaved} className="tercis-button tercis-button-neutral" title={unsaved?'Aguarde a gravação das alterações.':undefined} onClick={()=>{setStatusError('');if(['pendente_aprovacao','aprovado','enviado'].includes(target)&&submissionIssues.length){focusIssue(submissionIssues[0]);setStatusError('Complete os campos assinalados antes de continuar.');return;}setConfirmStatus(target);}}>{target==='pendente_aprovacao'?'Submeter para aprovação':target==='enviado'?'Publicar no portal do cliente':target==='aprovado'?'Aprovar proposta':STATUS_LABELS[target]}</button>)}</div>}
+        </div>
+        {onCompareConflict&&<button type="button" className="tercis-button tercis-button-neutral" onClick={onCompareConflict}>Comparar com a versão do servidor</button>}
+        {autosaveError&&<p role="alert" className="quote-editor-alert">Gravação automática em pausa: {autosaveError} As alterações continuam no editor. Revê o documento antes de guardar.</p>}
+        {statusError&&<p role="alert" className="quote-editor-alert">{statusError}</p>}
+        <nav className="quote-editor-tabs" aria-label="Secções do orçamento">
+          {([['info','Dados'],['items','Itens'],['files','Ficheiros e fotos']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
+            {activeSection===section&&<motion.span className="quote-tab-highlight" aria-hidden="true" layoutId="quote-editor-active-tab" transition={reducedMotion?{duration:0}:{type:'spring',stiffness:450,damping:36}}/>}
+            <span className="quote-tab-step" aria-hidden="true">{index+1}</span>{label}{section==='items'&&hasItems&&<small>{itemCount}</small>}
+          </button>)}
+        </nav>
       </header>
 
-      <div className="quote-composer max-w-[1660px] mx-auto w-full px-3 sm:px-5 py-4">
-      <div className="quote-composer-fields space-y-4">
-        {activeSection === 'info' && (
-          <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center"><ReceiptText size={15} className="text-blue-600" /></div>
-              <h2 className="text-base font-bold text-slate-800">Dados do Orçamento</h2>
-            </div>
-            <div className="budget-summary-strip"><span>Itens <strong>{itemCount}</strong></span><span>Total <strong>{formatCurrency(totalTax)}</strong></span><span>Validade <strong>{expiresLabel}</strong></span><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setActiveSection('items')}>Escolher componentes do catálogo</button></div>
-            <div className="budget-editor-info grid grid-cols-1 xl:grid-cols-[1.7fr_0.95fr] gap-4">
-              <div className="space-y-1">
-                <FormSection title="Identificação da proposta" description="Dados básicos que identificam este orçamento.">
-                  <FormGrid>
-                    <FormField label="Designação" required wide>
-                      <input type="text" value={budget.name}
-                        onChange={e => updateBudget('name',e.target.value)}
-                        placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/>
-                    </FormField>
-                    <FormField label="Setor">
-                      <select value={budget.sector} onChange={e => updateBudget('sector',e.target.value)} className={inputCls}>
-                        <option value="">Selecionar setor…</option>
-                        {SECTORS.map(sector=><option key={sector.id} value={sector.id}>{sector.label}</option>)}
-                      </select>
-                    </FormField>
-                  </FormGrid>
-                </FormSection>
-                <FormSection title="Cliente e responsável"
-                  description="O acesso aos clientes e a atribuição dependem do perfil de utilizador.">
-                  <FormGrid>
-                    <FormField label="Cliente">
-                      <select value={budget.company_id ?? ''} onChange={e => updateBudget('company_id', e.target.value || null)}
-                        disabled={!canChangeAssignment}
-                        title={!canChangeAssignment ? 'A associação do cliente é definida pela administração.' : undefined} className={inputCls}>
-                        <option value="">Selecionar cliente…</option>
-                        {effectiveCompanies.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
-                      </select>
-                    </FormField>
-                    <FormField label="Responsável">
-                      <select value={budget.assigned_to ?? ''} onChange={e=>updateBudget('assigned_to',e.target.value || null)}
-                        disabled={!canChangeAssignment}
-                        title={!canChangeAssignment ? 'A atribuição é definida pela administração.' : undefined} className={inputCls}>
-                        <option value="">Atribuir a…</option>
-                        {effectiveTeam.map(t=><option key={t.id} value={t.id}>{t.full_name}</option>)}
-                      </select>
-                    </FormField>
-                  </FormGrid>
-                  {!canChangeAssignment && <p className="mt-3 text-[11px] text-amber-700">
-                    A associação ao cliente e a atribuição são geridas pela administração.
-                  </p>}
-                </FormSection>
-                <FormSection title="Prazos e contactos" description="Datas da proposta e contactos para comunicação.">
-                  <FormGrid>
-                    <FormField label="Data de emissão">
-                      <input type="date" value={budget.date.slice(0,10)}
-                        onChange={e=>updateBudget('date',e.target.value)} className={inputCls}/>
-                    </FormField>
-                    <FormField label="Válido até">
-                      <input type="date" value={budget.valid_until.slice(0,10)}
-                        onChange={e=>updateBudget('valid_until',e.target.value)} className={inputCls}/>
-                    </FormField>
-                    <FormField label="Contacto do cliente">
-                      <input type="text" value={budget.client_contact} onChange={e=>updateBudget('client_contact',e.target.value)}
-                        placeholder="Nome do contacto" className={inputCls}/>
-                    </FormField>
-                    <FormField label="Email do cliente">
-                      <input type="email" value={budget.client_email} onChange={e=>updateBudget('client_email',e.target.value)}
-                        placeholder="email@empresa.pt" className={inputCls}/>
-                    </FormField>
-                  </FormGrid>
-                </FormSection>
-                <FormSection title="Impostos e observações" description="Condições de cálculo e informação adicional.">
-                  <FormGrid>
-                    <FormField label="Taxa de IVA (%)">
-                      <input type="number" value={budget.tax_rate} min="0" max="100" step="0.5"
-                        onChange={e=>updateBudget('tax_rate',parseFloat(e.target.value)||0)} className={inputCls}/>
-                    </FormField>
-                    <div className="flex flex-col justify-end">
-                      <label className="flex items-center justify-between gap-2 min-h-[42px] px-3 border border-slate-200 rounded-xl cursor-pointer">
-                        <span className="text-[12px] font-semibold text-slate-700">Incluir IVA na proposta</span>
-                        <input type="checkbox" checked={budget.include_tax}
-                          onChange={e=>updateBudget('include_tax',e.target.checked)}
-                          className="h-4 w-4 accent-blue-600"/>
-                      </label>
-                    </div>
-                    <FormField label="Observações internas" wide>
-                      <textarea value={budget.notes} onChange={e=>updateBudget('notes',e.target.value)}
-                        placeholder="Notas ou condições relevantes…" rows={3} className={inputCls + ' resize-y'}/>
-                    </FormField>
-                  </FormGrid>
-                </FormSection>
-                <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}/>
-              </div>
-
-            </div>
-          </section>
-        )}
-
-        {activeSection === 'files' && <div className="max-w-5xl">
-          {demoMode ? <DemoAttachmentPreview/> : unsaved || !initialBudget.created_at || !initialBudget.company_id
-            ? <section className="tercis-card p-6 space-y-2">
-                <h2 className="font-bold text-sm">Ficheiros e fotografias</h2>
-                <p className="text-xs text-slate-600">Associe um cliente e guarde primeiro a proposta. Os anexos são enviados separadamente para um armazenamento privado com quarentena antivírus.</p>
-              </section>
-            : <BudgetAttachments budget={initialBudget}/>}
-        </div>}
-        {activeSection === 'items' && (
-          <>
-            <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center"><Plus size={15} className="text-emerald-600" /></div>
-                <h2 className="text-base font-bold text-slate-800">Adicionar Item</h2>
-                <span className="text-xs text-slate-400 ml-2">({filteredCatalog.length} componentes)</span>
-                {isLoadingCatalog&&<span className="text-xs text-blue-600" role="status">A pesquisar catálogo…</span>}
-                {catalogLoadError && <p role="alert" className="text-xs text-rose-700">Falha na consulta ao catálogo comercial: {catalogLoadError}. Não serão usados preços ilustrativos em produção.</p>}
-                {catalogTruncated && <p role="status" className="text-xs text-amber-800">Existem mais resultados. Escreva o código ou a descrição para encontrar o artigo.</p>}
-              </div>
-              {!demoMode&&<div className="quote-catalog-controls"><label><input type="checkbox" checked={catalogSectorOnly} onChange={e=>{setCatalogSectorOnly(e.target.checked);setCatalogPage(0);setSelectedComponent(null);}}/> Apenas o setor da proposta</label><span>{catalogTotal} artigos da organização</span><button type="button" className="tercis-button tercis-button-neutral" disabled={isLoadingCatalog||catalogPage===0} onClick={()=>{setCatalogPage(p=>p-1);setSelectedComponent(null);}}>Componentes anteriores</button><button type="button" className="tercis-button tercis-button-neutral" disabled={isLoadingCatalog||(catalogPage+1)*50>=catalogTotal} onClick={()=>{setCatalogPage(p=>p+1);setSelectedComponent(null);}}>Componentes seguintes</button></div>}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
-                <div className="lg:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Componente</label>
-                  {!demoMode && <input type="search" value={catalogSearch}
-                    onChange={event=>{setCatalogSearch(event.target.value);setCatalogPage(0);setSelectedComponent(null);}}
-                    aria-label="Pesquisar artigos no servidor"
-                    placeholder="Pesquisar código ou descrição…" className={inputCls+' mb-2'}/>}
-                  <ComponentSelect options={filteredCatalog} value={selectedComponent} onChange={setSelectedComponent} />
+      <fieldset disabled={transitioning} className="contents">
+      <div key={activeSection} className="quote-composer" data-section={activeSection}>
+        <div className="quote-composer-fields">
+          {activeSection==='info'&&<div className="quote-data-stack" aria-label="Dados do orçamento">
+            <section className="quote-editor-card quote-information" aria-labelledby="quote-information-heading">
+              <header className="quote-information-heading">
+                <div className="quote-information-title">
+                  <span className="quote-section-mark" aria-hidden="true"><ReceiptText size={19}/></span>
+                  <div><h2 id="quote-information-heading">Informações do orçamento</h2><p>Identificação, cliente e prazos do documento.</p></div>
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Qtd</label>
-                  <QuantityField value={itemForm.quantity} label="Quantidade do novo item"
-                     onCommit={next => dispatchItemForm({ type: 'SET_FIELD', field: 'quantity', value: next })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Acréscimo sobre custo (%)</label>
-                  <input type="number" min="0" step="0.5" value={itemForm.margin} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'margin', value: +e.target.value || 0 })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Desc. %</label>
-                  <input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'discount', value: Math.min(100, +e.target.value || 0) })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Notas</label>
-                  <input type="text" value={itemForm.notes} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'notes', value: e.target.value })} placeholder="Observação..." className={inputCls} />
-                </div>
-                <button onClick={addItem} disabled={isLoadingCatalog||!selectedComponent||selectedComponent.price_pending} className="tercis-button tercis-button-primary disabled:opacity-40">
-                  <Plus size={15} /> Adicionar
-                </button>
-              </div>
-              {selectedComponent && previewPrice && (
-                <div className="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm flex items-start gap-2.5">
-                  <Info size={14} className="text-blue-600 shrink-0 mt-0.5" />
-                  <div>
-                    {selectedComponent.price_pending&&<p role="alert">Custo de compra por confirmar. Define o custo no catálogo antes de adicionar à proposta.</p>}
-                    <p className="font-bold text-slate-800">{selectedComponent.code} — {selectedComponent.description}{selectedComponent.is_custom && <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Personalizado</span>}</p>
-                    <div className="flex flex-wrap gap-4 mt-1 text-xs">
-                      <span>Custo: <strong>{formatCurrency(selectedComponent.unit_cost)}</strong></span>
-                      <span>PVP: <strong className="text-blue-700">{formatCurrency(previewPrice.pvp)}</strong></span>
-                      <span>Total: <strong className="text-emerald-700">{formatCurrency(previewPrice.final)}</strong></span>
-                    </div>
-                  </div>
-                </div>
-              )}
+                <FormField label="Número do orçamento" className="quote-reference-meta"><input type="text" className={inputCls+' quote-reference-input'} value={budget.ref} readOnly/></FormField>
+              </header>
+              <FormGrid className="quote-information-fields">
+                <FormField size="sm" className="quote-date-field" field="date" error={fieldErrors.date} label="Data de emissão"><input type="date" className={inputCls} value={budget.date.slice(0,10)} onChange={event=>updateBudget('date',event.target.value)}/></FormField>
+                <FormField size="sm" className="quote-date-field" field="valid_until" error={fieldErrors.valid_until} label="Válido até"><input type="date" className={inputCls} value={budget.valid_until.slice(0,10)} onChange={event=>updateBudget('valid_until',event.target.value)}/></FormField>
+                <FormField size="lg" field="name" error={fieldErrors.name} label="Referência / assunto" required><input type="text" value={budget.name} onChange={event=>updateBudget('name',event.target.value)} placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/></FormField>
+                <FormField size="lg" field="company_id" error={fieldErrors.company_id} label="Selecionar cliente"><select value={budget.company_id??''} onChange={event=>selectCustomer(event.target.value)} disabled={!canChangeAssignment}
+                  title={!canChangeAssignment?'A associação do cliente é definida pela administração.':undefined} className={inputCls}>
+                  <option value="">Selecionar cliente…</option>
+                  {budget.company_id&&!effectiveCompanies.some(company=>company.id===budget.company_id)&&<option value={budget.company_id} disabled>Cliente indisponível para propostas reais</option>}
+                  {effectiveCompanies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
+                </select></FormField>
+                <FormField size="md" label="Setor"><select value={budget.sector} onChange={event=>updateBudget('sector',event.target.value)} className={inputCls}>
+                  <option value="">Selecionar setor…</option>
+                  {budget.sector&&!SECTORS.some(sector=>sector.id===budget.sector)&&<option value={budget.sector}>{budget.sector}</option>}
+                  {SECTORS.map(sector=><option key={sector.id} value={sector.id}>{sector.label}</option>)}
+                </select></FormField>
+              </FormGrid>
+              {customerDetails.length>0&&<dl className="quote-customer-data" aria-label="Dados do cliente selecionado">
+                {customerDetails.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>}
+              {!canChangeAssignment&&<p className="quote-field-note">A associação ao cliente é gerida pela administração.</p>}
+              {!demoMode&&!budget.is_example&&!effectiveCompanies.length&&<p role="status" className="quote-field-note">Ainda não existem clientes reais disponíveis. Crie o cliente na página Clientes ou peça à administração que o associe.</p>}
             </section>
+            <QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)}/>
+            <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}
+              errors={fieldErrors} sourceName={issuer.source?.name} onUseDefaults={issuer.source?()=>updateBudget('commercial_document',{...budget.commercial_document,...issuer.source!.document}):undefined}/>
+          </div>}
 
-            {hasItems && (
-              <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-4">
-                <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6 overflow-x-auto">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center"><ReceiptText size={15} className="text-slate-600" /></div>
-                    <h2 className="text-base font-bold">Itens</h2>
-                    <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">{itemCount}</span>
+          {activeSection==='files'&&<div className="quote-files-panel">
+            {demoMode?<DemoAttachmentPreview/>:unsaved||!persisted||!initialBudget.company_id
+              ?<section className="quote-editor-card quote-file-notice"><span className="file-empty-mark"><FileText size={30}/></span><div><h2>Ficheiros e fotografias</h2><p>Guarda a proposta com um cliente associado para organizar os documentos técnicos e as fotografias.</p><dl className="file-setup-steps"><div data-complete={Boolean(budget.company_id)}><dt>01 · Cliente</dt><dd>{selectedCustomer?.name||'Selecionar cliente'}</dd></div><div data-complete={!unsaved&&Boolean(initialBudget.created_at)}><dt>02 · Proposta</dt><dd>{unsaved?'Alterações por guardar':'Confirmar gravação'}</dd></div></dl><button type="button" className="tercis-button tercis-button-primary" disabled={saving} onClick={()=>{if(!budget.company_id)setActiveSection('info');else saveBudget();}}>{budget.company_id?<Save size={16}/>:<ArrowLeft size={16}/>} {budget.company_id?'Guardar e abrir anexos':'Selecionar cliente'}</button></div></section>
+              :<BudgetAttachments budget={initialBudget}/>}
+          </div>}
+
+          {activeSection==='items'&&<>
+            <section className="quote-editor-card quote-item-entry">
+              <header className="quote-card-heading quote-entry-heading"><span className="quote-entry-icon" aria-hidden="true"><PackagePlus size={21}/></span><div><h2>Adicionar artigo ou serviço</h2><p>Pesquisa no catálogo e ajusta os valores do artigo.</p></div></header>
+              {isLoadingCatalog&&<p className="quote-field-note" role="status">A pesquisar catálogo…</p>}
+              {catalogLoadError&&<div role="alert" className="quote-editor-alert">Não foi possível consultar o catálogo. <button type="button" onClick={()=>setCatalogRetry(value=>value+1)} className="underline">Tentar novamente</button></div>}
+              <div className="quote-item-entry-grid" data-needs-cost={selectedComponent?.price_pending||undefined}>
+                <div className="quote-item-picker">
+                  <div className="quote-catalog-fields">
+                    <FormField label="Pesquisar no catálogo"><span className="quote-search-control"><Search size={16} aria-hidden="true"/>
+                      <input type="search" value={catalogSearch} onChange={event=>{setCatalogSearch(event.target.value);selectComponent(null);}}
+                        aria-label="Pesquisar artigos no servidor" placeholder="Código, descrição ou marca…" className={inputCls}/>
+                    </span></FormField>
+                    <FormField label="Artigo ou serviço"><ComponentSelect options={catalogItems} value={selectedComponent} loading={isLoadingCatalog} unavailable={Boolean(catalogLoadError)} onChange={selectComponent}/></FormField>
                   </div>
-                  <ItemsTable items={calcItems} onRemove={removeItem} onUpdate={updateItem} />
-                </section>
-                <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6 space-y-4">
-                  <div><p className="text-xs uppercase tracking-wider text-slate-400">Resumo de Itens</p><p className="text-base font-bold">Métricas chave</p></div>
-                  <SummaryCard title="Custo total" value={formatCurrency(costTotal)} icon={<DollarSign size={14} />} />
-                  <SummaryCard title="Total sem IVA" value={formatCurrency(total)} icon={<DollarSign size={14} />} />
-                  <SummaryCard title="Total com IVA" value={formatCurrency(totalTax)} icon={<Tag size={14} />} />
-                  <SummaryCard title="Acréscimo médio" value={`${marginAvg.toFixed(1)}%`} icon={<Percent size={14} />} />
-                  <SummaryCard title="Desconto total" value={formatCurrency(discountTotal)} icon={<AlertCircle size={14} />} />
-                </section>
-              </div>
-            )}
 
-          </>
-        )}
+
+                </div>
+                {selectedComponent?.price_pending&&<FormField className="quote-pending-cost" label="Custo de compra (€)">
+                  <input type="text" inputMode="decimal" aria-required="true" aria-invalid={Boolean(itemError)&&!pendingCost.trim()} placeholder="Ex.: 24,50" value={pendingCost} onChange={event=>{setPendingCost(event.target.value);setItemError('');}} className={inputCls}/>
+                </FormField>}
+                <div className="tercis-form-field"><span className="tercis-form-label">Quantidade</span><QuantityField value={itemForm.quantity} label="Quantidade do novo item" onCommit={next=>dispatchItemForm({type:'SET_FIELD',field:'quantity',value:next})} className={inputCls}/></div>
+                <FormField label="Acréscimo sobre custo (%)"><input type="number" min="0" step="0.5" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
+                <FormField label="Desconto (%)"><input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
+                <button type="button" onClick={addItem} disabled={isLoadingCatalog||!selectedComponent} className="tercis-button tercis-button-primary quote-item-add"><Plus size={15}/> Adicionar</button>
+                {selectedComponent?.price_pending&&<p className="quote-cost-hint">Custo válido para este orçamento. O custo do catálogo mantém-se por confirmar.</p>}
+              </div>
+              {itemError&&<p role="alert" className="quote-editor-alert">{itemError}</p>}
+              {selectedComponent&&previewPrice&&<div className="quote-item-price"><div className="quote-item-selected"><small>{selectedComponent.code}</small><strong>{selectedComponent.description}</strong></div><dl><div><dt>PVP</dt><dd>{formatCurrency(previewPrice.pvp)}</dd></div><div><dt>Total do item</dt><dd>{formatCurrency(previewPrice.final)}</dd></div></dl></div>}
+            </section>
+            <section className="quote-editor-card quote-items-card">
+              <header className="quote-card-heading"><div><h2>Artigos e serviços</h2><p>{itemCount} {itemCount===1?'item adicionado':'itens adicionados'} ao orçamento.</p></div><span className="quote-card-icon" aria-hidden="true"><FileText size={17}/></span></header>
+              {hasItems?<ItemsTable issues={issues} items={calcItems} onRemove={removeItem} onUpdate={updateItem} onDuplicate={duplicateItem} onMove={moveItem}/>:<div className="quote-items-empty"><span className="quote-empty-icon" aria-hidden="true"><PackagePlus size={24}/></span><p>Seleciona um artigo ou serviço acima para começar.</p></div>}
+            </section>
+          </>}
+        </div>
+
+        {activeSection!=='files'&&<aside className="quote-editor-sidebar" aria-label="Resumo e opções do orçamento">
+
+          <FinancialSummary budget={budget} total={total} totalTax={totalTax} discountTotal={discountTotal} costTotal={costTotal} marginAvg={marginAvg} showInternal={activeSection==='items'}
+            onTaxRate={rate=>updateBudget('tax_rate',rate)} onIncludeTax={include=>updateBudget('include_tax',include)} onPreview={()=>setPreviewOpen(true)}/>
+          {activeSection==='info'&&<FormSection title="Notas internas" description="Visíveis apenas à tua equipa." className="quote-editor-card quote-internal-notes">
+            <textarea aria-label="Observações internas" rows={4} value={budget.notes} onChange={event=>updateBudget('notes',event.target.value)} placeholder="Adicionar uma nota interna…" className={inputCls}/>
+          </FormSection>}
+          {activeSection==='items'&&<FormSection title="Notas do item" description="Esta nota acompanha o próximo artigo ou serviço adicionado." className="quote-editor-card quote-item-notes-card">
+            <textarea aria-label="Notas do item" maxLength={4000} rows={4} value={itemForm.notes} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'notes',value:event.target.value})} placeholder="Detalhes, montagem ou observações sobre este item…" className={inputCls}/>
+          </FormSection>}
+        </aside>}
       </div>
-      {activeSection!=='files'&&<QuotePreview budget={budget} customer={effectiveCompanies.find(c=>c.id===budget.company_id)}/>}
-      </div>
+      </fieldset>
+      <p className="quote-editor-keyboard">Ctrl / ⌘ S · Guardar &nbsp; Alt I · Pesquisar artigos &nbsp; Os valores usam o mesmo cálculo da proposta e do PDF.</p>
+      <WorkspaceDialog open={previewOpen} onClose={()=>setPreviewOpen(false)} title="Pré-visualização do orçamento" size="wide" icon={<FileText size={23}/>} eyebrow="Documento comercial · A4"
+        description="Confere a identificação, os artigos e as condições antes de exportar a proposta."
+        className="quote-document-dialog"
+        meta={[{label:'Referência',value:budget.ref||'Rascunho'},{label:'Cliente',value:selectedCustomer?.name||'Por selecionar'},{label:'Artigos',value:itemCount},{label:'Total da proposta',value:formatCurrency(totalTax)}]}
+        footer={<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setPreviewOpen(false)}>Fechar pré-visualização</button><button type="button" className="tercis-button tercis-button-primary" onClick={exportDocument} disabled={!hasItems}><Download size={15}/> Exportar PDF</button></>}>
+        {previewOpen&&<div className="quote-preview-dialog"><QuotePreview budget={budget} customer={selectedCustomer}/></div>}
+      </WorkspaceDialog>
       <ConfirmActionDialog open={confirmStatus!==null}
         title="Confirmar alteração de estado"
         description="Esta ação altera o fluxo comercial do orçamento e pode afetar o acesso do cliente."
@@ -599,9 +472,10 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           if(!confirmStatus||!onTransition||saving||unsaved||transitioning)return;
           setTransitioning(true);
           setStatusError('');
-          void onTransition(confirmStatus).then(()=>{
+          if(['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&!transitionReason.trim()){setStatusError('Indique o motivo da resposta.');setTransitioning(false);return;}
+          void onTransition(confirmStatus,transitionReason).then(()=>{
             setConfirmStatus(null);
-            setTargetStatus('');
+            setTransitionReason('');
           }).catch(cause=>{
             setStatusError(cause instanceof Error?cause.message:'Não foi possível alterar o estado.');
           }).finally(()=>setTransitioning(false));
@@ -610,6 +484,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         <p className="mt-2">De <strong>{STATUS_LABELS[budget.status]}</strong>
           {' '}para <strong>{confirmStatus?STATUS_LABELS[confirmStatus]:''}</strong>.</p>
         {statusError&&<p role="alert" className="mt-2 text-rose-700">{statusError}</p>}
+        {confirmStatus&&['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&<label className="block mt-3 text-sm">Motivo da resposta<textarea aria-label="Motivo da resposta" maxLength={2000} className="tercis-input mt-2" value={transitionReason} onChange={event=>setTransitionReason(event.target.value)}/></label>}
       </ConfirmActionDialog>
     </div>
   );

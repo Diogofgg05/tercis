@@ -1,33 +1,10 @@
-import React,{memo,useEffect,useMemo,useState} from 'react';
-import {Trash2} from 'lucide-react';
-import type {BudgetStatus,CatalogItem,BudgetItem,CalculatedItem} from '../../views/BudgetEditor';
-import {STATUS_LABELS} from '../../domain/workflow';
+import React,{memo,useEffect,useMemo,useRef,useState} from 'react';
+import {ArrowDown,ArrowUp,Copy,Trash2} from 'lucide-react';
+import type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorCalculatedItem as CalculatedItem} from '../../types';
+import type {BudgetIssue} from '../../lib/budgetValidation';
+export {StatusBadge} from '../StatusBadge';
 import {formatCurrency} from '../../calc';
 const inputCls='tercis-input';
-const STATUS_CONFIG: Record<BudgetStatus, { bg: string; text: string; dot: string }> = {
-  rascunho: { bg: 'bg-slate-100', text: 'text-slate-700', dot: 'bg-slate-400' },
-  em_analise_tecnica: { bg: 'bg-purple-100', text: 'text-purple-800', dot: 'bg-purple-500' },
-  aprovado: { bg: 'bg-emerald-100', text: 'text-emerald-800', dot: 'bg-emerald-500' },
-  rejeitado: { bg: 'bg-red-100', text: 'text-red-800', dot: 'bg-red-500' },
-  em_execucao: { bg: 'bg-amber-100', text: 'text-amber-800', dot: 'bg-amber-500' },
-  enviado: { bg: 'bg-blue-100', text: 'text-blue-800', dot: 'bg-blue-500' },
-  concluido: { bg: 'bg-cyan-100', text: 'text-cyan-800', dot: 'bg-cyan-600' },
-  pendente_aprovacao: { bg: 'bg-gray-100', text: 'text-gray-700', dot: 'bg-gray-400' },
-  pedido_alteracoes: { bg: 'bg-orange-100', text: 'text-orange-700', dot: 'bg-orange-400' },
-  aceite: { bg: 'bg-teal-100', text: 'text-teal-700', dot: 'bg-teal-400' },
-  expirado: { bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-400' },
-};
-
-export const StatusBadge = memo<{ status: BudgetStatus; size?: 'sm' | 'md' }>(({ status, size = 'md' }) => {
-  const { bg, text, dot } = STATUS_CONFIG[status] ?? { bg: '', text: '', dot: '' };
-  const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm';
-  return (
-    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} font-medium rounded-full ${bg} ${text}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-      {STATUS_LABELS[status]}
-    </span>
-  );
-});
 
 export const SummaryCard = memo<{ title: string; value: string; icon: React.ReactNode; variant?: 'default' | 'dark' }>(
   ({ title, value, icon, variant = 'default' }) => {
@@ -45,33 +22,34 @@ export const SummaryCard = memo<{ title: string; value: string; icon: React.Reac
 );
 
 // ---------- ComponentSelect ----------
-export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem | null; onChange: (v: CatalogItem | null) => void }>(
-  ({ options, value, onChange }) => {
+export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem | null; loading?: boolean; unavailable?: boolean; onChange: (v: CatalogItem | null) => void }>(
+  ({ options, value, loading = false, unavailable = false, onChange }) => {
     const grouped = useMemo(() => {
-      const g: Record<string, CatalogItem[]> = {};
+      const g = new Map<string, CatalogItem[]>();
       options.forEach(o => {
         const cat = o.category || 'Sem Categoria';
-        (g[cat] ??= []).push(o);
+        const items = g.get(cat) ?? [];
+        items.push(o);
+        g.set(cat, items);
       });
       return g;
     }, [options]);
 
-    if (!options.length) {
-      return <div className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5">Nenhum componente disponível</div>;
-    }
-
     return (
       <select
+        id="quote-catalog-component"
         aria-label="Componente do catálogo"
-        className={inputCls}
+        className={inputCls+' quote-component-select'}
+        disabled={loading || unavailable || !options.length}
+        aria-busy={loading}
         value={value?.id ?? ''}
         onChange={e => onChange(options.find(o => o.id === e.target.value) ?? null)}
       >
-        <option value="">Selecionar componente...</option>
-        {Object.entries(grouped).map(([cat, items]) => (
+        <option value="">{loading ? 'A pesquisar artigos…' : unavailable ? 'Catálogo indisponível' : !options.length ? 'Nenhum artigo encontrado' : 'Selecionar componente…'}</option>
+        {Array.from(grouped, ([cat, items]) => (
           <optgroup key={cat} label={cat}>
             {items.map(o => (
-              <option key={o.id} value={o.id} disabled={o.price_pending}>{o.code} - {o.description}{o.price_pending?' · definir custo no catálogo':o.is_custom ? ' ⭐' : ''}</option>
+              <option key={o.id} value={o.id} title={`${o.code} — ${o.description}`}>{o.code} - {o.description}{o.price_pending?' · indicar custo':o.is_custom ? ' ⭐' : ''}</option>
             ))}
           </optgroup>
         ))}
@@ -86,7 +64,8 @@ export const QuantityField = memo<{
   onCommit: (quantity: number) => void;
   className?: string;
   label: string;
-}>(({ value, onCommit, className = '', label }) => {
+  invalid?:boolean;
+}>(({ value, onCommit, className = '', label,invalid=false }) => {
   const [draft, setDraft] = useState(String(value));
   useEffect(() => setDraft(String(value)), [value]);
 
@@ -100,7 +79,7 @@ export const QuantityField = memo<{
   };
 
   return (
-    <input type="text" inputMode="decimal" aria-label={label}
+    <input type="text" inputMode="decimal" aria-label={label} aria-invalid={invalid}
       value={draft} onChange={event => setDraft(event.target.value)}
       onBlur={commit}
       onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
@@ -110,9 +89,20 @@ export const QuantityField = memo<{
 });
 
 // ---------- ItemsTable ----------
-export const ItemsTable = memo<{ items: CalculatedItem[]; onRemove: (id: string) => void; onUpdate: (id: string, f: keyof BudgetItem, v: string | number) => void }>(
-  ({ items, onRemove, onUpdate }) => (
-    <div className="overflow-x-auto">
+function ItemEditor({item,issues,onUpdate}:{item:CalculatedItem;issues:BudgetIssue[];onUpdate:(id:string,field:keyof BudgetItem,value:string|number)=>void}){
+  const disclosure=useRef<HTMLDetailsElement>(null);
+  const needsAttention=Boolean(item.price_pending||issues.some(issue=>issue.itemId===item.id));
+  // Open problems for review, but keep the user's disclosure open after a fix.
+  useEffect(()=>{if(needsAttention&&disclosure.current)disclosure.current.open=true;},[needsAttention]);
+  return <details ref={disclosure} className="mt-2"><summary className="text-xs text-blue-700 cursor-pointer">Editar artigo</summary><div className="quote-item-edit-fields mt-2">
+    <label className="text-xs">Descrição<input aria-label={'Descrição de '+(item.code||item.id)} aria-invalid={issues.some(issue=>issue.itemId===item.id&&issue.field==='description')} className="tercis-input" value={item.description} onChange={event=>onUpdate(item.id,'description',event.target.value)}/></label>
+    {(['unit_cost','margin','discount'] as const).map(field=><label className="text-xs" key={field}>{field==='unit_cost'?'Custo confirmado (€)':field==='margin'?'Acréscimo (%)':'Desconto (%)'}<input aria-label={field+' de '+(item.code||item.id)} aria-invalid={Boolean(field==='unit_cost'&&item.price_pending)||issues.some(issue=>issue.itemId===item.id&&issue.field===field)} className="tercis-input" type="number" min={0} max={field==='discount'?100:undefined} step="0.0001" value={item[field]} onChange={event=>onUpdate(item.id,field,event.target.value===''?(field==='unit_cost'?'':0):Number(event.target.value))}/></label>)}
+  </div></details>;
+}
+
+export const ItemsTable = memo<{ items: CalculatedItem[]; issues?:BudgetIssue[]; onRemove: (id: string) => void; onDuplicate?:(id:string)=>void;onMove?:(id:string,direction:-1|1)=>void;onUpdate: (id: string, f: keyof BudgetItem, v: string | number) => void }>(
+  ({ items, issues=[], onRemove, onUpdate,onDuplicate,onMove }) => (
+    <div className="quote-items-scroll overflow-x-auto" role="region" aria-label="Itens do orçamento" tabIndex={0}>
       <table className="min-w-full text-sm">
         <thead className="bg-slate-50 border-b border-slate-100">
           <tr>
@@ -125,24 +115,31 @@ export const ItemsTable = memo<{ items: CalculatedItem[]; onRemove: (id: string)
           </tr>
         </thead>
         <tbody>
-          {items.map(item => (
-            <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50">
+          {items.map((item,index) => (
+            <tr key={item.id} data-validation-field={'item-'+item.id} className="border-b border-slate-100 hover:bg-slate-50">
               <td className="p-3 font-mono text-xs">{item.code}</td>
-              <td className="p-3">{item.description}</td>
-              <td className="p-3 text-right">
+              <td className="p-3"><span className="quote-line-description">{item.description}</span>{item.notes&&<small className="quote-line-note">{item.notes}</small>}
+                {issues.filter(issue=>issue.itemId===item.id).map(issue=><p role="alert" key={issue.field} className="text-xs text-rose-700 mt-1">{issue.message}</p>)}
+                <ItemEditor item={item} issues={issues} onUpdate={onUpdate}/>
+              </td>
+              <td data-label="Quantidade" className="p-3 text-right">
                 <QuantityField
                    value={item.quantity}
+                   invalid={issues.some(issue=>issue.itemId===item.id&&issue.field==='quantity')}
                    onCommit={next => onUpdate(item.id, 'quantity', next)}
                    label={`Quantidade de ${item.description || item.code}`}
                    className="w-20 px-2 py-1 border rounded text-right"
                  />
               </td>
-              <td className="p-3 text-right">{formatCurrency(item.pvp)}</td>
-              <td className="p-3 text-right font-semibold">{formatCurrency(item.totalPrice)}</td>
+              <td data-label="Unitário" className="p-3 text-right">{formatCurrency(item.finalPrice)}</td>
+              <td data-label="Total" className="p-3 text-right font-semibold">{formatCurrency(item.totalPrice)}</td>
               <td className="p-3 text-center">
-                <button onClick={() => onRemove(item.id)} className="text-red-500 hover:text-red-700">
+                <div className="quote-item-reorder">
+                {onMove&&<><button type="button" disabled={index===0} title="Mover para cima" aria-label={'Mover para cima '+(item.code||item.description)} onClick={()=>onMove(item.id,-1)}><ArrowUp size={14}/></button><button type="button" disabled={index===items.length-1} title="Mover para baixo" aria-label={'Mover para baixo '+(item.code||item.description)} onClick={()=>onMove(item.id,1)}><ArrowDown size={14}/></button></>}
+                {onDuplicate&&<button type="button" title="Duplicar linha" aria-label={'Duplicar linha '+(item.code||item.description)} onClick={()=>onDuplicate(item.id)}><Copy size={14}/></button>}
+                <button type="button" title="Remover linha" aria-label={'Remover '+(item.description||item.code)} onClick={() => onRemove(item.id)} className="is-danger">
                   <Trash2 size={16} />
-                </button>
+                </button></div>
               </td>
             </tr>
           ))}

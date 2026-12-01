@@ -2592,5 +2592,40 @@
     "status": "approved",
     "checked_on": "2026-11-23",
     "reason": "Official exact-reference Hager photo visually checked: MBN140 marking, B40 current curve, 6000 A rating and one pole match."
+  },
+  {
+    "reference": "221-412",
+    "sha256": "c2f40d642bd444a9806e11af69e9e9119ea26c6859e51095c548da68c6ff2175",
+    "status": "approved",
+    "checked_on": "2026-11-26",
+    "reason": "Exact manufacturer product page binds this original 768px image to 221-412; visual review confirms 2 operating levers and conductor entries, WAGO 221 markings, transparent housing and the correct 4 or 6 mm2 construction."
+  },
+  {
+    "reference": "221-413",
+    "sha256": "e630dc6363db5a0932389c3b5249766351cccbb618b2fbf3519bc01197ec109c",
+    "status": "approved",
+    "checked_on": "2026-11-26",
+    "reason": "Exact manufacturer product page binds this original 768px image to 221-413; visual review confirms 3 operating levers and conductor entries, WAGO 221 markings, transparent housing and the correct 4 or 6 mm2 construction."
+  },
+  {
+    "reference": "221-415",
+    "sha256": "e931c06923c11347b4da6453d31a0ca935b107a636d784e66b6b91445221a11e",
+    "status": "approved",
+    "checked_on": "2026-11-26",
+    "reason": "Exact manufacturer product page binds this original 768px image to 221-415; visual review confirms 5 operating levers and conductor entries, WAGO 221 markings, transparent housing and the correct 4 or 6 mm2 construction."
+  },
+  {
+    "reference": "221-612",
+    "sha256": "f2b8f0d0ddf7520bffaa643f83af55c22f772e29629e15c92bf97b04a0194929",
+    "status": "approved",
+    "checked_on": "2026-11-26",
+    "reason": "Exact manufacturer product page binds this original 768px image to 221-612; visual review confirms 2 operating levers and conductor entries, WAGO 221 markings, transparent housing and the correct 4 or 6 mm2 construction."
+  },
+  {
+    "reference": "221-613",
+    "sha256": "3baeb455bbb235d01d7669d380e903151ff013692671ff3bd428d17a077f34bb",
+    "status": "approved",
+    "checked_on": "2026-11-26",
+    "reason": "Exact manufacturer product page binds this original 768px image to 221-613; visual review confirms 3 operating levers and conductor entries, WAGO 221 markings, transparent housing and the correct 4 or 6 mm2 construction."
   }
 ]

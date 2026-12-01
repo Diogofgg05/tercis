@@ -2,6 +2,13 @@
 // Never run with production credentials or a production database.
 import { createClient } from '@supabase/supabase-js';
 import { createHmac } from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import ts from 'typescript';
+
+// Exercise the same readers shipped in the app, not a simplified REST query.
+const readersSource=await readFile(new URL('../src/lib/budgetRead.ts',import.meta.url),'utf8');
+const readersCode=ts.transpileModule(readersSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {readBudgetPage,readBudgetForOpen,readClientQuoteFeed}=await import('data:text/javascript;base64,'+Buffer.from(readersCode).toString('base64'));
 
 function requireEnv(name) {
   const value = process.env[name];
@@ -34,7 +41,7 @@ const anon=requireEnv('TERCIS_STAGING_ANON_KEY');
 const stagingRef=requireEnv('TERCIS_STAGING_PROJECT_REF');
 // Never accept a lookalike Supabase hostname: an attacker-controlled host
 // containing the project ref could otherwise receive staging credentials.
-if(!/^[a-z0-9]{20}$/.test(stagingRef) ||
+if(stagingRef==='kgqudzovqtuilabmzxwe'||!/^[a-z0-9]{20}$/.test(stagingRef) ||
   url !== `https://${stagingRef}.supabase.co`) {
   throw new Error('Refusing an unconfirmed Supabase staging origin');
 }
@@ -84,6 +91,11 @@ async function main() {
     .select('id,organization_id,status,version').eq('id',budgetId).single();
   if(budgetsError || budgets?.organization_id!==orgId)
     throw new Error('Admin cannot read seeded budget in its own organization');
+  const hydrated=await readBudgetPage(admin,[budgetId]);
+  if(hydrated[0]?.id!==budgetId)throw new Error('Real quote list relationship query failed');
+  const {data:workspace,error:workspaceError}=await admin.rpc('tercis_budget_workspace_page',{p_page_size:1});
+  if(workspaceError||!Array.isArray(workspace?.items))throw new Error('Real workspace page query failed');
+  await readBudgetPage(admin,workspace.items.map(row=>row.id));
   const {error:attachmentsError}=await admin.from('budget_attachments')
     .select('id').eq('budget_id',budgetId).limit(1);
   if(attachmentsError) throw new Error('Admin cannot query private attachment metadata: '+attachmentsError.message);
@@ -157,9 +169,8 @@ async function main() {
     throw new Error('OTHER ORGANIZATION CAN DOWNLOAD PRIVATE FILE');
   await otherAdmin.auth.signOut();
 
-  const {data:published,error:feedError}=await customer.rpc('tercis_client_quote_feed');
-  if(feedError || !Array.isArray(published))
-    throw new Error('Authenticated customer quote feed failed');
+  const published=await readClientQuoteFeed(customer);
+  await readBudgetForOpen(customer,budgetId,true);
   if(JSON.stringify(published).includes('"unit_cost"')
     || JSON.stringify(published).includes('"margin"'))
     throw new Error('Published customer feed contains wholesale cost information');

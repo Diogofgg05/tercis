@@ -16,7 +16,8 @@ Deno.serve(async request=>{
   if(request.method!=='POST')return json({error:'Method not allowed'},405);
   try {
     const supplied=request.headers.get('x-tercis-worker-secret');
-    if(!supplied||supplied!==env('OPS_HEALTH_WORKER_SECRET'))
+    const expected=Deno.env.get('OPS_HEALTH_WORKER_SECRET');
+    if(!expected||!supplied||supplied!==expected)
       return json({error:'Unauthorized'},401);
     const client=createClient(env('SUPABASE_URL'),env('SUPABASE_SERVICE_ROLE_KEY'),{
       auth:{persistSession:false,autoRefreshToken:false},
