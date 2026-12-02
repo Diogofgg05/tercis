@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T15:36:27.098433+00:00",
+  "generatedAt": "2026-12-02T18:01:33.101423+00:00",
   "frontendTests": 131,
   "releaseTests": 6,
   "browserSuites": [
@@ -16,7 +16,8 @@
     "communication_team_reports",
     "layout_refinement",
     "premium_controls",
-    "browser_zoom_review"
+    "browser_zoom_review",
+    "field_system"
   ],
   "viewports": [
     [
@@ -87,25 +88,26 @@
       "outerHeight": 900
     }
   ],
-  "axeScans": 463,
+  "axeScans": 479,
   "axeViolations": 0,
-  "axeIncompleteRules": 1002,
+  "axeIncompleteRules": 1024,
   "capturesByFolder": {
-    "refinement": 90,
-    "refinement-empty": 90,
-    "refinement-stress": 90,
-    "refinement-layout": 81,
-    "refinement-controls": 20,
-    "refinement-zoom": 36,
-    "refinement-interactions": 22,
-    "refinement-states": 23,
-    "refinement-public": 10,
-    "automatic-notifications": 5,
-    "refinement-before": 28,
-    "refinement-targets": 12
+    "global-system": 90,
+    "global-system-empty": 90,
+    "global-system-stress": 90,
+    "global-system-layout": 81,
+    "global-system-controls": 20,
+    "global-system-zoom": 36,
+    "global-system-interactions": 22,
+    "global-system-states": 23,
+    "global-system-public": 10,
+    "global-system-notifications": 5,
+    "global-system-fields": 16,
+    "global-system-before": 28,
+    "global-system-targets": 12
   },
   "dependencyAlerts": 0,
-  "baseline": "5b777ad11fc8fdb3fd425502c98899ca804451b1",
+  "baseline": "8ca2c3722e88d15b693c15ca0c7ea7c676285f86",
   "limits": [
     "Dados sintéticos com o transporte da API isolado; o ambiente alojado não foi validado nesta revisão.",
     "Axe tem regras que exigem revisão manual e não substitui leitor de ecrã nem testes em dispositivos físicos.",

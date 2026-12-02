@@ -12,7 +12,7 @@ def main():
   def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/catalog/','/fonts/','/preview/')) else path)
   def log_message(self,*args):pass
  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
- out=Path('output/design-review/refinement-layout');out.mkdir(parents=True,exist_ok=True)
+ out=Path('output/design-review')/os.environ.get('TERCIS_LAYOUT_PASS','refinement-layout');out.mkdir(parents=True,exist_ok=True)
  metrics=[];audits=[];errors=[];captures=[]
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.environ.get('TERCIS_BROWSER') or 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)

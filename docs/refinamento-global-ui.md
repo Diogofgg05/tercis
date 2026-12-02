@@ -2,7 +2,9 @@
 
 Esta revisão corrige os espaços desnecessários dos modais, a anatomia irregular dos cartões e a dispersão do editor. Acrescenta um sistema comum para campos e seleções pesquisáveis, aplicado aos módulos existentes. As alterações estão no código da aplicação; a galeria mostra capturas reais desses componentes.
 
-A revisão pode ser consultada localmente em [output/design-review/refinement.html](../output/design-review/refinement.html). Com o Vite na porta 5174: <http://127.0.0.1:5174/output/design-review/refinement.html>.
+A revisão mais recente pode ser consultada localmente em [output/design-review/global-system.html](../output/design-review/global-system.html). Com o Vite na porta 5174: <http://127.0.0.1:5174/output/design-review/global-system.html>. A comparação da revisão inicial permanece em `refinement.html`.
+
+A segunda passagem substitui 118 controlos existentes em 36 ficheiros pelos componentes comuns `Input`, `Textarea`, `Checkbox`, `Radio` e `FileInput`. Inclui autenticação, MFA, administração, clientes, orçamentos, catálogo, relatórios e mensagens. Os campos conservam o elemento nativo, as referências e os eventos que acionam os handlers originais.
 
 ## Resultado por área
 
@@ -19,7 +21,7 @@ A revisão pode ser consultada localmente em [output/design-review/refinement.ht
 
 ## Sistema visual reutilizável
 
-As fundações estão em `src/design/controls.css`, com as dimensões em `tokens.css` e as regras de composição em `tercis-ui.css`. `Button`, `PremiumSelect`, `SelectPopup`, `SelectOptions`, `Switch`, `FormField` e `WorkspaceDialog` concentram os comportamentos comuns.
+As fundações estão em `src/design/controls.css` e `field-system.css`, com as dimensões em `tokens.css` e as regras de composição em `tercis-ui.css`. Os componentes partilhados concentram botões, campos, seleções, calendários, checkboxes, radios, switches, carregamento e janelas. `FormField` associa tanto as mensagens de erro como as indicações de ajuda ao campo através de identificadores acessíveis.
 
 | Token | Valor e finalidade |
 | --- | --- |
@@ -39,7 +41,11 @@ Foi adicionado apenas `@radix-ui/react-popover` 1.3.1, compatível com React 18 
 
 O controlo mantém um `<select>` real, as opções autorizadas, as referências, os nomes de formulário e o evento `change`. Escolher uma opção aciona o filtro/handler original. A seleção é novamente validada contra as opções atuais, incluindo estados desativados. Se o ficheiro do menu falhar, o formulário e os valores são preservados e esse campo passa temporariamente a usar o menu do dispositivo.
 
-Os campos de data mantêm o calendário nativo com o tratamento visual comum. Não foi introduzida seleção múltipla onde a aplicação não a utiliza.
+Os campos de data abrem agora um calendário TERCIS: grelha de dias, escolha rápida de mês/ano, ações Hoje/Limpar, limites `min`/`max`/`step` e navegação por setas, Home/End e PageUp/PageDown. Shift com PageUp/PageDown muda o ano e conserva corretamente o último dia de fevereiro. O campo do formulário mantém o valor ISO e a validação nativa; o calendário é carregado apenas ao abrir. Se esse carregamento falhar, o texto em edição e os valores são preservados e fica disponível o calendário do dispositivo.
+
+No desktop, o calendário flutua junto ao campo; no telemóvel, abre numa janela compacta com a grelha e as ações visíveis. O desenho considera o [padrão de teclado da WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/). A seleção múltipla existente nos orçamentos e nos anexos mantém os respetivos controlos e ações; não existe atualmente um formulário que utilize um campo combobox de seleção múltipla.
+
+`LoadingState` e `Skeleton` apresentam estruturas comuns no catálogo, relatórios, dashboard, notificações, gestão de contas e administração de dados. São formas de carregamento sem valores ou registos fictícios. Os cabeçalhos das fichas e as marcas dos formulários usam superfícies neutras e os mesmos acentos azuis, substituindo os fundos verdes semelhantes que competiam com a navegação da marca.
 
 Referências primárias consultadas: [Radix Popover](https://www.radix-ui.com/primitives/docs/components/popover), [Radix Dropdown Menu](https://www.radix-ui.com/primitives/docs/components/dropdown-menu), [cmdk](https://github.com/pacocoursey/cmdk), [Base UI Dialog](https://base-ui.com/react/components/dialog) e [coss UI](https://coss.com/ui). A implementação conserva a identidade TERCIS e os fluxos existentes.
 
@@ -59,13 +65,23 @@ Os pares abaixo foram capturados no navegador a partir da aplicação, com a mes
 
 ![Controlos e estados de validação](assets/ui-refinement/controls.png)
 
+As comparações anteriores documentam a primeira revisão. As capturas seguintes mostram os componentes acrescentados na segunda passagem:
+
+![Calendário TERCIS no desktop](assets/ui-refinement/calendar-1440.png)
+
+![Calendário TERCIS no telemóvel](assets/ui-refinement/calendar-390.png)
+
+![Ficheiros, estados dos campos e carregamento](assets/ui-refinement/field-states.png)
+
 ## Verificação
 
 A matriz principal contém nove áreas nos dez ecrãs seguintes, com registos, sem registos e com textos/montantes extensos: 1920×1080, 1728×1117, 1440×900, 1366×768, 1280×800, 1024×768, 768×1024, 430×932, 390×844 e 360×800.
 
 Os testes medem alturas e alinhamento dos cartões, posição do rodapé dos modais, proporção do resumo, colisões dos botões, valores financeiros extensos, foco de diálogos aninhados, pesquisa e seleção com teclado. Os fluxos de gravação, recuperação, paginação, permissões, anexos privados e isolamento dos destinatários são novamente executados. O teste de zoom utiliza a preferência real de página de um perfil Chromium temporário e confirma `devicePixelRatio`, a 125%, 150% e 200%.
 
-A execução final passou no typecheck, lint e build, nos 131 testes de frontend, nos 6 testes de empacotamento e nos 14 programas de verificação do navegador. Foram feitas 463 verificações axe, sem violações automáticas, e a auditoria das dependências encontrou zero alertas conhecidos. O build mantém um aviso de tamanho no módulo diferido da biblioteca de fabricantes (cerca de 507 kB); o pacote principal ficou em cerca de 470 kB, sem incorporar antecipadamente o menu de seleção.
+A execução mais recente passou no typecheck, lint, build, 131 testes de frontend, 6 testes de empacotamento e 15 programas de verificação do navegador. As 479 verificações axe terminaram sem violações automáticas. O relatório guardado identifica os estados e as contagens. As dependências mantêm o mesmo lockfile da revisão anterior, cujo audit terminou com zero alertas conhecidos.
+
+O build mantém um aviso de tamanho no módulo diferido da biblioteca de fabricantes (cerca de 507 kB). O pacote principal fica em cerca de 475 kB; os menus e o calendário são carregados à parte.
 
 Os resultados e contagens finais estão no [relatório guardado com a revisão](assets/ui-refinement/verification.json). As verificações podem ser repetidas com:
 
@@ -79,7 +95,7 @@ node tests/e2e/build-design-states-fixture.mjs
 node tests/e2e/build-controls-network-fixture.mjs
 ```
 
-Os testes de navegador usam Python Playwright, Microsoft Edge e axe-core locais. `layout_refinement.py`, `premium_controls.py`, `browser_zoom_review.py`, `refinement_comparison.py` e `redesign_review.py` produzem as medições e capturas; `scripts/refinement-review.py` agrega os resultados e recusa gerar uma verificação bem-sucedida quando as execuções finais falham.
+Os testes de navegador usam Python Playwright, Microsoft Edge e axe-core locais. `field_system.py`, `layout_refinement.py`, `premium_controls.py`, `browser_zoom_review.py`, `refinement_comparison.py` e `redesign_review.py` produzem as medições e capturas. `field_system.py` verifica ainda os eventos reais de formulário, anos bissextos, intervalos, ficheiros, foco aninhado e falhas do ficheiro do calendário. `scripts/refinement-review.py` agrega os resultados e recusa gerar uma verificação bem-sucedida quando as execuções finais falham. Para gerar a revisão mais recente, usa `TERCIS_REVIEW_PREFIX=global-system`.
 
 ### Limites
 

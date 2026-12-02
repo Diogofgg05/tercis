@@ -10,7 +10,7 @@ def main():
   def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/catalog/','/fonts/','/preview/')) else path)
   def log_message(self,*args):pass
  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
- out=Path('output/design-review/refinement-zoom');out.mkdir(parents=True,exist_ok=True)
+ out=Path('output/design-review')/os.environ.get('TERCIS_ZOOM_PASS','refinement-zoom');out.mkdir(parents=True,exist_ok=True)
  reports=[];errors=[];geometry=[]
  try:
   with sync_playwright() as pw:
