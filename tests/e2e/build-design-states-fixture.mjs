@@ -10,9 +10,10 @@ import {PendingApprovalView} from './src/auth/PendingApprovalView';import {MFAGa
 import {AppErrorBoundary} from './src/components/AppErrorBoundary';import {StudioMotion} from './src/design/motion';
 import {PublicView} from './src/views/PublicView';
 import {ControlStates} from './tests/e2e/fixtures/control-states';
+import {WorkspaceStates} from './tests/e2e/fixtures/workspace-states';
 const state=new URLSearchParams(location.search).get('state');
 function Crash(){throw Error('Controlled visual QA failure');}
-const view=state==='controls'?<ControlStates/>:state==='landing'?<PublicView/>:state==='recovery'?<PasswordRecoveryView onComplete={()=>{}}/>:state==='pending'?<PendingApprovalView/>:state==='mfa'?<MFAGate><p>Verificado</p></MFAGate>:state==='error'?<AppErrorBoundary><Crash/></AppErrorBoundary>:<LoginView/>;
+const view=state==='workspace'?<WorkspaceStates/>:state==='controls'?<ControlStates/>:state==='landing'?<PublicView/>:state==='recovery'?<PasswordRecoveryView onComplete={()=>{}}/>:state==='pending'?<PendingApprovalView/>:state==='mfa'?<MFAGate><p>Verificado</p></MFAGate>:state==='error'?<AppErrorBoundary><Crash/></AppErrorBoundary>:<LoginView/>;
 createRoot(document.getElementById('root')).render(<StudioMotion>{view}</StudioMotion>);
 `,resolveDir:process.cwd(),loader:'tsx'},bundle:true,platform:'browser',format:'iife',outfile:out+'/app.js',jsx:'automatic',logLevel:'silent',plugins:[{name:'isolated-design-auth',setup(b){
  b.onLoad({filter:/[\\/]auth[\\/]context\.ts$/},()=>({loader:'js',contents:`

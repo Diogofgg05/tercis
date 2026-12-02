@@ -14,10 +14,13 @@ DETAILS = {'product':'Ficha do produto','editor-info':'Editor · dados','editor-
 FOLDERS = ['refinement','refinement-empty','refinement-stress','refinement-layout','refinement-controls','refinement-zoom','refinement-interactions','refinement-states','refinement-public','automatic-notifications']
 SUITES = ['tercis_ui_interactions','design_states','public_ui','automatic_workspace_notifications','quotes_workspace','recovery_pagination_phase30','commercial_experience_phase34','crm_catalog','quote_items_phase33','catalog_clients_redesign','communication_team_reports','layout_refinement','premium_controls','browser_zoom_review']
 PREFIX = os.environ.get('TERCIS_REVIEW_PREFIX','refinement')
-assert PREFIX in ['refinement','global-system']
+assert PREFIX in ['refinement','global-system','workspace-polish']
 if PREFIX != 'refinement':
     FOLDERS = [folder.replace('refinement',PREFIX).replace('automatic-notifications',PREFIX+'-notifications') for folder in FOLDERS] + [PREFIX+'-fields']
     SUITES = SUITES + ['field_system']
+if PREFIX=='workspace-polish':
+    FOLDERS=FOLDERS+[PREFIX+'-components']
+    SUITES=SUITES+['workspace_ui']
 
 def read(path):
     raw = Path(path).read_bytes()
@@ -73,9 +76,12 @@ def main():
     template = (ROOT/'scripts/refinement-review.html').read_text(encoding='utf8')
     if PREFIX!='refinement':
         template=template.replace('refinement',PREFIX).replace('automatic-notifications',PREFIX+'-notifications')
-        template=template.replace("cards('control-cards',data.captures['global-system-controls']);","cards('control-cards',[...data.captures['global-system-fields'],...data.captures['global-system-controls']]);")
+        token="cards('control-cards',data.captures['"+PREFIX+"-controls']);"
+        folders=[PREFIX+'-fields',PREFIX+'-controls']+([PREFIX+'-components'] if PREFIX=='workspace-polish' else [])
+        template=template.replace(token,"cards('control-cards',"+'['+','.join("...data.captures['"+folder+"']" for folder in folders)+']);')
+        if PREFIX=='workspace-polish':template=template.replace("let area='budgets'","let area='dashboard'")
     (OUT/(PREFIX+'.html')).write_text(template.replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/')),encoding='utf8')
-    for previous in [OUT/'tercis-ui.html']+([OUT/'refinement.html'] if PREFIX!='refinement' else []):
+    for previous in [OUT/'tercis-ui.html']+([OUT/'refinement.html'] if PREFIX!='refinement' else [])+([OUT/'global-system.html'] if PREFIX=='workspace-polish' else []):
       if previous.exists():
         old = previous.read_text(encoding='utf8')
         marker = '<!-- latest-refinement -->'
@@ -83,7 +89,8 @@ def main():
             old = old.replace('<body>','<body>'+marker) if '<body>' in old else old.replace('<header>',marker+'<header>',1)
             old = old.replace(marker,marker+f'<a href="{PREFIX}.html" style="display:block;padding:14px 24px;background:#2857dc;color:white;font:600 14px system-ui">Abrir a revisão global mais recente: controlos, catálogo, editor e mensagens →</a>',1)
         elif PREFIX!='refinement':
-            old=old.replace('href="refinement.html"','href="global-system.html"')
+            old=old.replace('href="refinement.html"',f'href="{PREFIX}.html"')
+            if PREFIX=='workspace-polish':old=old.replace('href="global-system.html"','href="workspace-polish.html"')
         previous.write_text(old,encoding='utf8')
     print(json.dumps({'frontend':tests,'package':report['releaseTests'],'axe':len(audits),'violations':0,'gallery':'output/design-review/'+PREFIX+'.html'},ensure_ascii=False))
 

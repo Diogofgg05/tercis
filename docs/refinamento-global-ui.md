@@ -2,9 +2,27 @@
 
 Esta revisão corrige os espaços desnecessários dos modais, a anatomia irregular dos cartões e a dispersão do editor. Acrescenta um sistema comum para campos e seleções pesquisáveis, aplicado aos módulos existentes. As alterações estão no código da aplicação; a galeria mostra capturas reais desses componentes.
 
-A revisão mais recente pode ser consultada localmente em [output/design-review/global-system.html](../output/design-review/global-system.html). Com o Vite na porta 5174: <http://127.0.0.1:5174/output/design-review/global-system.html>. A comparação da revisão inicial permanece em `refinement.html`.
+A revisão mais recente pode ser consultada localmente em [output/design-review/workspace-polish.html](../output/design-review/workspace-polish.html). Com o Vite na porta 5174: <http://127.0.0.1:5174/output/design-review/workspace-polish.html>. As comparações anteriores permanecem em `refinement.html` e `global-system.html`.
 
 A segunda passagem substitui 118 controlos existentes em 36 ficheiros pelos componentes comuns `Input`, `Textarea`, `Checkbox`, `Radio` e `FileInput`. Inclui autenticação, MFA, administração, clientes, orçamentos, catálogo, relatórios e mensagens. Os campos conservam o elemento nativo, as referências e os eventos que acionam os handlers originais.
+
+A terceira passagem trata a composição das páginas e os componentes de consulta: `MetricCard`, `Badge`, `SegmentedControl`, `NotificationItem` e `IconButton` com tooltip. Os indicadores são partilhados pelo dashboard, relatórios, catálogo, clientes, equipa, portal e administração. Os estados, seletores e ações mantêm os valores, permissões e callbacks existentes. Foram removidos 17 seletores antigos que contradiziam as novas regras de cor e dimensão.
+
+## Composição e consulta
+
+O dashboard concentra a cor na ação principal e usa superfícies neutras nos documentos, prioridades e contexto. Os indicadores têm uma hierarquia comum, os estados das propostas usam a mesma apresentação da listagem e o percurso mantém as contagens reais.
+
+Nos relatórios, o gráfico e a lista de clientes partilham a coluna principal quando três colunas ficam apertadas; os estados ocupam a coluna adjacente. Em ecrãs largos, a composição volta a três colunas. As ações de consulta dos indicadores continuam a abrir os documentos que compõem os valores.
+
+As escolhas de vista, os separadores da ficha do produto e os canais das mensagens usam `SegmentedControl`. As setas, Home e End deslocam o foco; Enter ou Espaço confirmam a escolha. A ativação mantém-se manual para preservar as verificações de alterações pendentes. Os botões de ícone mantêm um nome acessível e apresentam tooltips próprios ao passar o rato ou receber foco, sem transferir o foco para a indicação.
+
+As notificações usam linhas comuns para rascunhos, recuperação, mensagens, pedidos e propostas. Os textos de recuperação e as ações originais são preservados. Os atalhos de rascunhos mantêm-se no sino. Definições, acessos, autenticação e página pública conservam a composição das passagens anteriores e herdam os controlos e estados comuns; não foi acrescentada uma nova reorganização dessas páginas nesta passagem.
+
+![Dashboard antes e depois](assets/ui-refinement/workspace-polish-dashboard.png)
+
+![Relatórios antes e depois](assets/ui-refinement/workspace-polish-reports.png)
+
+![Equipa no telemóvel antes e depois](assets/ui-refinement/workspace-polish-team.png)
 
 ## Resultado por área
 
@@ -79,9 +97,9 @@ A matriz principal contém nove áreas nos dez ecrãs seguintes, com registos, s
 
 Os testes medem alturas e alinhamento dos cartões, posição do rodapé dos modais, proporção do resumo, colisões dos botões, valores financeiros extensos, foco de diálogos aninhados, pesquisa e seleção com teclado. Os fluxos de gravação, recuperação, paginação, permissões, anexos privados e isolamento dos destinatários são novamente executados. O teste de zoom utiliza a preferência real de página de um perfil Chromium temporário e confirma `devicePixelRatio`, a 125%, 150% e 200%.
 
-A execução mais recente passou no typecheck, lint, build, 131 testes de frontend, 6 testes de empacotamento e 15 programas de verificação do navegador. As 479 verificações axe terminaram sem violações automáticas. O relatório guardado identifica os estados e as contagens. As dependências mantêm o mesmo lockfile da revisão anterior, cujo audit terminou com zero alertas conhecidos.
+A execução mais recente passou no typecheck, lint, build, 131 testes de frontend, 6 testes de empacotamento e 16 programas de verificação do navegador. As 495 verificações axe terminaram sem violações automáticas. O relatório guardado identifica os estados e as contagens. As dependências mantêm o mesmo lockfile da revisão anterior, cujo audit terminou com zero alertas conhecidos.
 
-O build mantém um aviso de tamanho no módulo diferido da biblioteca de fabricantes (cerca de 507 kB). O pacote principal fica em cerca de 475 kB; os menus e o calendário são carregados à parte.
+O build mantém um aviso de tamanho no módulo diferido da biblioteca de fabricantes (cerca de 507 kB). O pacote principal fica em cerca de 477 kB; os menus e o calendário são carregados à parte.
 
 Os resultados e contagens finais estão no [relatório guardado com a revisão](assets/ui-refinement/verification.json). As verificações podem ser repetidas com:
 
@@ -95,7 +113,7 @@ node tests/e2e/build-design-states-fixture.mjs
 node tests/e2e/build-controls-network-fixture.mjs
 ```
 
-Os testes de navegador usam Python Playwright, Microsoft Edge e axe-core locais. `field_system.py`, `layout_refinement.py`, `premium_controls.py`, `browser_zoom_review.py`, `refinement_comparison.py` e `redesign_review.py` produzem as medições e capturas. `field_system.py` verifica ainda os eventos reais de formulário, anos bissextos, intervalos, ficheiros, foco aninhado e falhas do ficheiro do calendário. `scripts/refinement-review.py` agrega os resultados e recusa gerar uma verificação bem-sucedida quando as execuções finais falham. Para gerar a revisão mais recente, usa `TERCIS_REVIEW_PREFIX=global-system`.
+Os testes de navegador usam Python Playwright, Microsoft Edge e axe-core locais. `workspace_ui.py`, `field_system.py`, `layout_refinement.py`, `premium_controls.py`, `browser_zoom_review.py`, `refinement_comparison.py` e `redesign_review.py` produzem as medições e capturas. `workspace_ui.py` verifica ativação manual por teclado, tooltips sem transferência de foco, menus de ações reais, consulta de relatórios e notificações; mede ainda o contraste dos valores dos indicadores contra os extremos dos gradientes, que o axe pode classificar como revisão incompleta. `field_system.py` verifica os eventos reais de formulário, anos bissextos, intervalos, ficheiros, foco aninhado e falhas do ficheiro do calendário. `scripts/refinement-review.py` agrega os resultados e recusa gerar uma verificação bem-sucedida quando as execuções finais falham. Para gerar a revisão mais recente, usa `TERCIS_REVIEW_PREFIX=workspace-polish`.
 
 ### Limites
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T18:01:33.101423+00:00",
+  "generatedAt": "2026-12-02T20:50:55.098426+00:00",
   "frontendTests": 131,
   "releaseTests": 6,
   "browserSuites": [
@@ -17,7 +17,8 @@
     "layout_refinement",
     "premium_controls",
     "browser_zoom_review",
-    "field_system"
+    "field_system",
+    "workspace_ui"
   ],
   "viewports": [
     [
@@ -88,26 +89,27 @@
       "outerHeight": 900
     }
   ],
-  "axeScans": 479,
+  "axeScans": 495,
   "axeViolations": 0,
-  "axeIncompleteRules": 1024,
+  "axeIncompleteRules": 1052,
   "capturesByFolder": {
-    "global-system": 90,
-    "global-system-empty": 90,
-    "global-system-stress": 90,
-    "global-system-layout": 81,
-    "global-system-controls": 20,
-    "global-system-zoom": 36,
-    "global-system-interactions": 22,
-    "global-system-states": 23,
-    "global-system-public": 10,
-    "global-system-notifications": 5,
-    "global-system-fields": 16,
-    "global-system-before": 28,
-    "global-system-targets": 12
+    "workspace-polish": 90,
+    "workspace-polish-empty": 90,
+    "workspace-polish-stress": 90,
+    "workspace-polish-layout": 81,
+    "workspace-polish-controls": 20,
+    "workspace-polish-zoom": 36,
+    "workspace-polish-interactions": 22,
+    "workspace-polish-states": 23,
+    "workspace-polish-public": 10,
+    "workspace-polish-notifications": 5,
+    "workspace-polish-fields": 16,
+    "workspace-polish-components": 16,
+    "workspace-polish-before": 100,
+    "workspace-polish-targets": 12
   },
   "dependencyAlerts": 0,
-  "baseline": "8ca2c3722e88d15b693c15ca0c7ea7c676285f86",
+  "baseline": "85a7f5fa54a0611b4654d27bb88da9dfc8b6f358",
   "limits": [
     "Dados sintéticos com o transporte da API isolado; o ambiente alojado não foi validado nesta revisão.",
     "Axe tem regras que exigem revisão manual e não substitui leitor de ecrã nem testes em dispositivos físicos.",
