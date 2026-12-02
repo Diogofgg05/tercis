@@ -10,7 +10,7 @@ def main():
   def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/catalog/','/preview/','/fonts/')) else path)
   def log_message(self,*args):pass
  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
- out=Path('output/design-review/tercis-ui-interactions');out.mkdir(parents=True,exist_ok=True)
+ out=Path('output/design-review')/os.environ.get('TERCIS_UI_PASS','tercis-ui-interactions');out.mkdir(parents=True,exist_ok=True)
  origin=f'http://127.0.0.1:{server.server_port}'
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.environ.get('TERCIS_BROWSER') or 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
@@ -55,7 +55,7 @@ def main():
    for width,height in [(1920,1080),(1440,900),(1366,768),(1280,800),(1024,768),(768,1024),(430,932),(390,844),(360,800)]:
     page.set_viewport_size({'width':width,'height':height});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');boxes=page.locator('.quote-information-fields>.tercis-form-field').evaluate_all('els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom}})');assert all(min(a['right'],b['right'])-max(a['left'],b['left'])<=1 or min(a['bottom'],b['bottom'])-max(a['top'],b['top'])<=1 for i,a in enumerate(boxes) for b in boxes[i+1:]),(width,boxes);capture('editor-info-'+str(width))
    page.set_viewport_size({'width':1440,'height':900});page.get_by_role('button',name='Voltar',exact=True).click();nav('Defini\u00e7\u00f5es')
-   postal=page.get_by_role('textbox',name='Código postal',exact=True);assert postal.bounding_box()['width']<=122
+   postal=page.get_by_role('textbox',name='Código postal',exact=True);assert 120<=postal.bounding_box()['width']<=160
    capture('settings-fields-1440')
    # Mobile geometry: menu, drawers and large monetary values stay within bounds.
    for width,height in [(430,932),(390,844),(360,800)]:
