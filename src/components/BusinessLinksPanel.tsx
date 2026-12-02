@@ -1,3 +1,5 @@
+import {Input} from './Input';
+import {PremiumSelect} from './PremiumSelect';
 import {createRequestGuard} from '../lib/requestGuard';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeftRight, CheckCircle2, Copy, Link2, Plus, XCircle } from 'lucide-react';
@@ -236,20 +238,20 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
       </>}>
       <div className="space-y-3 pt-2">
         <label className="block text-xs font-semibold">Ficha local
-          <select value={companyId} className="tercis-input mt-2"
+          <PremiumSelect value={companyId} className="tercis-input mt-2"
             onChange={event=>setCompanyId(event.target.value)} disabled={Boolean(issuedCode)}>
             {!companyId&&<option value="">Escolha uma empresa</option>}
             {companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
-          </select>
+          </PremiumSelect>
         </label>
         <label className="block text-xs font-semibold">Papel da empresa na sua organização
-          <select className="tercis-input mt-2" value={role}
+          <PremiumSelect className="tercis-input mt-2" value={role}
             onChange={event=>setRole(event.target.value as Relationship)}
             disabled={Boolean(issuedCode)}>
             <option value="client">Cliente</option>
             <option value="supplier">Fornecedor</option>
             <option value="both">Cliente e fornecedor</option>
-          </select>
+          </PremiumSelect>
         </label>
         {issuedCode&&<div className="rounded-xl border border-blue-200 bg-blue-50 p-3">
           <p className="text-xs font-bold text-blue-900">Código de utilização única</p>
@@ -283,7 +285,7 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
         </button>}
       </>}>
       <label className="block text-xs font-semibold pt-2">Código de convite
-        <input className="tercis-input mt-2" data-autofocus
+        <Input className="tercis-input mt-2" data-autofocus
           placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
           maxLength={36} value={acceptCode}
           onChange={event=>{

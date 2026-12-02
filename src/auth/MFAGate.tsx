@@ -1,3 +1,5 @@
+import {Input} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { KeyRound, ShieldCheck } from 'lucide-react';
@@ -97,10 +99,10 @@ export function MFAGate({ children }: { children: ReactNode }) {
       <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 mb-6"><KeyRound size={27}/></div>
       <h1 className="font-bold text-2xl tracking-tight text-slate-900">Verificação de segurança</h1>
       <p className="text-sm text-slate-500 mt-3 mb-6">Introduza o código de 6 dígitos da aplicação autenticadora associada à sua conta Tercis.</p>
-      {factors.length>1&&<label className="block text-sm font-semibold mb-4">Fator de autenticação<select aria-label="Fator de autenticação" className="tercis-input mt-2" value={factorId} disabled={verifying} onChange={event=>{setFactorId(event.target.value);setCode('');setError('');}}>{factors.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+      {factors.length>1&&<label className="block text-sm font-semibold mb-4">Fator de autenticação<PremiumSelect aria-label="Fator de autenticação" className="tercis-input mt-2" value={factorId} disabled={verifying} onChange={event=>{setFactorId(event.target.value);setCode('');setError('');}}>{factors.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</PremiumSelect></label>}
       <label className="block text-sm font-semibold text-slate-700">
         Código TOTP
-        <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6}
+        <Input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6}
           value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,'').slice(0,6))}
           placeholder="000000" className="tercis-input mt-2 text-xl tracking-[.32em] font-mono"/>
       </label>

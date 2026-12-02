@@ -14,7 +14,8 @@ def check_panels(page, width):
       const items=box('.quote-items-card'), notes=box('.quote-item-notes-card');
       const entry=box('.quote-item-entry'), finance=box('.quote-financial-summary');
       return {picker:picker.height,search:search.height,note:note.height,list:list.height,
-        items:items.height,notes:notes.height,gap:items.top-entry.bottom,sidebarGap:notes.top-finance.bottom,
+        items:items.height,notes:notes.height,gap:items.top-entry.bottom,
+        notesContained:notes.top>=finance.top&&notes.bottom<=finance.bottom&&notes.left>=finance.left&&notes.right<=finance.right,
         overflow:document.documentElement.scrollWidth>innerWidth+1};
     }""")
     sizes['width']=width
@@ -23,8 +24,7 @@ def check_panels(page, width):
     assert 72<=sizes['note']<=180 and sizes['list']<=460,sizes
     assert not sizes['overflow'],sizes
     assert 8 <= sizes['gap'] <= 20,sizes
-    if width > 900:
-        assert 8 <= sizes['sidebarGap'] <= 20,sizes
+    assert sizes['notesContained'],sizes
 
 
 def main():
@@ -48,15 +48,16 @@ def main():
             # Exercise the actual popup: choosing an option closes it so the
             # very next click adds the selected product without dismissing a menu.
             picker.click()
-            picker.press('ArrowDown')
-            picker.press('Enter')
+            page.locator('[data-tercis-select-popup] input').wait_for()
+            page.keyboard.press('ArrowDown')
+            page.keyboard.press('Enter')
             expect(picker).to_have_value('part-0')
             page.get_by_role('button',name='Adicionar',exact=True).click()
             expect(page.locator('.quote-items-card tbody tr')).to_have_count(1)
             page.get_by_role('button',name='Remover Componente industrial 0',exact=True).click()
             expect(page.locator('.quote-items-card tbody tr')).to_have_count(0)
             picker.click()
-            picker.press('Escape')
+            page.keyboard.press('Escape')
             page.get_by_label('Notas do item',exact=True).click()
             expect(page.get_by_label('Notas do item',exact=True)).to_be_focused()
             picker.click()

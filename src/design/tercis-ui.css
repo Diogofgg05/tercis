@@ -43,7 +43,7 @@
 }
 
 .tercis-brand-copy>span {
-  font-size: 10px;
+  font-size: 11px;
   color: #a6bbb4 !important;
 }
 
@@ -88,7 +88,7 @@
 
 .tercis-organization small {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #acc0b6;
   margin-top: 3px;
 }
@@ -102,7 +102,7 @@
 }
 
 .tercis-sidebar-section-title {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .1em;
   color: #9eb2a9 !important;
   margin: 0 10px 8px;
@@ -146,7 +146,7 @@
 .tercis-sidebar-count {
   background: #d7efb21a !important;
   color: #e3f2cf !important;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .tercis-sidebar-footer {
@@ -168,7 +168,7 @@
 
 .tercis-sidebar-user-copy>span {
   color: #adc0b6 !important;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .tercis-sidebar-avatar {
@@ -178,7 +178,7 @@
   background: #355349 !important;
   color: #dcecd6 !important;
   border-radius: 8px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .tercis-sidebar-signout,.tercis-sidebar-collapse,.tercis-sidebar-close {
@@ -193,7 +193,7 @@
 }
 
 .tercis-sidebar-collapse {
-  font-size: 10px;
+  font-size: 11px;
   justify-content: center;
   min-height: 30px;
 }
@@ -227,7 +227,7 @@
 }
 
 .workspace-today {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--studio-muted);
   white-space: nowrap;
 }
@@ -254,7 +254,7 @@
   border: 1px solid #dfe4d9;
   border-radius: 4px;
   padding: 2px 5px;
-  font-size: 9px;
+  font-size: 11px;
   color: #596559;
 }
 
@@ -270,7 +270,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 11px;
   color: #53645b;
   white-space: nowrap;
 }
@@ -314,7 +314,7 @@
 }
 
 .tercis-main[data-redesigned=true] .tercis-eyebrow,.quotes-workspace .quotes-eyebrow {
-  font-size: 9px !important;
+  font-size: 11px !important;
   letter-spacing: .1em;
   color: #566b5d;
   margin-bottom: 4px;
@@ -332,7 +332,7 @@
 }
 
 .tercis-main[data-redesigned=true] table th {
-  font-size: 10px;
+  font-size: 11px;
   padding-block: 10px;
   letter-spacing: .04em;
   background: #eef0ea;
@@ -389,8 +389,8 @@
 
 .tercis-form-label {
   line-height: 1.45;
-  font-size: 11px !important;
-  overflow-wrap: anywhere;
+  font-size: 12px !important;
+  overflow-wrap: normal;
 }
 
 .tercis-form-field[data-field-size=xs] {
@@ -461,7 +461,7 @@
   padding: 5px 8px;
   border-radius: 5px;
   color: #5a6757;
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -547,7 +547,7 @@
 
 .command-result-copy small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: #5b6d59;
   margin-top: 3px;
 }
@@ -570,7 +570,7 @@
   padding: 10px 16px;
   border-top: 1px solid #e1e6db;
   background: #f0f3eb;
-  font-size: 10px;
+  font-size: 11px;
   color: #5d705e;
 }
 
@@ -715,7 +715,7 @@
 }
 
 .quote-assignee {
-  font-size: 10px;
+  font-size: 11px;
   color: #62735f;
 }
 
@@ -731,7 +731,7 @@
 
 .quote-reference {
   color: #61715d;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .quotes-selection-bar {
@@ -820,7 +820,7 @@
 
 .quotes-board-column>header>span {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .quotes-board-column>.quote-document-card+.quote-document-card {
@@ -842,7 +842,7 @@
 }
 
 .quotes-board-hint {
-  font-size: 10px;
+  font-size: 11px;
   color: #586f58;
 }
 
@@ -886,7 +886,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 11px;
   color: #52664f;
 }
 
@@ -906,7 +906,7 @@
 }
 
 .tercis-command-dialog [cmdk-group-heading] {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .09em;
   text-transform: uppercase;
   color: #697965;
@@ -1115,16 +1115,12 @@
   font-weight: 550;
 }
 
-.overview-metric:first-child strong {
-  color: #2c4f38;
-}
-
 .overview-metric-label {
   font-size: 11px;
 }
 
 .overview-metric small {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .overview-detail-grid {
@@ -1146,7 +1142,7 @@
 }
 
 .overview-document-state {
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .overview-pipeline {
@@ -1238,7 +1234,7 @@
 }
 
 .budget-editor .quote-composer {
-  grid-template-columns: minmax(0,1fr) minmax(265px,300px);
+  grid-template-columns: minmax(0,3fr) minmax(320px,1fr);
   gap: 16px;
 }
 
@@ -1251,8 +1247,7 @@
 }
 
 .budget-editor .quote-editor-sidebar {
-  position: sticky;
-  top: 16px;
+  position: static;
 }
 
 .budget-editor .quote-editor-card {
@@ -1448,7 +1443,7 @@
 }
 
 .quote-editor-keyboard {
-  font-size: 10px;
+  font-size: 11px;
   color: #586c57;
   padding-top: 12px;
 }
@@ -1550,7 +1545,7 @@
     height: auto;
     white-space: normal;
     text-align: center;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.2;
     overflow: visible;
     flex: unset;
@@ -1563,20 +1558,6 @@
 }
 
 @media (min-width:1500px) {
-  .budget-editor .quote-data-stack {
-    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
-    align-items: start;
-  }
-  .budget-editor .quote-information {
-    grid-column: 1;
-  }
-  .budget-editor .quote-panels {
-    grid-column: 1;
-  }
-  .budget-editor .quote-commercial-fields {
-    grid-column: 2;
-    grid-row: 1/3;
-  }
   .overview-detail-grid {
     grid-template-columns: minmax(0,1fr) 320px;
   }
@@ -1765,7 +1746,7 @@
     gap: 5px;
   }
   .overview-priority strong {
-    font-size: 10px;
+    font-size: 11px;
   }
   .overview-priority-count {
     font-size: 24px;
@@ -1797,7 +1778,7 @@
     display: none;
   }
   .overview-document-identity>small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .overview-context {
     grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
@@ -1861,7 +1842,7 @@
     padding: 14px;
   }
   .command-footer {
-    font-size: 9px;
+    font-size: 11px;
     flex-wrap: wrap;
   }
   .command-search-line input {
@@ -1905,7 +1886,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 0 8px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: .06em;
   color: #526b47;
@@ -1926,7 +1907,7 @@
   border-radius: 6px;
   background: #e8efde;
   color: #49683b;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .notification-list>button {
@@ -2084,7 +2065,7 @@
 
 .client-record-drawer .company-record-hero span {
   color: #597247;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .client-record-drawer .company-record-hero h3 {
@@ -2103,7 +2084,7 @@
   background: #f8fbf2;
   color: #42632f;
   border-color: #cdddbb;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .company-logo-upload {
@@ -2120,7 +2101,7 @@
 }
 
 .company-logo-upload span {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0;
   font-weight: 550;
 }
@@ -2152,7 +2133,7 @@
 }
 
 .client-record-drawer .company-record-metrics small {
-  font-size: 10px;
+  font-size: 11px;
   color: #5e7352;
 }
 
@@ -2320,7 +2301,7 @@
 }
 
 .portal-metrics small {
-  font-size: 10px;
+  font-size: 11px;
   color: #63765a;
   display: block;
   margin-top: 5px;
@@ -2380,7 +2361,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  font-size: 10px;
+  font-size: 11px;
   color: #657b55;
   margin-bottom: 16px;
 }
@@ -2414,7 +2395,7 @@
   width: 100%;
   border-top: 1px solid #e4e9db;
   padding-top: 12px;
-  font-size: 10px;
+  font-size: 11px;
   color: #5b7350;
 }
 
@@ -2480,7 +2461,7 @@
     font-size: 22px;
   }
   .portal-metrics small {
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.6;
   }
   .portal-proposal {
@@ -2496,7 +2477,7 @@
     margin: 14px 0;
   }
   .portal-proposal-bottom {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 
@@ -2535,6 +2516,16 @@
 .budget-editor .quote-panels-empty>div {
   grid-column: 2;
   grid-row: 1;
+  flex-wrap: wrap;
+}
+
+.budget-editor .quote-panels-empty .quote-panel-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2853b6;
+  border-color: #cbd9ee;
+  background: #f5f8ff;
 }
 
 .budget-editor .quote-panels-footer {
@@ -2609,6 +2600,1606 @@
 .notification-trigger>span {
   background: var(--studio-brand);
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
 }
+
+/* Content determines panel height; only the body scrolls when space runs out. */
+
+.tercis-modal-overlay.studio-dialog-overlay {
+  --dialog-inset: 16px;
+  padding: var(--dialog-inset);
+}
+
+.tercis-modal-panel.studio-dialog {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: min(var(--dialog-width,560px),100%);
+  max-height: calc(100dvh - var(--dialog-inset) * 2);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+}
+
+.studio-dialog[data-size=sm] {
+  --dialog-width: 420px;
+}
+
+.studio-dialog[data-size=md] {
+  --dialog-width: 560px;
+}
+
+.studio-dialog[data-size=lg] {
+  --dialog-width: 680px;
+}
+
+.studio-dialog[data-size=xl] {
+  --dialog-width: 880px;
+}
+
+.studio-dialog[data-size=wide] {
+  --dialog-width: 1100px;
+}
+
+.studio-dialog-overlay.is-drawer {
+  align-items: flex-start;
+}
+
+.studio-dialog-overlay.is-drawer .studio-dialog {
+  height: auto;
+  max-width: min(var(--dialog-width,760px),100%);
+}
+
+.studio-dialog>.tercis-modal-header,.studio-dialog>.tercis-modal-footer,.studio-dialog>.tercis-dialog-meta {
+  flex: 0 0 auto;
+}
+
+.studio-dialog>.tercis-modal-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.studio-dialog>.tercis-modal-header {
+  padding: 16px 20px;
+  gap: 12px;
+}
+
+.studio-dialog>.tercis-modal-footer {
+  padding: 12px 20px;
+  gap: 8px;
+  margin: 0;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.studio-dialog .tercis-modal-header h2 {
+  font-size: 20px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.studio-dialog[data-size=sm] .tercis-modal-header h2 {
+  font-size: 18px;
+}
+
+.studio-dialog .tercis-modal-header p {
+  font-size: 12px;
+}
+
+.studio-dialog .tercis-dialog-eyebrow {
+  font-size: 11px;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.studio-dialog .tercis-modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.studio-dialog .tercis-form-section {
+  min-height: 0;
+}
+
+.tercis-action-menu {
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  overflow-y: auto;
+}
+
+/* A product sheet has two useful zones, without repeated identity blocks. */
+
+.product-detail-drawer .product-details {
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.product-detail-drawer .product-visual {
+  display: block;
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#f0f3f5,#f9fafb);
+}
+
+.product-detail-drawer .product-photo-large {
+  width: 100%;
+  height: 300px;
+  padding: 4px;
+  background: white;
+  border-radius: 8px;
+}
+
+.product-detail-drawer .product-photo-large.product-photo-family {
+  padding-bottom: 26px;
+}
+
+.product-detail-drawer .product-visual figcaption {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  overflow-wrap: anywhere;
+}
+
+.product-detail-drawer .product-information h3 {
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-detail-drawer .product-codes {
+  margin: 8px 0 16px;
+  font-size: 12px;
+}
+
+.product-detail-drawer .product-codes strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.product-detail-drawer .product-detail-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--studio-line);
+}
+
+.product-detail-drawer .product-detail-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 4px;
+  font-size: 12px;
+  gap: 5px;
+}
+
+.product-detail-drawer .product-detail-section {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.product-detail-drawer .product-info-grid {
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.product-detail-drawer .product-supplier {
+  grid-column: 1 / -1;
+}
+
+.product-detail-drawer .product-info-grid span {
+  font-size: 12px;
+}
+
+.product-detail-drawer .product-info-grid strong {
+  font-size: 13px;
+}
+
+.product-detail-drawer .product-cost-box {
+  padding: 14px;
+  border-radius: 9px;
+  background: #edf2fb;
+  border-color: #dae3f5;
+}
+
+.product-detail-drawer .product-cost-box>span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #36547b;
+}
+
+.product-detail-drawer .product-cost-box>p {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.product-detail-drawer .product-specification-list {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 16px;
+}
+
+.product-detail-drawer .product-specification-list>div {
+  display: block;
+  padding: 10px 0;
+  min-width: 0;
+}
+
+.product-detail-drawer .product-specification-list dt {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.product-detail-drawer .product-specification-list dd {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.product-detail-drawer .product-spec-note {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 12px;
+  align-items: flex-start;
+}
+
+.product-detail-drawer .product-spec-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.catalog-variant-warning {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.catalog-variant-warning svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Shared card anatomy: image, identity, technical preview, cost, aligned actions. */
+
+.catalog-page .catalog-gallery {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr));
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px;
+  background: #eef1f4;
+}
+
+.catalog-page .catalog-gallery .product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #dce3e9;
+  border-radius: 12px;
+  overflow: visible;
+}
+
+.catalog-page .catalog-gallery .product-card:nth-child(4n+2) {
+  background: #fff;
+}
+
+.catalog-page .catalog-gallery .product-card>button.product-card-photo {
+  display: block;
+  width: 100%;
+  padding: 12px 12px 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.catalog-page .catalog-gallery .product-card-photo>.product-photo {
+  width: 100%;
+  height: 190px;
+  border: 0;
+  border-radius: 8px;
+  padding: 4px;
+  background: linear-gradient(145deg,#f3f6f7,#fafbfc);
+}
+
+.catalog-page .catalog-gallery .product-card-photo>.product-photo-family {
+  padding-bottom: 23px;
+}
+
+.catalog-page .catalog-gallery .product-photo img {
+  padding: 0;
+  max-height: 100%;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}
+
+.catalog-page .catalog-gallery .product-photo-family-label {
+  font-size: 11px;
+  line-height: 15px;
+  padding: 3px;
+  color: #3e5260;
+  background: #e9eef2;
+}
+
+.catalog-page .catalog-gallery .product-card-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  min-height: 0;
+}
+
+.catalog-page .product-card .catalog-card-brand {
+  display: block;
+  font-size: 12px;
+  line-height: 18px;
+  color: #46675a;
+  font-weight: 700;
+}
+
+.catalog-page .product-card-title {
+  display: block;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 22px;
+  color: var(--studio-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.catalog-page .product-card-title>button {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  line-height: 22px;
+}
+
+.catalog-page .product-card-title:hover {
+  color: var(--studio-brand);
+}
+
+.catalog-page .product-card-reference {
+  font-size: 12px;
+  font-family: var(--studio-mono);
+  line-height: 18px;
+  color: #536477;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.catalog-page .product-card .catalog-card-category {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--studio-muted);
+  margin: 0;
+}
+
+.catalog-page .catalog-gallery .product-card-technical {
+  padding: 0 16px 12px;
+  margin: 0;
+  border: 0;
+}
+
+.catalog-page .product-card .catalog-technical-highlights {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 4px;
+  margin: 0;
+}
+
+@media (min-width:768px) {
+  .catalog-page .catalog-gallery[data-layout=list] {
+    display: none;
+  }
+}
+
+.budget-editor .quote-information .quote-reference-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 212px;
+}
+
+.budget-editor .quote-reference-meta>.tercis-form-label {
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-size: 11px !important;
+}
+
+.catalog-page .product-card .catalog-technical-highlights>div {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.catalog-page .product-card .catalog-technical-highlights dt,.catalog-page .product-card .catalog-technical-highlights dd {
+  font-size: 12px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.catalog-page .product-card .catalog-technical-highlights dd {
+  text-align: right;
+  color: #344858;
+  font-weight: 600;
+}
+
+.product-card-no-specs {
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--studio-muted);
+}
+
+.product-card-specs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin-top: 6px;
+  color: #315dc0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.catalog-page .product-card .catalog-variant-warning {
+  padding: 6px 8px;
+  margin: 4px 0 0;
+  border-radius: 6px;
+  color: #80500f;
+  background: #fff5e0;
+}
+
+.catalog-page .catalog-price-alert p {
+  color: #78541d;
+  font-size: 12px;
+}
+
+.catalog-page .product-card .catalog-cost-state.is-pending>span {
+  color: #7b591c;
+}
+
+.catalog-page .product-card .catalog-cost-state.is-stale>span {
+  color: #82541d;
+}
+
+.catalog-page .product-card .catalog-revalidate-button {
+  color: #78541d;
+}
+
+.catalog-page .product-card-cost {
+  margin-top: auto;
+  padding: 12px 16px;
+  background: #f3f6fa;
+  border-block: 1px solid #e3e9f0;
+}
+
+.product-card-cost-label {
+  display: block;
+  color: #4f6277;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.product-card .catalog-cost-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.product-card .catalog-cost-state>strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: #263f54;
+  white-space: nowrap;
+}
+
+.product-card .catalog-cost-state>span,.product-card .catalog-cost-state time {
+  font-size: 11px;
+  line-height: 17px;
+  margin: 0;
+}
+
+.product-card .catalog-revalidate-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 30px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.catalog-page .catalog-gallery .product-card .product-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  gap: 8px;
+  margin: 0;
+  border: 0;
+}
+
+.catalog-page .product-card-actions .tercis-button {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.product-card-actions>div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.product-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #516679;
+  border: 1px solid #dce4ec;
+  border-radius: 8px;
+  background: white;
+}
+
+.product-card-icon:hover {
+  color: var(--studio-brand);
+  background: var(--studio-brand-soft);
+}
+
+/* The editor is a flowing document with one financial rail, at every wide size. */
+
+.budget-editor .quote-data-stack {
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+}
+
+.budget-editor .quote-data-stack>section {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.budget-editor .quote-information-fields {
+  gap: 12px 16px;
+}
+
+.budget-editor .quote-editor-card h2,.budget-editor .quote-editor-card h3 {
+  font-size: 16px;
+}
+
+.budget-editor .quote-card-heading p,.budget-editor .quote-information-title p {
+  font-size: 13px;
+}
+
+.budget-editor .quote-editor-meta {
+  min-height: 0;
+  margin: 10px 0 14px;
+}
+
+.budget-editor .quote-editor-actions {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.budget-editor .quote-editor-actions .quote-workflow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.tercis-main .budget-editor .quote-editor-actions .tercis-button {
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.budget-editor .quote-editor-sidebar {
+  display: block;
+  min-width: 0;
+  align-self: start;
+}
+
+.budget-editor .quote-financial-summary {
+  background: linear-gradient(145deg,#203b38,#152d30);
+}
+
+.budget-editor .quote-financial-summary>.quote-card-heading p {
+  font-size: 12px;
+  color: #cedcd4;
+}
+
+.budget-editor .quote-financial-lines,.budget-editor .quote-composer[data-section=items] .quote-financial-lines {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.budget-editor .quote-financial-lines>div,.budget-editor .quote-composer[data-section=items] .quote-financial-lines>div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  grid-column: auto;
+}
+
+.budget-editor .quote-financial-lines dt,.budget-editor .quote-composer[data-section=items] .quote-financial-lines dt {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.budget-editor .quote-financial-lines dd,.budget-editor .quote-composer[data-section=items] .quote-financial-lines dd {
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.budget-editor .quote-financial-total,.budget-editor .quote-composer[data-section=items] .quote-financial-total {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.budget-editor .quote-financial-total>span {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.budget-editor .quote-financial-total>strong,.budget-editor .quote-composer[data-section=items] .quote-financial-total>strong {
+  font-size: 32px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+
+.budget-editor .quote-financial-total>small,.budget-editor .quote-composer[data-section=items] .quote-financial-total>small {
+  font-size: 12px;
+  align-self: auto;
+  margin: 0;
+}
+
+.budget-editor .quote-financial-options,.budget-editor .quote-composer[data-section=items] .quote-financial-options {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+}
+
+.budget-editor .quote-financial-options>.quote-tax-field,.budget-editor .quote-composer[data-section=items] .quote-financial-options>.quote-tax-field {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  max-width: none;
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.budget-editor .quote-financial-options .quote-tax-field>.tercis-form-label,.budget-editor .quote-composer[data-section=items] .quote-tax-field>.tercis-form-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip: auto;
+  overflow: visible;
+  white-space: nowrap;
+  font-size: 12px !important;
+}
+
+.tercis-main .budget-editor .quote-tax-field>.tercis-input {
+  width: 80px;
+  max-width: 80px;
+  min-width: 72px;
+  min-height: 36px;
+  padding: 7px 10px !important;
+  text-align: right;
+}
+
+.budget-editor .quote-financial-options>.quote-checkbox,.budget-editor .quote-composer[data-section=items] .quote-financial-options>.quote-checkbox {
+  grid-column: auto;
+  grid-row: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.budget-editor .quote-checkbox input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+
+.budget-editor .quote-financial-notes {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid #ffffff26;
+}
+
+.budget-editor .quote-financial-notes>.quote-editor-card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.budget-editor .quote-financial-notes .quote-editor-card h3 {
+  color: #f1f5ee;
+  font-size: 14px;
+}
+
+.budget-editor .quote-financial-notes .quote-editor-card>.mb-3>p {
+  font-size: 12px;
+  color: #c8d8d1;
+  line-height: 1.5;
+}
+
+.tercis-main .budget-editor .quote-financial-notes .quote-editor-card>textarea {
+  height: auto;
+  min-height: 88px;
+  max-height: 220px;
+  flex: none;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f5f8f6;
+  background: #112d2b;
+  border-color: #607d75;
+}
+
+.budget-editor .quote-financial-notes textarea::placeholder {
+  color: #b5cbc1;
+}
+
+@media (min-width:1180px) and (min-height:900px) {
+  .budget-editor .quote-editor-sidebar {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+@media (min-width:768px) and (max-width:1100px) {
+  .budget-editor .quote-composer {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .budget-editor .quote-financial-summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 0 24px;
+    align-items: start;
+  }
+  .budget-editor .quote-financial-summary>.quote-card-heading {
+    grid-column: 1;
+  }
+  .budget-editor .quote-financial-summary>.quote-financial-lines {
+    grid-column: 1;
+  }
+  .budget-editor .quote-financial-summary>.quote-financial-total {
+    grid-column: 1;
+  }
+  .budget-editor .quote-financial-summary>.quote-financial-options {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin-top: 0;
+  }
+  .budget-editor .quote-financial-summary>.quote-financial-notes {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+  }
+}
+
+/* The inbox has a directory, a bounded history and optional contact context. */
+
+.communication-page .communication-channel strong {
+  font-size: 13px;
+}
+
+.communication-page .communication-channel p {
+  font-size: 12px;
+}
+
+.communication-page .direct-chat,.communication-page .direct-chat.is-idle,.communication-page .direct-chat.has-conversation {
+  display: grid;
+  grid-template-columns: minmax(280px,304px) minmax(0,1fr);
+  align-items: stretch;
+  height: min(680px,calc(100dvh - 224px));
+  min-height: 440px;
+  border-color: #d8e1e4;
+  border-radius: 12px;
+}
+
+.communication-page .chat-directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-right: 1px solid #dfe6e9;
+  background: #f5f7f8;
+}
+
+.communication-page .chat-directory-heading h2 {
+  font-size: 16px;
+}
+
+.communication-page .chat-directory-heading p {
+  font-size: 12px;
+}
+
+.communication-page .chat-directory-heading {
+  padding: 16px 16px 12px;
+}
+
+.communication-page .chat-add-contact {
+  flex: none;
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.communication-page .chat-directory>.chat-search {
+  flex: none;
+  min-height: 38px;
+}
+
+.communication-page .chat-directory>.chat-search input {
+  font-size: 13px;
+}
+
+.communication-page .chat-filters {
+  flex: none;
+  flex-wrap: wrap;
+}
+
+.communication-page .chat-filters button {
+  min-height: 32px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.communication-page .chat-contacts,.communication-page .is-idle .chat-contacts {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.communication-page .chat-contact {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  align-items: center;
+}
+
+.communication-page .chat-contact .profile-image {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.communication-page .chat-contact-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.communication-page .chat-contact-copy strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.communication-page .chat-contact-copy>span,.communication-page .chat-contact-copy small {
+  color: #52677e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.communication-page .chat-contact-copy small {
+  color: #53677d;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-contact-copy small svg {
+  flex: none;
+}
+
+.chat-contact-meta {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 8px;
+  padding-top: 4px;
+  color: #526579;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chat-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--studio-brand);
+}
+
+.communication-page .chat-connection {
+  font-size: 11px;
+  padding: 10px 14px;
+  flex: none;
+}
+
+.communication-page .chat-conversation {
+  min-width: 0;
+  min-height: 0;
+  background: #edf2f2;
+}
+
+.communication-page .chat-conversation-heading {
+  padding: 12px 16px;
+  gap: 10px;
+  flex: none;
+}
+
+.communication-page .chat-conversation-heading h2 {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.communication-page .chat-conversation-heading p {
+  color: #526276;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.communication-page .chat-icon-button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+.communication-page .chat-conversation>.chat-search {
+  margin: 8px 16px;
+  flex: none;
+}
+
+.communication-page .chat-history {
+  background: radial-gradient(ellipse at 10% 0,#e6eeef,transparent 65%),#f3f6f5;
+  padding: 12px 20px;
+  min-height: 0;
+}
+
+.communication-page .chat-history-intro {
+  margin: 0 0 16px;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e7eeea;
+}
+
+.communication-page .chat-history-intro span {
+  color: #486358;
+  font-size: 12px;
+}
+
+.communication-page .chat-history-intro p {
+  color: #526b5c;
+  font-size: 12px;
+}
+
+.chat-day-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #50685f;
+  font-size: 11px;
+}
+
+.chat-day-divider::before,.chat-day-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #dbe3dd;
+}
+
+.communication-page .chat-message-bubble {
+  background: white;
+  border-color: #d9e3df;
+  box-shadow: 0 1px 2px #203b3810;
+}
+
+.communication-page .is-own .chat-message-bubble {
+  background: #e0eafc;
+  border-color: #cddcfa;
+}
+
+.communication-page .chat-message-bubble>p {
+  color: #243d52;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.communication-page .chat-message-meta {
+  color: #526a60;
+  font-size: 11px;
+}
+
+.communication-page .chat-composer {
+  flex: none;
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #dfe6e3;
+}
+
+.communication-page .chat-composer-row {
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.communication-page .chat-composer textarea {
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 44px;
+  max-height: 140px;
+}
+
+.communication-page .chat-composer-hint {
+  color: #5e6f80;
+  font-size: 11px;
+  line-height: 1.5;
+  gap: 8px;
+}
+
+.communication-page .chat-message.is-own .chat-message-bubble :is(p,strong,small) {
+  opacity: 1;
+  color: #243d52;
+}
+
+.communication-page .chat-message.is-own .chat-attachment {
+  color: #2e537d;
+  border-color: #bccde8;
+  background: #edf3ff;
+}
+
+.communication-page .chat-welcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 0;
+  padding: 24px;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 65% 20%,#e0ebf4,transparent 65%),#f1f5f3;
+}
+
+.communication-page .chat-welcome>div.chat-welcome-art {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 90px;
+  margin: 0 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.chat-welcome-art>span {
+  position: absolute;
+  inset: 6px 18px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #cbdcd7;
+  border-radius: 20px;
+  color: #3d6c60;
+  box-shadow: 0 8px 16px #163c3110;
+  transform: rotate(-5deg);
+}
+
+.chat-welcome-art>i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid #d3ddf2;
+  background: #e3eafa;
+  color: #355db1;
+  right: 0;
+  top: 0;
+}
+
+.chat-welcome-art>i:last-child {
+  background: #dce9d8;
+  color: #43643b;
+  border-color: #c7dcc1;
+  right: auto;
+  left: 0;
+  top: auto;
+  bottom: 0;
+}
+
+.communication-page .chat-welcome>.tercis-eyebrow {
+  font-size: 11px;
+}
+
+.communication-page .chat-welcome h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 8px 0 0;
+  max-width: 460px;
+}
+
+.communication-page .chat-welcome>p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 10px;
+  max-width: 420px;
+}
+
+.chat-start-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.chat-resume {
+  margin-top: 16px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.chat-recent-contacts {
+  width: min(100%,400px);
+  margin-top: 20px;
+  text-align: left;
+}
+
+.chat-recent-contacts h3 {
+  font-size: 12px;
+  color: #567267;
+  margin-bottom: 8px;
+}
+
+.chat-recent-contacts>button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+  min-width: 0;
+  background: #ffffffd9;
+  border: 1px solid #dbe5e1;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  text-align: left;
+}
+
+.chat-recent-contacts>button>span {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-recent-contacts .profile-image {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.chat-recent-contacts strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.chat-recent-contacts small {
+  display: block;
+  color: var(--studio-muted);
+  font-size: 12px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.chat-recent-contacts svg {
+  flex: none;
+  color: #426b60;
+}
+
+.communication-page .chat-welcome>p.chat-welcome-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-top: 18px;
+  color: #516d61;
+}
+
+.communication-page .direct-chat.is-empty-inbox {
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0,1fr);
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.communication-page .is-empty-inbox .chat-directory {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid #dce4e2;
+  padding: 0;
+}
+
+.communication-page .is-empty-inbox .chat-directory-heading {
+  flex: 1;
+  padding: 14px 16px;
+}
+
+.communication-page .is-empty-inbox .chat-add-contact {
+  margin: 10px 16px;
+}
+
+.communication-page .is-empty-inbox .chat-connection {
+  width: 100%;
+}
+
+.communication-page .is-empty-inbox .chat-welcome {
+  display: flex;
+  padding: 28px 20px;
+}
+
+.communication-page .is-empty-inbox .chat-welcome>div.chat-welcome-art {
+  width: 112px;
+  height: 90px;
+  margin: 0 0 12px;
+}
+
+.communication-page .is-empty-inbox .chat-welcome h2 {
+  font-size: 26px;
+}
+
+.chat-context {
+  display: grid;
+  gap: 20px;
+}
+
+.chat-context-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.chat-context-identity>.profile-image {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  flex: none;
+}
+
+.chat-context h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--studio-ink);
+  overflow-wrap: anywhere;
+}
+
+.chat-context p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--studio-muted);
+}
+
+.chat-context>dl {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e0e7e2;
+  border-radius: 9px;
+  background: #f1f5f2;
+}
+
+.chat-context dt {
+  font-size: 12px;
+  color: var(--studio-muted);
+}
+
+.chat-context dd {
+  font-size: 14px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.chat-context section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-context-file {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e9ed;
+  text-align: left;
+}
+
+.chat-context-file>span {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-context-file strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.chat-context-file time {
+  display: block;
+  font-size: 12px;
+  color: var(--studio-muted);
+  margin-top: 4px;
+}
+
+.chat-context-file svg {
+  flex: none;
+  color: #4e7065;
+}
+
+.chat-context .chat-context-empty {
+  padding: 14px;
+  border: 1px dashed #d6e0da;
+  border-radius: 8px;
+}
+
+.chat-context-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.chat-context-privacy svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* Type and touch targets keep their proportions in dense screens. */
+
+.tercis-main[data-redesigned=true] .tercis-subtitle {
+  font-size: 13px;
+}
+
+.tercis-main[data-redesigned=true] .tercis-stat-label {
+  font-size: 12px;
+}
+
+.tercis-main[data-redesigned=true] .tercis-table th {
+  font-size: 11px;
+}
+
+.tercis-main[data-redesigned=true] .tercis-table td {
+  font-size: 13px;
+}
+
+.tercis-form-hint {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tercis-form-section>.mb-3>h3 {
+  font-size: 16px;
+}
+
+.tercis-form-section>.mb-3>p {
+  font-size: 12px;
+}
+
+@media (max-width:767px) {
+  .tercis-modal-overlay.studio-dialog-overlay {
+    --dialog-inset: 8px;
+  }
+  .studio-dialog>.tercis-modal-header,.studio-dialog>.tercis-modal-body {
+    padding: 14px;
+  }
+  .studio-dialog>.tercis-modal-footer {
+    padding: 12px 14px;
+  }
+  .studio-dialog .tercis-modal-close {
+    width: 44px;
+    height: 44px;
+  }
+  .studio-dialog .tercis-modal-header h2 {
+    font-size: 18px;
+  }
+  .product-detail-drawer .product-details {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+  .product-detail-drawer .product-visual {
+    display: block;
+    padding: 8px;
+  }
+  .product-detail-drawer .product-photo-large {
+    height: 230px;
+  }
+  .product-detail-drawer .product-visual figcaption {
+    margin-top: 8px;
+    font-size: 11px;
+  }
+  .product-detail-drawer .product-information h3 {
+    font-size: 18px;
+  }
+  .product-detail-drawer .product-detail-tabs button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .product-detail-drawer .product-detail-tabs svg {
+    display: none;
+  }
+  .catalog-page .catalog-gallery {
+    padding: 12px;
+    gap: 12px;
+  }
+  .catalog-page .product-card-actions .tercis-button,.product-card-icon {
+    min-height: 44px;
+  }
+  .product-card-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .budget-editor .quote-composer {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .budget-editor .quote-editor-actions {
+    justify-content: flex-start;
+  }
+  .tercis-main .budget-editor .quote-editor-actions .tercis-button {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  .budget-editor .quote-editor-actions .quote-workflow-actions {
+    flex: 1 1 auto;
+  }
+  .budget-editor .quote-editor-actions .quote-workflow-actions .tercis-button {
+    white-space: normal;
+  }
+  .tercis-main .budget-editor .quote-tax-field>.tercis-input {
+    min-height: 44px;
+  }
+  .communication-page .direct-chat,.communication-page .direct-chat.is-idle,.communication-page .direct-chat.has-conversation {
+    display: flex;
+    height: min(720px,calc(100dvh - 250px));
+    min-height: 420px;
+  }
+  .communication-page .chat-directory,.communication-page .chat-conversation {
+    width: 100%;
+    flex: 1 0 100%;
+  }
+  .communication-page .chat-mobile-hide {
+    display: none;
+  }
+  .communication-page .direct-chat.is-empty-inbox {
+    display: block;
+    height: auto;
+    min-height: 0;
+  }
+  .communication-page .is-empty-inbox .chat-directory {
+    display: flex;
+  }
+  .communication-page .chat-conversation-heading {
+    padding: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .communication-page .chat-conversation-heading h2 {
+    font-size: 14px;
+  }
+  .communication-page .chat-conversation-heading p {
+    font-size: 11px;
+  }
+  .communication-page .chat-conversation-heading .profile-image {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  .communication-page .chat-conversation-heading>.min-w-0 {
+    flex: 1 1 calc(100% - 92px);
+  }
+  .communication-page .chat-conversation-heading>.chat-icon-button:not(:first-child) {
+    width: 44px;
+    height: 44px;
+  }
+  .communication-page .chat-conversation-heading>.chat-icon-button:nth-last-child(3) {
+    margin-left: auto;
+  }
+  .communication-page .chat-history {
+    padding: 12px;
+  }
+  .communication-page .chat-conversation>.chat-search {
+    margin: 8px 12px;
+  }
+  .communication-page .chat-composer {
+    padding: 10px 12px;
+  }
+  .communication-page .chat-composer .chat-icon-button,.communication-page .chat-send {
+    width: 44px;
+    height: 44px;
+  }
+  .communication-page .chat-composer-hint {
+    flex-wrap: wrap;
+  }
+  .communication-page .chat-start-actions>.tercis-button {
+    min-height: 44px;
+  }
+  .communication-page .chat-welcome>p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .catalog-page .product-card {
+    transition: none;
+  }
+  .catalog-page .product-card:hover {
+    transform: none;
+  }
+}
+
+/* A shared minimum for secondary text emitted by older form utilities. */
+:is(.tercis-app,.tercis-modal-panel) :is(.text-\[8px\],.text-\[9px\],.text-\[10px\]) { font-size:11px; }
+.tercis-main .budget-editor .quote-information .quote-reference-meta input.tercis-input { width:100%; min-height:20px; height:20px; font-size:12px; line-height:20px; }

@@ -1,3 +1,5 @@
+import {Input} from '../Input';
+import {PremiumSelect} from '../PremiumSelect';
 import React,{memo,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowDown,ArrowUp,Copy,Trash2} from 'lucide-react';
 import type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorCalculatedItem as CalculatedItem} from '../../types';
@@ -36,7 +38,7 @@ export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem
     }, [options]);
 
     return (
-      <select
+      <PremiumSelect
         id="quote-catalog-component"
         aria-label="Componente do catálogo"
         className={inputCls+' quote-component-select'}
@@ -53,7 +55,7 @@ export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem
             ))}
           </optgroup>
         ))}
-      </select>
+      </PremiumSelect>
     );
   }
 );
@@ -79,7 +81,7 @@ export const QuantityField = memo<{
   };
 
   return (
-    <input type="text" inputMode="decimal" aria-label={label} aria-invalid={invalid}
+    <Input bare type="text" inputMode="decimal" aria-label={label} aria-invalid={invalid}
       value={draft} onChange={event => setDraft(event.target.value)}
       onBlur={commit}
       onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }}
@@ -95,8 +97,8 @@ function ItemEditor({item,issues,onUpdate}:{item:CalculatedItem;issues:BudgetIss
   // Open problems for review, but keep the user's disclosure open after a fix.
   useEffect(()=>{if(needsAttention&&disclosure.current)disclosure.current.open=true;},[needsAttention]);
   return <details ref={disclosure} className="mt-2"><summary className="text-xs text-blue-700 cursor-pointer">Editar artigo</summary><div className="quote-item-edit-fields mt-2">
-    <label className="text-xs">Descrição<input aria-label={'Descrição de '+(item.code||item.id)} aria-invalid={issues.some(issue=>issue.itemId===item.id&&issue.field==='description')} className="tercis-input" value={item.description} onChange={event=>onUpdate(item.id,'description',event.target.value)}/></label>
-    {(['unit_cost','margin','discount'] as const).map(field=><label className="text-xs" key={field}>{field==='unit_cost'?'Custo confirmado (€)':field==='margin'?'Acréscimo (%)':'Desconto (%)'}<input aria-label={field+' de '+(item.code||item.id)} aria-invalid={Boolean(field==='unit_cost'&&item.price_pending)||issues.some(issue=>issue.itemId===item.id&&issue.field===field)} className="tercis-input" type="number" min={0} max={field==='discount'?100:undefined} step="0.0001" value={item[field]} onChange={event=>onUpdate(item.id,field,event.target.value===''?(field==='unit_cost'?'':0):Number(event.target.value))}/></label>)}
+    <label className="text-xs">Descrição<Input aria-label={'Descrição de '+(item.code||item.id)} aria-invalid={issues.some(issue=>issue.itemId===item.id&&issue.field==='description')} className="tercis-input" value={item.description} onChange={event=>onUpdate(item.id,'description',event.target.value)}/></label>
+    {(['unit_cost','margin','discount'] as const).map(field=><label className="text-xs" key={field}>{field==='unit_cost'?'Custo confirmado (€)':field==='margin'?'Acréscimo (%)':'Desconto (%)'}<Input aria-label={field+' de '+(item.code||item.id)} aria-invalid={Boolean(field==='unit_cost'&&item.price_pending)||issues.some(issue=>issue.itemId===item.id&&issue.field===field)} className="tercis-input" type="number" min={0} max={field==='discount'?100:undefined} step="0.0001" value={item[field]} onChange={event=>onUpdate(item.id,field,event.target.value===''?(field==='unit_cost'?'':0):Number(event.target.value))}/></label>)}
   </div></details>;
 }
 

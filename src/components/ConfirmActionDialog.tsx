@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import { WorkspaceDialog } from './WorkspaceDialog';
+import {Button} from './Button';
 
 /** Consistent confirmation; actions occur only after explicit user acceptance. */
 export function ConfirmActionDialog({
@@ -13,14 +14,10 @@ export function ConfirmActionDialog({
     className={danger?'studio-confirmation is-danger':'studio-confirmation'}
     description={description} size="sm" icon={<AlertTriangle size={21}/>} eyebrow="Confirmar ação"
     footer={<>
-      <button type="button" disabled={busy} onClick={onClose}
-        className="tercis-button tercis-button-neutral">Cancelar</button>
-      <button type="button" disabled={busy} onClick={onConfirm}
-        className={danger
-          ? 'tercis-button text-white bg-rose-700 hover:bg-rose-800'
-          : 'tercis-button tercis-button-primary'}>
+      <Button disabled={busy} onClick={onClose}>Cancelar</Button>
+      <Button busy={busy} onClick={onConfirm} variant={danger?'destructive':'primary'}>
         {busy?'A processar…':confirmLabel}
-      </button>
+      </Button>
     </>}>
     <div className="tercis-confirm-context">{children || 'Confirme os dados antes de continuar.'}</div>
   </WorkspaceDialog>;

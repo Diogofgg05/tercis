@@ -1,3 +1,4 @@
+import {Input} from '../components/Input';
 import { useState } from 'react';
 import { ArrowLeft,ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import {ProjectScene} from '../design/ProjectScene';
@@ -58,16 +59,16 @@ export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'re
         </div>
         <form onSubmit={e=>{void submit(e)}} className="space-y-4">
           {mode==='register' && <label className="block text-xs font-semibold text-slate-700">Nome completo
-            <input type="text" autoComplete="name" value={name} onChange={e=>setName(e.target.value)}
+            <Input type="text" autoComplete="name" value={name} onChange={e=>setName(e.target.value)}
               placeholder="Nome completo" required className="tercis-input mt-2"/>
           </label>}
           <label className="block text-xs font-semibold text-slate-700">Email
-            <input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}
+            <Input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}
               placeholder="Email" required className="tercis-input mt-2"/>
           </label>
           {mode!=='reset' && <label className="block text-xs font-semibold text-slate-700">Palavra-passe
             <span className="relative block mt-2">
-              <input type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'}
+              <Input type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'}
                 value={password} onChange={e=>setPassword(e.target.value)} placeholder="Senha" required
                 className="tercis-input pr-12"/>
               <button type="button" onClick={()=>setShowPassword(value=>!value)}

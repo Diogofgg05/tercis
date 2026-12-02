@@ -1,3 +1,6 @@
+import {FileInput,Input,Textarea} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
+import {MetricCard} from '../components/WorkspaceUI';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -254,42 +257,38 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     {searchError&&<div role="alert" className="chat-error">{searchError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Tentar pesquisar novamente</button></div>}
     {searchLoading&&<p role="status" className="tercis-note">A pesquisar clientes no servidor…</p>}
 
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Clientes encontrados</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':found}</strong></div>
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Com email nesta página</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">
-          {searchLoading?'…':filtered.filter(c=>Boolean(c.email)).length}</strong></div>
-      <div className="tercis-stat col-span-2 sm:col-span-1"><div className="text-[11px] text-slate-500">Com telefone nesta página</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':filtered.filter(c=>Boolean(c.phone)).length}</strong></div>
+    <div className="client-metrics grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <MetricCard label="Clientes encontrados" value={searchLoading?'…':found} compact/>
+      <MetricCard label="Com email nesta página" value={searchLoading?'…':filtered.filter(c=>Boolean(c.email)).length} compact/>
+      <MetricCard label="Com telefone nesta página" value={searchLoading?'…':filtered.filter(c=>Boolean(c.phone)).length} compact className="col-span-2 sm:col-span-1"/>
     </div>
     <div className="tercis-card overflow-hidden">
       <WorkspaceFilterBar count={searchLoading?'A pesquisar…':`${found} clientes`}>
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute top-[13px] left-3 text-slate-400"/>
           <span className="sr-only">Pesquisar clientes</span>
-          <input className="tercis-input pl-9" type="search" maxLength={100}
+          <Input className="tercis-input pl-9" type="search" maxLength={100}
             placeholder="Nome, NIF, email ou telefone…"
             value={query} onChange={event=>setQuery(event.target.value)}/>
         </label>
-        <select className="tercis-input tercis-filterbar-select" aria-label="Estado dos clientes" value={clientStatus} onChange={event=>setClientStatus(event.target.value as typeof clientStatus)}><option value="all">Todos os clientes</option><option value="active">Ativos</option><option value="inactive">Inativos</option></select>
+        <PremiumSelect className="tercis-input tercis-filterbar-select" aria-label="Estado dos clientes" value={clientStatus} onChange={event=>setClientStatus(event.target.value as typeof clientStatus)}><option value="all">Todos os clientes</option><option value="active">Ativos</option><option value="inactive">Inativos</option></PremiumSelect>
         <label className="tercis-filterbar-select">
           <span className="sr-only">Filtrar por setor</span>
-          <select aria-label="Filtrar por setor" value={sectorFilter}
+          <PremiumSelect aria-label="Filtrar por setor" value={sectorFilter}
             onChange={e=>setSectorFilter(e.target.value)} className="tercis-input">
             <option value="all">Todos os setores</option>
             {sectorOptions.map(sector=><option key={sector} value={sector}>{sector}</option>)}
-          </select>
+          </PremiumSelect>
         </label>
         <label className="tercis-filterbar-select inline-flex gap-2 items-center">
           <SlidersHorizontal size={15} className="text-slate-400 shrink-0"/>
           <span className="sr-only">Ordenar clientes</span>
-          <select aria-label="Ordenar clientes" value={sort}
+          <PremiumSelect aria-label="Ordenar clientes" value={sort}
             onChange={e=>setSort(e.target.value as typeof sort)} className="tercis-input">
             <option value="name">Nome (A–Z)</option>
             <option value="recent">Mais recentes</option>
             <option value="quotes">Mais orçamentos</option>
-          </select>
+          </PremiumSelect>
         </label>
         {(query||sectorFilter!=='all'||sort!=='name'||clientStatus!=='all')&&<button type="button"
           onClick={()=>{setQuery('');setSectorFilter('all');setSort('name');setClientStatus('all');}}
@@ -360,7 +359,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         }} className="tercis-button tercis-button-primary"><Pencil size={14}/> Editar cliente</button>}
       </>}>
       {detailCompany&&<>
-        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>CLIENTE · {detailCompany.tax_id||'NIF por indicar'}</span><h3>{detailCompany.sector||'Setor por definir'}</h3><p>{detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active!==false?'Ativo':'Inativo'}</strong>{canManage&&<label className="company-logo-upload" title="JPG, PNG ou WebP · até 5 MB">{uploadingLogo?<Loader2 size={16} className="animate-spin"/>:<UploadCloud size={16}/>}<span>{uploadingLogo?'A enviar…':'Alterar logótipo'}</span><input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void uploadLogo(detailCompany,file);}}/></label>}</section>
+        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>CLIENTE · {detailCompany.tax_id||'NIF por indicar'}</span><h3>{detailCompany.sector||'Setor por definir'}</h3><p>{detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active!==false?'Ativo':'Inativo'}</strong>{canManage&&<label className="company-logo-upload" title="JPG, PNG ou WebP · até 5 MB">{uploadingLogo?<Loader2 size={16} className="animate-spin"/>:<UploadCloud size={16}/>}<span>{uploadingLogo?'A enviar…':'Alterar logótipo'}</span><FileInput type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void uploadLogo(detailCompany,file);}}/></label>}</section>
         <div className="company-record-metrics"><div><small>Propostas associadas</small><strong>{serverCounts?.[detailCompany.id]??counts.get(detailCompany.id)??0}</strong></div><div><small>Dados preenchidos</small><strong>{[detailCompany.name,detailCompany.tax_id,detailCompany.email,detailCompany.phone,detailCompany.address,detailCompany.city,detailCompany.website].filter(Boolean).length} / 7</strong></div><div><small>Identificação fiscal</small><strong>{detailCompany.tax_id||'Por preencher'}</strong></div></div>
         <div className="company-quick-actions" aria-label="Ações rápidas do cliente">
           {detailCompany.email&&<a href={'mailto:'+detailCompany.email}><Mail size={16}/><span>Enviar email<small>{detailCompany.email}</small></span></a>}
@@ -466,17 +465,17 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Identificação" description="Dados usados nas propostas e nas pesquisas.">
         <FormGrid>
           <FormField label="Nome da empresa" required wide>
-            <input data-autofocus className="tercis-input" required maxLength={200}
+            <Input data-autofocus className="tercis-input" required maxLength={200}
               value={form.name} onChange={event => setForm(prev => ({ ...prev, name:event.target.value }))}
               placeholder="Ex.: Empresa Industrial, Lda."/>
           </FormField>
           <FormField label="Setor">
-            <input className="tercis-input" value={form.sector} maxLength={120}
+            <Input className="tercis-input" value={form.sector} maxLength={120}
               onChange={event => setForm(prev => ({ ...prev, sector:event.target.value }))}
               placeholder="Ex.: Automação industrial"/>
           </FormField>
           <FormField label="Localidade">
-            <input className="tercis-input" value={form.city} maxLength={120}
+            <Input className="tercis-input" value={form.city} maxLength={120}
               onChange={event => setForm(prev => ({ ...prev, city:event.target.value }))}
               placeholder="Ex.: Aveiro"/>
           </FormField>
@@ -485,12 +484,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Contactos" description="Informação para comunicar com a empresa.">
         <FormGrid>
           <FormField label="Email comercial" size="lg">
-            <input className="tercis-input" type="email" autoComplete="email" value={form.email}
+            <Input className="tercis-input" type="email" autoComplete="email" value={form.email}
               onChange={event => setForm(prev => ({ ...prev, email:event.target.value }))}
               placeholder="contacto@empresa.pt"/>
           </FormField>
           <FormField label="Telefone" size="sm">
-            <input className="tercis-input" type="tel" autoComplete="tel" value={form.phone}
+            <Input className="tercis-input" type="tel" autoComplete="tel" value={form.phone}
               onChange={event => setForm(prev => ({ ...prev, phone:event.target.value }))}
               placeholder="+351 234 000 000"/>
           </FormField>
@@ -499,11 +498,11 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Identificação fiscal e morada" description="Informação adicional para os documentos comerciais.">
         <FormGrid>
           <FormField label="NIF / identificação fiscal" size="sm">
-            <input className="tercis-input" value={form.tax_id} maxLength={36}
+            <Input className="tercis-input" value={form.tax_id} maxLength={36}
               placeholder="NIF ou VAT ID" onChange={event=>setForm(prev=>({...prev,tax_id:event.target.value}))}/>
           </FormField>
           <FormField label="Morada completa" wide>
-            <input className="tercis-input" autoComplete="street-address" maxLength={250}
+            <Input className="tercis-input" autoComplete="street-address" maxLength={250}
               value={form.address} placeholder="Rua, número, edifício…"
               onChange={event=>setForm(prev=>({...prev,address:event.target.value}))}/>
           </FormField>
@@ -512,12 +511,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Website e notas" description="Dados úteis para acompanhamento comercial.">
         <FormGrid>
           <FormField label="Website" wide hint="Indique um endereço completo com https:// ou http://.">
-            <input className="tercis-input" type="url" maxLength={250}
+            <Input className="tercis-input" type="url" maxLength={250}
               placeholder="https://empresa.pt" value={form.website}
               onChange={event=>setForm(prev=>({...prev,website:event.target.value}))}/>
           </FormField>
           <FormField label="Notas comerciais" wide>
-            <textarea className="tercis-input resize-y min-h-[88px]" maxLength={2000} rows={3}
+            <Textarea className="tercis-input resize-y min-h-[88px]" maxLength={2000} rows={3}
               value={form.notes} placeholder="Informações e condições relevantes sobre este cliente…"
               onChange={event=>setForm(prev=>({...prev,notes:event.target.value}))}/>
           </FormField>

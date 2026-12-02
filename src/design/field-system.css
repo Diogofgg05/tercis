@@ -1,0 +1,99 @@
+/* Field foundations shared by every route; business-specific layouts stay local. */
+:root {
+  --ui-space-1:4px;
+  --ui-space-2:8px;
+  --ui-space-3:12px;
+  --ui-space-4:16px;
+  --ui-space-5:20px;
+  --ui-space-6:24px;
+  --ui-space-8:32px;
+}
+.tercis-control { font-family:inherit; font-variant-numeric:tabular-nums; min-width:0; }
+textarea.tercis-control { line-height:1.6; resize:vertical; }
+.tercis-control.is-bare { caret-color:var(--ui-primary); }
+.tercis-control[readonly] { cursor:default; }
+.tercis-control[type=search]::-webkit-search-cancel-button { appearance:none; }
+.tercis-form-field .tercis-field-message { display:flex; align-items:flex-start; gap:6px; margin-top:4px; color:var(--ui-danger); font-size:12px; line-height:1.5; }
+.tercis-field-message>svg { flex:none; margin-top:2px; }
+:is(.quotes-search,.chat-search,.workspace-search,.catalog-search,.tercis-search,.studio-search,.team-search):focus-within { border-color:#8ba8ea; box-shadow:var(--ui-focus-shadow); background:#fff; }
+label:has(>.tercis-file-native:focus-visible) { outline:2px solid var(--ui-primary); outline-offset:3px; }
+.tercis-file-native:not(.sr-only) { width:100%; min-width:0; padding:6px; border:1px dashed #b8c9df; border-radius:10px; background:#f7faff; color:var(--ui-muted); font:inherit; font-size:12px; }
+.tercis-file-native::file-selector-button { margin-right:12px; border:1px solid #d3def0; border-radius:7px; background:#fff; color:#2853b6; padding:8px 12px; cursor:pointer; font:inherit; font-weight:600; }
+.tercis-file-native:disabled::file-selector-button { opacity:.5; cursor:default; }
+
+/* Neutral surfaces prevent the old sage headers from competing with brand accents. */
+.studio-dialog-overlay .studio-dialog>.tercis-modal-header,
+.studio-dialog-overlay.is-drawer .studio-dialog>.tercis-modal-header { background:linear-gradient(110deg,#f3f6fc,#fff); border-bottom-color:var(--ui-border); }
+.studio-dialog .tercis-dialog-mark { background:#eaf0fd; color:#315faf; border-color:#d6e1f7; }
+.studio-dialog>.tercis-dialog-meta { background:#f7f9fc; border-color:#e4eaf3; }
+.tercis-main .budget-editor .quote-editor-card:not(.quote-financial-summary) { border-color:var(--ui-border); }
+.budget-editor .quote-reference-meta { background:#f4f7fc; border-color:#dbe4f2; }
+.budget-editor .quote-section-mark { color:#315faf; border-color:#d8e3f7; background:#edf2fc; }
+
+/* Styled date field and a real calendar popup; fallback retains the native picker. */
+input[data-date-enhanced] { padding-right:34px!important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23536b88' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2'/%3E%3C/svg%3E"); background-position:right 11px center; background-repeat:no-repeat; }
+input[data-date-enhanced]::-webkit-calendar-picker-indicator { display:none; }
+input[data-date-enhanced]::-webkit-datetime-edit { padding:0; }
+input[data-date-enhanced][data-date-open] { border-color:#8ba8ea; box-shadow:var(--ui-focus-shadow); }
+.tercis-date-popup,.tercis-date-pending { z-index:1800; width:316px; max-width:calc(100vw - 24px); border:1px solid #d4dfef; border-radius:14px; background:#fff; color:var(--ui-ink); box-shadow:var(--ui-shadow-lg); font-family:var(--studio-font); outline:none; }
+.tercis-date-popup { padding:12px; max-height:var(--radix-popover-content-available-height); overflow-y:auto; overscroll-behavior:contain; transform-origin:var(--radix-popover-content-transform-origin); animation:tercis-select-enter 140ms ease-out; }
+.tercis-date-pending { display:flex; align-items:center; gap:9px; position:fixed; padding:16px; font-size:13px; }
+.tercis-calendar-dialog.studio-dialog { width:360px; max-width:calc(100vw - 24px); }
+.tercis-calendar-dialog .tercis-modal-body { padding:12px; }
+.tercis-calendar-mobile>.tercis-calendar-caption { display:none; }
+.tercis-calendar-caption { display:flex; align-items:center; gap:7px; color:#5b718e; padding:0 2px 8px; border-bottom:1px solid #e8edf5; font-size:11px; }
+.tercis-calendar-caption>span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.tercis-calendar-caption>button { display:grid; place-items:center; width:28px; height:28px; border-radius:7px; }
+.tercis-calendar-navigation { display:grid; grid-template-columns:34px 1fr 34px; align-items:center; gap:4px; margin:9px 0; }
+.tercis-calendar-navigation>button { display:flex; justify-content:center; align-items:center; min-height:34px; border:1px solid transparent; border-radius:8px; color:#344f74; font-size:14px; font-weight:650; }
+.tercis-calendar-navigation>button:nth-child(2) { text-transform:capitalize; }
+.tercis-calendar-navigation>button:hover,.tercis-calendar-caption>button:hover { background:#edf3fd; border-color:#d4e0f6; color:#2853b6; }
+.tercis-calendar-grid { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:2px; }
+.tercis-calendar-grid th { height:26px; padding:0; color:#5b708d; text-align:center; text-transform:capitalize; font-size:11px; font-weight:600; }
+.tercis-calendar-grid td { padding:0; }
+.tercis-calendar-grid td>button { position:relative; width:100%; height:36px; border:1px solid transparent; border-radius:8px; color:#354d6b; font-size:13px; font-variant-numeric:tabular-nums; }
+.tercis-calendar-grid td>button:hover:not([aria-disabled=true]) { border-color:#cfdefa; background:#edf3ff; color:#214dac; }
+.tercis-calendar-grid td>button[data-outside] { color:#5c708a; }
+.tercis-calendar-grid td>button[aria-current=date]::after { position:absolute; bottom:3px; left:calc(50% - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; content:''; }
+.tercis-calendar-grid td>button[data-chosen] { background:var(--ui-primary); color:#fff; border-color:var(--ui-primary); font-weight:700; box-shadow:0 2px 4px #2857dc26; }
+.tercis-calendar-grid td>button[data-chosen]:hover { background:#204bc4; color:#fff; }
+.tercis-calendar-grid td>button[aria-disabled=true] { color:#9aa7b8; background:#f7f9fc; cursor:not-allowed; text-decoration:line-through; }
+.tercis-date-popup button:focus-visible { outline:2px solid var(--ui-primary); outline-offset:1px; z-index:1; }
+.tercis-calendar-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px 2px; min-height:238px; }
+.tercis-calendar-choices>button { border:1px solid #e2e8f2; border-radius:8px; padding:12px 4px; color:#465e7d; font-size:13px; text-transform:capitalize; }
+.tercis-calendar-choices>button:hover { border-color:#afc5ed; background:#f3f7ff; }
+.tercis-calendar-choices>button[aria-pressed=true] { background:#edf3ff; color:#2853b6; border-color:#b9cdf5; font-weight:700; }
+.tercis-calendar-help { margin:9px 2px; color:#5b708d; font-size:11px; line-height:1.6; }
+.tercis-calendar-footer { display:flex; align-items:center; gap:8px; padding:10px 0 0; border-top:1px solid #e6ecf5; }
+.tercis-calendar-footer>span { margin:auto; color:#61748c; font-size:11px; }
+.tercis-calendar-footer>button { display:flex; align-items:center; justify-content:center; gap:4px; min-height:30px; border:1px solid #dae4f6; border-radius:7px; padding:4px 8px; background:#f7faff; color:#2853b6; font-size:12px; font-weight:600; }
+.tercis-calendar-footer>button:disabled { opacity:.45; cursor:default; }
+
+/* Loading presents the same structure as the pending content, without fake values. */
+.tercis-loading-state { padding:20px; }
+.tercis-loading-state>p { margin:0 0 16px; color:var(--ui-muted); font-size:13px; }
+.tercis-loading-shapes { display:grid; gap:12px; }
+.tercis-loading-item { display:flex; align-items:center; gap:12px; padding:14px; background:#fff; border:1px solid #e4eaf3; border-radius:10px; min-width:0; }
+.tercis-loading-item>div { display:grid; gap:9px; flex:1; min-width:0; }
+.tercis-loading-item .tercis-skeleton { display:block; height:10px; width:85%; }
+.tercis-loading-item .tercis-skeleton:last-child { width:55%; }
+.tercis-loading-item>.loading-avatar { width:36px; height:36px; flex:none; border-radius:9px; }
+.tercis-loading-item>.loading-value { width:68px; height:14px; flex:none; }
+.is-cards>.tercis-loading-shapes { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
+.is-cards .tercis-loading-item { display:flex; flex-wrap:wrap; padding:16px; gap:18px; }
+.is-cards .tercis-loading-item>.loading-avatar { flex-basis:100%; height:150px; border-radius:9px; }
+.is-cards .tercis-loading-item>div { flex-basis:100%; }
+.is-metrics>.tercis-loading-shapes { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.is-metrics .tercis-loading-item { flex-wrap:wrap; }
+.is-metrics .tercis-loading-item>.loading-value { width:60%; height:28px; }
+@media(max-width:767px) {
+ .tercis-date-popup { width:328px; }
+ .tercis-calendar-grid td>button { height:42px; }
+ .tercis-calendar-navigation>button { min-height:40px; }
+ .tercis-calendar-footer>button { min-height:38px; }
+ .tercis-calendar-help { font-size:11px; }
+ .is-metrics>.tercis-loading-shapes { grid-template-columns:1fr; }
+ .tercis-loading-item>.loading-value { width:48px; }
+}
+@media(prefers-reduced-motion:reduce) { .tercis-date-popup { animation:none; } }
+@media(forced-colors:active) { .tercis-calendar-grid td>button[data-chosen] { border:2px solid Highlight; } .tercis-calendar-grid td>button:focus { outline:2px solid Highlight; } }

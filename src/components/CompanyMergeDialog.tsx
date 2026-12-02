@@ -1,3 +1,4 @@
+import {Checkbox,Input,Radio} from './Input';
 import {useEffect,useState} from 'react';
 import {Merge,Search,ShieldCheck} from 'lucide-react';
 import {supabase} from '../lib/supabase';
@@ -29,14 +30,14 @@ export function CompanyMergeDialog({target,onClose,onMerged}:{target:Company;onC
  }
  return <WorkspaceDialog open title="Juntar clientes com revisão" description={'Ficha principal: '+target.name} size="xl" busy={busy} onClose={onClose} footer={<><button disabled={busy} className="tercis-button tercis-button-neutral" onClick={onClose}>Cancelar</button>{review&&<button disabled={busy} className="tercis-button tercis-button-neutral" onClick={()=>void preview(sourceId)}>Rever novamente</button>}<button disabled={busy||!review||!accepted||review.blocked_reasons.length>0} className="tercis-button tercis-button-primary" onClick={()=>void merge()}><Merge size={15}/>{busy?'A processar…':'Juntar fichas'}</button></>}>
   <div className="crm-merge-explanation"><ShieldCheck size={21}/><p>A ficha de origem sai do diretório. Contactos e tarefas passam para a ficha principal. As propostas, anexos e versões publicadas mantêm os dados e acessos originais e ficam disponíveis no histórico conjunto.</p></div>
-  <label className="crm-merge-search"><Search size={16}/><input aria-label="Pesquisar cliente a juntar" type="search" className="tercis-input" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nome, NIF ou email da ficha duplicada…"/></label>
+  <label className="crm-merge-search"><Search size={16}/><Input aria-label="Pesquisar cliente a juntar" type="search" className="tercis-input" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nome, NIF ou email da ficha duplicada…"/></label>
   {loading&&<p role="status">A pesquisar clientes…</p>}
   {!review&&<div className="crm-merge-candidates">{candidates.map(company=><button key={company.id} disabled={busy} onClick={()=>void preview(company.id)}><span><strong>{company.name}</strong><small>{company.tax_id||'NIF por preencher'} · {company.email||'Email por preencher'}</small></span><Merge size={15}/></button>)}{!loading&&!candidates.length&&<p>Nenhuma outra ficha encontrada.</p>}</div>}
   {review&&<><div className="crm-merge-impact"><span><strong>{review.impact.budgets}</strong> propostas no histórico de origem</span><span><strong>{review.impact.contacts}</strong> contactos a transferir</span><span><strong>{review.impact.tasks}</strong> tarefas a transferir</span></div>
    {review.blocked_reasons.length>0&&<div role="alert" className="crm-merge-blocked"><strong>É necessária uma revisão prévia</strong>{review.blocked_reasons.map(reason=><p key={reason}>{reason}</p>)}</div>}
    <p className="crm-review-hint">Escolha o valor a conservar em cada campo. Os restantes contactos continuam guardados separadamente.</p>
-   <div className="crm-merge-fields">{FIELDS.map(([key,label])=><fieldset key={key}><legend>{label}</legend>{(['target','source'] as const).map(side=><label key={side} className={choices[key]===side?'is-selected':''}><input type="radio" name={'merge-'+key} checked={choices[key]===side} onChange={()=>{setChoices(previous=>({...previous,[key]:side}));setAccepted(false);}}/><span><small>{side==='target'?'Ficha principal':'Ficha de origem'}</small>{String(review[side][key]||'Sem valor')}</span></label>)}</fieldset>)}</div>
-   <label className="crm-merge-accept"><input type="checkbox" checked={accepted} disabled={review.blocked_reasons.length>0} onChange={e=>setAccepted(e.target.checked)}/> Revi os campos e confirmo que as duas fichas representam o mesmo cliente.</label>
+   <div className="crm-merge-fields">{FIELDS.map(([key,label])=><fieldset key={key}><legend>{label}</legend>{(['target','source'] as const).map(side=><label key={side} className={choices[key]===side?'is-selected':''}><Radio type="radio" name={'merge-'+key} checked={choices[key]===side} onChange={()=>{setChoices(previous=>({...previous,[key]:side}));setAccepted(false);}}/><span><small>{side==='target'?'Ficha principal':'Ficha de origem'}</small>{String(review[side][key]||'Sem valor')}</span></label>)}</fieldset>)}</div>
+   <label className="crm-merge-accept"><Checkbox type="checkbox" checked={accepted} disabled={review.blocked_reasons.length>0} onChange={e=>setAccepted(e.target.checked)}/> Revi os campos e confirmo que as duas fichas representam o mesmo cliente.</label>
   </>}
   {error&&<p role="alert" className="crm-inline-error">{error}</p>}
  </WorkspaceDialog>;

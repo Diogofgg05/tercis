@@ -1,3 +1,4 @@
+import {FileInput} from './Input';
 import { useEffect, useState } from 'react';
 import { FileText, ImagePlus, UploadCloud, X } from 'lucide-react';
 
@@ -47,7 +48,7 @@ export function DemoAttachmentPreview() {
       <strong className="text-[13px] text-slate-900">Selecionar uma fotografia ou documento</strong>
       <span className="text-[11px] text-slate-500 mt-1">Clique para experimentar o seletor de ficheiros</span>
       <span className="text-[10px] text-slate-400 mt-2">PNG, JPEG, WebP, PDF, TXT · até 10 MB</span>
-      <input type="file" className="sr-only" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt"
+      <FileInput type="file" className="sr-only" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt"
         onChange={e=>{const next=e.target.files?.[0];e.target.value='';choose(next);}}/>
     </label>
     {error && <p role="alert" className="text-xs text-rose-700 p-3 bg-rose-50 rounded-xl">{error}</p>}

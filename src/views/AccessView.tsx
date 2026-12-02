@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import { useState } from 'react';
 import { Check, ChevronRight, Info, LockKeyhole, ShieldCheck, X } from 'lucide-react';
 import { useAuth } from '../auth/context';
@@ -74,10 +75,10 @@ export function AccessView() {
       <p className="hidden md:block text-xs text-slate-600 mt-2">{activeRole.description}</p>
       <div className="md:hidden tercis-card p-3">
         <label htmlFor="access-role" className="tercis-form-label">Papel a consultar</label>
-        <select id="access-role" className="tercis-input mt-2" value={selectedRole}
+        <PremiumSelect id="access-role" className="tercis-input mt-2" value={selectedRole}
           onChange={event=>setSelectedRole(event.target.value as UserRole)}>
           {roles.map(role=><option key={role.id} value={role.id}>{role.title}</option>)}
-        </select>
+        </PremiumSelect>
         <p className="text-xs text-slate-600 mt-3 leading-5">{activeRole.description}</p>
       </div>
     </section>

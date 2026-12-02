@@ -1,3 +1,6 @@
+import {MetricCard} from '../components/WorkspaceUI';
+import {Checkbox,Input} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
 import {createRequestGuard} from '../lib/requestGuard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, LockKeyhole, Search, Shield, UserRound, Users, MessageSquare, UserPlus, Mail, Calendar, Briefcase } from 'lucide-react';
@@ -192,9 +195,9 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       <h2 className="font-bold text-sm text-slate-800">Convidar para a organização</h2>
       <p className="text-xs text-slate-600">A pessoa deve registar-se, confirmar o email e aceitar o código. Só depois poderá ser aprovada pela administração. O código é válido por 7 dias e para uma única utilização.</p>
       <div className="flex gap-2 flex-wrap">
-        <label className="block w-full text-sm font-semibold text-slate-700">Nome da pessoa <span className="font-normal text-slate-400">(opcional)</span><input type="text" maxLength={120} value={inviteName} onChange={e=>setInviteName(e.target.value)} className="tercis-input mt-2" placeholder="Nome completo"/></label>
+        <label className="block w-full text-sm font-semibold text-slate-700">Nome da pessoa <span className="font-normal text-slate-400">(opcional)</span><Input type="text" maxLength={120} value={inviteName} onChange={e=>setInviteName(e.target.value)} className="tercis-input mt-2" placeholder="Nome completo"/></label>
         <label className="sr-only" htmlFor="invite-team-email">Email para convite</label>
-        <input id="invite-team-email" type="email" autoComplete="off" value={inviteEmail}
+        <Input id="invite-team-email" type="email" autoComplete="off" value={inviteEmail}
           onChange={event=>setInviteEmail(event.target.value)} placeholder="colaborador@empresa.pt"
           className="tercis-input flex-1 min-w-[200px]" />
         <button type="button" disabled={inviteBusy || !inviteEmail.trim()} onClick={()=>{void createInvite();}}
@@ -209,7 +212,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       {inviteToken && <div className="rounded-lg border border-blue-100 bg-blue-50 p-3 space-y-2">
         <p className="text-xs text-blue-900 font-semibold">Código de convite para {inviteEmail}</p>
         <div className="flex gap-2 flex-wrap items-center">
-          <input type="text" readOnly aria-label="Código de convite criado" value={inviteToken}
+          <Input type="text" readOnly aria-label="Código de convite criado" value={inviteToken}
             className="tercis-input flex-1 min-w-[220px] font-mono text-xs" onFocus={event=>event.target.select()} />
           <button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{
             void navigator.clipboard.writeText(inviteToken).then(()=>{
@@ -225,7 +228,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
 
     <WorkspaceDialog open={invitesOpen&&Boolean(canProvision)} onClose={()=>setInvitesOpen(false)} title="Convites da empresa" description="Consulta os convites criados, o estado e a validade." size="lg" footer={<><button className="tercis-button tercis-button-neutral" onClick={()=>setInvitesOpen(false)}>Fechar</button><button className="tercis-button tercis-button-primary" onClick={()=>openInvite()}><Mail size={15}/> Criar convite</button></>}>
       <div role="tablist" aria-label="Convites e acessos" className="flex gap-2 mb-4"><button type="button" role="tab" aria-selected={inviteTab==='invites'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('invites')}>Convites</button><button type="button" role="tab" aria-selected={inviteTab==='accounts'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('accounts')}>Contas e acessos</button></div>
-      {inviteTab==='invites'?<section aria-label="Lista de convites"><input className="tercis-input mb-3" aria-label="Pesquisar convites" placeholder="Pesquisar nome, email ou estado" value={inviteQuery} onChange={e=>setInviteQuery(e.target.value)}/>
+      {inviteTab==='invites'?<section aria-label="Lista de convites"><Input className="tercis-input mb-3" aria-label="Pesquisar convites" placeholder="Pesquisar nome, email ou estado" value={inviteQuery} onChange={e=>setInviteQuery(e.target.value)}/>
       <div className="team-invitation-rows">{invitesLoading?<p role="status">A consultar convites...</p>:inviteError?null:filteredInvites.length===0?<p className="p-4 text-sm text-slate-500">Sem convites para apresentar.</p>:filteredInvites.map((invite,index)=><article key={invite.email+invite.created_at+index}><span className="team-invite-avatar"><UserPlus size={18}/></span><div><strong>{invite.recipient_name||invite.email}</strong><span>{invite.recipient_name?invite.email+' · ':''}{invite.status==='pending'?'Pendente':invite.status==='accepted'?'Aceite':invite.status==='expired'?'Expirado':'Revogado'} · {new Date(invite.expires_at).toLocaleDateString('pt-PT')}</span></div><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>openInvite(invite)}>Gerir convite</button></article>)}</div>
       {inviteError&&<p className="chat-error" role="alert">{inviteError}</p>}
       </section>:<>
@@ -235,10 +238,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     <div className="team-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
       {[
         ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Por aprovar',team.filter(member=>accountState(member)==='pending').length],['Desativados',team.filter(member=>accountState(member)==='disabled').length],
-      ].map(([label,value])=><div key={label} className="tercis-stat">
-        <div className="text-[11px] font-semibold text-slate-500">{label}</div>
-        <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">{value}</div>
-      </div>)}
+      ].map(([label,value])=><MetricCard key={label} className="tercis-stat" label={String(label)} value={value} compact tone={label==='Ativos'?'success':label==='Por aprovar'?'warning':'neutral'}/>)}
     </div>
 
     <section className="tercis-card overflow-hidden">
@@ -246,12 +246,12 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute top-3 left-3 text-slate-400"/>
           <span className="sr-only">Pesquisar membros da equipa</span>
-          <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Pesquisar nome, email ou papel" className="tercis-input pl-10"/>
+          <Input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Pesquisar nome, email ou papel" className="tercis-input pl-10"/>
         </label>
-        <select aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
+        <PremiumSelect aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
           className="tercis-input tercis-filterbar-select">
           <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Aprovação pendente</option><option value="disabled">Desativados</option><option value="inactive">Inativos sem histórico confirmado</option>
-        </select>
+        </PremiumSelect>
       </div>
       {!filtered.length ? <WorkspaceEmptyState icon={<Users size={23}/>}
         title="Sem utilizadores encontrados" description={team.length?'Experimente alterar a pesquisa ou o filtro de estado.':'Adicione um colaborador ou envie um convite para começar a trabalhar em equipa.'}/> :
@@ -327,19 +327,19 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         description="Defina a função e a empresa a que este utilizador pertence.">
         <FormGrid>
           <FormField label="Papel de utilizador">
-            <select data-autofocus value={role} onChange={e => setRole(e.target.value as EditableRole)}
+            <PremiumSelect data-autofocus value={role} onChange={e => setRole(e.target.value as EditableRole)}
               className="tercis-input">
               <option value="collaborator">Colaborador</option>
               <option value="client">Cliente</option>
               {(profile?.platform_admin||profile?.role === 'admin') && <option value="company_admin">Administrador da empresa</option>}
-            </select>
+            </PremiumSelect>
           </FormField>
           <FormField label="Empresa associada">
-            <select value={companyId} onChange={e => setCompanyId(e.target.value)}
+            <PremiumSelect value={companyId} onChange={e => setCompanyId(e.target.value)}
               className="tercis-input">
               <option value="">Sem empresa associada</option>
               {companies.filter(company=>company.active!==false||company.id===companyId).map(company => <option key={company.id} value={company.id}>{company.name}</option>)}
-            </select>
+            </PremiumSelect>
           </FormField>
         </FormGrid>
       </FormSection>
@@ -349,7 +349,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
             <strong className="block text-[13px] text-slate-900">Conta ativa</strong>
             <span className="text-[11px] text-slate-500">Permitir que este utilizador entre na plataforma.</span>
           </span>
-          <input type="checkbox" checked={active} onChange={e => setActive(e.target.checked)}
+          <Checkbox type="checkbox" checked={active} onChange={e => setActive(e.target.checked)}
             className="accent-blue-600 w-4 h-4"/>
         </label>
         <p className="text-[11px] text-slate-500 mt-3">

@@ -1,3 +1,4 @@
+import {FileInput,Input} from './Input';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, FileUp, Image, UploadCloud, X,Search,FolderOpen,Download } from 'lucide-react';
 import { useAuth } from '../auth/context';
@@ -290,7 +291,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
         <strong className="text-[13px] text-slate-900">Adicionar fotografias e ficheiros</strong>
         <span className="text-[11px] text-slate-500 mt-1">Clique para escolher ou arraste para esta área</span>
         <span className="text-[10px] text-slate-400 mt-2">PNG, JPEG, WebP, PDF, TXT · até 10 MB por ficheiro · máximo 5 de cada vez</span>
-        <input type="file" multiple className="sr-only" disabled={busy}
+        <FileInput type="file" multiple className="sr-only" disabled={busy}
           accept=".pdf,.png,.jpg,.jpeg,.webp,.txt"
           onChange={event => {
             const files=Array.from(event.target.files||[]);
@@ -336,7 +337,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       </div>
       {items.length>0&&<div className="attachment-library-tools">
         <div className="attachment-filters" role="group" aria-label="Tipos de anexos">{([['all','Todos',items.length],['documents','Documentos',items.length-photoCount],['photos','Fotografias',photoCount],['review','Por validar',items.length-readyCount]] as const).map(([key,label,count])=><button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label}<span>{count}</span></button>)}</div>
-        <label className="attachment-search"><Search size={15}/><input type="search" aria-label="Pesquisar anexos carregados" placeholder="Pesquisar ficheiros…" value={query} onChange={event=>setQuery(event.target.value)}/></label>
+        <label className="attachment-search"><Search size={15}/><Input bare type="search" aria-label="Pesquisar anexos carregados" placeholder="Pesquisar ficheiros…" value={query} onChange={event=>setQuery(event.target.value)}/></label>
       </div>}
       {loading ? <p className="text-xs text-slate-500 p-3">A atualizar anexos…</p> :
         filteredItems.length === 0 ? <div className="attachment-empty"><FolderOpen size={25}/><strong>{items.length?'Nenhum ficheiro encontrado':'Ainda não existem anexos neste orçamento.'}</strong><p>{items.length?'Experimenta outro nome ou tipo de ficheiro.':'Adiciona esquemas, fichas técnicas ou fotografias para reunir a documentação desta proposta.'}</p>{items.length>0&&<button type="button" onClick={()=>{setQuery('');setFilter('all');}} className="tercis-button tercis-button-neutral">Limpar pesquisa</button>}</div> :

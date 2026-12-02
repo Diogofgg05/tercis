@@ -4,14 +4,14 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
 
-VIEWPORTS=[(1920,1080),(1440,900),(1366,768),(1280,800),(1024,768),(768,1024),(430,932),(390,844),(360,800)]
+VIEWPORTS=[(1920,1080),(1728,1117),(1440,900),(1366,768),(1280,800),(1024,768),(768,1024),(430,932),(390,844),(360,800)]
 
 def main():
  class Handler(SimpleHTTPRequestHandler):
   def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/preview/','/fonts/','/catalog/')) else path)
   def log_message(self,*args):pass
  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
- out=Path('output/design-review/tercis-ui-public');out.mkdir(parents=True,exist_ok=True)
+ out=Path('output/design-review')/os.environ.get('TERCIS_PUBLIC_PASS','tercis-ui-public');out.mkdir(parents=True,exist_ok=True)
  with sync_playwright() as pw:
   browser=pw.chromium.launch(executable_path=os.environ.get('TERCIS_BROWSER') or 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True)
   try:
@@ -31,7 +31,7 @@ def main():
    page.get_by_role('button',name='Catálogo',exact=True).click();expect(page.get_by_role('heading',name='O detalhe certo para cada projeto.',exact=True)).to_be_visible();expect(page.get_by_role('img',name=re.compile('Página real de catálogo'))).to_be_visible()
    page.get_by_role('button',name='Entrar',exact=True).click();expect(page.get_by_role('heading',name='Bem-vindo de volta',exact=True)).to_be_visible();page.get_by_role('button',name='Esqueceu-se da palavra-passe?',exact=True).click();expect(page.get_by_role('heading',name='Recuperar acesso',exact=True)).to_be_visible();page.get_by_role('button',name='Conhecer o Tercis',exact=True).click();expect(page.get_by_role('heading',name=re.compile('O seu próximo'))).to_be_visible();page.get_by_role('button',name='Criar conta e pedir aprovação',exact=True).click();expect(page.get_by_role('heading',name='Criar conta',exact=True)).to_be_visible();page.get_by_role('button',name='Conhecer o Tercis',exact=True).click();page.go_back();expect(page.get_by_role('heading',name='Criar conta',exact=True)).to_be_visible()
    (out/'accessibility.json').write_text(json.dumps(audits,ensure_ascii=False,indent=2),encoding='utf8');(out/'geometry.json').write_text(json.dumps(geometry,indent=2),encoding='utf8');failures=[(r['width'],v['id'],len(v['nodes'])) for r in audits for v in r['violations']];assert not failures,failures;assert not errors,errors
-   print('PASS: public page at all nine requested sizes, real previews, no collisions and login/register/recovery/back navigation')
+   print('PASS: public page at all ten requested sizes, real previews, no collisions and login/register/recovery/back navigation')
   finally:browser.close();server.shutdown();server.server_close()
 
 if __name__=='__main__':main()

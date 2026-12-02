@@ -264,7 +264,6 @@ min-height:var(--tc-control-height);
 .overview-metric-label { display:flex;align-items:center;gap:6px;font-size:10px;color:var(--studio-muted); }
 .overview-metric-label svg { color:#6b86b5; }
 .overview-metric strong { display:block;font-size:24px;font-weight:620;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.04em; }
-.overview-metric:first-child strong { color:#2c559a; }
 .overview-metric small { display:block;font-size:9px;line-height:1.5;margin-top:2px;color:var(--studio-muted); }
 .overview-detail-grid { display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:14px;align-items:start; }
 .overview-recent { border:1px solid var(--studio-line);border-radius:12px;background:white;overflow:hidden; }
@@ -595,12 +594,12 @@ min-height:var(--tc-control-height);
   box-shadow:var(--studio-shadow);
   border-radius:14px;
 }
-.clients-page>div.grid:has(>.tercis-stat),.team-page .team-metrics  {
+.clients-page>div.grid:has(>.tercis-stat)  {
   gap:0;
   border-bottom:1px solid var(--studio-line);
   padding-bottom:20px;
 }
-.clients-page>div.grid>.tercis-stat,.team-page .team-metrics>.tercis-stat  {
+.clients-page>div.grid>.tercis-stat  {
   border:0;
   border-radius:0;
   background:transparent;
@@ -608,10 +607,10 @@ min-height:var(--tc-control-height);
   border-right:1px solid var(--studio-line);
   padding:9px 26px;
 }
-.clients-page>div.grid>.tercis-stat:first-child,.team-page .team-metrics>.tercis-stat:first-child  {
+.clients-page>div.grid>.tercis-stat:first-child  {
   padding-left:0;
 }
-.clients-page>div.grid>.tercis-stat:last-child,.team-page .team-metrics>.tercis-stat:last-child  {
+.clients-page>div.grid>.tercis-stat:last-child  {
   border-right:0;
 }
 .clients-page .client-state  {
@@ -676,18 +675,6 @@ padding:10px;
   gap:10px;
   align-items:start;
 }
-.catalog-gallery .catalog-component-card {
-padding:12px!important;
-  border:1px solid #e0e6f0;
-  background:#fff;
-  border-radius:12px;
-  box-shadow:none;
-  transition:transform var(--studio-normal),box-shadow var(--studio-normal);
-}
-.catalog-gallery .catalog-component-card:hover  {
-  transform:translateY(-3px);
-  box-shadow:var(--studio-shadow);
-}
 .catalog-gallery .product-photo  {
   height:185px;
   background:radial-gradient(ellipse at center,#fff,#eef2f5);
@@ -695,9 +682,6 @@ padding:12px!important;
 }
 .catalog-gallery .product-photo img  {
   max-height:165px;
-}
-.catalog-gallery .catalog-component-card>div:first-child>div>div  {
-  margin-top:4px;
 }
 .catalog-card-category  {
   font-size:10px;
@@ -735,10 +719,6 @@ padding:12px!important;
 .catalog-card-specs .catalog-technical-highlights  {
   margin-top:8px;
 }
-.catalog-gallery .catalog-component-footer  {
-  margin-top:auto;
-  padding-top:13px;
-}
 .product-photo-family-label  {
   background:#eaf0ed;
   color:#3a5446;
@@ -758,16 +738,6 @@ border:0;
   background:#fff;
   box-shadow:var(--studio-shadow-sm);
   min-height:0;
-}
-.reports-page .report-kpi-link:nth-child(2)  {
-  background:#203f70;
-  color:white;
-}
-.reports-page .report-kpi-link:nth-child(2) :is(span,strong,small)  {
-  color:white;
-}
-.reports-page .report-kpi-link:nth-child(2)>small>span  {
-  color:#c0d3ee;
 }
 .report-bar-track  {
   background:#edf1f7;
@@ -1221,7 +1191,7 @@ padding:18px;
   padding:12px;
 }
 .studio-dialog-overlay.is-drawer .studio-dialog  {
-  height:calc(100dvh - 24px);
+  height:auto;
   max-height:calc(100dvh - 24px);
   max-width:700px;
 }
@@ -1705,7 +1675,7 @@ padding:18px;
     padding:8px;
   }
   .studio-dialog-overlay.is-drawer .studio-dialog  {
-    height:calc(100dvh - 16px);
+    height:auto;
     max-height:calc(100dvh - 16px);
   }
   .tercis-main[data-redesigned="true"] .tercis-button,.tercis-modal-panel .tercis-button,.tercis-auth .tercis-button  {
@@ -1738,7 +1708,7 @@ padding:18px;
     animation:none!important;
     transition:none!important;
   }
-  .project-assembly,.project-paper,.overview-create:hover,.overview-priority:hover,.client-directory-card:hover,.catalog-component-card:hover  {
+  .project-assembly,.project-paper,.overview-create:hover,.overview-priority:hover,.client-directory-card:hover  {
     transform:none!important;
   }
 }
@@ -1797,10 +1767,10 @@ padding:18px;
 .tercis-main .budget-editor .quote-editor-tabs { margin-top:12px; }
 .tercis-main .budget-editor .quote-composer { gap:14px;padding:14px 20px 24px; }
 .tercis-main .budget-editor .quote-editor-card { border-radius:12px; }
-.clients-page>div.grid:has(>.tercis-stat),.team-page .team-metrics { gap:0;padding:4px 0 9px; }
-.tercis-main .clients-page>div.grid>.tercis-stat,.tercis-main .team-page .team-metrics>.tercis-stat { display:flex;align-items:center;gap:10px;padding:2px 18px;background:none;border:0;border-left:1px solid var(--studio-line);border-radius:0;box-shadow:none; }
-.tercis-main .clients-page>div.grid>.tercis-stat:first-child,.tercis-main .team-page .team-metrics>.tercis-stat:first-child { border:0;padding-left:0; }
-.clients-page>div.grid>.tercis-stat>strong,.team-page .team-metrics>.tercis-stat>div:last-child { margin:0;font-size:20px;line-height:1.4;order:-1;font-weight:650; }
+.clients-page>div.grid:has(>.tercis-stat) { gap:0;padding:4px 0 9px; }
+.tercis-main .clients-page>div.grid>.tercis-stat { display:flex;align-items:center;gap:10px;padding:2px 18px;background:none;border:0;border-left:1px solid var(--studio-line);border-radius:0;box-shadow:none; }
+.tercis-main .clients-page>div.grid>.tercis-stat:first-child { border:0;padding-left:0; }
+.clients-page>div.grid>.tercis-stat>strong { margin:0;font-size:20px;line-height:1.4;order:-1;font-weight:650; }
 .tercis-main .client-directory-grid { display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--studio-line);border-radius:12px;overflow:hidden;background:white; }
 .tercis-main[data-redesigned="true"] .client-directory-card { display:grid;grid-template-columns:38px minmax(200px,1.2fr) minmax(200px,1fr) 120px 74px;align-items:center;gap:3px 14px;padding:13px 15px;border:0;border-bottom:1px solid var(--studio-line);border-radius:0;background:white;box-shadow:none; }
 .tercis-main[data-redesigned="true"] .client-directory-card:last-child { border-bottom:0; }
@@ -1830,22 +1800,13 @@ padding:18px;
 .catalog-page .catalog-browse-toolbar .tercis-input { min-height:32px;padding:5px 9px;font-size:11px; }
 .catalog-page .catalog-layout-toggle { padding:3px;border-radius:8px; }
 .catalog-page .catalog-layout-toggle button { min-height:28px;padding:4px 8px;font-size:10px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child { display:block;position:static; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div { display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div>button { display:block;width:82px;max-width:82px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div>div { margin:0;min-width:0; }
 .catalog-page .catalog-gallery .product-photo { width:82px;height:100px;padding:8px;border-radius:8px; }
 .catalog-page .catalog-gallery .product-photo img { max-height:84px; }
 .catalog-page .catalog-gallery .product-photo-family { padding-bottom:19px; }
 .catalog-page .catalog-card-brand { display:block;font-size:9px;line-height:1.5;color:#50719d;font-weight:650;margin-bottom:4px; }
-.catalog-page .catalog-component-card>div:first-child button.text-left { display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45; }
-.catalog-page .catalog-component-card>div:first-child .font-mono { overflow-wrap:anywhere;font-size:9px;margin-top:5px; }
-.catalog-page .catalog-component-card>:not([hidden])~:not([hidden]) { margin-top:9px; }
 .catalog-page .catalog-technical-highlights { gap:8px 10px;margin:0; }
 .catalog-page .catalog-technical-highlights :is(dt,dd) { font-size:10px;line-height:1.5; }
 .catalog-page .catalog-card-category { font-size:9px;line-height:1.5;margin:0; }
-.catalog-page .catalog-gallery .catalog-component-footer { padding-top:9px;gap:6px; }
-.catalog-page .catalog-gallery .catalog-component-footer .tercis-button { min-height:30px;padding:5px 8px;font-size:10px; }
 .catalog-page .catalog-card-specs summary { padding:6px 0;font-size:10px; }
 .catalog-page .catalog-source-link { font-size:9px; }
 .reports-page .report-kpi-link>strong { font-size:25px;margin-top:8px;line-height:1.3; }
@@ -1973,14 +1934,11 @@ padding:18px;
  .overview-recent>header { padding:12px 13px; }
  .overview-context { grid-template-columns:minmax(0,1fr); }
  .overview-portal-note { grid-column:1/-1; }
- .tercis-main .clients-page>div.grid>.tercis-stat,.tercis-main .team-page .team-metrics>.tercis-stat { padding:0 10px;gap:6px; }
+ .tercis-main .clients-page>div.grid>.tercis-stat { padding:0 10px;gap:6px; }
  .clients-page>div.grid:has(>.tercis-stat) { grid-template-columns:repeat(3,minmax(0,1fr)); }
  .clients-page>div.grid>.tercis-stat:last-child { grid-column:auto; }
  .clients-page>div.grid>.tercis-stat { flex-direction:column;align-items:flex-start!important; }
  .clients-page>div.grid>.tercis-stat>div { font-size:9px;line-height:1.4; }
- .team-page .team-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
- .team-page .team-metrics>.tercis-stat { flex-direction:column;align-items:flex-start!important; }
- .team-page .team-metrics>.tercis-stat>div:first-child { font-size:9px; }
  .tercis-main[data-redesigned="true"] .client-directory-card { grid-template-columns:34px minmax(0,1fr) 76px;gap:7px 10px;padding:12px; }
  .client-row-tools>.profile-image { grid-column:1;grid-row:1;width:34px;height:34px; }
  .client-row-tools>div:last-child { grid-column:3;grid-row:1; }
@@ -2001,9 +1959,8 @@ padding:18px;
  .catalog-page .catalog-brands { padding-bottom:3px;flex-wrap:nowrap;overflow:auto; }
  .catalog-page .catalog-brands button { min-height:36px;padding:6px 10px;white-space:nowrap;flex-shrink:0; }
  .catalog-page .catalog-gallery { grid-template-columns:minmax(0,1fr);padding:8px;gap:9px; }
- .catalog-page .catalog-gallery .catalog-component-card>div:first-child>div { grid-template-columns:84px minmax(0,1fr); }
  .catalog-page .catalog-gallery .product-photo { width:84px;height:104px; }
- .catalog-page .catalog-gallery .catalog-component-footer .tercis-button,.catalog-page .catalog-refine-button,.catalog-page .catalog-browse-toolbar .tercis-input { min-height:44px; }
+ .catalog-page .catalog-refine-button,.catalog-page .catalog-browse-toolbar .tercis-input { min-height:44px; }
  .catalog-page .catalog-browse-toolbar { flex-wrap:wrap; }
  .catalog-page .catalog-browse-toolbar label { flex:1; }
  .catalog-page .catalog-browse-toolbar select { width:100%;max-width:100%; }

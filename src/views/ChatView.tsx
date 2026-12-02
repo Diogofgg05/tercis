@@ -1,3 +1,5 @@
+import {SegmentedControl} from '../components/WorkspaceUI';
+import {Input,Textarea} from '../components/Input';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {createRequestGuard} from '../lib/requestGuard';
 import {
@@ -169,7 +171,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
           <label className="relative block">
             <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
             <span className="sr-only">Pesquisar conversas</span>
-            <input type="search" maxLength={100} placeholder="Pesquisar propostas ou mensagens…"
+            <Input type="search" maxLength={100} placeholder="Pesquisar propostas ou mensagens…"
               value={query} onChange={event=>setQuery(event.target.value)}
               className="tercis-input pl-9 pr-9"/>
             {query&&<button type="button" onClick={()=>setQuery('')}
@@ -317,7 +319,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
             <label htmlFor="chat-internal-note" className="flex gap-2 items-center text-[12px] font-semibold text-slate-700">
               <LockKeyhole size={14} className="text-blue-600"/> Nota interna · só para a equipa
             </label>
-            <textarea id="chat-internal-note" maxLength={4000} value={draft} rows={3}
+            <Textarea id="chat-internal-note" maxLength={4000} value={draft} rows={3}
               placeholder="Escreva uma nota sobre esta proposta…"
               className="tercis-input resize-y"
               onChange={event=>setDrafts(previous=>({...previous,[currentBudget.id]:event.target.value}))}
@@ -359,9 +361,9 @@ export function ChatView(props:Props) {
  useEffect(()=>{if(props.initialBudgetId)setArea('budgets');},[props.initialBudgetId]);
  useEffect(()=>{if(props.initialPeerId||props.initialPeerRequest)setArea('people');},[props.initialPeerId,props.initialPeerRequest]);
  return <div className="tercis-page communication-page">
-  <header className="tercis-head"><div><p className="tercis-eyebrow">Comunicação</p><h1 className="tercis-title">Mensagens</h1></div><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-label="Conversas" aria-pressed={area==='people'} onClick={()=>changeArea('people')}><MessageSquare size={16}/><span>Conversas<small>Pessoas e ficheiros</small></span></button>{!isClientUser(profile)&&<button aria-label="Notas de orçamentos" aria-pressed={area==='budgets'} onClick={()=>changeArea('budgets')}><LockKeyhole size={16}/><span>Notas de orçamentos<small>Apenas a equipa</small></span></button>}</div></header>
+  <header className="tercis-head"><div><p className="tercis-eyebrow">Comunicação</p><h1 className="tercis-title">Mensagens</h1></div><SegmentedControl className="communication-tabs" label="Área de mensagens" value={area} onChange={changeArea} options={[{value:'people',label:'Conversas',icon:<MessageSquare size={16}/>},...(!isClientUser(profile)?[{value:'budgets' as const,label:'Notas de orçamentos',icon:<LockKeyhole size={16}/>}]:[])]}/></header>
   <section className={'communication-channel '+(area==='budgets'?'is-internal':'')} aria-label="Canal selecionado"><span>{area==='people'?<MessageSquare size={18}/>:<LockKeyhole size={18}/>}</span><div><strong>{area==='people'?'Conversa direta entre participantes':'Notas internas da proposta'}</strong><p>{area==='people'?'Mensagens e anexos para colegas e contactos externos autorizados. Voz e vídeo ficam disponíveis quando existe ligação às chamadas.':'Contexto técnico e decisões associados a um orçamento. Estas notas não são enviadas ao cliente; para contactar uma pessoa, use Conversas.'}</p></div></section>
-  {area==='people'?<DirectChatView onOpenTeam={props.onOpenTeam} initialPeerId={props.initialPeerId} initialPeerRequest={props.initialPeerRequest}/>:<BudgetNotesView {...props}/>}
+  {area==='people'?<DirectChatView key={[profile?.id,profile?.organization_id].join(':')} onOpenTeam={props.onOpenTeam} initialPeerId={props.initialPeerId} initialPeerRequest={props.initialPeerRequest}/>:<BudgetNotesView {...props}/>}
  </div>;
 }
 export default ChatView;

@@ -1,3 +1,6 @@
+import {Input} from './Input';
+import {PremiumSelect} from './PremiumSelect';
+import {LoadingState} from './Skeleton';
 import {useEffect, useState} from 'react';
 import {supabase} from '../lib/supabase';
 import type {Profile} from '../types';
@@ -32,10 +35,10 @@ export function AccountDirectory({organizationId,revision,onSelect,canEdit}:{org
   return <section className="tercis-card p-4 space-y-3" aria-label="Administração de contas">
     <h2 className="font-bold">Contas e acessos</h2>
     <div className="flex flex-wrap gap-2">
-      <input className="tercis-input" aria-label="Pesquisar contas" maxLength={200} value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}} placeholder="Nome ou email"/>
-      <select className="tercis-input" aria-label="Estado das contas" value={state} onChange={e=>{setState(e.target.value);setOffset(0);}}><option value="inactive">Inativas / por aprovar</option><option value="active">Ativas</option><option value="all">Todas</option></select>
+      <Input className="tercis-input" aria-label="Pesquisar contas" maxLength={200} value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}} placeholder="Nome ou email"/>
+      <PremiumSelect className="tercis-input" aria-label="Estado das contas" value={state} onChange={e=>{setState(e.target.value);setOffset(0);}}><option value="inactive">Inativas / por aprovar</option><option value="active">Ativas</option><option value="all">Todas</option></PremiumSelect>
     </div>
-    {loading?<p role="status">A consultar contas…</p>:error?<div role="alert"><p>{error}</p><button type="button" className="tercis-button tercis-button-neutral mt-2" onClick={()=>setRetry(v=>v+1)}>Tentar novamente</button></div>:<>
+    {loading?<LoadingState label="A consultar contas…"/>:error?<div role="alert"><p>{error}</p><button type="button" className="tercis-button tercis-button-neutral mt-2" onClick={()=>setRetry(v=>v+1)}>Tentar novamente</button></div>:<>
       {!page.items.length&&<p>Sem contas neste filtro.</p>}
       {page.items.map(member=><div key={member.id} className="flex justify-between items-center gap-3 border-t py-3"><div><strong>{member.full_name||member.email}</strong><p className="text-sm break-all">{member.email} · {member.role} · {member.active?'Ativa':'Inativa'}</p></div><button type="button" disabled={!canEdit(member)} title={canEdit(member)?'Gerir acesso':'Conta administrativa protegida ou conta própria'} className="tercis-button tercis-button-neutral" onClick={()=>onSelect(member)}>Gerir acesso</button></div>)}
       <div className="flex items-center gap-3"><button type="button" disabled={offset===0} onClick={()=>setOffset(v=>Math.max(0,v-25))}>Anteriores</button><span>{page.total} contas · página {offset/25+1}</span><button type="button" disabled={offset+25>=page.total} onClick={()=>setOffset(v=>v+25)}>Seguintes</button></div>

@@ -1,3 +1,4 @@
+import {Input} from '../../components/Input';
 /**
  * Componentes Reutilizáveis para o Sistema de Chat
  */
@@ -77,7 +78,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   return (
     <div className={`relative flex items-center ${className}`}>
       <Search className="absolute left-3 w-4 h-4 text-gray-400 pointer-events-none" />
-      <input
+      <Input bare
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}

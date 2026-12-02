@@ -1,5 +1,6 @@
+import {MetricCard} from '../components/WorkspaceUI';
+import {StatusBadge} from '../components/StatusBadge';
 import {ArrowDownRight,ArrowRight,ArrowUpRight,Building2,CheckCircle2,Clock3,FileText,Plus,TrendingUp} from 'lucide-react';
-import {STATUS_LABELS} from '../domain/workflow';
 import {formatCurrency} from '../calc';
 import type {DashboardSummary} from '../lib/dashboardSummary';
 import type {Budget,Company} from '../types';
@@ -7,6 +8,7 @@ import {motion,useReducedMotion} from 'framer-motion';
 import {AnimatedCount,Reveal} from './motion';
 import {BrandMark} from './BrandMark';
 import {ClientOverview} from './ClientOverview';
+import {LoadingState} from '../components/Skeleton';
 
 type Props={summary:DashboardSummary|null;loading:boolean;error:string;canCreate:boolean;clientPortal:boolean;companies:Company[];
  name?:string;onNew:()=>void;onOpen:(budget:Budget)=>void;onRefresh:()=>void;onShowBudgets?:()=>void;onShowCompanies?:()=>void;
@@ -36,7 +38,7 @@ export function OverviewSurface({summary,loading,error,canCreate,clientPortal,co
    {featured?<motion.button type="button" className="overview-featured" aria-label={'Abrir documento em destaque '+featured.ref} onClick={()=>onOpen(featured)} whileHover={reduced?undefined:{y:-2}} whileTap={reduced?undefined:{scale:.99}}>
      <span className="overview-featured-top"><BrandMark className="overview-featured-mark"/><span>EM DESTAQUE<small>{featured.ref}</small></span><ArrowUpRight size={17}/></span>
      <strong>{featured.name||'Sem designação'}</strong><span className="overview-featured-client">{featured.company?.name||'Sem cliente associado'}</span>
-     <span className="overview-featured-bottom"><small>{STATUS_LABELS[featured.status]??featured.status}</small><b>{formatCurrency(featured.amount)}</b></span>
+     <span className="overview-featured-bottom"><StatusBadge status={featured.status} size="sm"/><b>{formatCurrency(featured.amount)}</b></span>
     </motion.button>:<div className="overview-featured overview-featured-empty"><FileText size={25}/><strong>Todos os detalhes,<br/>num só documento.</strong><span>As suas propostas recentes aparecem aqui.</span></div>}
    {!clientPortal&&onShortcut?<div className="overview-priorities" aria-label="Ações prioritárias">
     {[{key:'approval' as const,count:summary?.approval_count,label:'A aguardar aprovação',hint:'A próxima decisão está aqui.',icon:CheckCircle2},{key:'soon' as const,count:summary?.expiring_count,label:'Validade a terminar',hint:'Hoje e nos próximos 7 dias.',icon:Clock3}].map(({key,count,label,hint,icon:Icon})=><button type="button" key={key} className={'overview-priority '+(key==='soon'?'is-deadline':'')} disabled={!summary||loading} onClick={()=>onShortcut(key)}>
@@ -45,10 +47,10 @@ export function OverviewSurface({summary,loading,error,canCreate,clientPortal,co
     </button>)}
    </div>:<div className="overview-portal-note"><FileText size={27}/><h2>As suas propostas,<br/>num só lugar.</h2><p>Consulte os documentos publicados e acompanhe o estado de cada proposta.</p>{onShowBudgets&&<button className="tercis-button tercis-button-neutral" onClick={onShowBudgets}>Ver propostas <ArrowRight size={15}/></button>}</div>}
   </section>
-  <Reveal className="overview-metrics">{metrics.map(({label,value,hint,icon:Icon},index)=><div className="overview-metric" key={label}><span className="overview-metric-label"><Icon size={15}/>{label}</span><strong>{index===0?value:typeof value==='number'?<AnimatedCount value={value}/>: '—'}</strong><small>{hint}</small></div>)}</Reveal>
+  <Reveal className="overview-metrics">{metrics.map(({label,value,hint,icon:Icon},index)=><MetricCard key={label} className="overview-metric" label={label} value={index===0?value:typeof value==='number'?<AnimatedCount value={value}/>:'—'} hint={hint} icon={<Icon size={17}/>} tone={index===0?'primary':'neutral'}/>)}</Reveal>
   <Reveal className="overview-detail-grid">
    <section className="overview-recent"><header><div><span className="tercis-eyebrow">O TRABALHO EM CURSO</span><h2>Orçamentos recentes</h2></div>{onShowBudgets&&<button type="button" onClick={onShowBudgets}>Ver todos <ArrowRight size={15}/></button>}</header>
-    {!summary?<div className="overview-no-documents">{loading?'A carregar propostas…':'Propostas indisponíveis. Tente novamente.'}</div>:!recent.length?<div className="overview-no-documents"><span><FileText size={28}/></span><h3>A próxima proposta começa consigo.</h3><p>Ainda não existem orçamentos neste espaço de trabalho.</p>{canCreate&&<button onClick={onNew}>Criar orçamento <ArrowRight size={15}/></button>}</div>:<div className="overview-document-list">{recent.map((budget,index)=><button type="button" key={budget.id} onClick={()=>onOpen(budget)} className="overview-document"><span className="overview-document-index">{String(index+1).padStart(2,'0')}</span><span className="overview-document-identity"><strong>{budget.name||'Sem designação'}</strong><small>{budget.ref} <span>·</span> {budget.company?.name||'Sem cliente associado'}</small></span><span className={'overview-document-state is-'+budget.status}>{STATUS_LABELS[budget.status]??budget.status}</span><span className="overview-document-value">{formatCurrency(budget.amount)}</span><ArrowUpRight size={16}/></button>)}</div>}
+    {!summary?(loading?<LoadingState label="A carregar propostas…"/>:<div className="overview-no-documents">Propostas indisponíveis. Tente novamente.</div>):!recent.length?<div className="overview-no-documents"><span><FileText size={28}/></span><h3>A próxima proposta começa consigo.</h3><p>Ainda não existem orçamentos neste espaço de trabalho.</p>{canCreate&&<button onClick={onNew}>Criar orçamento <ArrowRight size={15}/></button>}</div>:<div className="overview-document-list">{recent.map(budget=><button type="button" key={budget.id} onClick={()=>onOpen(budget)} className="overview-document"><span className="overview-document-symbol" aria-hidden="true"><FileText size={17}/></span><span className="overview-document-identity"><strong>{budget.name||'Sem designação'}</strong><small>{budget.ref} <span>·</span> {budget.company?.name||'Sem cliente associado'}</small></span><StatusBadge status={budget.status} size="sm" className="overview-document-state"/><span className="overview-document-value">{formatCurrency(budget.amount)}</span><ArrowUpRight size={16}/></button>)}</div>}
     <footer><span className="overview-list-dot"/> Documentos disponíveis na sua organização<ArrowDownRight size={15}/></footer>
    </section>
    <div className="overview-context">
