@@ -1,3 +1,4 @@
+import {Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -101,7 +102,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
       {factors.length>1&&<label className="block text-sm font-semibold mb-4">Fator de autenticação<PremiumSelect aria-label="Fator de autenticação" className="tercis-input mt-2" value={factorId} disabled={verifying} onChange={event=>{setFactorId(event.target.value);setCode('');setError('');}}>{factors.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</PremiumSelect></label>}
       <label className="block text-sm font-semibold text-slate-700">
         Código TOTP
-        <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6}
+        <Input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={6}
           value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,'').slice(0,6))}
           placeholder="000000" className="tercis-input mt-2 text-xl tracking-[.32em] font-mono"/>
       </label>

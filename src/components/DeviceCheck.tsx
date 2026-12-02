@@ -1,3 +1,4 @@
+import {Checkbox} from './Input';
 import {PremiumSelect} from './PremiumSelect';
 import { useEffect,useRef,useState } from 'react';
 import { CheckCircle2,Mic,MonitorPlay,Square,Video } from 'lucide-react';
@@ -48,7 +49,7 @@ export function DeviceCheck(){
   <div className="device-controls"><label><span>Microfone</span><PremiumSelect value={microphone} disabled={running||starting} onChange={e=>setMicrophone(e.target.value)} className="tercis-input"><option value="">Dispositivo predefinido</option>{devices.filter(d=>d.kind==='audioinput').map((device,index)=><option key={device.deviceId} value={device.deviceId}>{device.label||`Microfone ${index+1}`}</option>)}</PremiumSelect></label>
    <label><span>Câmara</span><PremiumSelect value={camera} disabled={running||starting||!video} onChange={e=>setCamera(e.target.value)} className="tercis-input"><option value="">Câmara predefinida</option>{devices.filter(d=>d.kind==='videoinput').map((device,index)=><option key={device.deviceId} value={device.deviceId}>{device.label||`Câmara ${index+1}`}</option>)}</PremiumSelect></label></div>
   <div className="device-microphone"><Mic size={18}/><span>Fala para testar o microfone</span><div role="meter" aria-label="Nível do microfone" aria-valuemin={0} aria-valuemax={100} aria-valuenow={level}><i style={{width:`${level}%`}}/></div></div>
-  <div className="device-actions"><label><input type="checkbox" checked={video} disabled={running||starting} onChange={e=>setVideo(e.target.checked)}/> Incluir vídeo no teste</label><button type="button" className={`tercis-button ${running?'tercis-button-neutral':'tercis-button-primary'}`} disabled={busy||starting} onClick={()=>{if(running)stop();else void start();}}>{running?<Square size={16}/>:<MonitorPlay size={18}/>} {starting?'A pedir acesso…':running?'Terminar teste':'Testar dispositivos'}</button></div>
+  <div className="device-actions"><label><Checkbox type="checkbox" checked={video} disabled={running||starting} onChange={e=>setVideo(e.target.checked)}/> Incluir vídeo no teste</label><button type="button" className={`tercis-button ${running?'tercis-button-neutral':'tercis-button-primary'}`} disabled={busy||starting} onClick={()=>{if(running)stop();else void start();}}>{running?<Square size={16}/>:<MonitorPlay size={18}/>} {starting?'A pedir acesso…':running?'Terminar teste':'Testar dispositivos'}</button></div>
   {busy&&<p className="text-sm text-slate-500">Termina a chamada em curso antes de testar os dispositivos.</p>}
   {error&&<p role="alert" className="chat-error">{error}</p>}
  </section>;

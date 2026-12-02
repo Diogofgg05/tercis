@@ -1,3 +1,4 @@
+import {Input,Textarea} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {StatusBadge,ComponentSelect,ItemsTable,QuantityField} from '../components/budget-editor/EditorFields';
 import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
@@ -372,12 +373,12 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                   <span className="quote-section-mark" aria-hidden="true"><ReceiptText size={19}/></span>
                   <div><h2 id="quote-information-heading">Informações do orçamento</h2><p>Identificação, cliente e prazos do documento.</p></div>
                 </div>
-                <FormField label="Número do orçamento" className="quote-reference-meta"><input type="text" className={inputCls+' quote-reference-input'} value={budget.ref} readOnly/></FormField>
+                <FormField label="Número do orçamento" className="quote-reference-meta"><Input type="text" className={inputCls+' quote-reference-input'} value={budget.ref} readOnly/></FormField>
               </header>
               <FormGrid className="quote-information-fields">
-                <FormField size="sm" className="quote-date-field" field="date" error={fieldErrors.date} label="Data de emissão"><input type="date" className={inputCls} value={budget.date.slice(0,10)} onChange={event=>updateBudget('date',event.target.value)}/></FormField>
-                <FormField size="sm" className="quote-date-field" field="valid_until" error={fieldErrors.valid_until} label="Válido até"><input type="date" className={inputCls} value={budget.valid_until.slice(0,10)} onChange={event=>updateBudget('valid_until',event.target.value)}/></FormField>
-                <FormField size="lg" field="name" error={fieldErrors.name} label="Referência / assunto" required><input type="text" value={budget.name} onChange={event=>updateBudget('name',event.target.value)} placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/></FormField>
+                <FormField size="sm" className="quote-date-field" field="date" error={fieldErrors.date} label="Data de emissão"><Input type="date" className={inputCls} value={budget.date.slice(0,10)} onChange={event=>updateBudget('date',event.target.value)}/></FormField>
+                <FormField size="sm" className="quote-date-field" field="valid_until" error={fieldErrors.valid_until} label="Válido até"><Input type="date" className={inputCls} value={budget.valid_until.slice(0,10)} onChange={event=>updateBudget('valid_until',event.target.value)}/></FormField>
+                <FormField size="lg" field="name" error={fieldErrors.name} label="Referência / assunto" required><Input type="text" value={budget.name} onChange={event=>updateBudget('name',event.target.value)} placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/></FormField>
                 <FormField size="lg" field="company_id" error={fieldErrors.company_id} label="Selecionar cliente"><PremiumSelect value={budget.company_id??''} onChange={event=>selectCustomer(event.target.value)} disabled={!canChangeAssignment}
                   title={!canChangeAssignment?'A associação do cliente é definida pela administração.':undefined} className={inputCls}>
                   <option value="">Selecionar cliente…</option>
@@ -416,7 +417,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                 <div className="quote-item-picker">
                   <div className="quote-catalog-fields">
                     <FormField label="Pesquisar no catálogo"><span className="quote-search-control"><Search size={16} aria-hidden="true"/>
-                      <input type="search" value={catalogSearch} onChange={event=>{setCatalogSearch(event.target.value);selectComponent(null);}}
+                      <Input type="search" value={catalogSearch} onChange={event=>{setCatalogSearch(event.target.value);selectComponent(null);}}
                         aria-label="Pesquisar artigos no servidor" placeholder="Código, descrição ou marca…" className={inputCls}/>
                     </span></FormField>
                     <FormField label="Artigo ou serviço"><ComponentSelect options={catalogItems} value={selectedComponent} loading={isLoadingCatalog} unavailable={Boolean(catalogLoadError)} onChange={selectComponent}/></FormField>
@@ -425,11 +426,11 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
                 </div>
                 {selectedComponent?.price_pending&&<FormField size="sm" className="quote-pending-cost" label="Custo de compra (€)">
-                  <input type="text" inputMode="decimal" aria-required="true" aria-invalid={Boolean(itemError)&&!pendingCost.trim()} placeholder="Ex.: 24,50" value={pendingCost} onChange={event=>{setPendingCost(event.target.value);setItemError('');}} className={inputCls}/>
+                  <Input type="text" inputMode="decimal" aria-required="true" aria-invalid={Boolean(itemError)&&!pendingCost.trim()} placeholder="Ex.: 24,50" value={pendingCost} onChange={event=>{setPendingCost(event.target.value);setItemError('');}} className={inputCls}/>
                 </FormField>}
                 <div className="tercis-form-field" data-field-size="xs"><span className="tercis-form-label">Quantidade</span><QuantityField value={itemForm.quantity} label="Quantidade do novo item" onCommit={next=>dispatchItemForm({type:'SET_FIELD',field:'quantity',value:next})} className={inputCls}/></div>
-                <FormField size="xs" label="Acréscimo sobre custo (%)"><input type="number" min="0" step="0.5" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
-                <FormField size="xs" label="Desconto (%)"><input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
+                <FormField size="xs" label="Acréscimo sobre custo (%)"><Input type="number" min="0" step="0.5" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
+                <FormField size="xs" label="Desconto (%)"><Input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
                 <button type="button" onClick={addItem} disabled={isLoadingCatalog||!selectedComponent} className="tercis-button tercis-button-primary quote-item-add"><Plus size={15}/> Adicionar</button>
                 {selectedComponent?.price_pending&&<p className="quote-cost-hint">Custo válido para este orçamento. O custo do catálogo mantém-se por confirmar.</p>}
               </div>
@@ -448,10 +449,10 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           <FinancialSummary budget={budget} total={total} totalTax={totalTax} discountTotal={discountTotal} costTotal={costTotal} marginAvg={marginAvg} showInternal={activeSection==='items'}
             onTaxRate={rate=>updateBudget('tax_rate',rate)} onIncludeTax={include=>updateBudget('include_tax',include)} onPreview={()=>setPreviewOpen(true)}>
           {activeSection==='info'&&<FormSection title="Notas internas" description="Visíveis apenas à tua equipa." className="quote-editor-card quote-internal-notes">
-            <textarea aria-label="Observações internas" rows={4} value={budget.notes} onChange={event=>updateBudget('notes',event.target.value)} placeholder="Adicionar uma nota interna…" className={inputCls}/>
+            <Textarea aria-label="Observações internas" rows={4} value={budget.notes} onChange={event=>updateBudget('notes',event.target.value)} placeholder="Adicionar uma nota interna…" className={inputCls}/>
           </FormSection>}
           {activeSection==='items'&&<FormSection title="Notas do item" description="Esta nota acompanha o próximo artigo ou serviço adicionado." className="quote-editor-card quote-item-notes-card">
-            <textarea aria-label="Notas do item" maxLength={4000} rows={4} value={itemForm.notes} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'notes',value:event.target.value})} placeholder="Detalhes, montagem ou observações sobre este item…" className={inputCls}/>
+            <Textarea aria-label="Notas do item" maxLength={4000} rows={4} value={itemForm.notes} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'notes',value:event.target.value})} placeholder="Detalhes, montagem ou observações sobre este item…" className={inputCls}/>
           </FormSection>}
           </FinancialSummary>
         </aside>}
@@ -486,7 +487,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         <p className="mt-2">De <strong>{STATUS_LABELS[budget.status]}</strong>
           {' '}para <strong>{confirmStatus?STATUS_LABELS[confirmStatus]:''}</strong>.</p>
         {statusError&&<p role="alert" className="mt-2 text-rose-700">{statusError}</p>}
-        {confirmStatus&&['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&<label className="block mt-3 text-sm">Motivo da resposta<textarea aria-label="Motivo da resposta" maxLength={2000} className="tercis-input mt-2" value={transitionReason} onChange={event=>setTransitionReason(event.target.value)}/></label>}
+        {confirmStatus&&['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&<label className="block mt-3 text-sm">Motivo da resposta<Textarea aria-label="Motivo da resposta" maxLength={2000} className="tercis-input mt-2" value={transitionReason} onChange={event=>setTransitionReason(event.target.value)}/></label>}
       </ConfirmActionDialog>
     </div>
   );

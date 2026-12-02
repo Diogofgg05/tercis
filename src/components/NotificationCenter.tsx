@@ -7,6 +7,8 @@ import {WorkspaceDialog} from './WorkspaceDialog';
 import {isClientUser} from '../domain/workflow';
 import {emptyNotificationFeed,readNotificationFeed} from '../lib/notifications';
 import {useDraftRecoveryNotice} from './draftRecoveryContext';
+import {LoadingState} from './Skeleton';
+import {WorkspaceEmptyState} from './WorkspacePrimitives';
 
 export function NotificationCenter({onChat,onBudget,onDrafts}:{onChat:(peer?:string)=>void;onBudget:(id:string)=>void;onDrafts?:()=>void}){
   const {profile,demoMode}=useAuth();const [open,setOpen]=useState(false);
@@ -45,7 +47,7 @@ export function NotificationCenter({onChat,onBudget,onDrafts}:{onChat:(peer?:str
   return <><button type="button" className="notification-trigger" aria-label={'Notificações'+(count?': '+count+' por consultar':'')} onClick={()=>{setOpen(true);void load();}}><Bell size={18}/>{count>0&&<span>{count>99?'99+':count}</span>}</button>
     <WorkspaceDialog open={open} onClose={()=>setOpen(false)} title="Notificações" icon={<Bell size={21}/>} description="Mensagens, propostas e rascunhos que precisam da tua atenção." size="lg">
       {error&&<p role="alert" className="chat-error">{error}<button type="button" disabled={loading} className="tercis-button tercis-button-neutral ml-2" onClick={()=>{void load();}}>Tentar novamente</button></p>}
-      {loading&&!count&&<p className="text-sm text-slate-500">A consultar…</p>}
+      {loading&&!count&&<LoadingState label="A consultar notificações…"/>}
       <div className="notification-list">
         {(draftCount>0||serverDrafts>0)&&<h3 className="notification-group-title">Rascunhos <span>{draftCount+serverDrafts}</span></h3>}
         {recovery&&recovery.count>0&&<button type="button" onClick={()=>{setOpen(false);recovery.onOpen();}}><FolderClock size={19}/><span><strong>Recuperar rascunhos ({recovery.count})</strong><small>Cópias locais deste utilizador e empresa, neste dispositivo.</small></span></button>}
@@ -59,7 +61,7 @@ export function NotificationCenter({onChat,onBudget,onDrafts}:{onChat:(peer?:str
         {unread>messages.length&&<button onClick={()=>{setOpen(false);onChat();}}>Ver as {unread} mensagens por ler</button>}
         {quotes.length>0&&<h3 className="notification-group-title">Propostas a acompanhar <span>{quotes.length}</span></h3>}
         {quotes.map(quote=><button key={quote.id} onClick={()=>{setOpen(false);onBudget(quote.id);}}><FileText size={19}/><span><strong>{quote.ref} · {quote.name}</strong><small>{quote.status==='pendente_aprovacao'?'A aguardar revisão':'Validade: '+new Date(quote.valid_until+'T12:00:00').toLocaleDateString('pt-PT')}</small></span></button>)}
-        {!loading&&!count&&!error&&<p className="text-sm text-slate-500 py-5">{demoMode?'As notificações de dados reais estão indisponíveis no modo demonstração.':'Tudo em dia. Não existem notificações pendentes.'}</p>}
+        {!loading&&!count&&!error&&<WorkspaceEmptyState icon={<Bell size={24}/>} title="Tudo em dia" description={demoMode?'As notificações de dados reais estão indisponíveis no modo demonstração.':'Não existem notificações pendentes.'}/>}
       </div>
     </WorkspaceDialog></>;
 }

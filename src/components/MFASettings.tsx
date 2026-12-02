@@ -1,3 +1,4 @@
+import {Input} from './Input';
 import { useEffect, useState } from 'react';
 import { CheckCircle2, KeyRound, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -119,7 +120,7 @@ export function MFASettings({ demoMode }: { demoMode: boolean }) {
       <p className="text-xs text-slate-500">Se não conseguir ler o QR, introduza esta chave manualmente. Não a partilhe com ninguém.</p>
       <code className="block break-all rounded-lg p-3 bg-slate-100 text-xs text-slate-800 select-all">{pending.secret}</code>
       <label className="text-sm font-semibold block">2. Código da aplicação
-        <input inputMode="numeric" pattern="[0-9]*" maxLength={6} autoComplete="one-time-code"
+        <Input inputMode="numeric" pattern="[0-9]*" maxLength={6} autoComplete="one-time-code"
           value={code} onChange={event=>setCode(event.target.value.replace(/\D/g,'').slice(0,6))}
           placeholder="000000" className="tercis-input block mt-2 w-44 font-mono tracking-widest"/>
       </label>

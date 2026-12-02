@@ -1,3 +1,4 @@
+import {Textarea} from '../components/Input';
 import { useEffect,useRef,useState } from 'react';
 import { ArrowLeft, FileText, PackageOpen, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../auth/context';
@@ -168,7 +169,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
       <p className="mt-2 text-slate-600">
         Novo estado: <strong>{pendingStatus?STATUS_LABELS[pendingStatus]:''}</strong>
       </p>
-      {pendingStatus&&['rejeitado','pedido_alteracoes'].includes(pendingStatus)&&<label className="block mt-3 text-sm font-semibold">Motivo da resposta<textarea aria-label="Motivo da resposta" aria-required="true" maxLength={2000} rows={4} className="tercis-input mt-2" value={reason} onChange={event=>setReason(event.target.value)}/><span className="text-xs font-normal">Obrigatório · até 2000 caracteres</span></label>}
+      {pendingStatus&&['rejeitado','pedido_alteracoes'].includes(pendingStatus)&&<label className="block mt-3 text-sm font-semibold">Motivo da resposta<Textarea aria-label="Motivo da resposta" aria-required="true" maxLength={2000} rows={4} className="tercis-input mt-2" value={reason} onChange={event=>setReason(event.target.value)}/><span className="text-xs font-normal">Obrigatório · até 2000 caracteres</span></label>}
       {error&&<p role="alert" className="text-xs text-rose-700 mt-2">{error}</p>}
     </ConfirmActionDialog>
   </div>;

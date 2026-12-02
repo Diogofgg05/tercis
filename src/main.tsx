@@ -20,6 +20,7 @@ import './design/studio.css';
 import './design/tercis-ui.css';
 import './design/public.css';
 import './design/controls.css';
+import './design/field-system.css';
 
 // Apply saved density before first paint to prevent layout jumping.
 document.documentElement.classList.toggle('tercis-compact',readPreference('tercis:compact-ui') !== 'false');

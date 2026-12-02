@@ -1,3 +1,4 @@
+import {Input,Textarea} from '../components/Input';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {createRequestGuard} from '../lib/requestGuard';
 import {
@@ -169,7 +170,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
           <label className="relative block">
             <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
             <span className="sr-only">Pesquisar conversas</span>
-            <input type="search" maxLength={100} placeholder="Pesquisar propostas ou mensagens…"
+            <Input type="search" maxLength={100} placeholder="Pesquisar propostas ou mensagens…"
               value={query} onChange={event=>setQuery(event.target.value)}
               className="tercis-input pl-9 pr-9"/>
             {query&&<button type="button" onClick={()=>setQuery('')}
@@ -317,7 +318,7 @@ function BudgetNotesView({budgets=[],initialBudgetId=null}:Props){
             <label htmlFor="chat-internal-note" className="flex gap-2 items-center text-[12px] font-semibold text-slate-700">
               <LockKeyhole size={14} className="text-blue-600"/> Nota interna · só para a equipa
             </label>
-            <textarea id="chat-internal-note" maxLength={4000} value={draft} rows={3}
+            <Textarea id="chat-internal-note" maxLength={4000} value={draft} rows={3}
               placeholder="Escreva uma nota sobre esta proposta…"
               className="tercis-input resize-y"
               onChange={event=>setDrafts(previous=>({...previous,[currentBudget.id]:event.target.value}))}

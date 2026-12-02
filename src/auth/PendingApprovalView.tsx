@@ -1,3 +1,4 @@
+import {Input} from '../components/Input';
 import { useState } from 'react';
 import { LockKeyhole, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useAuth } from './context';
@@ -59,7 +60,7 @@ export function PendingApprovalView() {
         <h2 className="text-sm font-bold text-slate-800">Associar à organização</h2>
         <p className="text-xs text-slate-600">Introduz o código recebido do administrador. A confirmação do email é obrigatória e o convite só pode ser usado uma vez.</p>
         <label className="block text-xs font-semibold text-slate-700">Código de convite
-          <input type="text" autoComplete="off" spellCheck={false} value={inviteCode}
+          <Input type="text" autoComplete="off" spellCheck={false} value={inviteCode}
             onChange={event=>setInviteCode(event.target.value)} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
             className="tercis-input mt-2 w-full" />
         </label>

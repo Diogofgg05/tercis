@@ -1,3 +1,4 @@
+import {Input} from './Input';
 import React from 'react';
 import { Trash2, GripVertical } from 'lucide-react';
 import type { CalculatedItem } from '../types';
@@ -31,7 +32,7 @@ function NumInput({
 }) {
   return (
     <div className="flex items-center gap-1">
-      <input
+      <Input bare
         type="number"
         min={min}
         max={max}
@@ -170,7 +171,7 @@ export function ItemsTable({ items, onRemove, onUpdate, readOnly = false }: Prop
                 <span className="font-bold text-slate-900">{formatCurrency(item.subtotal)}</span>
               </td>
               <td className="px-3 py-2.5 hidden xl:table-cell">
-                <input
+                <Input bare
                   type="text"
                   value={item.notes ?? ''}
                   onChange={(e) => onUpdate(item.id ?? '', 'notes', e.target.value)}

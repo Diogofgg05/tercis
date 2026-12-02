@@ -1,3 +1,4 @@
+import {FileInput,Input,Textarea} from '../../components/Input';
 import { Fragment,useCallback,useEffect,useRef,useState } from 'react';
 import { ArrowLeft,Building2,Check,CheckCheck,Download,FileText,Info,Loader2,MessageCircle,Paperclip,Phone,Search,Send,ShieldCheck,Users,Video,X } from 'lucide-react';
 import { useAuth } from '../../auth/context';
@@ -208,7 +209,7 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
   <aside className={`chat-directory ${selected?'chat-mobile-hide':''}`}>
    <div className="chat-directory-heading"><div><h2>A tua caixa de entrada</h2><p>{contacts.length} contactos disponíveis</p></div></div>
    <button type="button" className="chat-add-contact" disabled={demoMode} onClick={()=>setContactsOpen(true)}><Users size={16}/> Contactos e pedidos{contactRequests>0&&<strong className="chat-contact-count">{contactRequests}</strong>}</button>
-   <label className="chat-search"><Search size={18}/><input ref={directorySearch} type="search" placeholder="Procurar pessoa ou empresa" aria-label="Procurar contactos" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+   <label className="chat-search"><Search size={18}/><Input bare ref={directorySearch} type="search" placeholder="Procurar pessoa ou empresa" aria-label="Procurar contactos" value={query} onChange={e=>setQuery(e.target.value)}/></label>
    <div className="chat-filters" role="group" aria-label="Filtrar contactos">{([['all','Todos'],['internal','Equipa'],['external','Parceiros']] as const).map(([value,label])=><button key={value} aria-pressed={scope===value} onClick={()=>setScope(value)}>{label}</button>)}</div>
    <div className="chat-contacts">
     {loading?<p className="chat-placeholder" role="status">A carregar contactos…</p>:filtered.length===0?<div className="chat-placeholder"><Users size={28}/><strong>{query||scope!=='all'?'Nenhum contacto neste filtro':'Ainda sem contactos'}</strong><p>{query||scope!=='all'?'Altera a pesquisa ou escolhe outro filtro.':'Os colegas ativos aparecem aqui. Para conversar com outra empresa, um administrador deve aceitar a ligação em Clientes e fornecedores.'}</p></div>:
@@ -225,7 +226,7 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
      <button type="button" className="chat-icon-button" title="Videochamada" aria-label="Iniciar videochamada" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'video');}}><Video size={21}/></button>
      <button type="button" className="chat-icon-button" aria-label="Informação da conversa" title="Informação e ficheiros" aria-expanded={contextOpen} onClick={()=>setContextOpen(true)}><Info size={20}/></button>
     </header>
-    <label className="chat-search"><Search size={16}/><input type="search" maxLength={100} aria-label="Pesquisar todo o histórico da conversa" placeholder="Pesquisar mensagens, incluindo antigas…" value={messageQuery} onChange={event=>setMessageQuery(event.target.value)}/></label>
+    <label className="chat-search"><Search size={16}/><Input bare type="search" maxLength={100} aria-label="Pesquisar todo o histórico da conversa" placeholder="Pesquisar mensagens, incluindo antigas…" value={messageQuery} onChange={event=>setMessageQuery(event.target.value)}/></label>
     <div ref={historyRef} className="chat-history" role="log" aria-label="Histórico da conversa" aria-live="polite">
      <div className="chat-history-intro"><span>Uma conversa, trabalho em conjunto.</span><p>As mensagens e os ficheiros são partilhados apenas entre os dois participantes.</p></div>
      {messageQuery.trim()&&!historyLoading&&!messages.length&&<p role="status">Sem mensagens encontradas neste histórico.</p>}
@@ -239,9 +240,9 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
      {draftWarning&&<p role="alert" className="chat-error">{draftWarning}</p>}
    {error&&<p className="chat-error" role="alert">{error}</p>}
      {file&&<div className="chat-file-selection"><FileText size={18}/><span>{file.name} · {(file.size/1024).toFixed(0)} KB</span><button type="button" aria-label="Retirar anexo" onClick={()=>requestDiscard(()=>setFile(null),'remove')} disabled={sending}><X size={17}/></button></div>}
-     <div className="chat-composer-row"><input ref={inputRef} type="file" aria-label="Ficheiro a anexar à mensagem" className="sr-only" tabIndex={-1} accept={FILE_TYPES.join(',')} onChange={e=>{chooseFile(e.target.files?.[0]);e.target.value='';}}/>
+     <div className="chat-composer-row"><FileInput ref={inputRef} type="file" aria-label="Ficheiro a anexar à mensagem" className="sr-only" tabIndex={-1} accept={FILE_TYPES.join(',')} onChange={e=>{chooseFile(e.target.files?.[0]);e.target.value='';}}/>
       <button type="button" disabled={sending} className="chat-icon-button" aria-label="Anexar ficheiro" onClick={()=>inputRef.current?.click()}><Paperclip size={21}/></button>
-      <textarea aria-label="Mensagem" placeholder="Escreve uma mensagem…" rows={2} maxLength={4000} disabled={demoMode} value={draft} onChange={e=>changeDraft(current.id,e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}}/>
+      <Textarea bare aria-label="Mensagem" placeholder="Escreve uma mensagem…" rows={2} maxLength={4000} disabled={demoMode} value={draft} onChange={e=>changeDraft(current.id,e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void send();}}}/>
       <button type="submit" aria-label="Enviar mensagem" disabled={sending||(!draft.trim()&&!file)||demoMode} className="chat-send">{sending?<Loader2 size={20} className="animate-spin"/>:<Send size={20}/>}</button>
      </div><div className="chat-composer-hint"><span>Enter para enviar · Shift + Enter para nova linha</span><span>{draft.length}/4000</span></div>
     </form>

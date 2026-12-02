@@ -1,4 +1,6 @@
+import {Checkbox,FileInput,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
+import {LoadingState} from '../components/Skeleton';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, PackagePlus, Search, SlidersHorizontal, Upload, Package, ExternalLink, Tags, CheckCircle2, BadgeEuro, LayoutGrid, List, Clock3,ChevronDown } from 'lucide-react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
@@ -253,7 +255,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <button className="tercis-button tercis-button-neutral" onClick={()=>setLibraryOpen(true)}><BookOpen size={16}/> Biblioteca de fabricantes</button>
         <label className="workspace-icon-action cursor-pointer" title="Importar Excel / CSV">
           <Upload size={16}/><span className="sr-only">Importar Excel / CSV</span>
-          <input type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only"
+          <FileInput type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only"
             disabled={busy} onChange={event=>{
               const file=event.target.files?.[0];
               event.target.value='';
@@ -284,7 +286,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
           <span className="sr-only">Pesquisar artigos</span>
-          <input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}
+          <Input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}
             className="tercis-input pl-9" placeholder="Código, descrição, marca…"/>
         </label>
         <label className="tercis-filterbar-select inline-flex gap-2 items-center">
@@ -312,10 +314,10 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
       </div>
       </div>
       <AnimatePresence initial={false}>{priceFiltersOpen&&<motion.div ref={priceFiltersRef} id="catalog-price-filters" className="catalog-price-filters" aria-label="Filtros de fornecedor e preço" initial={reducedMotion?false:{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={{opacity:0,height:0}} transition={reducedMotion?{duration:0}:studioMotion}>
-        <label>Fornecedor<input type="search" className="tercis-input" maxLength={120} aria-label="Filtrar por fornecedor" placeholder="Nome do fornecedor…" value={supplier} onChange={event=>{setSupplier(event.target.value);setPage(0);}}/></label>
+        <label>Fornecedor<Input type="search" className="tercis-input" maxLength={120} aria-label="Filtrar por fornecedor" placeholder="Nome do fornecedor…" value={supplier} onChange={event=>{setSupplier(event.target.value);setPage(0);}}/></label>
         <label>Estado do custo<PremiumSelect className="tercis-input" aria-label="Estado do custo" value={priceStatus} onChange={event=>{setPriceStatus(event.target.value as typeof priceStatus);setPage(0);}}><option value="all">Todos os custos</option><option value="confirmed">Confirmados</option><option value="pending">Por confirmar</option><option value="stale">A rever · mais de 180 dias / sem data</option></PremiumSelect></label>
-        <label>Preço atualizado desde<input type="date" className="tercis-input" aria-label="Preço atualizado desde" aria-invalid={invalidDates} value={updatedFrom} max={updatedTo||undefined} onChange={event=>{setUpdatedFrom(event.target.value);setPage(0);}}/></label>
-        <label>Preço atualizado até<input type="date" className="tercis-input" aria-label="Preço atualizado até" aria-invalid={invalidDates} value={updatedTo} min={updatedFrom||undefined} onChange={event=>{setUpdatedTo(event.target.value);setPage(0);}}/></label>
+        <label>Preço atualizado desde<Input type="date" className="tercis-input" aria-label="Preço atualizado desde" aria-invalid={invalidDates} value={updatedFrom} max={updatedTo||undefined} onChange={event=>{setUpdatedFrom(event.target.value);setPage(0);}}/></label>
+        <label>Preço atualizado até<Input type="date" className="tercis-input" aria-label="Preço atualizado até" aria-invalid={invalidDates} value={updatedTo} min={updatedFrom||undefined} onChange={event=>{setUpdatedTo(event.target.value);setPage(0);}}/></label>
         <p>Data do último registo ou alteração do custo/fornecedor. Os artigos pendentes não têm uma data de custo confirmado.</p>
       </motion.div>}</AnimatePresence>
       {invalidDates&&<p role="alert" className="crm-duplicate-notice">A data inicial deve ser anterior ou igual à data final.</p>}
@@ -323,7 +325,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <span>{invalidDates?'Corrija o intervalo de datas para pesquisar.':loading?'A pesquisar artigos…':error?'Pesquisa indisponível.':`${demoMode?filtered.length:total} artigos encontrados · ${shown.length} nesta página`}</span>
         {loading&&<span>A atualizar catálogo…</span>}
       </div>
-      {invalidDates?null:loading?<p role="status" className="p-8 text-center text-sm text-slate-500">A pesquisar artigos…</p>:error
+      {invalidDates?null:loading?<LoadingState label="A pesquisar artigos…" variant={layout==='grid'?'cards':'list'} rows={6}/>:error
         ?<div className="p-5 text-xs text-rose-700">
             Não foi possível atualizar o catálogo. Verifique a ligação e tente novamente.
             <button type="button" onClick={()=>{void reload();}}
@@ -404,15 +406,15 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
           {selected.source_url&&/^https:\/\//i.test(selected.source_url)&&<a href={selected.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link mb-4"><ExternalLink size={15}/> Consultar ficha do fabricante</a>}
           <FormGrid>
             <FormField label="Código" required>
-              <input data-autofocus required className="tercis-input" value={selected.code}
+              <Input data-autofocus required className="tercis-input" value={selected.code}
                 onChange={e => setSelected(p => p ? {...p,code:e.target.value} : p)}/>
             </FormField>
             <FormField label="Referência do fabricante">
-              <input className="tercis-input" value={selected.reference}
+              <Input className="tercis-input" value={selected.reference}
                 onChange={e => setSelected(p => p ? {...p,reference:e.target.value} : p)}/>
             </FormField>
             <FormField label="Descrição" required wide>
-              <input required className="tercis-input" value={selected.description}
+              <Input required className="tercis-input" value={selected.description}
                 onChange={e => setSelected(p => p ? {...p,description:e.target.value} : p)}/>
             </FormField>
           </FormGrid>
@@ -421,21 +423,21 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
           <FormGrid>
             {([['category','Categoria'],['sector','Setor'],['brand','Marca'],['supplier','Fornecedor']] as const)
               .map(([key,label]) => <FormField key={key} label={label}>
-                <input className="tercis-input" value={selected[key]}
+                <Input className="tercis-input" value={selected[key]}
                   onChange={e => setSelected(p => p ? {...p,[key]:e.target.value} : p)}/>
               </FormField>)}
           </FormGrid>
         </FormSection>
         <FormSection title="Unidade e custo" description="Valor de compra, não preço de venda ao cliente.">
           <CatalogSpecificationsEditor rows={specRows} onChange={setSpecRows}/>
-          {selected.price_pending&&<label className="flex items-start gap-3 p-4 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><input type="checkbox" className="mt-1" checked={confirmCost} onChange={e=>setConfirmCost(e.target.checked)}/><span>Confirmo que o custo introduzido foi validado para a minha empresa. O valor inicial não é um preço de compra.</span></label>}
+          {selected.price_pending&&<label className="flex items-start gap-3 p-4 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><Checkbox type="checkbox" className="mt-1" checked={confirmCost} onChange={e=>setConfirmCost(e.target.checked)}/><span>Confirmo que o custo introduzido foi validado para a minha empresa. O valor inicial não é um preço de compra.</span></label>}
           <FormGrid>
             <FormField label="Unidade" size="xs">
-              <input className="tercis-input" value={selected.unit}
+              <Input className="tercis-input" value={selected.unit}
                 onChange={e => setSelected(p => p ? {...p,unit:e.target.value} : p)}/>
             </FormField>
             <FormField label="Custo unitário (€)" size="sm" required>
-              <input type="text" inputMode="decimal" required placeholder="Ex.: 24,50" value={costText}
+              <Input type="text" inputMode="decimal" required placeholder="Ex.: 24,50" value={costText}
                 onChange={e=>setCostText(e.target.value)}
                 className="tercis-input"/>
             </FormField>

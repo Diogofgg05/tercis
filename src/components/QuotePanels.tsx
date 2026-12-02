@@ -1,3 +1,4 @@
+import {Input} from './Input';
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {Check,ChevronLeft,ChevronRight,Hash,Layers,Plus,Trash2} from 'lucide-react';
@@ -119,10 +120,10 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
               }}><Trash2 size={15}/></button>
             </div>
             <FormField label={'Designação do quadro '+(index+1)} error={nameError?.message}>
-              <input className="tercis-input" maxLength={120} value={panel.name} onChange={event=>update(panel.id,'name',event.target.value)}/>
+              <Input className="tercis-input" maxLength={120} value={panel.name} onChange={event=>update(panel.id,'name',event.target.value)}/>
             </FormField>
             <FormField label={'Número de série do quadro '+(index+1)} error={serialError?.message}>
-              <input className="tercis-input quote-panel-serial" maxLength={120} placeholder="Ex.: QD-2026-001" value={panel.serial_number}
+              <Input className="tercis-input quote-panel-serial" maxLength={120} placeholder="Ex.: QD-2026-001" value={panel.serial_number}
                 onChange={event=>update(panel.id,'serial_number',event.target.value)}/>
             </FormField>
             <span className={'quote-panel-ready '+(ready?'is-ready':errors.length?'has-error':'')}>

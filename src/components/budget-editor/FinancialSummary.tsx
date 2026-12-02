@@ -1,3 +1,4 @@
+import {Checkbox,Input} from '../Input';
 import {Eye} from 'lucide-react';
 import type {ReactNode} from 'react';
 import {formatCurrency} from '../../calc';
@@ -31,9 +32,9 @@ export function FinancialSummary({budget,total,totalTax,discountTotal,costTotal,
     </dl>
     <div className="quote-financial-total"><span>Total do orçamento</span><strong style={{fontSize:`clamp(16px, calc(100cqi / ${Math.max(1,amount.length*.58)}), 32px)`}}>{amount}</strong><small>{budget.include_tax?'IVA incluído':'Sem IVA'} · EUR</small></div>
     <div className="quote-financial-options">
-      <FormField size="xs" label="Taxa de IVA (%)" className="quote-tax-field"><input type="number" className="tercis-input" value={budget.tax_rate} min="0" max="100" step="0.5"
+      <FormField size="xs" label="Taxa de IVA (%)" className="quote-tax-field"><Input type="number" className="tercis-input" value={budget.tax_rate} min="0" max="100" step="0.5"
         onChange={event=>onTaxRate(Math.max(0,Math.min(100,Number(event.target.value)||0)))}/></FormField>
-      <label className="quote-checkbox"><input type="checkbox" checked={budget.include_tax} onChange={event=>onIncludeTax(event.target.checked)}/> Incluir IVA na proposta</label>
+      <label className="quote-checkbox"><Checkbox type="checkbox" checked={budget.include_tax} onChange={event=>onIncludeTax(event.target.checked)}/> Incluir IVA na proposta</label>
       <button type="button" className="tercis-button tercis-button-primary quote-preview-action" onClick={onPreview}><Eye size={16}/> Pré-visualizar orçamento</button>
     </div>
     {children&&<div className="quote-financial-notes">{children}</div>}

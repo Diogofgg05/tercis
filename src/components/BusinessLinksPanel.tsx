@@ -1,3 +1,4 @@
+import {Input} from './Input';
 import {PremiumSelect} from './PremiumSelect';
 import {createRequestGuard} from '../lib/requestGuard';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -284,7 +285,7 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
         </button>}
       </>}>
       <label className="block text-xs font-semibold pt-2">Código de convite
-        <input className="tercis-input mt-2" data-autofocus
+        <Input className="tercis-input mt-2" data-autofocus
           placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
           maxLength={36} value={acceptCode}
           onChange={event=>{

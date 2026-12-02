@@ -1,3 +1,4 @@
+import {Input} from './Input';
 import type {CommercialDocument} from '../types';
 import {FormField,FormGrid,FormSection} from './FormLayout';
 import {Building2,FileText,RotateCcw} from 'lucide-react';
@@ -14,7 +15,7 @@ const fields:{key:keyof CommercialDocument;label:string;placeholder:string;type?
 export function CommercialDocumentInputs({value,onChange,disabled=false,errors={}}:{value:CommercialDocument;onChange:(value:CommercialDocument)=>void;disabled?:boolean;errors?:Record<string,string>}){
   return <FormGrid>
       {fields.map(({key,label,placeholder,type,size})=><FormField key={key} size={size??(key==='issuer_address'||key==='public_notes'?'full':'lg')} label={label} field={'commercial_document.'+key} error={errors['commercial_document.'+key]}>
-        <input type={type??'text'} className="tercis-input" disabled={disabled} maxLength={4000} placeholder={placeholder}
+        <Input type={type??'text'} className="tercis-input" disabled={disabled} maxLength={4000} placeholder={placeholder}
           value={value[key]??''} onChange={event=>onChange({...value,[key]:event.target.value})}/>
       </FormField>)}
     </FormGrid>;

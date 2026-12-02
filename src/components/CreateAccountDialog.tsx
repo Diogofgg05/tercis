@@ -1,3 +1,4 @@
+import {Checkbox,Input} from './Input';
 import {PremiumSelect} from './PremiumSelect';
 import {useState} from 'react';
 import {Copy,Eye,EyeOff,KeyRound,RefreshCw,UserPlus} from 'lucide-react';
@@ -23,12 +24,12 @@ export function CreateAccountDialog({open,onClose,onCreated,organizationId,organ
    {organizationName&&<p className="tercis-note"><strong>Empresa:</strong> {organizationName}</p>}
    {error&&<p className="chat-error" role="alert">{error}</p>}
    {created?<div className="account-created"><span><UserPlus size={27}/></span><h3>{name}</h3><p>{email}</p><div><strong>Palavra-passe de acesso</strong><code>{password}</code><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{void navigator.clipboard.writeText(password).catch(()=>setError('Seleciona e copia a palavra-passe manualmente.'));}}><Copy size={15}/> Copiar</button></div><p>A pessoa já pode entrar. Pode alterar a palavra-passe em Definições → Segurança.</p></div>:<>
-    <label className="block text-sm font-semibold text-slate-700">Nome completo<input className="tercis-input mt-2" autoComplete="off" maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
-    <label className="block text-sm font-semibold text-slate-700">Email profissional<input className="tercis-input mt-2" type="email" autoComplete="off" value={email} onChange={e=>setEmail(e.target.value)}/></label>
+    <label className="block text-sm font-semibold text-slate-700">Nome completo<Input className="tercis-input mt-2" autoComplete="off" maxLength={120} value={name} onChange={e=>setName(e.target.value)}/></label>
+    <label className="block text-sm font-semibold text-slate-700">Email profissional<Input className="tercis-input mt-2" type="email" autoComplete="off" value={email} onChange={e=>setEmail(e.target.value)}/></label>
     {allowAdministrator&&<label className="block text-sm font-semibold text-slate-700">Papel<PremiumSelect className="tercis-input mt-2" value={role} onChange={e=>setRole(e.target.value)}><option value="collaborator">Colaborador</option><option value="company_admin">Administrador da empresa</option></PremiumSelect></label>}
-    <label className="block text-sm font-semibold text-slate-700">Palavra-passe inicial<div className="account-password-field"><KeyRound size={17}/><input type={show?'text':'password'} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} minLength={12} maxLength={128} placeholder="Pelo menos 12 caracteres"/><button type="button" aria-label={show?'Ocultar palavra-passe':'Mostrar palavra-passe'} onClick={()=>setShow(!show)}>{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>
+    <label className="block text-sm font-semibold text-slate-700">Palavra-passe inicial<div className="account-password-field"><KeyRound size={17}/><Input bare type={show?'text':'password'} autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)} minLength={12} maxLength={128} placeholder="Pelo menos 12 caracteres"/><button type="button" aria-label={show?'Ocultar palavra-passe':'Mostrar palavra-passe'} onClick={()=>setShow(!show)}>{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>
     <button type="button" className="tercis-button tercis-button-neutral" onClick={generate}><RefreshCw size={15}/> Gerar palavra-passe forte</button>
-    <label className="account-identity-confirmation"><input type="checkbox" checked={verified} onChange={e=>setVerified(e.target.checked)}/><span>Verifiquei a identidade desta pessoa e confirmo que este email lhe pertence. A conta será ativada por mim, sem envio de email de confirmação.</span></label>
+    <label className="account-identity-confirmation"><Checkbox type="checkbox" checked={verified} onChange={e=>setVerified(e.target.checked)}/><span>Verifiquei a identidade desta pessoa e confirmo que este email lhe pertence. A conta será ativada por mim, sem envio de email de confirmação.</span></label>
    </>}
   </div>
  </WorkspaceDialog>;

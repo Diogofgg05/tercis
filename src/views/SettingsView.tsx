@@ -1,3 +1,4 @@
+import {FileInput,Input} from '../components/Input';
 import {readPreference,writePreference} from '../lib/browserStorage';
 import {Switch} from '../components/Switch';
 import { useEffect, useRef, useState } from 'react';
@@ -160,16 +161,16 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
           <div className="settings-profile-form">
             <div className="settings-photo"><ProfileImage path={profile?.avatar_url} name={profile?.full_name||'Perfil'}/><div><h3>Fotografia de perfil</h3><p>Ajuda os teus colegas e parceiros a reconhecer-te.</p><label className={`tercis-button tercis-button-neutral inline-flex mt-3 ${uploading?'opacity-50':''}`}>
               {uploading?<Loader2 size={17} className="animate-spin"/>:<UploadCloud size={17}/>} {uploading?'A enviar…':'Carregar fotografia'}
-              <input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={demoMode||uploading} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void uploadPhoto(file);}}/>
+              <FileInput type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={demoMode||uploading} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void uploadPhoto(file);}}/>
             </label><small>JPG, PNG ou WebP · até 5 MB</small></div></div>
             <FormSection className="settings-form-row" title="Conta" description="O nome apresentado aos colegas e o email de acesso.">
               <FormGrid>
                 <FormField label="Nome completo" size="lg" required>
-                  <input data-autofocus value={form.full_name} disabled={demoMode} autoComplete="name"
+                  <Input data-autofocus value={form.full_name} disabled={demoMode} autoComplete="name"
                     onChange={e=>setForm(p=>({...p,full_name:e.target.value}))} className="tercis-input"/>
                 </FormField>
                 <FormField label="Email de acesso" size="lg" hint="O email não pode ser alterado neste formulário.">
-                  <input disabled value={profile?.email||''} className="tercis-input"/>
+                  <Input disabled value={profile?.email||''} className="tercis-input"/>
                 </FormField>
               </FormGrid>
             </FormSection>
@@ -177,7 +178,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
               <FormGrid>
                 {([['job_title','Função'],['department','Departamento']] as const).map(([key,label])=>
                   <FormField key={key} label={label}>
-                    <input value={form[key]} disabled={demoMode}
+                    <Input value={form[key]} disabled={demoMode}
                       onChange={e=>setForm(p=>({...p,[key]:e.target.value}))}
                       className="tercis-input" placeholder={label}/>
                   </FormField>)}
@@ -186,27 +187,27 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
             <FormSection className="settings-form-row settings-form-contact" title="Contactos e morada" description="Informação opcional para a tua equipa.">
               <FormGrid className="settings-contact-grid">
                 <FormField label="Contacto telefónico" size="sm" className="settings-field-phone">
-                  <input type="tel" value={form.phone} disabled={demoMode}
+                  <Input type="tel" value={form.phone} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
                     className="tercis-input" autoComplete="tel"/>
                 </FormField>
                 <FormField label="Website" size="lg" className="settings-field-website">
-                  <input type="url" value={form.website} disabled={demoMode}
+                  <Input type="url" value={form.website} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,website:e.target.value}))}
                     className="tercis-input" placeholder="https://"/>
                 </FormField>
                 <FormField label="Morada" size="lg" className="settings-field-address">
-                  <input value={form.address} disabled={demoMode}
+                  <Input value={form.address} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,address:e.target.value}))}
                     className="tercis-input" autoComplete="street-address"/>
                 </FormField>
                 <FormField label="Código postal" size="sm" className="settings-field-postal">
-                  <input value={form.postal_code} disabled={demoMode}
+                  <Input value={form.postal_code} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,postal_code:e.target.value}))}
                     className="tercis-input" autoComplete="postal-code"/>
                 </FormField>
                 <FormField label="Localidade" className="settings-field-locality">
-                  <input value={form.locality} disabled={demoMode}
+                  <Input value={form.locality} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,locality:e.target.value}))}
                     className="tercis-input" autoComplete="address-level2"/>
                 </FormField>
@@ -227,11 +228,11 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
           <FormSection title="Palavra-passe" description="Escolhe uma palavra-passe exclusiva para proteger a tua conta.">
             <div className="grid sm:grid-cols-2 gap-3">
               <label className="text-xs font-semibold">Nova palavra-passe
-                <input type="password" autoComplete="new-password" value={password}
+                <Input type="password" autoComplete="new-password" value={password}
                   onChange={e=>setPassword(e.target.value)} disabled={demoMode} className="tercis-input mt-1.5"/>
               </label>
               <label className="text-xs font-semibold">Confirmar palavra-passe
-                <input type="password" autoComplete="new-password" value={passwordConfirm}
+                <Input type="password" autoComplete="new-password" value={passwordConfirm}
                   onChange={e=>setPasswordConfirm(e.target.value)} disabled={demoMode} className="tercis-input mt-1.5"/>
               </label>
             </div>

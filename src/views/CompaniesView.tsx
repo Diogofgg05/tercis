@@ -1,3 +1,4 @@
+import {FileInput,Input,Textarea} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -269,7 +270,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         <label className="tercis-filterbar-search">
           <Search size={16} className="absolute top-[13px] left-3 text-slate-400"/>
           <span className="sr-only">Pesquisar clientes</span>
-          <input className="tercis-input pl-9" type="search" maxLength={100}
+          <Input className="tercis-input pl-9" type="search" maxLength={100}
             placeholder="Nome, NIF, email ou telefone…"
             value={query} onChange={event=>setQuery(event.target.value)}/>
         </label>
@@ -361,7 +362,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         }} className="tercis-button tercis-button-primary"><Pencil size={14}/> Editar cliente</button>}
       </>}>
       {detailCompany&&<>
-        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>CLIENTE · {detailCompany.tax_id||'NIF por indicar'}</span><h3>{detailCompany.sector||'Setor por definir'}</h3><p>{detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active!==false?'Ativo':'Inativo'}</strong>{canManage&&<label className="company-logo-upload" title="JPG, PNG ou WebP · até 5 MB">{uploadingLogo?<Loader2 size={16} className="animate-spin"/>:<UploadCloud size={16}/>}<span>{uploadingLogo?'A enviar…':'Alterar logótipo'}</span><input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void uploadLogo(detailCompany,file);}}/></label>}</section>
+        <section className="company-record-hero"><ProfileImage path={detailCompany.logo_path} bucket="tercis-company-media" name={detailCompany.name}/><div><span>CLIENTE · {detailCompany.tax_id||'NIF por indicar'}</span><h3>{detailCompany.sector||'Setor por definir'}</h3><p>{detailCompany.city||'Localidade por definir'}</p></div><strong>{detailCompany.active!==false?'Ativo':'Inativo'}</strong>{canManage&&<label className="company-logo-upload" title="JPG, PNG ou WebP · até 5 MB">{uploadingLogo?<Loader2 size={16} className="animate-spin"/>:<UploadCloud size={16}/>}<span>{uploadingLogo?'A enviar…':'Alterar logótipo'}</span><FileInput type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={uploadingLogo} onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void uploadLogo(detailCompany,file);}}/></label>}</section>
         <div className="company-record-metrics"><div><small>Propostas associadas</small><strong>{serverCounts?.[detailCompany.id]??counts.get(detailCompany.id)??0}</strong></div><div><small>Dados preenchidos</small><strong>{[detailCompany.name,detailCompany.tax_id,detailCompany.email,detailCompany.phone,detailCompany.address,detailCompany.city,detailCompany.website].filter(Boolean).length} / 7</strong></div><div><small>Identificação fiscal</small><strong>{detailCompany.tax_id||'Por preencher'}</strong></div></div>
         <div className="company-quick-actions" aria-label="Ações rápidas do cliente">
           {detailCompany.email&&<a href={'mailto:'+detailCompany.email}><Mail size={16}/><span>Enviar email<small>{detailCompany.email}</small></span></a>}
@@ -467,17 +468,17 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Identificação" description="Dados usados nas propostas e nas pesquisas.">
         <FormGrid>
           <FormField label="Nome da empresa" required wide>
-            <input data-autofocus className="tercis-input" required maxLength={200}
+            <Input data-autofocus className="tercis-input" required maxLength={200}
               value={form.name} onChange={event => setForm(prev => ({ ...prev, name:event.target.value }))}
               placeholder="Ex.: Empresa Industrial, Lda."/>
           </FormField>
           <FormField label="Setor">
-            <input className="tercis-input" value={form.sector} maxLength={120}
+            <Input className="tercis-input" value={form.sector} maxLength={120}
               onChange={event => setForm(prev => ({ ...prev, sector:event.target.value }))}
               placeholder="Ex.: Automação industrial"/>
           </FormField>
           <FormField label="Localidade">
-            <input className="tercis-input" value={form.city} maxLength={120}
+            <Input className="tercis-input" value={form.city} maxLength={120}
               onChange={event => setForm(prev => ({ ...prev, city:event.target.value }))}
               placeholder="Ex.: Aveiro"/>
           </FormField>
@@ -486,12 +487,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Contactos" description="Informação para comunicar com a empresa.">
         <FormGrid>
           <FormField label="Email comercial" size="lg">
-            <input className="tercis-input" type="email" autoComplete="email" value={form.email}
+            <Input className="tercis-input" type="email" autoComplete="email" value={form.email}
               onChange={event => setForm(prev => ({ ...prev, email:event.target.value }))}
               placeholder="contacto@empresa.pt"/>
           </FormField>
           <FormField label="Telefone" size="sm">
-            <input className="tercis-input" type="tel" autoComplete="tel" value={form.phone}
+            <Input className="tercis-input" type="tel" autoComplete="tel" value={form.phone}
               onChange={event => setForm(prev => ({ ...prev, phone:event.target.value }))}
               placeholder="+351 234 000 000"/>
           </FormField>
@@ -500,11 +501,11 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Identificação fiscal e morada" description="Informação adicional para os documentos comerciais.">
         <FormGrid>
           <FormField label="NIF / identificação fiscal" size="sm">
-            <input className="tercis-input" value={form.tax_id} maxLength={36}
+            <Input className="tercis-input" value={form.tax_id} maxLength={36}
               placeholder="NIF ou VAT ID" onChange={event=>setForm(prev=>({...prev,tax_id:event.target.value}))}/>
           </FormField>
           <FormField label="Morada completa" wide>
-            <input className="tercis-input" autoComplete="street-address" maxLength={250}
+            <Input className="tercis-input" autoComplete="street-address" maxLength={250}
               value={form.address} placeholder="Rua, número, edifício…"
               onChange={event=>setForm(prev=>({...prev,address:event.target.value}))}/>
           </FormField>
@@ -513,12 +514,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
       <FormSection title="Website e notas" description="Dados úteis para acompanhamento comercial.">
         <FormGrid>
           <FormField label="Website" wide hint="Indique um endereço completo com https:// ou http://.">
-            <input className="tercis-input" type="url" maxLength={250}
+            <Input className="tercis-input" type="url" maxLength={250}
               placeholder="https://empresa.pt" value={form.website}
               onChange={event=>setForm(prev=>({...prev,website:event.target.value}))}/>
           </FormField>
           <FormField label="Notas comerciais" wide>
-            <textarea className="tercis-input resize-y min-h-[88px]" maxLength={2000} rows={3}
+            <Textarea className="tercis-input resize-y min-h-[88px]" maxLength={2000} rows={3}
               value={form.notes} placeholder="Informações e condições relevantes sobre este cliente…"
               onChange={event=>setForm(prev=>({...prev,notes:event.target.value}))}/>
           </FormField>

@@ -63,7 +63,8 @@ export function WorkspaceDialog({
     function keyDown(event: KeyboardEvent) {
       if(event.defaultPrevented)return;
       if(openDialogs[openDialogs.length-1]!==dialog||document.querySelector('.call-overlay'))return;
-      if(document.querySelector('[data-tercis-select-popup]'))return;
+      const fieldPopup=document.querySelector('[data-tercis-select-popup],[data-tercis-date-popup]');
+      if(fieldPopup&&!dialog?.contains(fieldPopup))return;
       if (event.key === 'Escape') {
         event.preventDefault();
         if (!busyRef.current) closeRef.current();
