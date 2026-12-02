@@ -1,5 +1,6 @@
 import {FileInput,Input,Textarea} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
+import {MetricCard} from '../components/WorkspaceUI';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -256,14 +257,10 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     {searchError&&<div role="alert" className="chat-error">{searchError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Tentar pesquisar novamente</button></div>}
     {searchLoading&&<p role="status" className="tercis-note">A pesquisar clientes no servidor…</p>}
 
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Clientes encontrados</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':found}</strong></div>
-      <div className="tercis-stat"><div className="text-[11px] text-slate-500">Com email nesta página</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">
-          {searchLoading?'…':filtered.filter(c=>Boolean(c.email)).length}</strong></div>
-      <div className="tercis-stat col-span-2 sm:col-span-1"><div className="text-[11px] text-slate-500">Com telefone nesta página</div>
-        <strong className="block mt-1 text-[23px] tracking-tight tabular-nums">{searchLoading?'…':filtered.filter(c=>Boolean(c.phone)).length}</strong></div>
+    <div className="client-metrics grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <MetricCard label="Clientes encontrados" value={searchLoading?'…':found} compact/>
+      <MetricCard label="Com email nesta página" value={searchLoading?'…':filtered.filter(c=>Boolean(c.email)).length} compact/>
+      <MetricCard label="Com telefone nesta página" value={searchLoading?'…':filtered.filter(c=>Boolean(c.phone)).length} compact className="col-span-2 sm:col-span-1"/>
     </div>
     <div className="tercis-card overflow-hidden">
       <WorkspaceFilterBar count={searchLoading?'A pesquisar…':`${found} clientes`}>

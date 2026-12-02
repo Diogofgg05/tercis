@@ -1115,10 +1115,6 @@
   font-weight: 550;
 }
 
-.overview-metric:first-child strong {
-  color: #2c4f38;
-}
-
 .overview-metric-label {
   font-size: 11px;
 }

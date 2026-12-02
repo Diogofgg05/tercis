@@ -264,7 +264,6 @@ min-height:var(--tc-control-height);
 .overview-metric-label { display:flex;align-items:center;gap:6px;font-size:10px;color:var(--studio-muted); }
 .overview-metric-label svg { color:#6b86b5; }
 .overview-metric strong { display:block;font-size:24px;font-weight:620;line-height:1.3;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.04em; }
-.overview-metric:first-child strong { color:#2c559a; }
 .overview-metric small { display:block;font-size:9px;line-height:1.5;margin-top:2px;color:var(--studio-muted); }
 .overview-detail-grid { display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:14px;align-items:start; }
 .overview-recent { border:1px solid var(--studio-line);border-radius:12px;background:white;overflow:hidden; }
@@ -595,12 +594,12 @@ min-height:var(--tc-control-height);
   box-shadow:var(--studio-shadow);
   border-radius:14px;
 }
-.clients-page>div.grid:has(>.tercis-stat),.team-page .team-metrics  {
+.clients-page>div.grid:has(>.tercis-stat)  {
   gap:0;
   border-bottom:1px solid var(--studio-line);
   padding-bottom:20px;
 }
-.clients-page>div.grid>.tercis-stat,.team-page .team-metrics>.tercis-stat  {
+.clients-page>div.grid>.tercis-stat  {
   border:0;
   border-radius:0;
   background:transparent;
@@ -608,10 +607,10 @@ min-height:var(--tc-control-height);
   border-right:1px solid var(--studio-line);
   padding:9px 26px;
 }
-.clients-page>div.grid>.tercis-stat:first-child,.team-page .team-metrics>.tercis-stat:first-child  {
+.clients-page>div.grid>.tercis-stat:first-child  {
   padding-left:0;
 }
-.clients-page>div.grid>.tercis-stat:last-child,.team-page .team-metrics>.tercis-stat:last-child  {
+.clients-page>div.grid>.tercis-stat:last-child  {
   border-right:0;
 }
 .clients-page .client-state  {
@@ -739,16 +738,6 @@ border:0;
   background:#fff;
   box-shadow:var(--studio-shadow-sm);
   min-height:0;
-}
-.reports-page .report-kpi-link:nth-child(2)  {
-  background:#203f70;
-  color:white;
-}
-.reports-page .report-kpi-link:nth-child(2) :is(span,strong,small)  {
-  color:white;
-}
-.reports-page .report-kpi-link:nth-child(2)>small>span  {
-  color:#c0d3ee;
 }
 .report-bar-track  {
   background:#edf1f7;
@@ -1778,10 +1767,10 @@ padding:18px;
 .tercis-main .budget-editor .quote-editor-tabs { margin-top:12px; }
 .tercis-main .budget-editor .quote-composer { gap:14px;padding:14px 20px 24px; }
 .tercis-main .budget-editor .quote-editor-card { border-radius:12px; }
-.clients-page>div.grid:has(>.tercis-stat),.team-page .team-metrics { gap:0;padding:4px 0 9px; }
-.tercis-main .clients-page>div.grid>.tercis-stat,.tercis-main .team-page .team-metrics>.tercis-stat { display:flex;align-items:center;gap:10px;padding:2px 18px;background:none;border:0;border-left:1px solid var(--studio-line);border-radius:0;box-shadow:none; }
-.tercis-main .clients-page>div.grid>.tercis-stat:first-child,.tercis-main .team-page .team-metrics>.tercis-stat:first-child { border:0;padding-left:0; }
-.clients-page>div.grid>.tercis-stat>strong,.team-page .team-metrics>.tercis-stat>div:last-child { margin:0;font-size:20px;line-height:1.4;order:-1;font-weight:650; }
+.clients-page>div.grid:has(>.tercis-stat) { gap:0;padding:4px 0 9px; }
+.tercis-main .clients-page>div.grid>.tercis-stat { display:flex;align-items:center;gap:10px;padding:2px 18px;background:none;border:0;border-left:1px solid var(--studio-line);border-radius:0;box-shadow:none; }
+.tercis-main .clients-page>div.grid>.tercis-stat:first-child { border:0;padding-left:0; }
+.clients-page>div.grid>.tercis-stat>strong { margin:0;font-size:20px;line-height:1.4;order:-1;font-weight:650; }
 .tercis-main .client-directory-grid { display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--studio-line);border-radius:12px;overflow:hidden;background:white; }
 .tercis-main[data-redesigned="true"] .client-directory-card { display:grid;grid-template-columns:38px minmax(200px,1.2fr) minmax(200px,1fr) 120px 74px;align-items:center;gap:3px 14px;padding:13px 15px;border:0;border-bottom:1px solid var(--studio-line);border-radius:0;background:white;box-shadow:none; }
 .tercis-main[data-redesigned="true"] .client-directory-card:last-child { border-bottom:0; }
@@ -1945,14 +1934,11 @@ padding:18px;
  .overview-recent>header { padding:12px 13px; }
  .overview-context { grid-template-columns:minmax(0,1fr); }
  .overview-portal-note { grid-column:1/-1; }
- .tercis-main .clients-page>div.grid>.tercis-stat,.tercis-main .team-page .team-metrics>.tercis-stat { padding:0 10px;gap:6px; }
+ .tercis-main .clients-page>div.grid>.tercis-stat { padding:0 10px;gap:6px; }
  .clients-page>div.grid:has(>.tercis-stat) { grid-template-columns:repeat(3,minmax(0,1fr)); }
  .clients-page>div.grid>.tercis-stat:last-child { grid-column:auto; }
  .clients-page>div.grid>.tercis-stat { flex-direction:column;align-items:flex-start!important; }
  .clients-page>div.grid>.tercis-stat>div { font-size:9px;line-height:1.4; }
- .team-page .team-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
- .team-page .team-metrics>.tercis-stat { flex-direction:column;align-items:flex-start!important; }
- .team-page .team-metrics>.tercis-stat>div:first-child { font-size:9px; }
  .tercis-main[data-redesigned="true"] .client-directory-card { grid-template-columns:34px minmax(0,1fr) 76px;gap:7px 10px;padding:12px; }
  .client-row-tools>.profile-image { grid-column:1;grid-row:1;width:34px;height:34px; }
  .client-row-tools>div:last-child { grid-column:3;grid-row:1; }

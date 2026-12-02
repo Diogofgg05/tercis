@@ -1,3 +1,4 @@
+import {IconButton} from './IconButton';
 import {motion,useReducedMotion} from 'framer-motion';
 import {CheckCircle2,ExternalLink,Info,Pencil,Ruler} from 'lucide-react';
 import type {CatalogItem} from '../types';
@@ -48,7 +49,7 @@ export function ProductCard({item,demo=false,onDetails,onEdit,onConfirmCost}:Pro
       <Button onClick={()=>onDetails(item)}>Ver ficha</Button>
       <div>
         {document&&<a href={document} target="_blank" rel="noopener noreferrer" className="product-card-icon" aria-label={`Documentação de ${item.reference||item.code}`} title="Documentação do fabricante"><ExternalLink size={16}/></a>}
-        {onEdit&&<button type="button" className="product-card-icon" aria-label={`Editar artigo ${item.code}`} title="Editar artigo e custo" onClick={onEdit}><Pencil size={16}/></button>}
+        {onEdit&&<IconButton className="product-card-icon" label={`Editar artigo ${item.code}`} tooltip="Editar artigo e custo" onClick={onEdit}><Pencil size={16}/></IconButton>}
       </div>
     </footer>
   </motion.article>;

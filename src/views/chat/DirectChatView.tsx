@@ -1,3 +1,4 @@
+import {IconButton} from '../../components/IconButton';
 import {FileInput,Input,Textarea} from '../../components/Input';
 import { Fragment,useCallback,useEffect,useRef,useState } from 'react';
 import { ArrowLeft,Building2,Check,CheckCheck,Download,FileText,Info,Loader2,MessageCircle,Paperclip,Phone,Search,Send,ShieldCheck,Users,Video,X } from 'lucide-react';
@@ -222,9 +223,9 @@ export function DirectChatView({onOpenTeam,initialPeerId,initialPeerRequest=0}:{
   <section className={`chat-conversation ${!selected&&!emptyInbox?'chat-mobile-hide':''}`}>
    {current?<>
     <header className="chat-conversation-heading"><button className="chat-icon-button md:hidden" aria-label="Voltar aos contactos" onClick={()=>requestDiscard(()=>setSelected(null),'switch')}><ArrowLeft size={20}/></button><ProfileImage path={current.avatar_url} name={current.full_name}/><div className="min-w-0 flex-1"><h2>{current.full_name}</h2><p>{current.organization_name} · {current.external?'Empresa parceira':'A tua empresa'}</p></div>
-     <button type="button" className="chat-icon-button" title={calls.available?'Chamada de voz':'A aguardar ligação às chamadas'} aria-label="Iniciar chamada de voz" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'audio');}}><Phone size={20}/></button>
-     <button type="button" className="chat-icon-button" title="Videochamada" aria-label="Iniciar videochamada" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'video');}}><Video size={21}/></button>
-     <button type="button" className="chat-icon-button" aria-label="Informação da conversa" title="Informação e ficheiros" aria-expanded={contextOpen} onClick={()=>setContextOpen(true)}><Info size={20}/></button>
+     <IconButton className="chat-icon-button" tooltip={calls.available?'Chamada de voz':'A aguardar ligação às chamadas'} label="Iniciar chamada de voz" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'audio');}}><Phone size={20}/></IconButton>
+     <IconButton className="chat-icon-button" tooltip="Videochamada" label="Iniciar videochamada" disabled={!calls.available||calls.busy} onClick={()=>{void calls.start(current,'video');}}><Video size={21}/></IconButton>
+     <IconButton className="chat-icon-button" label="Informação da conversa" tooltip="Informação e ficheiros" aria-expanded={contextOpen} onClick={()=>setContextOpen(true)}><Info size={20}/></IconButton>
     </header>
     <label className="chat-search"><Search size={16}/><Input bare type="search" maxLength={100} aria-label="Pesquisar todo o histórico da conversa" placeholder="Pesquisar mensagens, incluindo antigas…" value={messageQuery} onChange={event=>setMessageQuery(event.target.value)}/></label>
     <div ref={historyRef} className="chat-history" role="log" aria-label="Histórico da conversa" aria-live="polite">

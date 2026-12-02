@@ -1,3 +1,4 @@
+import {SegmentedControl} from '../components/WorkspaceUI';
 import {Input,Textarea} from '../components/Input';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {createRequestGuard} from '../lib/requestGuard';
@@ -360,7 +361,7 @@ export function ChatView(props:Props) {
  useEffect(()=>{if(props.initialBudgetId)setArea('budgets');},[props.initialBudgetId]);
  useEffect(()=>{if(props.initialPeerId||props.initialPeerRequest)setArea('people');},[props.initialPeerId,props.initialPeerRequest]);
  return <div className="tercis-page communication-page">
-  <header className="tercis-head"><div><p className="tercis-eyebrow">Comunicação</p><h1 className="tercis-title">Mensagens</h1></div><div className="communication-tabs" role="group" aria-label="Área de mensagens"><button aria-label="Conversas" aria-pressed={area==='people'} onClick={()=>changeArea('people')}><MessageSquare size={16}/><span>Conversas<small>Pessoas e ficheiros</small></span></button>{!isClientUser(profile)&&<button aria-label="Notas de orçamentos" aria-pressed={area==='budgets'} onClick={()=>changeArea('budgets')}><LockKeyhole size={16}/><span>Notas de orçamentos<small>Apenas a equipa</small></span></button>}</div></header>
+  <header className="tercis-head"><div><p className="tercis-eyebrow">Comunicação</p><h1 className="tercis-title">Mensagens</h1></div><SegmentedControl className="communication-tabs" label="Área de mensagens" value={area} onChange={changeArea} options={[{value:'people',label:'Conversas',icon:<MessageSquare size={16}/>},...(!isClientUser(profile)?[{value:'budgets' as const,label:'Notas de orçamentos',icon:<LockKeyhole size={16}/>}]:[])]}/></header>
   <section className={'communication-channel '+(area==='budgets'?'is-internal':'')} aria-label="Canal selecionado"><span>{area==='people'?<MessageSquare size={18}/>:<LockKeyhole size={18}/>}</span><div><strong>{area==='people'?'Conversa direta entre participantes':'Notas internas da proposta'}</strong><p>{area==='people'?'Mensagens e anexos para colegas e contactos externos autorizados. Voz e vídeo ficam disponíveis quando existe ligação às chamadas.':'Contexto técnico e decisões associados a um orçamento. Estas notas não são enviadas ao cliente; para contactar uma pessoa, use Conversas.'}</p></div></section>
   {area==='people'?<DirectChatView key={[profile?.id,profile?.organization_id].join(':')} onOpenTeam={props.onOpenTeam} initialPeerId={props.initialPeerId} initialPeerRequest={props.initialPeerRequest}/>:<BudgetNotesView {...props}/>}
  </div>;

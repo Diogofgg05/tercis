@@ -1,3 +1,4 @@
+import {IconButton} from '../components/IconButton';
 import {Checkbox,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -171,7 +172,7 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
             <td><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>
             <td><StatusBadge status={budget.status} size="sm"/></td><td><Validity budget={budget}/></td>
             <td className="quote-row-total">{formatCurrency(totalWithTax(budget,budget.items||[]))}<small>{budget.include_tax?'IVA incluído':'Sem IVA'}</small></td>
-            <td><div className="quote-row-actions"><button type="button" className="quote-icon-button is-open" aria-label={'Abrir '+budget.ref} title={canEdit(budget)?'Editar orçamento':canManage(budget)?'Gerir proposta':'Consultar orçamento'} onClick={()=>open(budget)}>{canEdit(budget)?<Pencil size={16}/>:<Eye size={16}/>}</button><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></div></td>
+            <td><div className="quote-row-actions"><IconButton className="quote-icon-button is-open" label={'Abrir '+budget.ref} tooltip={canEdit(budget)?'Editar orçamento':canManage(budget)?'Gerir proposta':'Consultar orçamento'} onClick={()=>open(budget)}>{canEdit(budget)?<Pencil size={16}/>:<Eye size={16}/>}</IconButton><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></div></td>
           </tr>)}
         </tbody></table></div>
         <div className="quotes-mobile-list">{filtered.map(documentCard)}</div></>}

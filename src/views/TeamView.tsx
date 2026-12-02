@@ -1,3 +1,4 @@
+import {MetricCard} from '../components/WorkspaceUI';
 import {Checkbox,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {createRequestGuard} from '../lib/requestGuard';
@@ -237,10 +238,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     <div className="team-metrics grid grid-cols-2 sm:grid-cols-4 gap-3">
       {[
         ['Perfis',team.length],['Ativos',team.filter(member=>member.active).length],['Por aprovar',team.filter(member=>accountState(member)==='pending').length],['Desativados',team.filter(member=>accountState(member)==='disabled').length],
-      ].map(([label,value])=><div key={label} className="tercis-stat">
-        <div className="text-[11px] font-semibold text-slate-500">{label}</div>
-        <div className="text-2xl font-bold tracking-tight text-slate-900 mt-2">{value}</div>
-      </div>)}
+      ].map(([label,value])=><MetricCard key={label} className="tercis-stat" label={String(label)} value={value} compact tone={label==='Ativos'?'success':label==='Por aprovar'?'warning':'neutral'}/>)}
     </div>
 
     <section className="tercis-card overflow-hidden">

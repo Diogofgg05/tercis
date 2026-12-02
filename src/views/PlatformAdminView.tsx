@@ -1,5 +1,6 @@
 import {Input} from '../components/Input';
 import {useCallback,useEffect,useState} from 'react';
+import {MetricCard} from '../components/WorkspaceUI';
 import {ArrowUpRight,Building2,FileText,Package,Plus,Search,ShieldCheck,Users,UserPlus} from 'lucide-react';
 import {useAuth} from '../auth/context';
 import {supabase} from '../lib/supabase';
@@ -28,7 +29,7 @@ export function PlatformAdminView({onWorkspace}:{onWorkspace:(id:string,budgetId
   <nav className="platform-sections" aria-label="Páginas da administração">{sections.map(tab=><button key={tab.id} aria-current={section===tab.id?'page':undefined} onClick={()=>setSection(tab.id)}>{tab.label}</button>)}</nav>
   <div><h2 className="text-lg font-bold text-slate-800">{sections.find(s=>s.id===section)?.label}</h2><p className="text-sm text-slate-500 mt-2">{sections.find(s=>s.id===section)?.description}</p></div>
   {section==='overview'&&<><section className="platform-owner-card"><span><ShieldCheck size={24}/></span><div><h2>Administração da plataforma</h2><p>{profile?.email} · Sessão protegida por dois fatores.</p><small>Empresas e contas globais, com acesso separado a cada espaço de trabalho.</small></div></section>
-  <div className="platform-metrics">{[[Building2,organizations.length,'Empresas'],[Users,totals.users,'Contas'],[FileText,totals.budgets,'Orçamentos'],[Package,totals.components,'Componentes']].map(([Icon,count,label])=>{const Mark=Icon as typeof Building2;return <div key={String(label)}><Mark size={22}/><strong>{Number(count)}</strong><span>{String(label)}</span></div>;})}</div>
+  <div className="platform-metrics">{[[Building2,organizations.length,'Empresas'],[Users,totals.users,'Contas'],[FileText,totals.budgets,'Orçamentos'],[Package,totals.components,'Componentes']].map(([Icon,count,label])=>{const Mark=Icon as typeof Building2;return <MetricCard key={String(label)} label={String(label)} value={Number(count)} icon={<Mark size={18}/>} compact/>;})}</div>
   </>}
   {error&&<p className="chat-error" role="alert">{error}</p>}
   {section==='services'&&<PlatformOperationsPage/>}

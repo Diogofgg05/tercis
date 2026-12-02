@@ -1,3 +1,4 @@
+import {MetricCard} from '../components/WorkspaceUI';
 import {Checkbox,FileInput,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {LoadingState} from '../components/Skeleton';
@@ -267,10 +268,10 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
       </div>}
     </header>
     {summary&&<div className="catalog-metrics">
-      <div><span className="catalog-metric-icon"><Package size={21}/></span><span><strong>{summary.total}</strong><small>Componentes no catálogo</small></span></div>
-      <div><span className="catalog-metric-icon"><Tags size={21}/></span><span><strong>{summary.brands.length}</strong><small>Marcas de referência</small></span></div>
-      <div><span className="catalog-metric-icon"><CheckCircle2 size={21}/></span><span><strong>{summary.verified_references}</strong><small>Com fonte do fabricante</small></span></div>
-      <div><span className="catalog-metric-icon pending"><BadgeEuro size={21}/></span><span><strong>{summary.pending_prices}</strong><small>Custos por confirmar</small></span></div>
+      <MetricCard label="Componentes no catálogo" value={summary.total} icon={<Package size={18}/>} tone="neutral" compact/>
+      <MetricCard label="Marcas de referência" value={summary.brands.length} icon={<Tags size={18}/>} tone="neutral" compact/>
+      <MetricCard label="Com fonte do fabricante" value={summary.verified_references} icon={<CheckCircle2 size={18}/>} tone="success" compact/>
+      <MetricCard label="Custos por confirmar" value={summary.pending_prices} icon={<BadgeEuro size={18}/>} tone="warning" compact/>
     </div>}
     <div className="catalog-brands" role="group" aria-label="Filtrar por marca"><button onClick={()=>{setBrand('');setPage(0);}} aria-pressed={!brand}>Todas as marcas</button>{[...(summary?.brands||[])].sort((a,b)=>a.localeCompare(b)).map(value=><button key={value} data-brand={value} aria-pressed={brand===value} onClick={()=>{setBrand(value);setPage(0);}}>{value}</button>)}</div>
     <div className="catalog-reference-note"><BookOpen size={17}/><span>{demoMode?'Catálogo de demonstração com preços ilustrativos.':'As referências incluem ligações aos fabricantes. Define o teu custo de compra para usar um artigo num orçamento.'}</span></div>
