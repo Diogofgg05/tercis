@@ -1,3 +1,4 @@
+import {PremiumSelect} from './PremiumSelect';
 import {useEffect, useState} from 'react';
 import {supabase} from '../lib/supabase';
 import type {Profile} from '../types';
@@ -33,7 +34,7 @@ export function AccountDirectory({organizationId,revision,onSelect,canEdit}:{org
     <h2 className="font-bold">Contas e acessos</h2>
     <div className="flex flex-wrap gap-2">
       <input className="tercis-input" aria-label="Pesquisar contas" maxLength={200} value={query} onChange={e=>{setQuery(e.target.value);setOffset(0);}} placeholder="Nome ou email"/>
-      <select className="tercis-input" aria-label="Estado das contas" value={state} onChange={e=>{setState(e.target.value);setOffset(0);}}><option value="inactive">Inativas / por aprovar</option><option value="active">Ativas</option><option value="all">Todas</option></select>
+      <PremiumSelect className="tercis-input" aria-label="Estado das contas" value={state} onChange={e=>{setState(e.target.value);setOffset(0);}}><option value="inactive">Inativas / por aprovar</option><option value="active">Ativas</option><option value="all">Todas</option></PremiumSelect>
     </div>
     {loading?<p role="status">A consultar contas…</p>:error?<div role="alert"><p>{error}</p><button type="button" className="tercis-button tercis-button-neutral mt-2" onClick={()=>setRetry(v=>v+1)}>Tentar novamente</button></div>:<>
       {!page.items.length&&<p>Sem contas neste filtro.</p>}

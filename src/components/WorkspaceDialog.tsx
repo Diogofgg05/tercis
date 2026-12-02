@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Layers, X } from 'lucide-react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {studioSpring} from '../design/motionTokens';
+import {Button} from './Button';
 
 const openDialogs:HTMLDivElement[]=[];
 let bodyOverflow='';
@@ -60,7 +61,9 @@ export function WorkspaceDialog({
     (dialog?.querySelector<HTMLElement>('[data-autofocus]') ?? dialog)?.focus();
 
     function keyDown(event: KeyboardEvent) {
+      if(event.defaultPrevented)return;
       if(openDialogs[openDialogs.length-1]!==dialog||document.querySelector('.call-overlay'))return;
+      if(document.querySelector('[data-tercis-select-popup]'))return;
       if (event.key === 'Escape') {
         event.preventDefault();
         if (!busyRef.current) closeRef.current();
@@ -100,6 +103,7 @@ export function WorkspaceDialog({
       <motion.div ref={dialogRef} role="dialog" aria-modal="true"
         aria-labelledby={headingId} aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
+        data-size={size} data-presentation={presentation}
         initial={reduced?false:presentation==='drawer'?{x:24,opacity:.6}:{y:12,scale:.985,opacity:.6}}
         animate={{x:0,y:0,scale:1,opacity:1}} exit={reduced?{opacity:0}:presentation==='drawer'?{x:18,opacity:0}:{y:8,scale:.99,opacity:0}}
         transition={reduced?{duration:0}:studioSpring}
@@ -111,8 +115,8 @@ export function WorkspaceDialog({
             <h2 id={headingId} className="text-[17px] font-bold tracking-tight text-slate-900">{title}</h2>
             {description && <p id={descriptionId} className="text-xs text-slate-500 mt-1 leading-5">{description}</p>}
           </div>
-          <button type="button" onClick={() => closeRef.current()} disabled={busy}
-            aria-label="Fechar janela" className="tercis-modal-close"><X size={19}/></button>
+          <Button variant="ghost" size="icon" onClick={() => closeRef.current()} disabled={busy}
+            aria-label="Fechar janela" className="tercis-modal-close"><X size={19}/></Button>
         </div>
         {meta&&meta.length>0&&<dl className="tercis-dialog-meta">{meta.map(({label,value})=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
         <motion.div layoutScroll className="tercis-modal-body" role="region" aria-labelledby={headingId} tabIndex={0}>{children}</motion.div>

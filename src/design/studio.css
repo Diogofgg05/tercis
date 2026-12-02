@@ -676,18 +676,6 @@ padding:10px;
   gap:10px;
   align-items:start;
 }
-.catalog-gallery .catalog-component-card {
-padding:12px!important;
-  border:1px solid #e0e6f0;
-  background:#fff;
-  border-radius:12px;
-  box-shadow:none;
-  transition:transform var(--studio-normal),box-shadow var(--studio-normal);
-}
-.catalog-gallery .catalog-component-card:hover  {
-  transform:translateY(-3px);
-  box-shadow:var(--studio-shadow);
-}
 .catalog-gallery .product-photo  {
   height:185px;
   background:radial-gradient(ellipse at center,#fff,#eef2f5);
@@ -695,9 +683,6 @@ padding:12px!important;
 }
 .catalog-gallery .product-photo img  {
   max-height:165px;
-}
-.catalog-gallery .catalog-component-card>div:first-child>div>div  {
-  margin-top:4px;
 }
 .catalog-card-category  {
   font-size:10px;
@@ -734,10 +719,6 @@ padding:12px!important;
 }
 .catalog-card-specs .catalog-technical-highlights  {
   margin-top:8px;
-}
-.catalog-gallery .catalog-component-footer  {
-  margin-top:auto;
-  padding-top:13px;
 }
 .product-photo-family-label  {
   background:#eaf0ed;
@@ -1221,7 +1202,7 @@ padding:18px;
   padding:12px;
 }
 .studio-dialog-overlay.is-drawer .studio-dialog  {
-  height:calc(100dvh - 24px);
+  height:auto;
   max-height:calc(100dvh - 24px);
   max-width:700px;
 }
@@ -1705,7 +1686,7 @@ padding:18px;
     padding:8px;
   }
   .studio-dialog-overlay.is-drawer .studio-dialog  {
-    height:calc(100dvh - 16px);
+    height:auto;
     max-height:calc(100dvh - 16px);
   }
   .tercis-main[data-redesigned="true"] .tercis-button,.tercis-modal-panel .tercis-button,.tercis-auth .tercis-button  {
@@ -1738,7 +1719,7 @@ padding:18px;
     animation:none!important;
     transition:none!important;
   }
-  .project-assembly,.project-paper,.overview-create:hover,.overview-priority:hover,.client-directory-card:hover,.catalog-component-card:hover  {
+  .project-assembly,.project-paper,.overview-create:hover,.overview-priority:hover,.client-directory-card:hover  {
     transform:none!important;
   }
 }
@@ -1830,22 +1811,13 @@ padding:18px;
 .catalog-page .catalog-browse-toolbar .tercis-input { min-height:32px;padding:5px 9px;font-size:11px; }
 .catalog-page .catalog-layout-toggle { padding:3px;border-radius:8px; }
 .catalog-page .catalog-layout-toggle button { min-height:28px;padding:4px 8px;font-size:10px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child { display:block;position:static; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div { display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div>button { display:block;width:82px;max-width:82px; }
-.catalog-page .catalog-gallery .catalog-component-card>div:first-child>div>div { margin:0;min-width:0; }
 .catalog-page .catalog-gallery .product-photo { width:82px;height:100px;padding:8px;border-radius:8px; }
 .catalog-page .catalog-gallery .product-photo img { max-height:84px; }
 .catalog-page .catalog-gallery .product-photo-family { padding-bottom:19px; }
 .catalog-page .catalog-card-brand { display:block;font-size:9px;line-height:1.5;color:#50719d;font-weight:650;margin-bottom:4px; }
-.catalog-page .catalog-component-card>div:first-child button.text-left { display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45; }
-.catalog-page .catalog-component-card>div:first-child .font-mono { overflow-wrap:anywhere;font-size:9px;margin-top:5px; }
-.catalog-page .catalog-component-card>:not([hidden])~:not([hidden]) { margin-top:9px; }
 .catalog-page .catalog-technical-highlights { gap:8px 10px;margin:0; }
 .catalog-page .catalog-technical-highlights :is(dt,dd) { font-size:10px;line-height:1.5; }
 .catalog-page .catalog-card-category { font-size:9px;line-height:1.5;margin:0; }
-.catalog-page .catalog-gallery .catalog-component-footer { padding-top:9px;gap:6px; }
-.catalog-page .catalog-gallery .catalog-component-footer .tercis-button { min-height:30px;padding:5px 8px;font-size:10px; }
 .catalog-page .catalog-card-specs summary { padding:6px 0;font-size:10px; }
 .catalog-page .catalog-source-link { font-size:9px; }
 .reports-page .report-kpi-link>strong { font-size:25px;margin-top:8px;line-height:1.3; }
@@ -2001,9 +1973,8 @@ padding:18px;
  .catalog-page .catalog-brands { padding-bottom:3px;flex-wrap:nowrap;overflow:auto; }
  .catalog-page .catalog-brands button { min-height:36px;padding:6px 10px;white-space:nowrap;flex-shrink:0; }
  .catalog-page .catalog-gallery { grid-template-columns:minmax(0,1fr);padding:8px;gap:9px; }
- .catalog-page .catalog-gallery .catalog-component-card>div:first-child>div { grid-template-columns:84px minmax(0,1fr); }
  .catalog-page .catalog-gallery .product-photo { width:84px;height:104px; }
- .catalog-page .catalog-gallery .catalog-component-footer .tercis-button,.catalog-page .catalog-refine-button,.catalog-page .catalog-browse-toolbar .tercis-input { min-height:44px; }
+ .catalog-page .catalog-refine-button,.catalog-page .catalog-browse-toolbar .tercis-input { min-height:44px; }
  .catalog-page .catalog-browse-toolbar { flex-wrap:wrap; }
  .catalog-page .catalog-browse-toolbar label { flex:1; }
  .catalog-page .catalog-browse-toolbar select { width:100%;max-width:100%; }

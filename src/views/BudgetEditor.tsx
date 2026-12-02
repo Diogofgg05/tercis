@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import {StatusBadge,ComponentSelect,ItemsTable,QuantityField} from '../components/budget-editor/EditorFields';
 import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
 import {motion,useReducedMotion} from 'framer-motion';
@@ -341,6 +342,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
             <button type="button" onClick={()=>setPreviewOpen(true)} className="tercis-button tercis-button-neutral"><Eye size={16}/><span>Pré-visualizar</span></button>
             <button type="button" onClick={exportDocument} disabled={!hasItems} className="tercis-button tercis-button-neutral quote-export"
               aria-label="Exportar PDF" title={hasItems?'Exportar orçamento para o cliente (sem custos internos)':'Adicione itens'}><Download size={16}/></button>
+            {onTransition&&availableStatuses.length>0&&!budget.is_example&&<div className="quote-workflow-actions">{availableStatuses.map(target=><button key={target} type="button" disabled={saving||transitioning||unsaved} className="tercis-button tercis-button-neutral" title={unsaved?'Aguarde a gravação das alterações.':undefined} onClick={()=>{setStatusError('');if(['pendente_aprovacao','aprovado','enviado'].includes(target)&&submissionIssues.length){focusIssue(submissionIssues[0]);setStatusError('Complete os campos assinalados antes de continuar.');return;}setConfirmStatus(target);}}>{target==='pendente_aprovacao'?'Submeter para aprovação':target==='enviado'?'Publicar no portal do cliente':target==='aprovado'?'Aprovar proposta':STATUS_LABELS[target]}</button>)}</div>}
             <button type="button" onClick={saveBudget} disabled={saving} className="tercis-button tercis-button-primary"><Save size={16}/><span>{saving?'A guardar…':'Guardar'}</span></button>
           </div>
         </div>
@@ -348,7 +350,6 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         <div className="quote-editor-status">
           <span className={saving?'is-saving':unsaved?'is-unsaved':'is-saved'} role="status">{saving?'A guardar…':unsaved?'Alterações por guardar':demoMode?'Documento disponível neste dispositivo':lastSaved?'Guardado às '+lastSaved+' · confirmado no servidor':persisted?'Versão '+(initialBudget.version||1)+' carregada do servidor':'Novo documento'}</span>
         </div>
-        {onTransition&&availableStatuses.length>0&&!budget.is_example&&<div className="quote-workflow-actions">{availableStatuses.map(target=><button key={target} type="button" disabled={saving||transitioning||unsaved} className="tercis-button tercis-button-neutral" title={unsaved?'Aguarde a gravação das alterações.':undefined} onClick={()=>{setStatusError('');if(['pendente_aprovacao','aprovado','enviado'].includes(target)&&submissionIssues.length){focusIssue(submissionIssues[0]);setStatusError('Complete os campos assinalados antes de continuar.');return;}setConfirmStatus(target);}}>{target==='pendente_aprovacao'?'Submeter para aprovação':target==='enviado'?'Publicar no portal do cliente':target==='aprovado'?'Aprovar proposta':STATUS_LABELS[target]}</button>)}</div>}
         </div>
         {onCompareConflict&&<button type="button" className="tercis-button tercis-button-neutral" onClick={onCompareConflict}>Comparar com a versão do servidor</button>}
         {autosaveError&&<p role="alert" className="quote-editor-alert">Gravação automática em pausa: {autosaveError} As alterações continuam no editor. Revê o documento antes de guardar.</p>}
@@ -377,17 +378,17 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
                 <FormField size="sm" className="quote-date-field" field="date" error={fieldErrors.date} label="Data de emissão"><input type="date" className={inputCls} value={budget.date.slice(0,10)} onChange={event=>updateBudget('date',event.target.value)}/></FormField>
                 <FormField size="sm" className="quote-date-field" field="valid_until" error={fieldErrors.valid_until} label="Válido até"><input type="date" className={inputCls} value={budget.valid_until.slice(0,10)} onChange={event=>updateBudget('valid_until',event.target.value)}/></FormField>
                 <FormField size="lg" field="name" error={fieldErrors.name} label="Referência / assunto" required><input type="text" value={budget.name} onChange={event=>updateBudget('name',event.target.value)} placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/></FormField>
-                <FormField size="lg" field="company_id" error={fieldErrors.company_id} label="Selecionar cliente"><select value={budget.company_id??''} onChange={event=>selectCustomer(event.target.value)} disabled={!canChangeAssignment}
+                <FormField size="lg" field="company_id" error={fieldErrors.company_id} label="Selecionar cliente"><PremiumSelect value={budget.company_id??''} onChange={event=>selectCustomer(event.target.value)} disabled={!canChangeAssignment}
                   title={!canChangeAssignment?'A associação do cliente é definida pela administração.':undefined} className={inputCls}>
                   <option value="">Selecionar cliente…</option>
                   {budget.company_id&&!effectiveCompanies.some(company=>company.id===budget.company_id)&&<option value={budget.company_id} disabled>Cliente indisponível para propostas reais</option>}
                   {effectiveCompanies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
-                </select></FormField>
-                <FormField size="md" label="Setor"><select value={budget.sector} onChange={event=>updateBudget('sector',event.target.value)} className={inputCls}>
+                </PremiumSelect></FormField>
+                <FormField size="md" label="Setor"><PremiumSelect value={budget.sector} onChange={event=>updateBudget('sector',event.target.value)} className={inputCls}>
                   <option value="">Selecionar setor…</option>
                   {budget.sector&&!SECTORS.some(sector=>sector.id===budget.sector)&&<option value={budget.sector}>{budget.sector}</option>}
                   {SECTORS.map(sector=><option key={sector.id} value={sector.id}>{sector.label}</option>)}
-                </select></FormField>
+                </PremiumSelect></FormField>
               </FormGrid>
               {customerDetails.length>0&&<dl className="quote-customer-data" aria-label="Dados do cliente selecionado">
                 {customerDetails.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -395,9 +396,9 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
               {!canChangeAssignment&&<p className="quote-field-note">A associação ao cliente é gerida pela administração.</p>}
               {!demoMode&&!budget.is_example&&!effectiveCompanies.length&&<p role="status" className="quote-field-note">Ainda não existem clientes reais disponíveis. Crie o cliente na página Clientes ou peça à administração que o associe.</p>}
             </section>
-            <QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)}/>
             <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}
               errors={fieldErrors} sourceName={issuer.source?.name} onUseDefaults={issuer.source?()=>updateBudget('commercial_document',{...budget.commercial_document,...issuer.source!.document}):undefined}/>
+            <QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)}/>
           </div>}
 
           {activeSection==='files'&&<div className="quote-files-panel">
@@ -423,12 +424,12 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
 
                 </div>
-                {selectedComponent?.price_pending&&<FormField className="quote-pending-cost" label="Custo de compra (€)">
+                {selectedComponent?.price_pending&&<FormField size="sm" className="quote-pending-cost" label="Custo de compra (€)">
                   <input type="text" inputMode="decimal" aria-required="true" aria-invalid={Boolean(itemError)&&!pendingCost.trim()} placeholder="Ex.: 24,50" value={pendingCost} onChange={event=>{setPendingCost(event.target.value);setItemError('');}} className={inputCls}/>
                 </FormField>}
-                <div className="tercis-form-field"><span className="tercis-form-label">Quantidade</span><QuantityField value={itemForm.quantity} label="Quantidade do novo item" onCommit={next=>dispatchItemForm({type:'SET_FIELD',field:'quantity',value:next})} className={inputCls}/></div>
-                <FormField label="Acréscimo sobre custo (%)"><input type="number" min="0" step="0.5" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
-                <FormField label="Desconto (%)"><input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
+                <div className="tercis-form-field" data-field-size="xs"><span className="tercis-form-label">Quantidade</span><QuantityField value={itemForm.quantity} label="Quantidade do novo item" onCommit={next=>dispatchItemForm({type:'SET_FIELD',field:'quantity',value:next})} className={inputCls}/></div>
+                <FormField size="xs" label="Acréscimo sobre custo (%)"><input type="number" min="0" step="0.5" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
+                <FormField size="xs" label="Desconto (%)"><input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
                 <button type="button" onClick={addItem} disabled={isLoadingCatalog||!selectedComponent} className="tercis-button tercis-button-primary quote-item-add"><Plus size={15}/> Adicionar</button>
                 {selectedComponent?.price_pending&&<p className="quote-cost-hint">Custo válido para este orçamento. O custo do catálogo mantém-se por confirmar.</p>}
               </div>
@@ -445,13 +446,14 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         {activeSection!=='files'&&<aside className="quote-editor-sidebar" aria-label="Resumo e opções do orçamento">
 
           <FinancialSummary budget={budget} total={total} totalTax={totalTax} discountTotal={discountTotal} costTotal={costTotal} marginAvg={marginAvg} showInternal={activeSection==='items'}
-            onTaxRate={rate=>updateBudget('tax_rate',rate)} onIncludeTax={include=>updateBudget('include_tax',include)} onPreview={()=>setPreviewOpen(true)}/>
+            onTaxRate={rate=>updateBudget('tax_rate',rate)} onIncludeTax={include=>updateBudget('include_tax',include)} onPreview={()=>setPreviewOpen(true)}>
           {activeSection==='info'&&<FormSection title="Notas internas" description="Visíveis apenas à tua equipa." className="quote-editor-card quote-internal-notes">
             <textarea aria-label="Observações internas" rows={4} value={budget.notes} onChange={event=>updateBudget('notes',event.target.value)} placeholder="Adicionar uma nota interna…" className={inputCls}/>
           </FormSection>}
           {activeSection==='items'&&<FormSection title="Notas do item" description="Esta nota acompanha o próximo artigo ou serviço adicionado." className="quote-editor-card quote-item-notes-card">
             <textarea aria-label="Notas do item" maxLength={4000} rows={4} value={itemForm.notes} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'notes',value:event.target.value})} placeholder="Detalhes, montagem ou observações sobre este item…" className={inputCls}/>
           </FormSection>}
+          </FinancialSummary>
         </aside>}
       </div>
       </fieldset>

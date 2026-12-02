@@ -1,4 +1,5 @@
 import {readPreference,writePreference} from '../lib/browserStorage';
+import {Switch} from '../components/Switch';
 import { useEffect, useRef, useState } from 'react';
 import { LockKeyhole, Settings, ShieldCheck, UserRound, UploadCloud, Loader2, Video, Mail, CheckCircle2, Save,Building2 } from 'lucide-react';
 import { useAuth } from '../auth/context';
@@ -199,7 +200,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
                     onChange={e=>setForm(p=>({...p,address:e.target.value}))}
                     className="tercis-input" autoComplete="street-address"/>
                 </FormField>
-                <FormField label="Código postal" size="xs" className="settings-field-postal">
+                <FormField label="Código postal" size="sm" className="settings-field-postal">
                   <input value={form.postal_code} disabled={demoMode}
                     onChange={e=>setForm(p=>({...p,postal_code:e.target.value}))}
                     className="tercis-input" autoComplete="postal-code"/>
@@ -250,7 +251,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
           <div><h2 className="tercis-card-title">Apresentação</h2><p className="text-xs text-slate-500 mt-1">Preferências locais deste dispositivo.</p></div>
           <label className="flex items-center justify-between gap-4 border border-slate-200 rounded-xl px-4 py-3 cursor-pointer">
             <span><strong className="text-xs block">Densidade compacta</strong><span className="text-[11px] text-slate-500">Menos espaçamento em tabelas e cartões.</span></span>
-            <input type="checkbox" className="accent-blue-600 h-4 w-4" checked={compact} onChange={e=>setCompact(e.target.checked)}/>
+            <Switch aria-label="Densidade compacta" checked={compact} onChange={e=>setCompact(e.target.checked)}/>
           </label>
           <div className="border-t border-slate-100 pt-4 text-xs text-slate-500">Idioma: Português (Portugal) · Moeda: EUR. A alteração de idioma e moeda ainda não está disponível.</div>
         </div>}

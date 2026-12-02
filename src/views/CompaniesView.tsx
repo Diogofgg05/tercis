@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -272,24 +273,24 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
             placeholder="Nome, NIF, email ou telefone…"
             value={query} onChange={event=>setQuery(event.target.value)}/>
         </label>
-        <select className="tercis-input tercis-filterbar-select" aria-label="Estado dos clientes" value={clientStatus} onChange={event=>setClientStatus(event.target.value as typeof clientStatus)}><option value="all">Todos os clientes</option><option value="active">Ativos</option><option value="inactive">Inativos</option></select>
+        <PremiumSelect className="tercis-input tercis-filterbar-select" aria-label="Estado dos clientes" value={clientStatus} onChange={event=>setClientStatus(event.target.value as typeof clientStatus)}><option value="all">Todos os clientes</option><option value="active">Ativos</option><option value="inactive">Inativos</option></PremiumSelect>
         <label className="tercis-filterbar-select">
           <span className="sr-only">Filtrar por setor</span>
-          <select aria-label="Filtrar por setor" value={sectorFilter}
+          <PremiumSelect aria-label="Filtrar por setor" value={sectorFilter}
             onChange={e=>setSectorFilter(e.target.value)} className="tercis-input">
             <option value="all">Todos os setores</option>
             {sectorOptions.map(sector=><option key={sector} value={sector}>{sector}</option>)}
-          </select>
+          </PremiumSelect>
         </label>
         <label className="tercis-filterbar-select inline-flex gap-2 items-center">
           <SlidersHorizontal size={15} className="text-slate-400 shrink-0"/>
           <span className="sr-only">Ordenar clientes</span>
-          <select aria-label="Ordenar clientes" value={sort}
+          <PremiumSelect aria-label="Ordenar clientes" value={sort}
             onChange={e=>setSort(e.target.value as typeof sort)} className="tercis-input">
             <option value="name">Nome (A–Z)</option>
             <option value="recent">Mais recentes</option>
             <option value="quotes">Mais orçamentos</option>
-          </select>
+          </PremiumSelect>
         </label>
         {(query||sectorFilter!=='all'||sort!=='name'||clientStatus!=='all')&&<button type="button"
           onClick={()=>{setQuery('');setSectorFilter('all');setSort('name');setClientStatus('all');}}

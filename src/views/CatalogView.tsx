@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, PackagePlus, Search, SlidersHorizontal, Upload, Package, ExternalLink, Tags, CheckCircle2, BadgeEuro, LayoutGrid, List, Clock3,ChevronDown } from 'lucide-react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
@@ -13,13 +14,15 @@ import { FormSection, FormGrid, FormField } from '../components/FormLayout';
 import { WorkspaceEmptyState } from '../components/WorkspacePrimitives';
 import type { CatalogItem } from '../types';
 import { ProductDetails, ProductPhoto } from '../components/ProductDetails';
+import type {ProductDetailTab} from '../components/ProductDetails';
+import {ProductCard} from '../components/ProductCard';
 import {createRequestGuard} from '../lib/requestGuard';
 import {useUnsavedChanges} from '../lib/unsavedChanges';
 import {ConfirmActionDialog} from '../components/ConfirmActionDialog';
 import {useWorkspacePulse} from '../hooks/useWorkspaceSync';
 import {CatalogCost} from '../components/CatalogCost';
 import {browseCatalog} from '../lib/catalogBrowse';
-import {priceReviewState,needsVariantReview,technicalHighlights} from '../lib/catalogQuality';
+import {priceReviewState} from '../lib/catalogQuality';
 import {CatalogSpecificationsEditor} from '../components/CatalogSpecificationsEditor';
 const ManufacturerLibrary=lazy(()=>import('../components/ManufacturerLibrary').then(module=>({default:module.ManufacturerLibrary})));
 
@@ -71,7 +74,9 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
   function closeEditor(){if(busy)return;if(dirty)setDiscardOpen(true);else setSelected(null);}
   function createItem(){const next={...empty};initialSpecs.current='[]';setSpecRows([]);initialItem.current=JSON.stringify(next);initialConfirmCost.current=false;initialCostText.current='';setCostText('');setSelected(next);setConfirmCost(false);setError('');}
   const [detail,setDetail]=useState<CatalogItem|null>(null);
-  useEffect(()=>{if(initialSelection){setDetail(initialSelection);onSelectionHandled?.();}},[initialSelection,onSelectionHandled]);
+  const [detailTab,setDetailTab]=useState<ProductDetailTab>('overview');
+  function showDetails(item:CatalogItem,tab:ProductDetailTab='overview'){setDetailTab(tab);setDetail(item);}
+  useEffect(()=>{if(initialSelection){setDetailTab('overview');setDetail(initialSelection);onSelectionHandled?.();}},[initialSelection,onSelectionHandled]);
   const [busy,setBusy]=useState(false);
   const [priceHistory,setPriceHistory]=useState<{old_cost:number;new_cost:number;old_supplier:string|null;new_supplier:string|null;changed_at:string}[]>([]);
   const [historyError,setHistoryError]=useState('');
@@ -284,17 +289,17 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         </label>
         <label className="tercis-filterbar-select inline-flex gap-2 items-center">
           <span className="sr-only">Categoria</span>
-          <select className="tercis-input" value={category} onChange={e=>{setCategory(e.target.value);setPage(0)}}>
+          <PremiumSelect className="tercis-input" value={category} onChange={e=>{setCategory(e.target.value);setPage(0)}}>
             <option value="all">Todas as categorias</option>
             {categories.map(c=><option key={c} value={c}>{c}</option>)}
-          </select></label>
-        {demoMode&&<select aria-label="Origem" value={source}
+          </PremiumSelect></label>
+        {demoMode&&<PremiumSelect aria-label="Origem" value={source}
           onChange={e=>{setSource(e.target.value as typeof source);setPage(0)}}
           className="tercis-input tercis-filterbar-select">
           <option value="all">Todas as origens</option>
           <option value="reference">Referência</option>
           <option value="custom">Personalizados</option>
-        </select>}
+        </PremiumSelect>}
         <button type="button" className={'catalog-refine-button'+(priceFiltersOpen?' is-open':'')} aria-expanded={priceFiltersOpen} aria-controls="catalog-price-filters" onClick={()=>setPriceFiltersOpen(value=>!value)}><SlidersHorizontal size={15}/> Fornecedor e custo <ChevronDown size={13}/>{(supplier||priceStatus!=='all'||updatedFrom||updatedTo)&&<span className="catalog-filter-dot" aria-label="Filtros de custo ativos"/>}</button>
         {(query||brand||sort!=='balanced'||category!=='all'||supplier||priceStatus!=='all'||updatedFrom||updatedTo||(demoMode&&source!=='all'))&&
           <button type="button" className="tercis-button tercis-button-neutral"
@@ -302,13 +307,13 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
             Limpar filtros
           </button>}
       <div className="catalog-browse-toolbar">
-        <label><span>Ordenar</span><select className="tercis-input" aria-label="Ordenar catálogo" value={sort} onChange={event=>{setSort(event.target.value as typeof sort);setPage(0);}}><option value="balanced">Explorar todas as marcas</option><option value="brand">Fabricante (A–Z)</option><option value="code">Código (A–Z)</option><option value="recent">Custo atualizado recentemente</option></select></label>
+        <label><span>Ordenar</span><PremiumSelect className="tercis-input" aria-label="Ordenar catálogo" value={sort} onChange={event=>{setSort(event.target.value as typeof sort);setPage(0);}}><option value="balanced">Explorar todas as marcas</option><option value="brand">Fabricante (A–Z)</option><option value="code">Código (A–Z)</option><option value="recent">Custo atualizado recentemente</option></PremiumSelect></label>
         <div className="catalog-layout-toggle" role="group" aria-label="Apresentação do catálogo"><button type="button" aria-label="Galeria de componentes" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')}><LayoutGrid size={16}/> Galeria</button><button type="button" aria-label="Lista de componentes" aria-pressed={layout==='list'} onClick={()=>setLayout('list')}><List size={16}/> Lista</button></div>
       </div>
       </div>
       <AnimatePresence initial={false}>{priceFiltersOpen&&<motion.div ref={priceFiltersRef} id="catalog-price-filters" className="catalog-price-filters" aria-label="Filtros de fornecedor e preço" initial={reducedMotion?false:{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} exit={{opacity:0,height:0}} transition={reducedMotion?{duration:0}:studioMotion}>
         <label>Fornecedor<input type="search" className="tercis-input" maxLength={120} aria-label="Filtrar por fornecedor" placeholder="Nome do fornecedor…" value={supplier} onChange={event=>{setSupplier(event.target.value);setPage(0);}}/></label>
-        <label>Estado do custo<select className="tercis-input" aria-label="Estado do custo" value={priceStatus} onChange={event=>{setPriceStatus(event.target.value as typeof priceStatus);setPage(0);}}><option value="all">Todos os custos</option><option value="confirmed">Confirmados</option><option value="pending">Por confirmar</option><option value="stale">A rever · mais de 180 dias / sem data</option></select></label>
+        <label>Estado do custo<PremiumSelect className="tercis-input" aria-label="Estado do custo" value={priceStatus} onChange={event=>{setPriceStatus(event.target.value as typeof priceStatus);setPage(0);}}><option value="all">Todos os custos</option><option value="confirmed">Confirmados</option><option value="pending">Por confirmar</option><option value="stale">A rever · mais de 180 dias / sem data</option></PremiumSelect></label>
         <label>Preço atualizado desde<input type="date" className="tercis-input" aria-label="Preço atualizado desde" aria-invalid={invalidDates} value={updatedFrom} max={updatedTo||undefined} onChange={event=>{setUpdatedFrom(event.target.value);setPage(0);}}/></label>
         <label>Preço atualizado até<input type="date" className="tercis-input" aria-label="Preço atualizado até" aria-invalid={invalidDates} value={updatedTo} min={updatedFrom||undefined} onChange={event=>{setUpdatedTo(event.target.value);setPage(0);}}/></label>
         <p>Data do último registo ou alteração do custo/fornecedor. Os artigos pendentes não têm uma data de custo confirmado.</p>
@@ -327,40 +332,20 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         :!shown.length && !loading ? <WorkspaceEmptyState icon={<Package size={23}/>}
         title="Nenhum artigo encontrado" description="Altere os filtros para pesquisar outras referências ou materiais."/> :
       <>
-      <div className={layout==='grid'?'catalog-gallery':'md:hidden divide-y divide-slate-100'}>
-        {shown.map(item=><motion.article layout="position" key={item.id} initial={reducedMotion?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={reducedMotion?{duration:0}:studioMotion} className="catalog-component-card px-4 py-3.5 space-y-3">
-          <div className="flex justify-between items-start gap-2">
-            <div className="flex gap-3 min-w-0">
-              <button type="button" onClick={()=>setDetail(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item} shared/></button>
-              <div className="min-w-0">
-                <span className="catalog-card-brand">{item.brand||'Sem marca'}</span>
-                <button type="button" title={item.description} onClick={()=>setDetail(item)} className="text-left text-[13px] font-bold text-slate-900 break-words hover:text-blue-700">{item.description}</button>
-                <p className="mt-1 text-[11px] text-slate-500 font-mono">{item.code}</p>
-              </div>
-            </div>
-          </div>
-          <p className="catalog-card-category">{item.category||'Outros'}{item.reference&&item.reference!==item.code?' · '+item.reference:''}</p>
-          {needsVariantReview(item)&&<p className="catalog-variant-warning">Variante a confirmar na ficha técnica</p>}
-          {technicalHighlights(item).length>0&&<dl className="catalog-technical-highlights">{technicalHighlights(item).slice(0,2).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
-          {technicalHighlights(item).length>2&&<details className="catalog-card-specs"><summary>Mais características <span>{technicalHighlights(item).length-2}</span></summary><dl className="catalog-technical-highlights">{technicalHighlights(item).slice(2).map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></details>}
-          <div className="catalog-component-footer pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
-            <CatalogCost item={item} demo={demoMode}/>
-            {canWrite&&item.is_custom&&<button type="button" onClick={()=>edit(item)}
-              className="tercis-button tercis-button-neutral">Editar artigo</button>}
-          </div>
-          {canWrite&&['stale','missing_date'].includes(priceReviewState(item))&&<button type="button" className="catalog-revalidate-button" onClick={()=>setRevalidate(item)}>Confirmar custo atual</button>}
-          {item.source_url&&/^https:\/\//i.test(item.source_url)&&<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Ficha do fabricante</a>}
-        </motion.article>)}
+      <div className="catalog-gallery" data-layout={layout}>
+        {shown.map(item=><ProductCard key={item.id} item={item} demo={demoMode} onDetails={showDetails}
+          onEdit={canWrite&&item.is_custom?()=>edit(item):undefined}
+          onConfirmCost={canWrite&&['stale','missing_date'].includes(priceReviewState(item))?()=>setRevalidate(item):undefined}/>)}
       </div>
       <div className={layout==='list'?'hidden md:block overflow-x-auto':'hidden'}><table className="tercis-table min-w-[660px]">
         <thead><tr><th>Artigo</th><th>Marca / Referência</th><th>Categoria</th><th>Origem</th><th className="text-right">Custo base</th><th className="text-right">Ação</th></tr></thead>
         <tbody>{shown.map(item=><tr key={item.id}>
-          <td><button type="button" className="catalog-product-identity" onClick={()=>setDetail(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item}/><span><strong>{item.description}</strong><small>{item.code}</small></span></button></td>
+          <td><button type="button" className="catalog-product-identity" onClick={()=>showDetails(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item}/><span><strong>{item.description}</strong><small>{item.code}</small></span></button></td>
           <td><div>{item.brand||'—'}</div><div className="text-[11px] text-slate-400">{item.reference||'—'}</div></td>
           <td className="text-slate-600">{item.category||'Outros'}</td>
           <td>{item.source_url&&/^https:\/\//i.test(item.source_url)?<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Fabricante</a>:<span className="tercis-badge bg-slate-100 text-slate-600">Personalizado</span>}</td>
           <td className="text-right"><CatalogCost item={item} demo={demoMode}/></td>
-          <td className="text-right"><button type="button" onClick={()=>setDetail(item)} className="tercis-button tercis-button-neutral">Ver ficha</button></td>
+          <td className="text-right"><button type="button" onClick={()=>showDetails(item)} className="tercis-button tercis-button-neutral">Ver ficha</button></td>
         </tr>)}</tbody>
       </table></div></>}
       {pages>1&&!invalidDates&&!error&&<footer className="p-3 border-t border-slate-100 flex items-center justify-between gap-3">
@@ -372,7 +357,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
       </footer>}
     </section>
 
-    <ProductDetails demo={demoMode} item={detail} onClose={()=>setDetail(null)} onEdit={canWrite?(item)=>{setDetail(null);edit(item);}:undefined}/>
+    <ProductDetails demo={demoMode} item={detail} initialTab={detailTab} onClose={()=>setDetail(null)} onEdit={canWrite?(item)=>{setDetail(null);edit(item);}:undefined}/>
     <ConfirmActionDialog open={revalidate!==null} busy={busy} title="Confirmar o custo de compra atual?" description="Confirme apenas depois de rever o valor e o fornecedor. A revisão atualiza a data, sem alterar o custo." confirmLabel="Confirmar custo atual" onClose={()=>setRevalidate(null)} onConfirm={()=>void confirmCurrentCost()}><p>{revalidate?.description}</p><strong>{formatCurrency(revalidate?.unit_cost||0)}</strong><p>Fornecedor: {revalidate?.supplier||'Por indicar'}</p>{error&&<p role="alert" className="text-rose-700 mt-3">{error}</p>}</ConfirmActionDialog>
     <ConfirmActionDialog open={discardOpen} title="Descartar alterações do artigo?" description="As alterações ao artigo ainda não foram guardadas." confirmLabel="Descartar alterações" danger onClose={()=>setDiscardOpen(false)} onConfirm={()=>{setDiscardOpen(false);setSelected(null);}}><p>Pode cancelar para continuar a editar o artigo e o seu custo.</p></ConfirmActionDialog>
     <WorkspaceDialog open={Boolean(pendingImport)} onClose={() => setPendingImport(null)}

@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Archive,ArrowDownWideNarrow,CalendarDays,CheckCheck,ChevronDown,Columns3,Copy,Eye,FileDown,FileText,LayoutGrid,List,Loader2,Pencil,Plus,RefreshCw,RotateCcw,Search,SlidersHorizontal,Trash2,WifiOff,X} from 'lucide-react';
 import type {Budget,BudgetStatus,Company,Profile} from '../types';
@@ -131,20 +132,20 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
           <input maxLength={100} value={active.query} onChange={event=>update({query:event.target.value})} placeholder="Pesquisar referência, nome, cliente…"/>
           {active.query&&<button type="button" aria-label="Limpar pesquisa" onClick={()=>update({query:''})}><X size={15}/></button>}
         </label>
-        <label className="quotes-sort"><ArrowDownWideNarrow size={15} aria-hidden="true"/><span className="sr-only">Ordenar orçamentos</span><select value={active.sort} onChange={event=>update({sort:event.target.value as BudgetSort})}>{sorts.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        <label className="quotes-sort"><ArrowDownWideNarrow size={15} aria-hidden="true"/><span className="sr-only">Ordenar orçamentos</span><PremiumSelect value={active.sort} onChange={event=>update({sort:event.target.value as BudgetSort})}>{sorts.map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
         <button type="button" className={'quotes-filter-toggle '+(advancedOpen?'is-active':'')} aria-label="Filtros e ordenação" aria-expanded={advancedOpen} aria-controls="budget-advanced-filters" onClick={()=>setAdvancedOpen(value=>!value)}><SlidersHorizontal size={16}/><span>Filtros e ordenação</span>{extraCount>0&&<small aria-hidden="true">{extraCount}</small>}<ChevronDown size={13}/></button>
       </div>
       <div className="quotes-scopebar">
         <nav className="quotes-status-tabs" aria-label="Atalhos por estado">{quickStatuses.filter(([value])=>!clientPortal||value==='todos'||portalStatuses.has(value)).map(([value,label])=><button key={value} type="button" aria-pressed={active.status===value} onClick={()=>update({status:value})}>{label}</button>)}</nav>
         <div className="quotes-scope-options">
-          <label><span className="sr-only">Filtrar estado</span><select aria-label="Filtrar estado" value={active.status} onChange={event=>update({status:event.target.value as BudgetStatus|'todos'})}><option value="todos">Todos os estados</option>{Object.entries(labels).filter(([value])=>!clientPortal||portalStatuses.has(value)).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+          <label><span className="sr-only">Filtrar estado</span><PremiumSelect aria-label="Filtrar estado" value={active.status} onChange={event=>update({status:event.target.value as BudgetStatus|'todos'})}><option value="todos">Todos os estados</option>{Object.entries(labels).filter(([value])=>!clientPortal||portalStatuses.has(value)).map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
           {!clientPortal&&<label className={'quotes-archive-toggle '+(active.archived?'is-active':'')}><Archive size={14}/><input type="checkbox" checked={active.archived} onChange={event=>update({archived:event.target.checked})}/> Mostrar arquivo</label>}
         </div>
       </div>
       <div id="budget-advanced-filters" className="quotes-advanced-filters" hidden={!advancedOpen}>
-        {!clientPortal&&<><label>Cliente<select aria-label="Filtrar por cliente" value={active.companyId} onChange={event=>update({companyId:event.target.value})}><option value="">Todos os clientes</option><option value="none">Sem cliente</option>{companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}</select></label>
-        <label>Responsável<select aria-label="Filtrar por responsável" value={active.assigneeId} onChange={event=>update({assigneeId:event.target.value})}><option value="">Todos os responsáveis</option><option value="none">Sem responsável</option>{team.map(member=><option key={member.id} value={member.id}>{member.full_name}</option>)}</select></label></>}
-        <label>Validade<select aria-label="Filtrar validade" value={active.validity} onChange={event=>update({validity:event.target.value as BudgetFilters['validity']})}>{Object.entries(validityLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+        {!clientPortal&&<><label>Cliente<PremiumSelect aria-label="Filtrar por cliente" value={active.companyId} onChange={event=>update({companyId:event.target.value})}><option value="">Todos os clientes</option><option value="none">Sem cliente</option>{companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}</PremiumSelect></label>
+        <label>Responsável<PremiumSelect aria-label="Filtrar por responsável" value={active.assigneeId} onChange={event=>update({assigneeId:event.target.value})}><option value="">Todos os responsáveis</option><option value="none">Sem responsável</option>{team.map(member=><option key={member.id} value={member.id}>{member.full_name}</option>)}</PremiumSelect></label></>}
+        <label>Validade<PremiumSelect aria-label="Filtrar validade" value={active.validity} onChange={event=>update({validity:event.target.value as BudgetFilters['validity']})}>{Object.entries(validityLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
         <label>Data desde<input type="date" aria-label="Data do orçamento desde" aria-invalid={invalidDates} value={active.dateFrom} max={active.dateTo||undefined} onChange={event=>update({dateFrom:event.target.value})}/></label>
         <label>Data até<input type="date" aria-label="Data do orçamento até" aria-invalid={invalidDates} value={active.dateTo} min={active.dateFrom||undefined} onChange={event=>update({dateTo:event.target.value})}/></label>
       </div>

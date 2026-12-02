@@ -1,5 +1,6 @@
 import {Children,cloneElement,isValidElement,useId} from 'react';
 import type { ReactNode } from 'react';
+import {PremiumSelect} from './PremiumSelect';
 
 export function FormSection({
   title, description, children,className='',
@@ -25,7 +26,7 @@ export function FormField({
   return <label data-validation-field={field} data-field-size={wide?'full':size} className={`tercis-form-field ${className}`}>
     <span id={labelId} className="tercis-form-label">{label}{required && <span className="ml-1 text-blue-700" aria-hidden="true">*</span>}</span>
     {Children.map(children,child=>{
-      if(!isValidElement(child)||typeof child.type!=='string'||!['input','select','textarea'].includes(child.type))return child;
+      if(!isValidElement(child)||child.type!==PremiumSelect&&(typeof child.type!=='string'||!['input','select','textarea'].includes(child.type)))return child;
       const control=child as React.ReactElement<{'aria-label'?:string;'aria-labelledby'?:string;'aria-invalid'?:boolean;'aria-describedby'?:string}>;
       return cloneElement(control,{
         ...(!control.props['aria-label']&&!control.props['aria-labelledby']?{'aria-labelledby':labelId}:{}),

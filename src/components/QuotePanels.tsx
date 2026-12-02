@@ -96,7 +96,7 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
       <span className="quote-panels-empty-icon" aria-hidden="true"><Hash size={25}/></span>
       <strong>Quantos quadros inclui esta proposta?</strong>
       <p>Comece com um conjunto ou adicione um de cada vez.</p>
-      <div><button type="button" onClick={()=>add(3)}>3 quadros</button><button type="button" onClick={()=>add(4)}>4 quadros</button></div>
+      <div><button type="button" className="quote-panel-add" onClick={()=>add()}><Plus size={15}/> Adicionar quadro</button><button type="button" onClick={()=>add(3)}>3 quadros</button><button type="button" onClick={()=>add(4)}>4 quadros</button></div>
     </div>}
 
     {panels.length>0&&<div ref={trackRef} className="quote-panels-track" role="region" aria-roledescription="carrossel"
@@ -134,7 +134,7 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
       </AnimatePresence>
     </div>}
 
-    <footer className="quote-panels-footer">
+    {panels.length>0&&<footer className="quote-panels-footer">
       <button type="button" className="tercis-button tercis-button-neutral quote-panel-add" disabled={panels.length>=100} onClick={()=>add()}>
         <Plus size={15}/> Adicionar quadro
       </button>
@@ -143,7 +143,7 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
         <button type="button" aria-label="Quadro anterior" disabled={!navigation.previous} onClick={()=>move(-1)}><ChevronLeft size={17}/></button>
         <button type="button" aria-label="Quadro seguinte" disabled={!navigation.next} onClick={()=>move(1)}><ChevronRight size={17}/></button>
       </div>}
-    </footer>
+    </footer>}
     <span className="sr-only" role="status">{notice}</span>
   </section>;
 }

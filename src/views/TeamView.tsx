@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../components/PremiumSelect';
 import {createRequestGuard} from '../lib/requestGuard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Check, LockKeyhole, Search, Shield, UserRound, Users, MessageSquare, UserPlus, Mail, Calendar, Briefcase } from 'lucide-react';
@@ -248,10 +249,10 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
           <span className="sr-only">Pesquisar membros da equipa</span>
           <input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Pesquisar nome, email ou papel" className="tercis-input pl-10"/>
         </label>
-        <select aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
+        <PremiumSelect aria-label="Filtrar membros por estado" value={filter} onChange={e=>setFilter(e.target.value as typeof filter)}
           className="tercis-input tercis-filterbar-select">
           <option value="all">Todos os estados</option><option value="active">Ativos</option><option value="pending">Aprovação pendente</option><option value="disabled">Desativados</option><option value="inactive">Inativos sem histórico confirmado</option>
-        </select>
+        </PremiumSelect>
       </div>
       {!filtered.length ? <WorkspaceEmptyState icon={<Users size={23}/>}
         title="Sem utilizadores encontrados" description={team.length?'Experimente alterar a pesquisa ou o filtro de estado.':'Adicione um colaborador ou envie um convite para começar a trabalhar em equipa.'}/> :
@@ -327,19 +328,19 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         description="Defina a função e a empresa a que este utilizador pertence.">
         <FormGrid>
           <FormField label="Papel de utilizador">
-            <select data-autofocus value={role} onChange={e => setRole(e.target.value as EditableRole)}
+            <PremiumSelect data-autofocus value={role} onChange={e => setRole(e.target.value as EditableRole)}
               className="tercis-input">
               <option value="collaborator">Colaborador</option>
               <option value="client">Cliente</option>
               {(profile?.platform_admin||profile?.role === 'admin') && <option value="company_admin">Administrador da empresa</option>}
-            </select>
+            </PremiumSelect>
           </FormField>
           <FormField label="Empresa associada">
-            <select value={companyId} onChange={e => setCompanyId(e.target.value)}
+            <PremiumSelect value={companyId} onChange={e => setCompanyId(e.target.value)}
               className="tercis-input">
               <option value="">Sem empresa associada</option>
               {companies.filter(company=>company.active!==false||company.id===companyId).map(company => <option key={company.id} value={company.id}>{company.name}</option>)}
-            </select>
+            </PremiumSelect>
           </FormField>
         </FormGrid>
       </FormSection>

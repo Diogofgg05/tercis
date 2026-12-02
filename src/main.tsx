@@ -19,6 +19,7 @@ import './workspace-accessibility.css';
 import './design/studio.css';
 import './design/tercis-ui.css';
 import './design/public.css';
+import './design/controls.css';
 
 // Apply saved density before first paint to prevent layout jumping.
 document.documentElement.classList.toggle('tercis-compact',readPreference('tercis:compact-ui') !== 'false');

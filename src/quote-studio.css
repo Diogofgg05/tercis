@@ -146,7 +146,7 @@
 @media(max-width:700px){
   .tercis-main .budget-editor{padding:20px 14px 32px}
   .budget-editor .quote-editor-heading{gap:18px;flex-wrap:wrap}
-  .budget-editor .quote-editor-actions{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 40px minmax(0,1fr);gap:8px}
+  .budget-editor .quote-editor-actions{width:100%;display:flex;flex-wrap:wrap;gap:8px}
   .budget-editor .quote-editor-meta{gap:12px;margin:16px 0}
   .budget-editor .quote-workflow-actions{width:100%}
   .budget-editor .quote-editor-status{gap:5px;margin:0}
@@ -179,7 +179,7 @@
   .tercis-main[data-view="editor"]>section[aria-label="Recuperação de rascunhos"]>span{display:none}
 }
 @media(max-width:380px){
-  .budget-editor .quote-editor-actions{grid-template-columns:36px minmax(0,1fr) 36px minmax(0,1fr);gap:5px}
+  .budget-editor .quote-editor-actions{gap:8px}
   .tercis-main .budget-editor .quote-editor-actions .tercis-button{font-size:11px;padding:8px 4px;min-width:0}
   .budget-editor .quote-editor-tabs>button{gap:4px;font-size:10px}
   .quote-panels-heading{flex-wrap:wrap}

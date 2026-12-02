@@ -1,3 +1,4 @@
+import {PremiumSelect} from '../PremiumSelect';
 import React,{memo,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowDown,ArrowUp,Copy,Trash2} from 'lucide-react';
 import type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorCalculatedItem as CalculatedItem} from '../../types';
@@ -36,7 +37,7 @@ export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem
     }, [options]);
 
     return (
-      <select
+      <PremiumSelect
         id="quote-catalog-component"
         aria-label="Componente do catálogo"
         className={inputCls+' quote-component-select'}
@@ -53,7 +54,7 @@ export const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem
             ))}
           </optgroup>
         ))}
-      </select>
+      </PremiumSelect>
     );
   }
 );
