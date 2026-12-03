@@ -4,11 +4,12 @@ import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 import {createClient} from '@supabase/supabase-js';
 
-async function load(file){
-  const source=await readFile(new URL('../../src/lib/'+file,import.meta.url),'utf8');
-  const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
-  return import('data:text/javascript;base64,'+Buffer.from(outputText).toString('base64'));
+async function moduleURL(url){
+ let source=ts.transpileModule(await readFile(url,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+ for(const match of [...source.matchAll(/from ['"]([^'"]+)['"]/g)])if(match[1].startsWith('.'))source=source.replace(match[0],`from '${await moduleURL(new URL(match[1]+'.ts',url))}'`);
+ return 'data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 }
+const load=async file=>import(await moduleURL(new URL('../../src/lib/'+file,import.meta.url)));
 const {readNotificationFeed}=await load('notifications.ts');
 const {readBudgetForOpen}=await load('budgetRead.ts');
 function backend(handler){
@@ -72,12 +73,12 @@ test('one failed notification query rejects the entire refresh instead of return
 
 test('opening a notification reads current header, version and ordered lines together',async()=>{
   const {client,calls}=backend(()=>({data:{id:'q1',name:'Current title',version:9,status:'enviado',
-    budget_items:[{id:'second',quantity:1,sort_order:2},{id:'first',quantity:1,sort_order:1}]}}));
+    items:[{id:'first',quantity:1,sort_order:1},{id:'second',quantity:1,sort_order:2}]}}));
   const budget=await readBudgetForOpen(client,'q1',false);
   assert.equal(budget.name,'Current title');assert.equal(budget.version,9);assert.equal(budget.status,'enviado');
   assert.deepEqual(budget.items.map(i=>i.id),['first','second']);
-  assert.equal(calls.length,1);assert.equal(calls[0].url.searchParams.get('id'),'eq.q1');
-  assert.match(calls[0].url.searchParams.get('select'),/budget_items\(\*\)/);
+  assert.equal(calls.length,1);assert.match(calls[0].url.pathname,/rpc\/tercis_quote_studio$/);
+  assert.equal(JSON.parse(calls[0].init.body).p_budget_id,'q1');
 });
 
 test('customer opening reads the published document by ID and never fetches supplier costs',async()=>{

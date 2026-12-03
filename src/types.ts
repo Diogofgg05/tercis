@@ -170,7 +170,16 @@ export interface CommercialDocument {
   public_notes?:string;
 }
 export interface BudgetPanel {id:string;name:string;serial_number:string}
+export type QuoteGroupKind='materials'|'labour'|'overheads'|'services'|'unclassified';
+export interface QuoteGroup {id:string;name:string;kind:QuoteGroupKind}
+export interface QuoteStudio {
+  schema:1;
+  groups:QuoteGroup[];
+  assignments:Record<string,string>;
+  panel_specs:Record<string,{type?:string;width?:number;height?:number;depth?:number;hours?:number;group_id?:string}>;
+}
 export interface Budget {
+  studio?:QuoteStudio;
   panels?:BudgetPanel[];
   commercial_document?:CommercialDocument;
   is_example?: boolean;
@@ -206,7 +215,7 @@ export interface Budget {
 }
 
 /** Concrete editor defaults derived from the shared database model. */
-export type EditorCatalogItem = Required<Pick<BudgetItem,'code'|'description'|'unit'|'unit_cost'>> & Partial<Pick<BudgetItem,'id'|'reference'|'brand'|'category'|'sector'>> & {price_pending?:boolean;is_custom?:boolean};
+export type EditorCatalogItem = Required<Pick<BudgetItem,'code'|'description'|'unit'|'unit_cost'>> & Partial<Pick<BudgetItem,'id'|'reference'|'brand'|'category'|'sector'>> & {price_pending?:boolean;is_custom?:boolean;image_url?:string;image_caption?:string;price_updated_at?:string|null;specifications?:Record<string,unknown>};
 export type EditorBudgetItem = BudgetItem & Required<Pick<BudgetItem,'id'|'code'|'description'|'unit'|'unit_cost'|'quantity'|'margin'|'discount'>>;
 export type EditorBudget = Omit<Budget,'items'> & {items:EditorBudgetItem[]};
 export type EditorCalculatedItem = EditorBudgetItem & Pick<CalculatedItem,'pvp'|'finalPrice'|'subtotal'|'totalPrice'>;

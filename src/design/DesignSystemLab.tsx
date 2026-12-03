@@ -1,0 +1,27 @@
+import {useState} from 'react';
+import {BaseCard,CardGrid,MetricCard,CustomerCard,QuoteCard,ProductCard,ActivityCard,AnalyticsCard,ActionCard,SettingsCard,NotificationCard,EmptyStateCard,SkeletonCard} from '../components/Card';
+import {Button} from '../components/Button';
+import {Input,Textarea,Checkbox,Radio} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
+import {FormField,FormGrid} from '../components/FormLayout';
+import {Badge} from '../components/WorkspaceUI';
+import {WorkspaceDialog} from '../components/WorkspaceDialog';
+import {Switch} from '../components/Switch';
+import {PageHeader} from '../components/Layout';
+import {Check,Layers} from 'lucide-react';
+import tokens from './tercis-ui.tokens.json';
+
+/** Local development route only; never mounted or bundled in production. */
+export function DesignSystemLab(){
+ const [dialog,setDialog]=useState(false),[drawer,setDrawer]=useState(false),[selected,setSelected]=useState('one'),[enabled,setEnabled]=useState(true);
+ const cards=[CustomerCard,QuoteCard,ProductCard,ActivityCard,AnalyticsCard,ActionCard,SettingsCard,NotificationCard,EmptyStateCard];
+ return <div className="tercis-app tc-lab"><PageHeader><div><small>TERCIS UI · laboratório local</small><h1>Fundamentos e componentes</h1><p>Dados ilustrativos. Este laboratório existe apenas no servidor de desenvolvimento.</p></div><Badge tone="success">Light · v1</Badge></PageHeader>
+ <section><h2>Paleta semântica</h2><div className="tc-lab-palette">{Object.entries(tokens.color).filter(([,v])=>v.startsWith('#')).map(([name,value])=><div key={name}><span style={{backgroundColor:value}}/><strong>{name}</strong><code>{value}</code></div>)}</div></section>
+ <section><h2>Tipografia e escala</h2><BaseCard><h2>Informação com hierarquia</h2><p>Manrope, pesos 400–700 e números tabulares para valores financeiros.</p><div className="tc-lab-spacing">{Object.values(tokens.space).map(space=><div key={space}><span style={{width:space,height:space,backgroundColor:tokens.color.primary}}/><code>{space}px</code></div>)}</div></BaseCard></section>
+ <section><h2>Cartões e dimensões</h2><CardGrid><MetricCard label="Valor ilustrativo" value="12 345,67 €" detail="Sem ligação a registos reais"/><MetricCard label="Título mais longo para validar o alinhamento das métricas" value="123" detail="Texto completo preservado"/><SkeletonCard category="metric" size="compact" aria-label="Métrica a carregar"/></CardGrid><CardGrid>{cards.map((Card,index)=><Card key={index} size="medium" title={['Cliente','Proposta','Produto','Atividade','Análise','Ação','Definições','Notificação','Estado vazio'][index]} icon={<Layers/>} description="Estrutura partilhada com conteúdo adaptado à categoria." footer={<Button size="sm">Ação contextual</Button>}>Conteúdo de demonstração {index===0&&'com texto adicional para testar a distribuição de espaço.'}</Card>)}</CardGrid></section>
+ <section><h2>Botões e estados</h2><BaseCard><div className="tc-lab-row">{(['primary','secondary','ghost','subtle','destructive'] as const).map(variant=><Button key={variant} variant={variant}>{variant}</Button>)}<Button disabled>Desativado</Button><Button busy>A guardar</Button><Button size="icon" aria-label="Confirmar"><Check size={18}/></Button></div></BaseCard></section>
+ <section><h2>Formulários proporcionais</h2><BaseCard><FormGrid><FormField size="xs" label="Quantidade"><Input type="number" defaultValue="1"/></FormField><FormField size="sm" label="Código postal"><Input defaultValue="3800-001"/></FormField><FormField size="sm" label="NIF"><Input defaultValue="500000001"/></FormField><FormField size="md" label="Email" error="Indique um email válido."><Input defaultValue="exemplo"/></FormField><FormField size="md" label="Campo só de leitura"><Input readOnly value="Informação confirmada"/></FormField><FormField size="md" label="Campo desativado"><Input disabled value="Indisponível"/></FormField><FormField size="lg" label="Descrição"><Textarea defaultValue="Texto completo sem truncagem financeira."/></FormField><FormField size="md" label="Selecionar opção"><PremiumSelect value={selected} onChange={e=>setSelected(e.target.value)}><option value="one">Primeira opção</option><option value="two">Segunda opção</option><option disabled value="disabled">Indisponível</option></PremiumSelect></FormField></FormGrid><div className="tc-lab-row"><label><Checkbox defaultChecked/> Notificações</label><label><Radio name="lab-choice" defaultChecked/> Opção A</label><label><Radio name="lab-choice"/> Opção B</label><Switch aria-label="Preferência de exemplo" checked={enabled} onChange={e=>setEnabled(e.target.checked)}/></div></BaseCard></section>
+ <section><h2>Estados e diálogos</h2><BaseCard><div className="tc-lab-row">{(['neutral','primary','success','warning','danger','info'] as const).map(tone=><Badge key={tone} tone={tone} dot>{tone}</Badge>)}<Button onClick={()=>setDialog(true)}>Abrir modal</Button><Button onClick={()=>setDrawer(true)}>Abrir drawer</Button></div></BaseCard></section>
+ <WorkspaceDialog open={dialog||drawer} presentation={drawer?'drawer':'dialog'} title="Exemplo de diálogo" description="Foco, Escape e retorno ao botão de origem." onClose={()=>{setDialog(false);setDrawer(false);}} footer={<Button onClick={()=>{setDialog(false);setDrawer(false);}}>Concluir</Button>}><FormField label="Nome"><Input placeholder="Nome de exemplo"/></FormField></WorkspaceDialog>
+ </div>;
+}

@@ -1,3 +1,4 @@
+import {PageContainer} from './components/Layout';
 import {useBudgetFeed} from './hooks/useBudgetFeed';
 import {validateBudget} from './lib/budgetValidation';
 import {transitionQuote} from './lib/quoteWorkflow';
@@ -344,9 +345,9 @@ function AppInner() {
         // One PostgreSQL transaction (migration 20261117112500_atomic_budget_save.sql).
         // Never delete line items in the client before the replacement succeeds.
         const { id, ref, name, company_id, assigned_to, status, sector, date, valid_until,
-          notes, commercial_document, panels,client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
+          notes, commercial_document, panels,studio,client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
         const p_budget = { id, ref, name, company_id, assigned_to, status, sector, date,
-          valid_until, notes, commercial_document:commercial_document??{},...(panels!==undefined?{panels}:{}), client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
+          valid_until, notes, commercial_document:commercial_document??{},...(panels!==undefined?{panels}:{}),...(studio?{studio}:{}), client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
         const p_items = (activeBudget.items ?? []).map((item, index) => ({
           id: item.id, code: item.code ?? '', description: item.description ?? '',
           reference: item.reference ?? '', brand: item.brand ?? '',
@@ -716,7 +717,7 @@ function AppInner() {
         recoveredId.current=candidate.id;draftRevisionRef.current++;
         setActiveBudget(candidate);setUnsaved(true);setAutosaveError('');setView('editor');return true;
       }}>
-    <div className="tercis-app flex bg-[#f5f6f8] min-h-screen">
+    <div className="tercis-app flex bg-canvas min-h-screen">
       {!isEditor && (
         <Sidebar
           current={view}
@@ -726,7 +727,7 @@ function AppInner() {
         />
       )}
 
-      <main className="tercis-main flex-1 min-w-0 overflow-x-hidden" data-view={view} data-redesigned="true">
+      <PageContainer className={'tercis-main flex-1 min-w-0'+(['editor','budgets'].includes(view)?'':' overflow-x-hidden')} data-view={view} data-redesigned="true">
         {!isEditor && <WorkspaceTopbar
           current={view} onChange={navigateTo} online={online} demoMode={demoMode} sync={demoMode?undefined:workspaceSync}
           onDrafts={showDrafts}
@@ -737,7 +738,7 @@ function AppInner() {
           onBudget={id=>{void openBudget({id});}}/>}
         {openingBudget&&<p role="status" className="tercis-note">A abrir orçamento…</p>}
         {profile?.platform_admin&&companyWorkspace&&view!=='platform'&&<div className="platform-workspace-banner"><span><strong>Administração da plataforma</strong> · {organizationName}</span><button type="button" onClick={()=>navigateTo('platform')}>Mudar de empresa</button></div>}
-        {!online && <div role="alert" className="px-5 py-3 bg-amber-50 border-b border-amber-200 text-amber-950 text-xs font-semibold">
+        {!online && <div role="alert" className="px-5 py-3 bg-warning-soft border-b border-warning-border text-warning-ink text-xs font-semibold">
           Sem ligação à Internet. Não guarde nem altere estados de propostas até recuperar a ligação.
           As alterações em edição não são sincronizadas automaticamente.
         </div>}
@@ -887,7 +888,7 @@ function AppInner() {
         )}
         </Suspense>
         </PageScene>
-      </main>
+      </PageContainer>
 
       {view==='editor'&&activeBudget&&conflictOpen&&conflictId===activeBudget.id&&(
         conflictRemote&&!conflictLoading&&!conflictError?<BudgetConflictDialog local={activeBudget} remote={conflictRemote} onClose={()=>setConflictOpen(false)} onRecoverLocal={profile&&canDuplicateBudget(profile,conflictRemote)?()=>{
@@ -931,8 +932,8 @@ function AppRoot() {
   if(session&&passwordRecovery)return <PasswordRecoveryView onComplete={finishPasswordRecovery}/>;
 
   if (!isSupabaseConfigured && !isDemoAllowed) {
-    return <main className="min-h-screen flex items-center justify-center bg-slate-950 p-6" role="alert">
-      <div className="max-w-xl bg-white rounded-2xl p-8 shadow-xl text-slate-900 space-y-3">
+    return <main className="min-h-screen flex items-center justify-center bg-inverse p-6" role="alert">
+      <div className="max-w-xl bg-surface rounded-2xl p-8 shadow-xl text-ink space-y-3">
         <h1 className="text-xl font-bold">Tercis sem configuração de servidor</h1>
         <p className="text-sm">O TERCIS necessita de uma ligação ao Supabase para autenticar utilizadores e guardar os dados empresariais. Configure VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY antes de publicar.</p>
       </div>
@@ -941,10 +942,10 @@ function AppRoot() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-inverse flex items-center justify-center">
         <div className="text-center">
-          <div className="w-10 h-10 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-          <p className="text-slate-500 text-sm">A carregar...</p>
+          <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-muted text-sm">A carregar...</p>
         </div>
       </div>
     );

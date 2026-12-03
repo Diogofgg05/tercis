@@ -9,7 +9,7 @@ export function Badge({tone='neutral',dot=false,size='md',className='',children,
 export function MetricCard({label,value,hint,icon,tone='neutral',onClick,className='',compact=false}:{label:string;value:ReactNode;hint?:ReactNode;icon?:ReactNode;tone?:Tone;onClick?:()=>void;className?:string;compact?:boolean}){
  const Tag=onClick?'button':'div';
  const font=typeof value==='string'?`clamp(${value.length>18?12:18}px,calc(100cqi / ${Math.max(9,value.length*.6)}),28px)`:undefined;
- return <Tag type={onClick?'button':undefined} onClick={onClick} className={`tc-metric ${onClick?'is-interactive':''} ${compact?'is-compact':''} ${className}`} data-tone={tone}>
+ return <Tag type={onClick?'button':undefined} onClick={onClick} className={`tc-card tc-metric ${onClick?'is-interactive':''} ${compact?'is-compact':''} ${className}`} data-size={compact?'compact':'medium'} data-category="metric" data-tone={tone}>
   <span className="tc-metric-heading"><span>{label}</span>{icon&&<span className="tc-metric-icon" aria-hidden="true">{icon}</span>}</span>
   <strong className="tc-metric-value" style={{fontSize:font}}>{value??'—'}</strong>{hint&&<span className="tc-metric-hint">{hint}</span>}
  </Tag>;

@@ -37,11 +37,15 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
   const name = htmlEscape(header.name);
   const valid = htmlEscape(header.valid_until);
   const commercial=(header.commercial_document??{}) as Record<string,unknown>;
+  const copy=(snapshot.email_options??{}) as Record<string,unknown>;
+  const customSubject=typeof copy.subject==='string'?copy.subject.trim():'';
+  if(customSubject.length>200||/[\r\n]/.test(customSubject))throw new Error('Invalid reviewed email subject');
   const appUrl = env('TERCIS_APP_URL');
   return {
-    subject: `Proposta ${String(header.ref || '')} — Tercis`,
+    subject: customSubject||`Proposta ${String(header.ref || '')} — Tercis`,
     html: `<main style="font-family:system-ui,sans-serif;max-width:640px;margin:auto">
       <h1>Proposta comercial ${reference}</h1><p>${name}</p>
+      ${typeof copy.message==='string'&&copy.message?`<p style="white-space:pre-wrap">${htmlEscape(copy.message.slice(0,5000))}</p>`:''}
       <p>Válida até: ${valid}</p>
       <section style="white-space:pre-wrap"><strong>${htmlEscape(commercial.issuer_name)}</strong><p>${htmlEscape(commercial.issuer_tax_id)}</p><p>${htmlEscape(commercial.issuer_address)}</p><p>${htmlEscape(commercial.issuer_email)}</p><strong>Condições de pagamento</strong><p>${htmlEscape(commercial.payment_terms)}</p><strong>Notas públicas</strong><p>${htmlEscape(commercial.public_notes)}</p></section>
       <table style="width:100%;border-collapse:collapse">

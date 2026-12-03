@@ -1,3 +1,4 @@
+import {PageHeader} from '../components/Layout';
 import {MetricCard} from '../components/WorkspaceUI';
 import {Checkbox,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
@@ -174,14 +175,14 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
   }
 
   return <div className="tercis-page team-page space-y-5">
-    <header className="tercis-head">
+    <PageHeader className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / Organização</p>
         <h1 className="tercis-title">Equipa</h1>
         <p className="tercis-subtitle">Pessoas e distribuição de trabalho. Gere os acessos em Convites.</p>
       </div>
-      <div className="flex items-center gap-3 flex-wrap"><div className="tercis-badge bg-white text-slate-700 border border-slate-200"><Users size={14} className="mr-2"/>{team.length} membros da equipa</div>{canProvision&&<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{setInviteTab('invites');setInvitesOpen(true);}}><Mail size={16}/> Convites</button><button type="button" className="tercis-button tercis-button-primary" onClick={()=>setCreateOpen(true)}><UserPlus size={17}/> Criar colaborador</button></>}</div>
-    </header>
+      <div className="flex items-center gap-3 flex-wrap"><div className="tercis-badge bg-surface text-ink border border-border"><Users size={14} className="mr-2"/>{team.length} membros da equipa</div>{canProvision&&<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{setInviteTab('invites');setInvitesOpen(true);}}><Mail size={16}/> Convites</button><button type="button" className="tercis-button tercis-button-primary" onClick={()=>setCreateOpen(true)}><UserPlus size={17}/> Criar colaborador</button></>}</div>
+    </PageHeader>
 
     {notice && <div role="status" className="tercis-note">{notice}</div>}
     <p className="team-count-scope" role="status">{demoMode?'Documentos carregados na demonstração.':countsError||'Propostas criadas ou atribuídas a cada pessoa, sem documentos arquivados.'}</p>
@@ -192,10 +193,10 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     </div>}
 
     {canProvision && <WorkspaceDialog open={inviteOpen} onClose={()=>setInviteOpen(false)} title="Adicionar elemento à equipa" description="Prepara o acesso de uma pessoa à tua organização." size="lg" busy={inviteBusy}><section className="team-invite-content space-y-4">
-      <h2 className="font-bold text-sm text-slate-800">Convidar para a organização</h2>
-      <p className="text-xs text-slate-600">A pessoa deve registar-se, confirmar o email e aceitar o código. Só depois poderá ser aprovada pela administração. O código é válido por 7 dias e para uma única utilização.</p>
+      <h2 className="font-bold text-sm text-ink">Convidar para a organização</h2>
+      <p className="text-xs text-muted">A pessoa deve registar-se, confirmar o email e aceitar o código. Só depois poderá ser aprovada pela administração. O código é válido por 7 dias e para uma única utilização.</p>
       <div className="flex gap-2 flex-wrap">
-        <label className="block w-full text-sm font-semibold text-slate-700">Nome da pessoa <span className="font-normal text-slate-400">(opcional)</span><Input type="text" maxLength={120} value={inviteName} onChange={e=>setInviteName(e.target.value)} className="tercis-input mt-2" placeholder="Nome completo"/></label>
+        <label className="block w-full text-sm font-semibold text-ink">Nome da pessoa <span className="font-normal text-subtle">(opcional)</span><Input type="text" maxLength={120} value={inviteName} onChange={e=>setInviteName(e.target.value)} className="tercis-input mt-2" placeholder="Nome completo"/></label>
         <label className="sr-only" htmlFor="invite-team-email">Email para convite</label>
         <Input id="invite-team-email" type="email" autoComplete="off" value={inviteEmail}
           onChange={event=>setInviteEmail(event.target.value)} placeholder="colaborador@empresa.pt"
@@ -208,9 +209,9 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
           Revogar pendentes
         </button>
       </div>
-      {inviteError && <p role="alert" className="text-xs text-rose-700">{inviteError}</p>}
-      {inviteToken && <div className="rounded-lg border border-blue-100 bg-blue-50 p-3 space-y-2">
-        <p className="text-xs text-blue-900 font-semibold">Código de convite para {inviteEmail}</p>
+      {inviteError && <p role="alert" className="text-xs text-danger-ink">{inviteError}</p>}
+      {inviteToken && <div className="rounded-lg border border-border bg-selected-soft p-3 space-y-2">
+        <p className="text-xs text-primary font-semibold">Código de convite para {inviteEmail}</p>
         <div className="flex gap-2 flex-wrap items-center">
           <Input type="text" readOnly aria-label="Código de convite criado" value={inviteToken}
             className="tercis-input flex-1 min-w-[220px] font-mono text-xs" onFocus={event=>event.target.select()} />
@@ -222,14 +223,14 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
             });
           }}>Copiar código</button>
         </div>
-        <p className="text-[11px] text-blue-900">Partilha o código apenas com o destinatário. O Tercis ainda não envia emails de convite automaticamente.</p>
+        <p className="text-[11px] text-primary">Partilha o código apenas com o destinatário. O Tercis ainda não envia emails de convite automaticamente.</p>
       </div>}
     </section></WorkspaceDialog>}
 
     <WorkspaceDialog open={invitesOpen&&Boolean(canProvision)} onClose={()=>setInvitesOpen(false)} title="Convites da empresa" description="Consulta os convites criados, o estado e a validade." size="lg" footer={<><button className="tercis-button tercis-button-neutral" onClick={()=>setInvitesOpen(false)}>Fechar</button><button className="tercis-button tercis-button-primary" onClick={()=>openInvite()}><Mail size={15}/> Criar convite</button></>}>
       <div role="tablist" aria-label="Convites e acessos" className="flex gap-2 mb-4"><button type="button" role="tab" aria-selected={inviteTab==='invites'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('invites')}>Convites</button><button type="button" role="tab" aria-selected={inviteTab==='accounts'} className="tercis-button tercis-button-neutral" onClick={()=>setInviteTab('accounts')}>Contas e acessos</button></div>
       {inviteTab==='invites'?<section aria-label="Lista de convites"><Input className="tercis-input mb-3" aria-label="Pesquisar convites" placeholder="Pesquisar nome, email ou estado" value={inviteQuery} onChange={e=>setInviteQuery(e.target.value)}/>
-      <div className="team-invitation-rows">{invitesLoading?<p role="status">A consultar convites...</p>:inviteError?null:filteredInvites.length===0?<p className="p-4 text-sm text-slate-500">Sem convites para apresentar.</p>:filteredInvites.map((invite,index)=><article key={invite.email+invite.created_at+index}><span className="team-invite-avatar"><UserPlus size={18}/></span><div><strong>{invite.recipient_name||invite.email}</strong><span>{invite.recipient_name?invite.email+' · ':''}{invite.status==='pending'?'Pendente':invite.status==='accepted'?'Aceite':invite.status==='expired'?'Expirado':'Revogado'} · {new Date(invite.expires_at).toLocaleDateString('pt-PT')}</span></div><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>openInvite(invite)}>Gerir convite</button></article>)}</div>
+      <div className="team-invitation-rows">{invitesLoading?<p role="status">A consultar convites...</p>:inviteError?null:filteredInvites.length===0?<p className="p-4 text-sm text-muted">Sem convites para apresentar.</p>:filteredInvites.map((invite,index)=><article key={invite.email+invite.created_at+index}><span className="team-invite-avatar"><UserPlus size={18}/></span><div><strong>{invite.recipient_name||invite.email}</strong><span>{invite.recipient_name?invite.email+' · ':''}{invite.status==='pending'?'Pendente':invite.status==='accepted'?'Aceite':invite.status==='expired'?'Expirado':'Revogado'} · {new Date(invite.expires_at).toLocaleDateString('pt-PT')}</span></div><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>openInvite(invite)}>Gerir convite</button></article>)}</div>
       {inviteError&&<p className="chat-error" role="alert">{inviteError}</p>}
       </section>:<>
 {canProvision&&profile?.organization_id&&<AccountDirectory key={profile.id+profile.organization_id} organizationId={profile.organization_id} revision={directoryRevision} onSelect={select} canEdit={member=>member.id!==profile.id&&Boolean(profile.platform_admin||member.role!=='admin'&&(profile.role==='admin'||member.role!=='company_admin'))}/>}      </>}
@@ -244,7 +245,7 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
     <section className="tercis-card overflow-hidden">
       <div className="tercis-filterbar">
         <label className="tercis-filterbar-search">
-          <Search size={16} className="absolute top-3 left-3 text-slate-400"/>
+          <Search size={16} className="absolute top-3 left-3 text-subtle"/>
           <span className="sr-only">Pesquisar membros da equipa</span>
           <Input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Pesquisar nome, email ou papel" className="tercis-input pl-10"/>
         </label>
@@ -256,14 +257,14 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       {!filtered.length ? <WorkspaceEmptyState icon={<Users size={23}/>}
         title="Sem utilizadores encontrados" description={team.length?'Experimente alterar a pesquisa ou o filtro de estado.':'Adicione um colaborador ou envie um convite para começar a trabalhar em equipa.'}/> :
         <>
-        <div className="md:hidden divide-y divide-slate-100">
+        <div className="md:hidden divide-y divide-border">
           {filtered.map(member=><article key={member.id} className="p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 gap-3 items-start">
                 <span className="tercis-attachment-icon shrink-0"><UserRound size={20}/></span>
                 <div className="min-w-0">
-                  <button type="button" onClick={()=>setMemberDetails(member)} className="text-left font-semibold text-[13px] break-words text-slate-900 hover:text-blue-700">{member.full_name||'Sem nome'}</button>
-                  <p className="text-[11px] text-slate-500 break-all mt-1">{member.email}</p>
+                  <button type="button" onClick={()=>setMemberDetails(member)} className="text-left font-semibold text-[13px] break-words text-ink hover:text-primary">{member.full_name||'Sem nome'}</button>
+                  <p className="text-[11px] text-muted break-all mt-1">{member.email}</p>
                 </div>
               </div>
               <span className={'team-access-badge is-'+accountState(member)}>
@@ -271,15 +272,15 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-[11px]">
-              <div><span className="block text-slate-500 mb-1">Papel</span>
-                <strong className="text-slate-800">{labels[member.role]}</strong></div>
-              <div><span className="block text-slate-500 mb-1">{countLabel}</span><strong>{quoteCount(member.id)}</strong></div>
-              <div><span className="block text-slate-500 mb-1">Empresa</span>
-                <strong className="text-slate-800">{companies.find(c=>c.id===member.company_id)?.name||'—'}</strong></div>
+              <div><span className="block text-muted mb-1">Papel</span>
+                <strong className="text-ink">{labels[member.role]}</strong></div>
+              <div><span className="block text-muted mb-1">{countLabel}</span><strong>{quoteCount(member.id)}</strong></div>
+              <div><span className="block text-muted mb-1">Empresa</span>
+                <strong className="text-ink">{companies.find(c=>c.id===member.company_id)?.name||'—'}</strong></div>
             </div>
             <div className="flex gap-2"><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setMemberDetails(member)}>Ver ficha</button>{canChat(member)&&<button type="button" className="tercis-button tercis-button-primary" onClick={()=>onOpenChat?.(member)}><MessageSquare size={15}/> Conversar</button>}</div>
             {canProvision && member.id!==profile?.id && !['admin','app_admin'].includes(member.role)
-              && (profile?.platform_admin||profile?.role==='admin'||member.role!=='company_admin') && <div className="border-t border-slate-100 pt-3">
+              && (profile?.platform_admin||profile?.role==='admin'||member.role!=='company_admin') && <div className="border-t border-border pt-3">
                 <button type="button" onClick={()=>select(member)}
                   className="tercis-button tercis-button-neutral w-full">Gerir acesso</button>
               </div>}
@@ -288,17 +289,17 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         <div className="hidden md:block overflow-x-auto"><table className="tercis-table min-w-[700px]">
           <thead><tr><th>Utilizador</th><th>Função</th><th>Empresa</th><th>{countLabel}</th><th>Estado</th><th className="text-right">Acesso</th></tr></thead>
           <tbody>{filtered.map(member=><tr key={member.id}>
-            <td><div className="flex items-center gap-3"><span className="w-8 h-8 bg-slate-100 border border-slate-200 rounded-full flex items-center justify-center shrink-0"><UserRound size={15} className="text-slate-600"/></span>
-              <div className="min-w-0"><button type="button" className="text-left font-semibold text-slate-900 hover:text-blue-700" onClick={()=>setMemberDetails(member)}>{member.full_name||'Sem nome'}</button><div className="text-[11px] text-slate-500">{member.email}</div></div></div></td>
-            <td><span className="text-slate-700">{labels[member.role]}</span></td>
-            <td className="text-slate-600">{companies.find(c=>c.id===member.company_id)?.name||'—'}</td>
+            <td><div className="flex items-center gap-3"><span className="w-8 h-8 bg-surface-subtle border border-border rounded-full flex items-center justify-center shrink-0"><UserRound size={15} className="text-muted"/></span>
+              <div className="min-w-0"><button type="button" className="text-left font-semibold text-ink hover:text-primary" onClick={()=>setMemberDetails(member)}>{member.full_name||'Sem nome'}</button><div className="text-[11px] text-muted">{member.email}</div></div></div></td>
+            <td><span className="text-ink">{labels[member.role]}</span></td>
+            <td className="text-muted">{companies.find(c=>c.id===member.company_id)?.name||'—'}</td>
             <td className="tabular-nums">{quoteCount(member.id)}</td>
             <td><span className={'team-access-badge is-'+accountState(member)}>{ACCOUNT_STATE_LABELS[accountState(member)]}</span></td>
             <td className="text-right">
               {canChat(member)&&<button type="button" aria-label={`Abrir conversa com ${member.full_name}`} title="Abrir conversa" className="chat-icon-button mr-2" onClick={()=>onOpenChat?.(member)}><MessageSquare size={18}/></button>}
               {canProvision && member.id!==profile?.id && !['admin','app_admin'].includes(member.role) && (profile?.platform_admin||profile?.role==='admin' || member.role!=='company_admin')
                 ? <button type="button" onClick={()=>select(member)} className="tercis-button tercis-button-neutral">Gerir</button>
-                : <span className="text-slate-400 text-xs">Protegido</span>}
+                : <span className="text-subtle text-xs">Protegido</span>}
             </td>
           </tr>)}</tbody>
         </table></div></>}
@@ -344,19 +345,19 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
         </FormGrid>
       </FormSection>
       <FormSection title="Estado da conta" description="A ativação e as alterações são registadas na auditoria.">
-        <label className="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 cursor-pointer">
+        <label className="flex items-center justify-between gap-4 bg-surface border border-border rounded-xl px-4 py-3 cursor-pointer">
           <span>
-            <strong className="block text-[13px] text-slate-900">Conta ativa</strong>
-            <span className="text-[11px] text-slate-500">Permitir que este utilizador entre na plataforma.</span>
+            <strong className="block text-[13px] text-ink">Conta ativa</strong>
+            <span className="text-[11px] text-muted">Permitir que este utilizador entre na plataforma.</span>
           </span>
           <Checkbox type="checkbox" checked={active} onChange={e => setActive(e.target.checked)}
             className="accent-blue-600 w-4 h-4"/>
         </label>
-        <p className="text-[11px] text-slate-500 mt-3">
+        <p className="text-[11px] text-muted mt-3">
           Os colaboradores pertencem à organização. Os contactos externos são geridos no chat.
         </p>
       </FormSection>
-      {error && <p role="alert" className="text-xs p-3 bg-rose-50 rounded-xl text-rose-700">{error}</p>}
+      {error && <p role="alert" className="text-xs p-3 bg-danger-soft rounded-xl text-danger-ink">{error}</p>}
     </WorkspaceDialog>
 
     <ConfirmActionDialog open={confirmRevokeInvites}
@@ -367,10 +368,10 @@ export function TeamView({team,budgets,companies=[],onRefresh,onOpenChat}:Props)
       confirmLabel="Revogar convites">
       <p>Destinatário: <strong className="break-all">{inviteEmail.trim().toLowerCase()}</strong></p>
       <p className="mt-2">Esta operação não desativa contas já aprovadas.</p>
-      {inviteError&&<p role="alert" className="text-rose-700 mt-2">{inviteError}</p>}
+      {inviteError&&<p role="alert" className="text-danger-ink mt-2">{inviteError}</p>}
     </ConfirmActionDialog>
 
-    <p className="flex gap-2 items-start text-xs text-slate-500"><Shield size={15} className="mt-0.5 shrink-0"/>
+    <p className="flex gap-2 items-start text-xs text-muted"><Shield size={15} className="mt-0.5 shrink-0"/>
       A administração da empresa gere apenas as suas contas. Pessoas de outras empresas são adicionadas como contactos nas mensagens.
     </p>
   </div>;

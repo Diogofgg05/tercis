@@ -62,10 +62,10 @@ export function DraftRecovery({scope,writer,profile,demoBudgets,onRestore,onOpen
   return <DraftRecoveryContext.Provider value={enabled?{count:rows.length,error:backupError||readError,onOpen:()=>{setError('');setChecked(null);setOpen(true);},current}:null}>
     {children}
     <WorkspaceDialog open={enabled&&open} onClose={()=>{if(!busy)setOpen(false);}} busy={busy} title="Recuperar trabalho não guardado" size="lg">
-      <p className="text-xs text-slate-600 mb-3">A recuperação não grava automaticamente no servidor. Primeiro verificamos o documento e as permissões atuais.</p>
+      <p className="text-xs text-muted mb-3">A recuperação não grava automaticamente no servidor. Primeiro verificamos o documento e as permissões atuais.</p>
       {error&&<p role="alert" className="chat-error">{error}</p>}
       {readError&&<p role="alert" className="chat-error">{readError}</p>}
-      {!rows.length&&!readError&&<p className="text-sm text-slate-500">Não existem outras cópias locais para recuperar.</p>}
+      {!rows.length&&!readError&&<p className="text-sm text-muted">Não existem outras cópias locais para recuperar.</p>}
       {rows.map((row,index)=><div key={row.key} className="py-3 border-b flex items-center gap-2 flex-wrap">
         <span className="flex-1 text-sm">Cópia local {index+1} · {new Date(row.updatedAt).toLocaleString('pt-PT')}</span>
         <button disabled={busy} className="tercis-button tercis-button-primary" onClick={()=>{void verify(row);}}>Verificar e recuperar</button>

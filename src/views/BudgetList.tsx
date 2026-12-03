@@ -19,6 +19,7 @@ import {downloadCompleteCsv} from '../lib/budgetCsv';
 import {useAuth} from '../auth/context';
 import {ViewSwitcher} from '../components/ViewSwitcher';
 import {readPreference,writePreference} from '../lib/browserStorage';
+import {QuoteMetrics} from '../quotation/QuoteMetrics';
 
 interface Props {
   filters?:BudgetFilters;onFilters?:(filters:BudgetFilters)=>void;
@@ -52,6 +53,9 @@ function Validity({budget}:{budget:Budget}){
 export function BudgetList({budgets,companies,team,filters,onFilters,loading=false,loadingMore=false,error,moreError,updatedAt,total,onRetry,onNew,onEdit,onDelete,onDuplicate,canCreate=true,canDelete=()=>false,canDuplicate=()=>false,canEdit=()=>false,canManage=()=>false,canArchive=false,onArchive,hasMore=false,onLoadMore,onExportAll,searchQuery,onSearchQuery,selectedStatus,onSelectedStatus,archivedOnly,onArchivedOnly,serverFiltered=false}:Props){
   const {demoMode,profile}=useAuth();
   const clientPortal=isClientUser(profile);
+  const columnScope='tercis:quotes:columns:'+JSON.stringify([profile?.organization_id,profile?.id,clientPortal]);
+  const [hiddenColumns,setHiddenColumns]=useState<string[]>(()=>{try{const value=JSON.parse(readPreference(columnScope)||'[]');return Array.isArray(value)?value.filter(k=>['client','status','validity'].includes(k)):[];}catch{return [];}});
+  function toggleColumn(key:string){const next=hiddenColumns.includes(key)?hiddenColumns.filter(c=>c!==key):[...hiddenColumns,key];setHiddenColumns(next);writePreference(columnScope,JSON.stringify(next));}
   const [local,setLocal]=useState(DEFAULT_BUDGET_FILTERS);
   const [advancedOpen,setAdvancedOpen]=useState(false);
   const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
@@ -121,12 +125,15 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
     <header className="quotes-header">
       <div className="quotes-heading"><span className="quotes-heading-mark" aria-hidden="true"><FileText size={24}/></span><div><p className="quotes-eyebrow">{clientPortal?'PORTAL DO CLIENTE':'ESPAÇO COMERCIAL'}</p><h1>Orçamentos</h1><p className="quotes-subtitle">{clientPortal?'Documentos partilhados consigo, com o estado atualizado.':'Da primeira ideia à proposta aprovada.'}</p></div></div>
       <div className="quotes-header-actions">
+        <details className="qs-columns"><summary><Columns3 size={15}/> Colunas</summary><div>{Object.entries({client:'Cliente / responsável',status:'Estado',validity:'Validade'}).map(([key,label])=><label key={key}><Checkbox checked={!hiddenColumns.includes(key)} onChange={()=>toggleColumn(key)}/>{label}</label>)}</div></details>
         <button type="button" className="tercis-button tercis-button-neutral" disabled={exporting||searching||invalidDates||Boolean(error)||(!onExportAll&&!filtered.length)} onClick={()=>{void exportCsv();}}>
           {exporting?<Loader2 size={15} className="animate-spin"/>:<FileDown size={15}/>}<span>{exporting?'A exportar…':onExportAll?'Exportar CSV completo':'Exportar CSV'}</span>
         </button>
         {canCreate&&<button type="button" onClick={onNew} className="tercis-button tercis-button-primary"><Plus size={17}/> Novo orçamento</button>}
       </div>
     </header>
+
+    {!clientPortal&&<QuoteMetrics filters={active} budgets={filtered} serverFiltered={serverFiltered} updatedAt={updatedAt}/>}
 
     <section className="quotes-command-center" aria-label="Pesquisa e filtros dos orçamentos">
       <div className="quotes-searchbar">
@@ -165,12 +172,12 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
       :!filtered.length?<div className="quotes-empty"><WorkspaceEmptyState icon={<FileText size={26}/>} title={hasFilters?'Nenhum resultado para estes filtros':'Ainda não existem orçamentos'} description={hasFilters?'Experimente outros critérios ou volte a ver todos os documentos.':'Crie uma proposta, associe o cliente e transforme os seus artigos num orçamento.'} action={hasFilters?<button type="button" className="tercis-button tercis-button-neutral" onClick={clear}>Limpar filtros</button>:canCreate?<button type="button" className="tercis-button tercis-button-primary" onClick={onNew}><Plus size={16}/> Criar orçamento</button>:undefined}/></div>
       :<>
         {layout==='board'?<><p className="quotes-board-hint">Agrupado por estado · {filtered.length} documentos carregados{hasMore?' · carregue mais para completar a vista':''}. As alterações de estado são confirmadas na proposta.</p><div className="quotes-board" aria-label="Orçamentos por estado">{groups.map(group=><section className="quotes-board-column" key={group.status} aria-label={group.label}><header><i aria-hidden="true"/>{group.label}<span>{group.items.length}</span></header>{group.items.map(documentCard)}</section>)}</div></>:layout==='cards'?<div className="quotes-card-grid">{filtered.map(documentCard)}</div>:<>
-        <div className="quotes-desktop-list"><table className="quotes-table"><thead><tr><th scope="col"><Checkbox ref={selectAllRef} type="checkbox" className="quote-select" aria-label="Selecionar todos os orçamentos carregados" checked={allSelected} onChange={()=>setSelection(allSelected?new Set():new Set(filtered.map(budget=>budget.id)))}/></th><th scope="col">Orçamento</th><th scope="col">Cliente / responsável</th><th scope="col">Estado</th><th scope="col">Validade</th><th scope="col">Total</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead><tbody>
+        <div className="quotes-desktop-list"><table className="quotes-table"><thead><tr><th scope="col"><Checkbox ref={selectAllRef} type="checkbox" className="quote-select" aria-label="Selecionar todos os orçamentos carregados" checked={allSelected} onChange={()=>setSelection(allSelected?new Set():new Set(filtered.map(budget=>budget.id)))}/></th><th scope="col">Orçamento</th>{!hiddenColumns.includes('client')&&<th scope="col">Cliente / responsável</th>}{!hiddenColumns.includes('status')&&<th scope="col">Estado</th>}{!hiddenColumns.includes('validity')&&<th scope="col">Validade</th>}<th scope="col">Total</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead><tbody>
           {filtered.map(budget=><tr key={budget.id} data-selected={selection.has(budget.id)}>
             <td><Checkbox type="checkbox" className="quote-select" aria-label={'Selecionar '+budget.ref} checked={selection.has(budget.id)} onChange={()=>toggle(budget.id)}/></td>
             <td><div className="quote-row-document"><span className="quote-row-icon" aria-hidden="true"><FileText size={18}/></span><div><button type="button" onClick={()=>setConsulting(budget.id)} className="quote-name">{budget.name||'Sem nome'}</button><p className="quote-reference">{budget.ref}<span>·</span>{formatDatePt(budget.date)}{Boolean(budget.panels?.length)&&<span>{budget.panels!.length} quadros</span>}</p>{budget.is_example&&<span className="example-record-badge">Demonstração</span>}</div></div></td>
-            <td><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>
-            <td><StatusBadge status={budget.status} size="sm"/></td><td><Validity budget={budget}/></td>
+            {!hiddenColumns.includes('client')&&<td><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>}
+            {!hiddenColumns.includes('status')&&<td><StatusBadge status={budget.status} size="sm"/></td>}{!hiddenColumns.includes('validity')&&<td><Validity budget={budget}/></td>}
             <td className="quote-row-total">{formatCurrency(totalWithTax(budget,budget.items||[]))}<small>{budget.include_tax?'IVA incluído':'Sem IVA'}</small></td>
             <td><div className="quote-row-actions"><IconButton className="quote-icon-button is-open" label={'Abrir '+budget.ref} tooltip={canEdit(budget)?'Editar orçamento':canManage(budget)?'Gerir proposta':'Consultar orçamento'} onClick={()=>open(budget)}>{canEdit(budget)?<Pencil size={16}/>:<Eye size={16}/>}</IconButton><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></div></td>
           </tr>)}

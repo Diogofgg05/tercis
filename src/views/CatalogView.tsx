@@ -1,3 +1,4 @@
+import {PageHeader} from '../components/Layout';
 import {MetricCard} from '../components/WorkspaceUI';
 import {Checkbox,FileInput,Input} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
@@ -249,7 +250,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
 
     return <div className="tercis-page catalog-page space-y-5">
     {libraryOpen&&canWrite&&<Suspense fallback={<p role="status">A abrir biblioteca de fabricantes…</p>}><ManufacturerLibrary onClose={()=>setLibraryOpen(false)} onRegistered={async()=>{await reload();await loadSummary();}}/></Suspense>}
-    <header className="tercis-head">
+    <PageHeader className="tercis-head">
       <div><p className="tercis-eyebrow">Tercis / Produtos</p><h1 className="tercis-title">Catálogo</h1>
         <p className="tercis-subtitle">As peças certas para o seu próximo projeto.</p></div>
       {canWrite && <div className="flex gap-2 flex-wrap">
@@ -266,7 +267,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <button onClick={createItem} type="button"
           className="tercis-button tercis-button-primary"><PackagePlus size={16}/> Novo artigo</button>
       </div>}
-    </header>
+    </PageHeader>
     {summary&&<div className="catalog-metrics">
       <MetricCard label="Componentes no catálogo" value={summary.total} icon={<Package size={18}/>} tone="neutral" compact/>
       <MetricCard label="Marcas de referência" value={summary.brands.length} icon={<Tags size={18}/>} tone="neutral" compact/>
@@ -276,16 +277,16 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
     <div className="catalog-brands" role="group" aria-label="Filtrar por marca"><button onClick={()=>{setBrand('');setPage(0);}} aria-pressed={!brand}>Todas as marcas</button>{[...(summary?.brands||[])].sort((a,b)=>a.localeCompare(b)).map(value=><button key={value} data-brand={value} aria-pressed={brand===value} onClick={()=>{setBrand(value);setPage(0);}}>{value}</button>)}</div>
     <div className="catalog-reference-note"><BookOpen size={17}/><span>{demoMode?'Catálogo de demonstração com preços ilustrativos.':'As referências incluem ligações aos fabricantes. Define o teu custo de compra para usar um artigo num orçamento.'}</span></div>
     {!demoMode&&staleCount!==null&&staleCount>0&&<section className="catalog-price-alert" role="status"><Clock3 size={19}/><div><strong>{staleCount} custos precisam de revisão</strong><p>Sem data confirmada ou registados há mais de 180 dias. Os valores existentes são preservados.</p></div><button className="tercis-button tercis-button-neutral" onClick={()=>{setPriceStatus('stale');setPage(0);}}>Rever custos</button></section>}
-    {!demoMode && !canWrite && <p className="text-xs text-slate-500">Catálogo em modo consulta. A escrita requer um administrador autorizado e as políticas RLS correspondentes.</p>}
+    {!demoMode && !canWrite && <p className="text-xs text-muted">Catálogo em modo consulta. A escrita requer um administrador autorizado e as políticas RLS correspondentes.</p>}
 
     {notice && <div role="status" className="tercis-note">{notice}</div>}
     {summaryError&&<p role="status" className="tercis-note">{summaryError}</p>}
-        {error && <div role="alert" className="bg-rose-50 text-rose-700 border border-rose-200 p-3 rounded-xl text-xs">{error}</div>}
+        {error && <div role="alert" className="bg-danger-soft text-danger-ink border border-danger-border p-3 rounded-xl text-xs">{error}</div>}
 
     <section className="tercis-card overflow-hidden">
       <div className="tercis-filterbar">
         <label className="tercis-filterbar-search">
-          <Search size={16} className="absolute left-3 top-3 text-slate-400"/>
+          <Search size={16} className="absolute left-3 top-3 text-subtle"/>
           <span className="sr-only">Pesquisar artigos</span>
           <Input type="search" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}
             className="tercis-input pl-9" placeholder="Código, descrição, marca…"/>
@@ -322,12 +323,12 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <p>Data do último registo ou alteração do custo/fornecedor. Os artigos pendentes não têm uma data de custo confirmado.</p>
       </motion.div>}</AnimatePresence>
       {invalidDates&&<p role="alert" className="crm-duplicate-notice">A data inicial deve ser anterior ou igual à data final.</p>}
-      <div className="catalog-result-count px-4 py-2.5 text-[11px] text-slate-500 flex gap-3 justify-between">
+      <div className="catalog-result-count px-4 py-2.5 text-[11px] text-muted flex gap-3 justify-between">
         <span>{invalidDates?'Corrija o intervalo de datas para pesquisar.':loading?'A pesquisar artigos…':error?'Pesquisa indisponível.':`${demoMode?filtered.length:total} artigos encontrados · ${shown.length} nesta página`}</span>
         {loading&&<span>A atualizar catálogo…</span>}
       </div>
       {invalidDates?null:loading?<LoadingState label="A pesquisar artigos…" variant={layout==='grid'?'cards':'list'} rows={6}/>:error
-        ?<div className="p-5 text-xs text-rose-700">
+        ?<div className="p-5 text-xs text-danger-ink">
             Não foi possível atualizar o catálogo. Verifique a ligação e tente novamente.
             <button type="button" onClick={()=>{void reload();}}
               className="tercis-button tercis-button-neutral ml-3">Tentar novamente</button>
@@ -344,15 +345,15 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         <thead><tr><th>Artigo</th><th>Marca / Referência</th><th>Categoria</th><th>Origem</th><th className="text-right">Custo base</th><th className="text-right">Ação</th></tr></thead>
         <tbody>{shown.map(item=><tr key={item.id}>
           <td><button type="button" className="catalog-product-identity" onClick={()=>showDetails(item)} aria-label={`Ver informação de ${item.reference||item.code}`}><ProductPhoto item={item}/><span><strong>{item.description}</strong><small>{item.code}</small></span></button></td>
-          <td><div>{item.brand||'—'}</div><div className="text-[11px] text-slate-400">{item.reference||'—'}</div></td>
-          <td className="text-slate-600">{item.category||'Outros'}</td>
-          <td>{item.source_url&&/^https:\/\//i.test(item.source_url)?<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Fabricante</a>:<span className="tercis-badge bg-slate-100 text-slate-600">Personalizado</span>}</td>
+          <td><div>{item.brand||'—'}</div><div className="text-[11px] text-subtle">{item.reference||'—'}</div></td>
+          <td className="text-muted">{item.category||'Outros'}</td>
+          <td>{item.source_url&&/^https:\/\//i.test(item.source_url)?<a href={item.source_url} target="_blank" rel="noopener noreferrer" className="catalog-source-link"><ExternalLink size={13}/> Fabricante</a>:<span className="tercis-badge bg-surface-subtle text-muted">Personalizado</span>}</td>
           <td className="text-right"><CatalogCost item={item} demo={demoMode}/></td>
           <td className="text-right"><button type="button" onClick={()=>showDetails(item)} className="tercis-button tercis-button-neutral">Ver ficha</button></td>
         </tr>)}</tbody>
       </table></div></>}
-      {pages>1&&!invalidDates&&!error&&<footer className="p-3 border-t border-slate-100 flex items-center justify-between gap-3">
-        <span className="text-xs text-slate-500">Página {Math.min(page+1,pages)} de {pages}</span>
+      {pages>1&&!invalidDates&&!error&&<footer className="p-3 border-t border-border flex items-center justify-between gap-3">
+        <span className="text-xs text-muted">Página {Math.min(page+1,pages)} de {pages}</span>
         <div className="flex gap-2">
           <button disabled={loading||page===0} onClick={()=>setPage(p=>Math.max(0,p-1))} className="tercis-button tercis-button-neutral">Anterior</button>
           <button disabled={loading||page>=pages-1} onClick={()=>setPage(p=>p+1)} className="tercis-button tercis-button-neutral">Seguinte</button>
@@ -361,7 +362,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
     </section>
 
     <ProductDetails demo={demoMode} item={detail} initialTab={detailTab} onClose={()=>setDetail(null)} onEdit={canWrite?(item)=>{setDetail(null);edit(item);}:undefined}/>
-    <ConfirmActionDialog open={revalidate!==null} busy={busy} title="Confirmar o custo de compra atual?" description="Confirme apenas depois de rever o valor e o fornecedor. A revisão atualiza a data, sem alterar o custo." confirmLabel="Confirmar custo atual" onClose={()=>setRevalidate(null)} onConfirm={()=>void confirmCurrentCost()}><p>{revalidate?.description}</p><strong>{formatCurrency(revalidate?.unit_cost||0)}</strong><p>Fornecedor: {revalidate?.supplier||'Por indicar'}</p>{error&&<p role="alert" className="text-rose-700 mt-3">{error}</p>}</ConfirmActionDialog>
+    <ConfirmActionDialog open={revalidate!==null} busy={busy} title="Confirmar o custo de compra atual?" description="Confirme apenas depois de rever o valor e o fornecedor. A revisão atualiza a data, sem alterar o custo." confirmLabel="Confirmar custo atual" onClose={()=>setRevalidate(null)} onConfirm={()=>void confirmCurrentCost()}><p>{revalidate?.description}</p><strong>{formatCurrency(revalidate?.unit_cost||0)}</strong><p>Fornecedor: {revalidate?.supplier||'Por indicar'}</p>{error&&<p role="alert" className="text-danger-ink mt-3">{error}</p>}</ConfirmActionDialog>
     <ConfirmActionDialog open={discardOpen} title="Descartar alterações do artigo?" description="As alterações ao artigo ainda não foram guardadas." confirmLabel="Descartar alterações" danger onClose={()=>setDiscardOpen(false)} onConfirm={()=>{setDiscardOpen(false);setSelected(null);}}><p>Pode cancelar para continuar a editar o artigo e o seu custo.</p></ConfirmActionDialog>
     <WorkspaceDialog open={Boolean(pendingImport)} onClose={() => setPendingImport(null)}
       busy={busy} title="Rever importação do catálogo" size="lg"
@@ -373,9 +374,9 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
           className="tercis-button tercis-button-primary">{busy?'A importar…':'Confirmar importação'}</button>
       </>}>
       {pendingImport && <>
-        <p className="text-xs text-slate-500 mb-3">Excel: primeira folha, até 100 artigos e 500 KB. Colunas obrigatórias: codigo, descricao, custo. Formata os códigos como texto para preservar zeros iniciais.</p>
+        <p className="text-xs text-muted mb-3">Excel: primeira folha, até 100 artigos e 500 KB. Colunas obrigatórias: codigo, descricao, custo. Formata os códigos como texto para preservar zeros iniciais.</p>
         <p className="tercis-note mt-3">Verifique os primeiros artigos. Códigos já existentes serão atualizados; o histórico dos preços anteriores será preservado.</p>
-        <div className="overflow-x-auto mt-4 rounded-xl border border-slate-200">
+        <div className="overflow-x-auto mt-4 rounded-xl border border-border">
           <table className="tercis-table min-w-[480px]">
             <thead><tr><th>Código</th><th>Descrição</th><th className="text-right">Custo</th></tr></thead>
             <tbody>{pendingImport.rows.slice(0,6).map(row => <tr key={row.code}>
@@ -385,10 +386,10 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
             </tr>)}</tbody>
           </table>
         </div>
-        {pendingImport.rows.length>6 && <p className="text-[11px] text-slate-500 mt-2">
+        {pendingImport.rows.length>6 && <p className="text-[11px] text-muted mt-2">
           A apresentar 6 de {pendingImport.rows.length} artigos.
         </p>}
-        {error && <p role="alert" className="text-xs p-3 mt-3 bg-rose-50 rounded-lg text-rose-700">{error}</p>}
+        {error && <p role="alert" className="text-xs p-3 mt-3 bg-danger-soft rounded-lg text-danger-ink">{error}</p>}
       </>}
     </WorkspaceDialog>
 
@@ -431,7 +432,7 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         </FormSection>
         <FormSection title="Unidade e custo" description="Valor de compra, não preço de venda ao cliente.">
           <CatalogSpecificationsEditor rows={specRows} onChange={setSpecRows}/>
-          {selected.price_pending&&<label className="flex items-start gap-3 p-4 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900"><Checkbox type="checkbox" className="mt-1" checked={confirmCost} onChange={e=>setConfirmCost(e.target.checked)}/><span>Confirmo que o custo introduzido foi validado para a minha empresa. O valor inicial não é um preço de compra.</span></label>}
+          {selected.price_pending&&<label className="flex items-start gap-3 p-4 mb-4 rounded-xl bg-warning-soft border border-warning-border text-sm text-warning-ink"><Checkbox type="checkbox" className="mt-1" checked={confirmCost} onChange={e=>setConfirmCost(e.target.checked)}/><span>Confirmo que o custo introduzido foi validado para a minha empresa. O valor inicial não é um preço de compra.</span></label>}
           <FormGrid>
             <FormField label="Unidade" size="xs">
               <Input className="tercis-input" value={selected.unit}
@@ -446,18 +447,18 @@ export function CatalogView({initialSelection,onSelectionHandled}:{initialSelect
         </FormSection>
         {selected.id && <FormSection title="Histórico de preços"
           description="Registo de alterações ao custo de compra e respetivo fornecedor.">
-          {historyError && <p role="alert" className="text-xs text-rose-700">{historyError}</p>}
+          {historyError && <p role="alert" className="text-xs text-danger-ink">{historyError}</p>}
           {historyLoading&&<p role="status">A consultar histórico de preços…</p>}
-          {!historyLoading && !historyError && !priceHistory.length && <p className="text-xs text-slate-500">Sem alterações de custo registadas.</p>}
+          {!historyLoading && !historyError && !priceHistory.length && <p className="text-xs text-muted">Sem alterações de custo registadas.</p>}
           <div className="max-h-36 overflow-y-auto space-y-2">
-            {priceHistory.map((item,i) => <p key={i} className="text-xs text-slate-600">
+            {priceHistory.map((item,i) => <p key={i} className="text-xs text-muted">
               <time dateTime={item.changed_at}>{new Date(item.changed_at).toLocaleDateString('pt-PT')}</time>
               {' · '}{formatCurrency(item.old_cost)} → {formatCurrency(item.new_cost)}
               {item.new_supplier && ' · ' + item.new_supplier}
             </p>)}
           </div>
         </FormSection>}
-        {error && <p role="alert" className="text-rose-700 text-xs p-3 bg-rose-50 rounded-lg">{error}</p>}
+        {error && <p role="alert" className="text-danger-ink text-xs p-3 bg-danger-soft rounded-lg">{error}</p>}
       </>}
     </fieldset>
     </WorkspaceDialog>

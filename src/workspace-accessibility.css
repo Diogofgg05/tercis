@@ -1,21 +1,20 @@
 /* Shared keyboard, touch and reading rules across the existing workspace. */
-:root { --tercis-focus-ring:#2563eb; }
 :where(.tercis-main,.tercis-modal-panel,.tercis-auth) :is(button,a,input,select,textarea,summary):focus-visible {
   outline:3px solid var(--tercis-focus-ring);
   outline-offset:3px;
 }
 :where(.tercis-main,.tercis-modal-panel) :is(input,select,textarea) { scroll-margin-block:24px; }
-.manufacturer-library-grid small,.manufacturer-library-grid code { font-size:11px;line-height:1.5; }
-.product-photo-family { padding-bottom:25px; }
-.product-photo-family-label { font-size:9px;line-height:11px; }
-.product-photo-large .product-photo-family-label { font-size:12px;line-height:18px; }
+.manufacturer-library-grid small,.manufacturer-library-grid code { font-size:var(--tc-font-size-xs);line-height:1.5; }
+.product-photo-family { padding-bottom:var(--tc-space-6); }
+.product-photo-family-label { font-size:var(--tc-font-size-2xs);line-height:11px; }
+.product-photo-large .product-photo-family-label { font-size:var(--tc-font-size-sm);line-height:18px; }
 @media(max-width:640px),(pointer:coarse) {
   .tercis-main .tercis-button,.tercis-modal-panel .tercis-button,.tercis-auth .tercis-button { min-height:44px; }
   .tercis-main .tercis-input,.tercis-modal-panel .tercis-input,.tercis-auth .tercis-input,
-  .tercis-main[data-redesigned="true"] .settings-page .tercis-input { min-height:44px;font-size:16px; }
+  .tercis-main[data-redesigned="true"] .settings-page .tercis-input { min-height:44px;font-size:var(--tc-font-size-lg); }
   .settings-page .settings-navigation .settings-nav-item { min-height:48px; }
   .catalog-layout-toggle>button,.quotes-filter-toggle,.quote-icon-button { min-height:44px; }
-  .manufacturer-library-grid .tercis-button { font-size:12px; }
+  .manufacturer-library-grid .tercis-button { font-size:var(--tc-font-size-sm); }
 }
 @media(prefers-reduced-motion:reduce) {
   :where(.tercis-main,.tercis-modal-panel) { scroll-behavior:auto; }

@@ -1,4 +1,4 @@
-import {readPreference} from './lib/browserStorage';
+import {applyDensity,readDensity} from './design/density';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
@@ -22,11 +22,17 @@ import './design/public.css';
 import './design/controls.css';
 import './design/field-system.css';
 import './design/workspace-ui.css';
+import './quotation/studio.css';
+import './design/tercis-components.css';
+import './design/cards.css';
 
 // Apply saved density before first paint to prevent layout jumping.
-document.documentElement.classList.toggle('tercis-compact',readPreference('tercis:compact-ui') !== 'false');
+applyDensity(readDensity());
 
-createRoot(document.getElementById('root')!).render(
+const root=createRoot(document.getElementById('root')!);
+if(import.meta.env.DEV&&window.location.pathname==='/__tercis-ui'){
+ void import('./design/DesignSystemLab').then(({DesignSystemLab})=>root.render(<StrictMode><DesignSystemLab/></StrictMode>));
+}else root.render(
   <StrictMode>
     <AppErrorBoundary><App /></AppErrorBoundary>
   </StrictMode>

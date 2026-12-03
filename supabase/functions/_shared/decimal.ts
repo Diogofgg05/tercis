@@ -79,6 +79,14 @@ export function roundDecimal(value: number, places = 2): number {
   return toNumber(rounded, places);
 }
 
+/** Ratios for financial analysis, without changing quoted line/VAT rounding. */
+export function percentageRatio(numerator:number,denominator:number,places=4):number|null {
+  if(!Number.isFinite(numerator)||!Number.isFinite(denominator)||denominator===0)return null;
+  const a=fraction(numerator),b=fraction(denominator);
+  const sign=b.n<0n?-1n:1n;
+  return toNumber(scaledInt({n:a.n*b.d*100n*sign,d:a.d*b.n*sign},places),places);
+}
+
 /**
  * Mirrors PostgreSQL:
  * round(cost * (1+margin/100),4)

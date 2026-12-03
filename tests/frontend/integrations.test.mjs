@@ -42,6 +42,11 @@ test('email totals match exact application prices at decimal midpoints and after
     }
   }
 });
+test('reviewed email copy is escaped, header-safe and independent of private quotation fields',async()=>{
+ const worker=await runtime('quote-email-worker');const result=worker.renderQuote({budget:{ref:'Q1',notes:'PRIVATE'},items:[],email_options:{subject:'Proposta aprovada Q1',message:'Olá <script>unsafe()</script>'}});
+ assert.equal(result.subject,'Proposta aprovada Q1');assert.match(result.html,/Olá &lt;script&gt;/);assert.ok(!result.html.includes('<script>')&&!result.html.includes('PRIVATE'));
+ assert.throws(()=>worker.renderQuote({email_options:{subject:'Subject\r\nBcc: other@example.test'}}),/Invalid reviewed email subject/);
+});
 
 test('email is opt-in; disabling it consumes no jobs and sends no provider request',async()=>{
   const r=await runtime('quote-email-worker');

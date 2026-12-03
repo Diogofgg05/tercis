@@ -1,42 +1,39 @@
-import {Checkbox,Input} from '../Input';
-import {Eye} from 'lucide-react';
+import {Input} from '../Input';
+import {Switch} from '../Switch';
 import type {ReactNode} from 'react';
 import {formatCurrency} from '../../calc';
 import type {EditorBudget as Budget} from '../../types';
 import {FormField} from '../FormLayout';
+import type {quotationAnalysis} from '../../quotation/studio';
+import {roundDecimal} from '../../domain/decimal';
 
 interface Props {
   budget:Budget;
-  total:number;
-  totalTax:number;
-  discountTotal:number;
-  costTotal:number;
-  marginAvg:number;
+  analysis:ReturnType<typeof quotationAnalysis>;
   showInternal:boolean;
+  taxError?:string;
   onTaxRate:(rate:number)=>void;
   onIncludeTax:(include:boolean)=>void;
-  onPreview:()=>void;
   children?:ReactNode;
 }
 
 /** The same totals as the editor/PDF; discounts stay on their own line items. */
-export function FinancialSummary({budget,total,totalTax,discountTotal,costTotal,marginAvg,showInternal,onTaxRate,onIncludeTax,onPreview,children}:Props){
-  const amount=formatCurrency(totalTax);
-  return <section className="quote-editor-card quote-financial-summary" aria-labelledby="quote-financial-heading">
-    <header className="quote-card-heading"><div><h2 id="quote-financial-heading">Resumo financeiro</h2><p>Valores atualizados com os itens do orçamento.</p></div></header>
+export function FinancialSummary({budget,analysis:a,showInternal,taxError,onTaxRate,onIncludeTax,children}:Props){
+  const amount=formatCurrency(a.gross);
+  return <section className="quote-editor-card quote-financial-summary qs-finance" aria-labelledby="quote-financial-heading">
+    <header className="quote-card-heading"><div><span className="qs-eyebrow">Proposta comercial</span><h2 id="quote-financial-heading">Resumo financeiro</h2></div><span className="qs-live-dot" title="Cálculo atualizado com os artigos"/></header>
     <dl className="quote-financial-lines">
-      <div><dt>Subtotal</dt><dd>{formatCurrency(total+discountTotal)}</dd></div>
-      <div><dt>{showInternal?'Desconto':'Desconto nos itens'}</dt><dd>{discountTotal>0?'− ':''}{formatCurrency(discountTotal)}</dd></div>
-      <div><dt>IVA{budget.include_tax?` (${budget.tax_rate}%)`:''}</dt><dd>{formatCurrency(totalTax-total)}</dd></div>
-      {showInternal&&<><div className="quote-financial-internal-metric"><dt>Custo interno</dt><dd>{formatCurrency(costTotal)}</dd></div><div className="quote-financial-internal-metric"><dt>Acréscimo médio</dt><dd>{marginAvg.toLocaleString('pt-PT',{minimumFractionDigits:1,maximumFractionDigits:1})}%</dd></div></>}
+      <div><dt>Subtotal antes de desconto</dt><dd>{formatCurrency(a.beforeDiscount)}</dd></div>
+      <div><dt>Descontos nos artigos</dt><dd>− {formatCurrency(a.discount)}</dd></div>
+      <div><dt>Base tributável</dt><dd>{formatCurrency(a.net)}</dd></div>
+      <div><dt>IVA{budget.include_tax?` · ${budget.tax_rate}%`:''}</dt><dd>{formatCurrency(a.vat)}</dd></div>
     </dl>
-    <div className="quote-financial-total"><span>Total do orçamento</span><strong style={{fontSize:`clamp(16px, calc(100cqi / ${Math.max(1,amount.length*.58)}), 32px)`}}>{amount}</strong><small>{budget.include_tax?'IVA incluído':'Sem IVA'} · EUR</small></div>
-    <div className="quote-financial-options">
-      <FormField size="xs" label="Taxa de IVA (%)" className="quote-tax-field"><Input type="number" className="tercis-input" value={budget.tax_rate} min="0" max="100" step="0.5"
-        onChange={event=>onTaxRate(Math.max(0,Math.min(100,Number(event.target.value)||0)))}/></FormField>
-      <label className="quote-checkbox"><Checkbox type="checkbox" checked={budget.include_tax} onChange={event=>onIncludeTax(event.target.checked)}/> Incluir IVA na proposta</label>
-      <button type="button" className="tercis-button tercis-button-primary quote-preview-action" onClick={onPreview}><Eye size={16}/> Pré-visualizar orçamento</button>
+    <div className="quote-financial-total"><span>Total da proposta</span><strong style={{fontSize:`clamp(16px, calc(100cqi / ${Math.max(1,amount.length*.58)}), 30px)`}}>{amount}</strong><small>{budget.include_tax?budget.tax_rate===0?'IVA à taxa de 0%':'IVA incluído':'IVA não incluído'} · EUR</small></div>
+    <div className="qs-vat"><label><span><strong>Incluir IVA</strong><small>Taxa global do documento</small></span><Switch aria-label="Incluir IVA na proposta" checked={budget.include_tax} onChange={e=>onIncludeTax(e.target.checked)}/></label>
+      {(budget.include_tax||taxError)&&<FormField size="xs" label="Taxa de IVA (%)" field="tax_rate" error={taxError}><Input type="number" min="0" max="100" step="0.01" value={budget.tax_rate} onChange={e=>onTaxRate(roundDecimal(Math.max(0,Math.min(100,Number(e.target.value)||0)),2))}/></FormField>}
+      <p>{budget.include_tax?'A taxa é aplicada ao subtotal do documento. Taxa zero não representa automaticamente uma isenção.':'Ative o IVA para aplicar a taxa definida para esta proposta.'}</p>
     </div>
+    {showInternal&&<details className="qs-private-finance" open><summary>Rentabilidade interna <small>Só equipa</small></summary><dl className="quote-financial-lines"><div><dt>Custo dos artigos</dt><dd>{formatCurrency(a.costs)}</dd></div><div data-loss={a.profit<0||undefined}><dt>Lucro bruto estimado</dt><dd>{formatCurrency(a.profit)}</dd></div><div><dt>Margem sobre venda</dt><dd>{a.margin===null?'—':a.margin.toLocaleString('pt-PT',{maximumFractionDigits:2})+'%'}</dd></div></dl>{a.pending>0&&<p role="status" className="qs-warning">{a.pending} custos por confirmar.</p>}</details>}
     {children&&<div className="quote-financial-notes">{children}</div>}
   </section>;
 }

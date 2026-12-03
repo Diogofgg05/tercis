@@ -25,7 +25,7 @@ export function ProductCard({item,demo=false,onDetails,onEdit,onConfirmCost}:Pro
   const specificationCount=specifications.length;
   const document=item.source_url&&/^https:\/\//i.test(item.source_url)?item.source_url:null;
   return <motion.article layout="position" initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}}
-    transition={reduced?{duration:0}:studioMotion} className="catalog-component-card product-card">
+    transition={reduced?{duration:0}:studioMotion} className="tc-card catalog-component-card product-card" data-category="product" data-size="medium">
     <button type="button" className="product-card-photo" onClick={()=>onDetails(item)} aria-label={`Ver informação de ${item.reference||item.code}`}>
       <ProductPhoto item={item} shared/>
     </button>

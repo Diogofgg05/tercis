@@ -1,3 +1,4 @@
+import {PageHeader} from '../components/Layout';
 import {FileInput,Input,Textarea} from '../components/Input';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {MetricCard} from '../components/WorkspaceUI';
@@ -244,14 +245,14 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
   return <div className="tercis-page clients-page space-y-4">
     {mergeTarget&&<CompanyMergeDialog target={mergeTarget} onClose={()=>setMergeTarget(null)} onMerged={async()=>{setRetry(v=>v+1);await onRefresh();}}/>}
     {consulting&&<BudgetConsultationDialog budgetId={consulting} demoBudget={demoMode?budgets.find(b=>b.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
-    <header className="tercis-head">
+    <PageHeader className="tercis-head">
       <div>
         <p className="tercis-eyebrow">Tercis / CRM</p>
         <h1 className="tercis-title">Clientes</h1>
         <p className="tercis-subtitle mt-2">Relações que crescem. Contactos, propostas e histórico numa única ficha.</p>
       </div>
       {canManage && <button onClick={()=>open(null)} className="tercis-button tercis-button-primary inline-flex items-center gap-2"><Plus size={17}/> Novo cliente</button>}
-    </header>
+    </PageHeader>
 
     {error && !isOpen && <p role="status" className="tercis-note">{error}</p>}
     {searchError&&<div role="alert" className="chat-error">{searchError}<button className="tercis-button tercis-button-neutral ml-2" onClick={()=>setRetry(value=>value+1)}>Tentar pesquisar novamente</button></div>}
@@ -265,7 +266,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     <div className="tercis-card overflow-hidden">
       <WorkspaceFilterBar count={searchLoading?'A pesquisar…':`${found} clientes`}>
         <label className="tercis-filterbar-search">
-          <Search size={16} className="absolute top-[13px] left-3 text-slate-400"/>
+          <Search size={16} className="absolute top-[13px] left-3 text-subtle"/>
           <span className="sr-only">Pesquisar clientes</span>
           <Input className="tercis-input pl-9" type="search" maxLength={100}
             placeholder="Nome, NIF, email ou telefone…"
@@ -281,7 +282,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
           </PremiumSelect>
         </label>
         <label className="tercis-filterbar-select inline-flex gap-2 items-center">
-          <SlidersHorizontal size={15} className="text-slate-400 shrink-0"/>
+          <SlidersHorizontal size={15} className="text-subtle shrink-0"/>
           <span className="sr-only">Ordenar clientes</span>
           <PremiumSelect aria-label="Ordenar clientes" value={sort}
             onChange={e=>setSort(e.target.value as typeof sort)} className="tercis-input">
@@ -301,41 +302,41 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         title={query||sectorFilter!=='all'||clientStatus!=='all' ? 'Nenhum cliente para estes filtros' : 'Ainda não existem clientes'}
         description={query||sectorFilter!=='all'||clientStatus!=='all' ? 'Altere os filtros ou procure por nome, NIF ou contacto.' : 'Adicione um cliente para começar a gerir as propostas.'}/>
     </div> : <div className="client-directory-grid" aria-busy={searchLoading}>
-      {filtered.map(company => <article key={company.id} className="client-directory-card tercis-card tercis-workspace-interactive min-w-0">
+      {filtered.map(company => <article key={company.id} className="tc-card client-directory-card tercis-workspace-interactive min-w-0" data-category="customer" data-size="medium">
         <div className="client-row-tools">
           <ProfileImage path={company.logo_path} bucket="tercis-company-media" name={company.name}/>
           <span className={'client-state '+(company.active===false?'is-inactive':'')}>{company.active===false?'Inativo':'Ativo'}</span>
           <div className="flex items-center gap-1">
             {canManage && <button type="button" aria-label={'Editar ' + company.name}
               onClick={()=>open(company)}
-              className="rounded-lg p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-700">
+              className="rounded-lg p-2 text-muted hover:bg-selected-soft hover:text-primary">
               <Pencil size={16}/></button>}
             <button type="button" onClick={()=>openDetails(company)}
               aria-label={'Abrir ficha de ' + company.name}
-              className="rounded-lg p-2 text-blue-700 hover:bg-blue-50"><ArrowRight size={17}/></button>
+              className="rounded-lg p-2 text-primary hover:bg-selected-soft"><ArrowRight size={17}/></button>
           </div>
         </div>
         <div className="client-row-identity">
           <button type="button" title={company.name} onClick={()=>openDetails(company)}
-            className="font-bold text-[15px] text-slate-900 hover:text-blue-700 truncate block max-w-full text-left">
+            className="font-bold text-[15px] text-ink hover:text-primary truncate block max-w-full text-left">
             {company.name}
           </button>
-          <p className="text-xs text-slate-500 mt-1">{company.sector || 'Setor não definido'}</p>
+          <p className="text-xs text-muted mt-1">{company.sector || 'Setor não definido'}</p>
           {company.tax_id&&<small className="client-tax-id">NIF / VAT · {company.tax_id}</small>}
           {company.is_example&&<span className="example-record-badge">Demonstração · empresa fictícia</span>}
         </div>
-        <div className="client-row-contacts text-sm text-slate-600">
-          <p className="flex items-center gap-2 truncate"><MapPin size={14} className="text-slate-400 shrink-0"/>{company.city || 'Localização não definida'}</p>
+        <div className="client-row-contacts text-sm text-muted">
+          <p className="flex items-center gap-2 truncate"><MapPin size={14} className="text-subtle shrink-0"/>{company.city || 'Localização não definida'}</p>
           {company.email && <a href={'mailto:'+company.email}
-            className="flex items-center gap-2 truncate hover:text-blue-700"
+            className="flex items-center gap-2 truncate hover:text-primary"
             title={'Enviar email para '+company.email}>
-            <Mail size={14} className="text-slate-400 shrink-0"/>{company.email}</a>}
+            <Mail size={14} className="text-subtle shrink-0"/>{company.email}</a>}
           {company.phone && <a href={'tel:'+company.phone.replace(/[^0-9+]/g,'')}
-            className="flex items-center gap-2 truncate hover:text-blue-700">
-            <Phone size={14} className="text-slate-400 shrink-0"/>{company.phone}</a>}
+            className="flex items-center gap-2 truncate hover:text-primary">
+            <Phone size={14} className="text-subtle shrink-0"/>{company.phone}</a>}
         </div>
         <div className="client-row-history text-xs">
-          <span className="text-slate-500">{serverCounts?'Orçamentos associados':'Orçamentos carregados'}</span>
+          <span className="text-muted">{serverCounts?'Orçamentos associados':'Orçamentos carregados'}</span>
           <button className="client-history-link" type="button" aria-label={'Histórico comercial de '+company.name} onClick={()=>{openDetails(company);setDetailTab('quotes');}}><strong>{countFor(company.id)}</strong> <ArrowRight size={14}/></button>
         </div>
       </article>)}
@@ -366,7 +367,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
           {detailCompany.phone&&<a href={'tel:'+detailCompany.phone.replace(/[^0-9+]/g,'')}><Phone size={16}/><span>Telefonar<small>{detailCompany.phone}</small></span></a>}
           {onNewBudget&&detailCompany.active!==false&&<button type="button" onClick={()=>{const company=detailCompany;setDetailId(null);onNewBudget(company);}}><Plus size={16}/><span>Novo orçamento<small>Preparar para este cliente</small></span><ArrowRight size={14}/></button>}
         </div>
-        <div className="flex flex-wrap gap-2 border-b border-slate-100 pt-4 pb-3" role="group"
+        <div className="flex flex-wrap gap-2 border-b border-border pt-4 pb-3" role="group"
           aria-label="Secções da ficha de cliente">
           <button type="button" aria-pressed={detailTab==='overview'}
             className="tercis-client-tab"
@@ -378,7 +379,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
         </div>
         {detailTab==='crm'&&<CompanyCRMPanel company={detailCompany} canManage={canManage} onRefresh={async()=>{setRetry(v=>v+1);await onRefresh();}}/>}
         {detailTab==='overview'&&<div className="pt-4 space-y-4">
-          {logoError&&<p role="alert" className="text-sm text-rose-700">{logoError}</p>}
+          {logoError&&<p role="alert" className="text-sm text-danger-ink">{logoError}</p>}
           <div className="client-overview-fields grid grid-cols-1 sm:grid-cols-2 gap-3">
             {([
               ['Setor',detailCompany.sector||'Não definido'],
@@ -388,9 +389,9 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
               ['Morada',detailCompany.address||'Não indicada'],
               ['Data de registo',formatDatePt(detailCompany.created_at)],
             ] as const).map(([label,value])=><div key={label}
-              className="rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-3 min-w-0">
-              <span className="block text-[11px] text-slate-500">{label}</span>
-              <strong className="block text-[12px] font-semibold text-slate-800 mt-1 break-words">{value}</strong>
+              className="rounded-xl border border-border bg-surface px-3.5 py-3 min-w-0">
+              <span className="block text-[11px] text-muted">{label}</span>
+              <strong className="block text-[12px] font-semibold text-ink mt-1 break-words">{value}</strong>
             </div>)}
           </div>
           {detailCompany.website&&/^https?:\/\//i.test(detailCompany.website)&&
@@ -398,9 +399,9 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
               className="tercis-button tercis-button-neutral" aria-label="Abrir website do cliente">
               Website do cliente <ArrowRight size={14}/>
             </a>}
-          {detailCompany.notes&&<section className="rounded-xl border border-slate-100 p-3.5">
+          {detailCompany.notes&&<section className="rounded-xl border border-border p-3.5">
             <h3 className="text-[12px] font-bold">Notas do cliente</h3>
-            <p className="text-[12px] whitespace-pre-wrap break-words text-slate-600 mt-2">{detailCompany.notes}</p>
+            <p className="text-[12px] whitespace-pre-wrap break-words text-muted mt-2">{detailCompany.notes}</p>
           </section>}
         </div>}
         {detailTab==='quotes'&&<div className="pt-4">
@@ -410,12 +411,12 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
             ?<WorkspaceEmptyState icon={<FileText size={23}/>}
               title="Sem orçamentos nesta página"
               description="A pesquisa consulta todos os orçamentos autorizados deste cliente."/>
-            :<div className="divide-y divide-slate-100">
+            :<div className="divide-y divide-border">
               {detailBudgets.map(budget=><article key={budget.id}
                 className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3">
                 <div className="min-w-0 w-full sm:w-auto sm:flex-1">
-                  <p className="text-[12px] font-semibold text-slate-900">{budget.name||budget.ref}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">{budget.ref} · {formatDatePt(budget.date)}</p>
+                  <p className="text-[12px] font-semibold text-ink">{budget.name||budget.ref}</p>
+                  <p className="mt-1 text-[11px] text-muted">{budget.ref} · {formatDatePt(budget.date)}</p>
                   <div className="mt-1.5"><StatusBadge status={budget.status} size="sm"/></div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:justify-end">
@@ -430,7 +431,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
                 </div>
               </article>)}
             </div>}
-          <p className="mt-3 text-[11px] text-slate-500">
+          <p className="mt-3 text-[11px] text-muted">
             {historyTotal} orçamentos autorizados · página {historyPage+1} de {Math.max(1,Math.ceil(historyTotal/10))}.
           </p>
           <div className="flex gap-2 mt-2">
@@ -522,7 +523,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
           </FormField>
         </FormGrid>
       </FormSection>
-      {error && <p role="alert" className="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-xs text-rose-700">{error}</p>}
+      {error && <p role="alert" className="bg-danger-soft border border-danger-border rounded-xl px-3 py-2 text-xs text-danger-ink">{error}</p>}
     </fieldset>
     </WorkspaceDialog>
     <ConfirmActionDialog open={discardTarget!==null} title="Descartar alterações do cliente?" description="Os dados que alterou ainda não foram guardados." confirmLabel={discardTarget==='close'?'Descartar alterações':'Descartar e abrir ficha'} danger onClose={()=>setDiscardTarget(null)} onConfirm={()=>{
@@ -531,7 +532,7 @@ export function CompaniesView({ companies, budgets, onRefresh, onOpenInternalNot
     }}><p>Pode cancelar para continuar a editar a ficha do cliente.</p></ConfirmActionDialog>
     <WorkspaceDialog open={duplicateReview!==null} onClose={()=>{if(!saving)setDuplicateReview(null);}} busy={saving} title="Rever possível cliente repetido" size="md" description="O NIF ou email coincide com uma ficha existente. Pode consultar essa ficha ou guardar um registo separado."
       footer={<><button type="button" disabled={saving} className="tercis-button tercis-button-neutral" onClick={()=>setDuplicateReview(null)}>Voltar à edição</button><button type="button" disabled={saving} className="tercis-button tercis-button-primary" onClick={()=>{void save(true);}}>Guardar mesmo assim</button></>}>
-      <div className="crm-duplicate-notice">{duplicateReview?.map(company=><button key={company.id} type="button" onClick={()=>showDuplicate(company)}><Building2 size={16}/><span>{company.name}<small>{[company.matched_tax&&'Mesmo NIF',company.matched_email&&'Mesmo email'].filter(Boolean).join(' · ')}</small></span><ArrowRight size={15}/></button>)}</div>{error&&<p role="alert" className="text-sm text-rose-700 mt-3">{error}</p>}
+      <div className="crm-duplicate-notice">{duplicateReview?.map(company=><button key={company.id} type="button" onClick={()=>showDuplicate(company)}><Building2 size={16}/><span>{company.name}<small>{[company.matched_tax&&'Mesmo NIF',company.matched_email&&'Mesmo email'].filter(Boolean).join(' · ')}</small></span><ArrowRight size={15}/></button>)}</div>{error&&<p role="alert" className="text-sm text-danger-ink mt-3">{error}</p>}
     </WorkspaceDialog>
   </div>;
 }

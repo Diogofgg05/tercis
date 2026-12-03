@@ -166,9 +166,9 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
     <header className="tercis-card-header flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 className="tercis-card-title flex items-center gap-2">
-          <ArrowLeftRight size={17} className="text-blue-700"/> Relações entre empresas
+          <ArrowLeftRight size={17} className="text-primary"/> Relações entre empresas
         </h2>
-        <p className="text-[11px] text-slate-500 mt-1">
+        <p className="text-[11px] text-muted mt-1">
           A mesma empresa pode ser cliente ou fornecedora de outra organização TERCIS.
         </p>
       </div>
@@ -189,36 +189,36 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
     </header>
     <WorkspaceDialog open={directoryOpen} onClose={()=>setDirectoryOpen(false)} title="Relações e convites entre empresas" description="Consulta as ligações ativas e os convites enviados ou aceites." size="lg">
     {notice&&<p role="status" className="tercis-note m-4">{notice}</p>}
-    {error&&!createOpen&&!acceptOpen&&<p role="alert" className="p-4 text-xs text-rose-700">{error}</p>}
-    {loading?<p role="status" className="p-5 text-xs text-slate-500">A carregar ligações…</p>:
+    {error&&!createOpen&&!acceptOpen&&<p role="alert" className="p-4 text-xs text-danger-ink">{error}</p>}
+    {loading?<p role="status" className="p-5 text-xs text-muted">A carregar ligações…</p>:
       !links.length?<div className="p-6 text-center space-y-2">
-        <div className="w-12 h-12 mx-auto bg-blue-50 rounded-xl grid place-items-center text-blue-700">
+        <div className="w-12 h-12 mx-auto bg-selected-soft rounded-xl grid place-items-center text-primary">
           <ArrowLeftRight size={23}/>
         </div>
         <p className="text-[13px] font-semibold">Ainda não existem relações ligadas</p>
-        <p className="text-[11px] text-slate-500">Envie um convite a outra organização ou aceite um código que recebeu.</p>
+        <p className="text-[11px] text-muted">Envie um convite a outra organização ou aceite um código que recebeu.</p>
       </div>:<div className="grid sm:grid-cols-2 gap-3">
-        {links.map(link=><article key={link.id} className="rounded-xl border border-slate-200 bg-white p-3.5 min-w-0">
+        {links.map(link=><article key={link.id} className="rounded-xl border border-border bg-surface p-3.5 min-w-0">
           <div className="flex items-center justify-between gap-2">
-            <span className={'text-[10px] font-semibold '+(link.status==='active'?'text-emerald-700':'text-slate-500')}>
+            <span className={'text-[10px] font-semibold '+(link.status==='active'?'text-success-ink':'text-muted')}>
               {link.status==='active'&&<CheckCircle2 size={13} className="inline mr-1"/>}
               {statusLabel[link.status]||link.status}
             </span>
-            <span className="text-[10px] text-slate-500">{link.owned_by_me?'Convite enviado':'Convite aceite'}</span>
+            <span className="text-[10px] text-muted">{link.owned_by_me?'Convite enviado':'Convite aceite'}</span>
           </div>
-          <h3 className="text-[13px] font-semibold text-slate-900 break-words mt-2">
+          <h3 className="text-[13px] font-semibold text-ink break-words mt-2">
             {link.owned_by_me
               ?(link.local_company_name||'Cliente ou fornecedor local')
               :(link.partner_name||'Organização parceira')}
           </h3>
-          <p className="text-[11px] text-slate-600 mt-1">{relationshipLabel[link.relationship_type]}</p>
+          <p className="text-[11px] text-muted mt-1">{relationshipLabel[link.relationship_type]}</p>
           {link.owned_by_me&&link.partner_name&&
-            <p className="text-[11px] text-slate-500 mt-1">Organização ligada: {link.partner_name}</p>}
-          {link.status==='pending'&&<p className="text-[10px] text-amber-700 mt-2">
+            <p className="text-[11px] text-muted mt-1">Organização ligada: {link.partner_name}</p>}
+          {link.status==='pending'&&<p className="text-[10px] text-warning-ink mt-2">
             Expira a {new Date(link.expires_at).toLocaleDateString('pt-PT')}
           </p>}
           {!['revoked','expired'].includes(link.status)&&<button type="button"
-            className="tercis-button tercis-button-neutral mt-3 text-rose-700"
+            className="tercis-button tercis-button-neutral mt-3 text-danger-ink"
             onClick={()=>setRevokeId(link.id)}>
             <XCircle size={14}/> {link.status==='pending'?'Revogar convite':'Desligar empresas'}
           </button>}
@@ -253,8 +253,8 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
             <option value="both">Cliente e fornecedor</option>
           </PremiumSelect>
         </label>
-        {issuedCode&&<div className="rounded-xl border border-blue-200 bg-blue-50 p-3">
-          <p className="text-xs font-bold text-blue-900">Código de utilização única</p>
+        {issuedCode&&<div className="rounded-xl border border-border bg-selected-soft p-3">
+          <p className="text-xs font-bold text-primary">Código de utilização única</p>
           <code className="block break-all text-[12px] mt-2">{issuedCode}</code>
           <button type="button" className="tercis-button tercis-button-neutral mt-3"
             onClick={()=>{
@@ -262,11 +262,11 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
                 setNotice('Convite copiado.');
               }).catch(()=>setError('Não foi possível copiar. Copie manualmente o código.'));
             }}><Copy size={14}/> Copiar código</button>
-          <p className="text-[11px] text-blue-900 mt-3">
+          <p className="text-[11px] text-primary mt-3">
             O código não poderá ser recuperado. Envie-o apenas ao administrador da empresa pretendida.
           </p>
         </div>}
-        {error&&<p role="alert" className="text-xs text-rose-700">{error}</p>}
+        {error&&<p role="alert" className="text-xs text-danger-ink">{error}</p>}
       </div>
     </WorkspaceDialog>
     <WorkspaceDialog open={acceptOpen} onClose={()=>{setAcceptOpen(false);setPreview(null);}} busy={busy}
@@ -294,26 +294,26 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
             setError('');
           }}/>
       </label>
-      {preview&&<div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 mt-3">
-        <p className="text-[10px] font-bold text-blue-800">Confirme os dados da outra empresa</p>
-        <p className="text-[13px] font-bold mt-2 text-slate-900">
+      {preview&&<div className="rounded-xl border border-border bg-selected-soft px-4 py-3 mt-3">
+        <p className="text-[10px] font-bold text-primary">Confirme os dados da outra empresa</p>
+        <p className="text-[13px] font-bold mt-2 text-ink">
           Organização: {preview.organization_name}
         </p>
-        <p className="text-[12px] mt-1 text-slate-700">
+        <p className="text-[12px] mt-1 text-ink">
           Ficha comercial indicada: {preview.local_company_name}
         </p>
-        <p className="text-[12px] mt-1 text-slate-700">
+        <p className="text-[12px] mt-1 text-ink">
           Papel proposto: {relationshipLabel[preview.relationship_type]}
         </p>
-        <p className="text-[11px] mt-1 text-slate-600">
+        <p className="text-[11px] mt-1 text-muted">
           Convite válido até {new Date(preview.expires_at).toLocaleDateString('pt-PT')}
         </p>
       </div>}
-      <p className="text-[11px] text-slate-500 mt-3">
+      <p className="text-[11px] text-muted mt-3">
         Confirme a identidade e o papel comercial antes de aceitar.
         A ligação não concede acesso aos dados privados da sua empresa.
       </p>
-      {error&&<p role="alert" className="mt-3 text-xs text-rose-700">{error}</p>}
+      {error&&<p role="alert" className="mt-3 text-xs text-danger-ink">{error}</p>}
     </WorkspaceDialog>
     <ConfirmActionDialog open={Boolean(revokeId)} busy={busy} danger
       title="Revogar relação comercial?"
@@ -321,7 +321,7 @@ export function BusinessLinksPanel({companies,onUpdated}:Props){
       confirmLabel="Revogar ligação"
       onClose={()=>setRevokeId(null)} onConfirm={()=>{void revoke();}}>
       <p>Esta ação não apaga os clientes, fornecedores ou documentos já existentes em cada empresa.</p>
-      {error&&<p role="alert" className="mt-2 text-xs text-rose-700">{error}</p>}
+      {error&&<p role="alert" className="mt-2 text-xs text-danger-ink">{error}</p>}
     </ConfirmActionDialog>
   </section>;
 }

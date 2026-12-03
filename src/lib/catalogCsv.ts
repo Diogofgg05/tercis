@@ -6,7 +6,7 @@ export type ImportedCatalogRow = {
 
 // Parse CSV with quotes (including semicolons and embedded newlines) and
 // require an explicit column header. No Excel formulas are evaluated.
-function csvRows(source:string,separator:string):string[][] {
+export function csvRows(source:string,separator:string):string[][] {
   const rows:string[][]=[];
   let fields:string[]=[];
   let value='';

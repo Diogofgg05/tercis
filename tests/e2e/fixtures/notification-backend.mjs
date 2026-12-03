@@ -17,9 +17,16 @@ window.__qa={calls:[],holdQuote:false,quoteResolvers:[],failQuotes:false,
   platformData:null,platformReads:0,withBudgets:false,notesText:'Original note',holdNotes:false,noteResolvers:[],
   companies:[],companyBudgets:{},saved:{},versions:{},saves:[],holdSave:false,saveResolvers:[],invalidReceipt:false,contacts:[],directMessages:null};
 function query(table){
-  const filters={};const qa=window.__qa;let selection='',offset=0,limit=Infinity,insertion=null;
+  const filters={};const qa=window.__qa;let selection='',offset=0,limit=Infinity,insertion=null,deleting=false;
   const execute=async(single=false)=>{
     qa.calls.push({table,filters:{...filters},single});
+    if(table==='quote_material_templates'){
+      const all=qa.materialSets??=[];
+      if(deleting){qa.materialSets=all.filter(row=>row.id!==filters.id);return ok(null);}
+      if(insertion){const row={...insertion,id:crypto.randomUUID()};all.unshift(row);return ok(row);}
+      return ok(all.slice(0,limit));
+    }
+    if(table==='quote_studio_revisions')return ok((qa.revisions?.[filters.budget_id]??[]).filter(r=>!filters['lt:version']||r.version<filters['lt:version']).slice(0,limit));
     if(table==='company_contacts'||table==='company_followups'){
       const key=table==='company_contacts'?'companyContacts':'followups';const all=qa[key]??=[];
       if(insertion){let row=all.find(row=>row.id===filters.id&&(!filters.updated_at||row.updated_at===filters.updated_at));if(filters.id&&!row)return {data:null,error:{message:'Version conflict'}};if(!row){row={id:key+'-'+all.length,status:'open',active:true,...insertion};all.push(row);}Object.assign(row,insertion,{updated_at:new Date().toISOString()});return ok({id:row.id});}
@@ -80,6 +87,7 @@ function query(table){
   const builder={select:fields=>{selection=fields;return builder;},eq:(key,value)=>{filters[key]=value;return builder;},
     insert:row=>{insertion=row;return builder;},
     update:row=>{insertion=row;return builder;},
+    delete:()=>{deleting=true;return builder;},lt:(key,value)=>{filters['lt:'+key]=value;return builder;},
     is:()=>builder,or:value=>{filters.search=value;return builder;},in:(key,value)=>{filters[key]=value;return builder;},order:()=>builder,
     limit:value=>{limit=value;return builder;},range:(from,to)=>{offset=from;limit=to-from+1;return builder;},gt:(key,value)=>{filters['gt:'+key]=value;return builder;},
     ilike:(_key,value)=>{filters.body=value.replace(/^%|%$/g,'').replace(/\\([%_])/g,'$1');return builder;},
@@ -110,14 +118,15 @@ export const supabase={from:query,
       ((qa.histories??={})[id]??=[]).unshift({key:'response-'+(current+1),kind:'transition',version:current+1,created_at:new Date().toISOString(),from_status:'enviado',to_status:args.p_to,reason:args.p_reason??''});
       return ok({id,status:args.p_to,version:current+1});
     }};
-    if(['save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
-    if(['save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
+    if(['save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
+    if(['save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
       window.__qa.saves.push(args);
       const finish=()=>{
       const id=args.p_budget.id,previous=window.__qa.versions[id]??(id.startsWith('quote-')?9:0);
       if(previous&&previous!==args.p_budget.version)return {data:null,error:{code:'40001',message:'Version conflict'}};
       const version=previous+1;window.__qa.versions[id]=version;
       window.__qa.saved[id]={...args.p_budget,version,ref:'ORC-CONFIRMED',created_by:actor,organization_id:'org-a',created_at:'2026-11-20T12:00:00Z',budget_items:args.p_items};
+      if(name==='save_quotation_studio'){const revisions=window.__qa.revisions??={};(revisions[id]??=[]).unshift({version,actor_id:actor,actor_name:profile.full_name,created_at:new Date().toISOString(),snapshot:{budget:{...args.p_budget,version},items:args.p_items,studio:args.p_budget.studio}});}
       return window.__qa.invalidReceipt?ok(null):ok({id,version,ref:'ORC-CONFIRMED'});
       };
       if(window.__qa.holdSave)return new Promise(resolve=>window.__qa.saveResolvers.push(()=>resolve(finish())));
@@ -125,6 +134,17 @@ export const supabase={from:query,
     }};
     const run=async()=>{
     window.__qa.calls.push({rpc:name,args});
+    if(name==='tercis_studio_capabilities')return window.__qa.studioUnavailable?{data:null,error:{code:'PGRST202'}}:ok({available:true});
+    if(name==='tercis_quote_studio'){
+      if(window.__qa.studioUnavailable)return {data:null,error:{code:'PGRST202'}};
+      const result=await query('budgets').eq('id',args.p_budget_id).single();if(result.error)return result;
+      const {budget_items,...header}=result.data;return ok({...header,items:[...budget_items].sort((a,b)=>(a.sort_order??0)-(b.sort_order??0))});
+    }
+    if(name==='tercis_quote_studio_metrics'){
+      const rows=(window.__qa.workspaceBudgets??[]).filter(b=>!b.is_example&&Boolean(b.archived_at)===args.p_archived&&(!args.p_status||b.status===args.p_status)&&(!args.p_company||b.company_id===args.p_company)&&(!args.p_query||[b.ref,b.name,b.company?.name].join(' ').toLowerCase().includes(args.p_query.toLowerCase())));
+      const sum=statuses=>rows.filter(r=>!statuses||statuses.includes(r.status)).reduce((n,r)=>n+(r.items??r.budget_items??[]).reduce((s,i)=>s+(i.unit_cost??0)*i.quantity*(1+(i.margin??0)/100)*(1-(i.discount??0)/100),0)*(r.include_tax?1+(r.tax_rate??0)/100:1),0);
+      return ok({count:rows.length,total:sum(),negotiation:sum(['enviado','pedido_alteracoes']),approved:sum(['aprovado','aceite','em_execucao','concluido']),pending:rows.filter(r=>r.status==='pendente_aprovacao').length,expired:rows.filter(r=>r.status==='expirado').length,conversion:rows.length?100*rows.filter(r=>['aceite','em_execucao','concluido'].includes(r.status)).length/rows.length:null});
+    }
     if(name==='tercis_company_team')return window.__qa.failTeamDirectory?{data:null,error:window.__qa.failTeamDirectory}:ok(window.__qa.team??[]);
     if(name==='tercis_team_budget_counts')return window.__qa.failTeamCounts?{data:null,error:{message:'Counts unavailable'}}:ok(window.__qa.teamCounts??[]);
     if(name==='tercis_report_range'||name==='tercis_report_documents_page'){
