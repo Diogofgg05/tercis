@@ -1,0 +1,1 @@
+PASS: public page at all ten requested sizes, real previews, no collisions and login/register/recovery/back navigation

@@ -1,0 +1,1 @@
+PASS: catalogue history race/loading, stale budget notes, context reset across eight modules, malformed admin response and recovery
