@@ -1,0 +1,59 @@
+[
+  {
+    "case": "purchase cost with 5 decimals",
+    "input": {
+      "id": "line",
+      "description": "Industrial material",
+      "quantity": 10000,
+      "unit_cost": 1.23445,
+      "margin": 20,
+      "discount": 0
+    },
+    "validation": [],
+    "editor": {
+      "pvp": 1.4813,
+      "finalPrice": 1.4813,
+      "subtotal": 14813
+    },
+    "persisted": {
+      "pvp": 1.4814,
+      "finalPrice": 1.4814,
+      "subtotal": 14814
+    }
+  },
+  {
+    "case": "new item quantity with 4 decimals",
+    "input": {
+      "id": "line",
+      "description": "Industrial material",
+      "quantity": 0.5015,
+      "unit_cost": 1000,
+      "margin": 0,
+      "discount": 0
+    },
+    "validation": [],
+    "editor": {
+      "pvp": 1000,
+      "finalPrice": 1000,
+      "subtotal": 501.5
+    },
+    "persisted": {
+      "pvp": 1000,
+      "finalPrice": 1000,
+      "subtotal": 502
+    }
+  },
+  {
+    "case": "quantity input binary midpoint",
+    "input": 0.5015,
+    "binary": 0.501,
+    "decimal": 0.502
+  },
+  {
+    "case": "VAT with 3 decimals",
+    "input": 23.005,
+    "validation": [],
+    "editor": 12300.5,
+    "persisted": 12301
+  }
+]

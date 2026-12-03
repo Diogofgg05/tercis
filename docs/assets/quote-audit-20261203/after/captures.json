@@ -1,0 +1,5019 @@
+{
+  "baselineRevision": "4e86f5e7666ae73204748eb26a287672d50273d7",
+  "checkoutHead": "8b9d70c34f8e251d8516f3c178ca79b28b2fe088",
+  "sourceState": "working-tree, including uncommitted files",
+  "productSourceSha256": "927f8bebc65dfa716fbfd7d0da3a44aa21c30d6d33089e217a3b75bcb5bf40a8",
+  "productSourceFiles": 277,
+  "fixtureAppSha256": "b00ef6dd6ac5e286c270b3baa88164e45bed2dfa62a2ead5ea69b93ca3da58a4",
+  "transport": "synthetic, no hosted Auth or API",
+  "captures": [
+    {
+      "name": "list-table-1920",
+      "file": "list-table-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-1920",
+      "file": "list-cards-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 232,
+            "y": 379.09375,
+            "width": 267.328125,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 511.328125,
+            "y": 379.09375,
+            "width": 267.328125,
+            "height": 237.015625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 790.65625,
+            "y": 379.09375,
+            "width": 267.34375,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1070,
+            "y": 379.09375,
+            "width": 267.328125,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1349.328125,
+            "y": 379.09375,
+            "width": 267.328125,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1628.65625,
+            "y": 379.09375,
+            "width": 267.34375,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 232,
+            "y": 628.109375,
+            "width": 267.328125,
+            "height": 237.015625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 511.328125,
+            "y": 628.109375,
+            "width": 267.328125,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-1920",
+      "file": "list-board-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 243,
+            "y": 451.09375,
+            "width": 245.328125,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 522.328125,
+            "y": 451.09375,
+            "width": 245.328125,
+            "height": 240.265625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 801.65625,
+            "y": 451.09375,
+            "width": 245.34375,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1081,
+            "y": 451.09375,
+            "width": 245.328125,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1360.328125,
+            "y": 451.09375,
+            "width": 245.328125,
+            "height": 240.265625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1639.65625,
+            "y": 451.09375,
+            "width": 245.34375,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 243,
+            "y": 753.859375,
+            "width": 245.328125,
+            "height": 228.5625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 522.328125,
+            "y": 753.859375,
+            "width": 245.328125,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-table-1440",
+      "file": "list-table-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-1440",
+      "file": "list-cards-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 232,
+            "y": 379.09375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 531,
+            "y": 379.09375,
+            "width": 287,
+            "height": 237.015625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 830,
+            "y": 379.09375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1129,
+            "y": 379.09375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 232,
+            "y": 628.109375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 531,
+            "y": 628.109375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 830,
+            "y": 628.109375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1129,
+            "y": 628.109375,
+            "width": 287,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-1440",
+      "file": "list-board-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 243,
+            "y": 451.09375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 542,
+            "y": 451.09375,
+            "width": 265,
+            "height": 240.265625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 841,
+            "y": 451.09375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1140,
+            "y": 451.09375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 243,
+            "y": 753.859375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 542,
+            "y": 753.859375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 841,
+            "y": 753.859375,
+            "width": 265,
+            "height": 228.5625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 1140,
+            "y": 753.859375,
+            "width": 265,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-table-1024",
+      "file": "list-table-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 348.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-1024",
+      "file": "list-cards-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 228,
+            "y": 419.59375,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 622,
+            "y": 419.59375,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 228,
+            "y": 635.21875,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 622,
+            "y": 635.21875,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 228,
+            "y": 850.84375,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 622,
+            "y": 850.84375,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 228,
+            "y": 1066.46875,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 622,
+            "y": 1066.46875,
+            "width": 382,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 348.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-1024",
+      "file": "list-board-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 239,
+            "y": 491.59375,
+            "width": 228.65625,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 501.65625,
+            "y": 491.59375,
+            "width": 228.671875,
+            "height": 261.953125,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 764.328125,
+            "y": 491.59375,
+            "width": 228.671875,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 239,
+            "y": 816.046875,
+            "width": 228.65625,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 501.65625,
+            "y": 816.046875,
+            "width": 228.671875,
+            "height": 240.265625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 764.328125,
+            "y": 816.046875,
+            "width": 228.671875,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 239,
+            "y": 1118.8125,
+            "width": 228.65625,
+            "height": 228.5625,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 501.65625,
+            "y": 1118.8125,
+            "width": 228.671875,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 348.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-table-768",
+      "file": "list-table-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 419.59375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 391.5,
+            "y": 419.59375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 658.265625,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 391.5,
+            "y": 658.265625,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 896.9375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 391.5,
+            "y": 896.9375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 1135.609375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 391.5,
+            "y": 1135.609375,
+            "width": 356.5,
+            "height": 223.671875,
+            "padding": "18px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 300.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-768",
+      "file": "list-cards-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 419.59375,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 390,
+            "y": 419.59375,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 635.21875,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 390,
+            "y": 635.21875,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 850.84375,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 390,
+            "y": 850.84375,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 20,
+            "y": 1066.46875,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 390,
+            "y": 1066.46875,
+            "width": 358,
+            "height": 203.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 300.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-768",
+      "file": "list-board-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 31,
+            "y": 491.59375,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 401,
+            "y": 491.59375,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 31,
+            "y": 760.96875,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 401,
+            "y": 760.96875,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 31,
+            "y": 1030.34375,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 401,
+            "y": 1030.34375,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 31,
+            "y": 1299.71875,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 401,
+            "y": 1299.71875,
+            "width": 336,
+            "height": 206.875,
+            "padding": "12px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 300.546875,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-table-390",
+      "file": "list-table-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 523,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 754.265625,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 985.53125,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1216.796875,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1448.0625,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1679.328125,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1910.59375,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 2141.859375,
+            "width": 362,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 288,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 114,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-390",
+      "file": "list-cards-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 523,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 746.625,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 970.25,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1193.875,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1417.5,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1641.125,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1864.75,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 2088.375,
+            "width": 362,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 288,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 114,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-390",
+      "file": "list-board-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 607.5,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 882.875,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1158.25,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1433.625,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1709,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1984.375,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 2259.75,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 2535.125,
+            "width": 340,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 288,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 114,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-table-360",
+      "file": "list-table-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 547,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 778.265625,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1009.53125,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1240.796875,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1472.0625,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1703.328125,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1934.59375,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 2165.859375,
+            "width": 332,
+            "height": 221.265625,
+            "padding": "17px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 258,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 99,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-cards-360",
+      "file": "list-cards-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 547,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 770.625,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 994.25,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1217.875,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1441.5,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1665.125,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 1888.75,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 14,
+            "y": 2112.375,
+            "width": 332,
+            "height": 211.625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 258,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 99,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-board-360",
+      "file": "list-board-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 631.5,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 906.875,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1182.25,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1457.625,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 1733,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 2008.375,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 2283.75,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-document-card",
+            "x": 25,
+            "y": 2559.125,
+            "width": 310,
+            "height": 212.875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 258,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 99,
+            "height": 44
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 222,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-filters",
+      "file": "list-filters.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Filtrar por cliente",
+            "width": 371.328125,
+            "height": 36
+          },
+          {
+            "label": "Filtrar por responsável",
+            "width": 371.328125,
+            "height": 36
+          },
+          {
+            "label": "Filtrar validade",
+            "width": 371.34375,
+            "height": 36
+          },
+          {
+            "label": "Data do orçamento desde",
+            "width": 371.328125,
+            "height": 36
+          },
+          {
+            "label": "Data do orçamento até",
+            "width": 371.328125,
+            "height": 36
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "list-menu",
+      "file": "list-menu.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "consultation-drawer",
+      "file": "consultation-drawer.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-6xl quote-consultation-drawer",
+            "x": 324,
+            "y": 16,
+            "width": 1100,
+            "height": 876,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 190,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0001",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0002",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0004",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0005",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0006",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0007",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0008",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-1920",
+      "file": "editor-info-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1363.5,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 1363.5,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 1363.5,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1421.5,
+            "y": 225.28125,
+            "width": 454.5,
+            "height": 630.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 1438.5,
+            "y": 679.5625,
+            "width": 420.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 656.75,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 432.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 1329.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 1329.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-1920",
+      "file": "editor-items-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1363.5,
+            "height": 239.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 44,
+            "y": 484.671875,
+            "width": 1363.5,
+            "height": 311.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1421.5,
+            "y": 225.28125,
+            "width": 454.5,
+            "height": 668.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 1438.5,
+            "y": 717.5625,
+            "width": 420.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 475.8125,
+            "height": 36
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 839.6875,
+            "height": 36
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 346.84375,
+            "height": 36
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 110.28125,
+            "height": 36
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 110.28125,
+            "height": 36
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 110.28125,
+            "height": 36
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 65,
+            "height": 38
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-1920",
+      "file": "editor-files-1920.png",
+      "geometry": {
+        "viewport": 1920,
+        "scrollWidth": 1920,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-1440",
+      "file": "editor-info-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 1003.5,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 1003.5,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 630.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 1078.5,
+            "y": 679.5625,
+            "width": 300.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 476.75,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 312.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-1440",
+      "file": "editor-items-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 239.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 44,
+            "y": 484.671875,
+            "width": 1003.5,
+            "height": 311.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 686.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 1078.5,
+            "y": 717.5625,
+            "width": 300.5,
+            "height": 176.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 345.59375,
+            "height": 36
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 609.90625,
+            "height": 36
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 247.140625,
+            "height": 36
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 77.046875,
+            "height": 36
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 77.046875,
+            "height": 36
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 77.046875,
+            "height": 36
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 65,
+            "height": 38
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-1440",
+      "file": "editor-files-1440.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-1024",
+      "file": "editor-info-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 936,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 936,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 936,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 44,
+            "y": 1076.25,
+            "width": 936,
+            "height": 348.671875,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 524,
+            "y": 1249.140625,
+            "width": 439,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 443,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 290,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 902,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 902,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-1024",
+      "file": "editor-items-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 44,
+            "y": 225.28125,
+            "width": 936,
+            "height": 287.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 44,
+            "y": 532.671875,
+            "width": 936,
+            "height": 311.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 44,
+            "y": 858.0625,
+            "width": 936,
+            "height": 384.671875,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 524,
+            "y": 1066.953125,
+            "width": 439,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 321.171875,
+            "height": 36
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 566.8125,
+            "height": 36
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 228.4375,
+            "height": 36
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 70.8125,
+            "height": 36
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 70.8125,
+            "height": 36
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 70.8125,
+            "height": 36
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 65,
+            "height": 38
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-1024",
+      "file": "editor-files-1024.png",
+      "geometry": {
+        "viewport": 1024,
+        "scrollWidth": 1024,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-768",
+      "file": "editor-info-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 279.28125,
+            "width": 680,
+            "height": 359,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 650.28125,
+            "width": 680,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 1025.671875,
+            "width": 680,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 44,
+            "y": 1201.25,
+            "width": 680,
+            "height": 348.671875,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 396,
+            "y": 1374.140625,
+            "width": 311,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 646,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 315,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 646,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-768",
+      "file": "editor-items-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 44,
+            "y": 279.28125,
+            "width": 680,
+            "height": 256.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 44,
+            "y": 555.671875,
+            "width": 680,
+            "height": 311.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 44,
+            "y": 881.0625,
+            "width": 680,
+            "height": 402.671875,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 396,
+            "y": 1089.953125,
+            "width": 311,
+            "height": 176.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 228.59375,
+            "height": 36
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 403.40625,
+            "height": 36
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 157.515625,
+            "height": 36
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 47.171875,
+            "height": 36
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 47.171875,
+            "height": 36
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 47.171875,
+            "height": 36
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 65,
+            "height": 38
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-768",
+      "file": "editor-files-768.png",
+      "geometry": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-390",
+      "file": "editor-info-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 27,
+            "y": 391.078125,
+            "width": 336,
+            "height": 570.984375,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 27,
+            "y": 974.0625,
+            "width": 336,
+            "height": 568.390625,
+            "padding": "14px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 27,
+            "y": 1554.453125,
+            "width": 336,
+            "height": 238.96875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 27,
+            "y": 1805.421875,
+            "width": 336,
+            "height": 642.0625,
+            "padding": "14px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 42,
+            "y": 2273.703125,
+            "width": 306,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 145,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 145,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 147,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-390",
+      "file": "editor-items-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 27,
+            "y": 391.078125,
+            "width": 336,
+            "height": 563.390625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 27,
+            "y": 974.46875,
+            "width": 336,
+            "height": 417.03125,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 27,
+            "y": 1403.5,
+            "width": 336,
+            "height": 698.0625,
+            "padding": "14px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 42,
+            "y": 1909.78125,
+            "width": 306,
+            "height": 176.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 258,
+            "height": 44
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 258,
+            "height": 44
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 269,
+            "height": 44
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 269,
+            "height": 44
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 269,
+            "height": 44
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 269,
+            "height": 44
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 126.5,
+            "height": 42
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-390",
+      "file": "editor-files-390.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-info-360",
+      "file": "editor-info-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 27,
+            "y": 391.078125,
+            "width": 306,
+            "height": 570.984375,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 27,
+            "y": 974.0625,
+            "width": 306,
+            "height": 568.390625,
+            "padding": "14px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 27,
+            "y": 1554.453125,
+            "width": 306,
+            "height": 248.078125,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 27,
+            "y": 1814.53125,
+            "width": 306,
+            "height": 642.0625,
+            "padding": "14px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 42,
+            "y": 2282.8125,
+            "width": 276,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 130,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 130,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 132,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-items-360",
+      "file": "editor-items-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 27,
+            "y": 391.078125,
+            "width": 306,
+            "height": 563.390625,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 27,
+            "y": 974.46875,
+            "width": 306,
+            "height": 417.03125,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 27,
+            "y": 1403.5,
+            "width": 306,
+            "height": 698.0625,
+            "padding": "14px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 42,
+            "y": 1909.78125,
+            "width": 276,
+            "height": 176.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 228,
+            "height": 44
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 228,
+            "height": 44
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 276,
+            "height": 44
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 239,
+            "height": 44
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 239,
+            "height": 44
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 239,
+            "height": 44
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 239,
+            "height": 44
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 111.5,
+            "height": 42
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "editor-files-360",
+      "file": "editor-files-360.png",
+      "geometry": {
+        "viewport": 360,
+        "scrollWidth": 360,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "item-edit-disclosure",
+      "file": "item-edit-disclosure.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-item-entry",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 239.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-items-card",
+            "x": 44,
+            "y": 484.671875,
+            "width": 1003.5,
+            "height": 311.390625,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 686.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-item-notes-card",
+            "x": 1078.5,
+            "y": 717.5625,
+            "width": 300.5,
+            "height": 176.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "Pesquisar artigos no servidor",
+            "width": 345.59375,
+            "height": 36
+          },
+          {
+            "label": "Componente do catálogo",
+            "width": 609.90625,
+            "height": 36
+          },
+          {
+            "label": "Quantidade do novo item",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 104,
+            "height": 36
+          },
+          {
+            "label": "Descrição de PART-0",
+            "width": 522.375,
+            "height": 36
+          },
+          {
+            "label": "unit_cost de PART-0",
+            "width": 168.78125,
+            "height": 36
+          },
+          {
+            "label": "margin de PART-0",
+            "width": 168.796875,
+            "height": 36
+          },
+          {
+            "label": "discount de PART-0",
+            "width": 168.796875,
+            "height": 36
+          },
+          {
+            "label": "Quantidade de Equipamento e instalação",
+            "width": 65,
+            "height": 38
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "customer-select",
+      "file": "customer-select.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 1003.5,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 1003.5,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 630.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 1078.5,
+            "y": 679.5625,
+            "width": 300.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 476.75,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 312.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "preview-desktop",
+      "file": "preview-desktop.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 1003.5,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 1003.5,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 630.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 1078.5,
+            "y": 679.5625,
+            "width": 300.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-6xl quote-document-dialog",
+            "x": 170,
+            "y": 16,
+            "width": 1100,
+            "height": 868,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 476.75,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 312.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "preview-mobile",
+      "file": "preview-mobile.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 27,
+            "y": 391.078125,
+            "width": 336,
+            "height": 570.984375,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 27,
+            "y": 974.0625,
+            "width": 336,
+            "height": 568.390625,
+            "padding": "14px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 27,
+            "y": 1554.453125,
+            "width": 336,
+            "height": 238.96875,
+            "padding": "14px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 27,
+            "y": 1805.421875,
+            "width": 336,
+            "height": 642.0625,
+            "padding": "14px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 42,
+            "y": 2273.703125,
+            "width": 306,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-6xl quote-document-dialog",
+            "x": 8,
+            "y": 8,
+            "width": 374,
+            "height": 828,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 145,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 145,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 147,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 306,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 44
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "workflow-confirm",
+      "file": "workflow-confirm.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "quote-editor-card quote-information",
+            "x": 44,
+            "y": 225.28125,
+            "width": 1003.5,
+            "height": 288,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-commercial-fields",
+            "x": 44,
+            "y": 525.28125,
+            "width": 1003.5,
+            "height": 363.390625,
+            "padding": "16px",
+            "background": "rgb(248, 250, 243)"
+          },
+          {
+            "className": "quote-editor-card quote-panels",
+            "x": 44,
+            "y": 900.671875,
+            "width": 1003.5,
+            "height": 161.578125,
+            "padding": "16px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "quote-editor-card quote-financial-summary",
+            "x": 1061.5,
+            "y": 225.28125,
+            "width": 334.5,
+            "height": 630.0625,
+            "padding": "16px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-form-section quote-editor-card quote-internal-notes",
+            "x": 1078.5,
+            "y": 679.5625,
+            "width": 300.5,
+            "height": 158.78125,
+            "padding": "0px",
+            "background": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-sm studio-confirmation",
+            "x": 510,
+            "y": 299.8125,
+            "width": 420,
+            "height": 300.359375,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 190,
+            "height": 20
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 476.75,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 312.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 152,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 380,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 969.5,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 80,
+            "height": 36
+          },
+          {
+            "label": "",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "published-detail-email-history",
+      "file": "published-detail-email-history.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "published-detail-mobile",
+      "file": "published-detail-mobile.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [],
+        "fields": [
+          {
+            "label": "",
+            "width": 1,
+            "height": 1
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "client-portal-desktop",
+      "file": "client-portal-desktop.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [],
+        "fields": []
+      },
+      "violations": []
+    },
+    {
+      "name": "client-quote-drawer",
+      "file": "client-quote-drawer.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-6xl quote-consultation-drawer",
+            "x": 324,
+            "y": 16,
+            "width": 1100,
+            "height": 876,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 174,
+            "height": 36
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "client-response-confirm",
+      "file": "client-response-confirm.png",
+      "geometry": {
+        "viewport": 1440,
+        "scrollWidth": 1440,
+        "cards": [
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-6xl quote-consultation-drawer",
+            "x": 324,
+            "y": 16,
+            "width": 1100,
+            "height": 876,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          },
+          {
+            "className": "tercis-modal-panel studio-dialog max-w-sm studio-confirmation",
+            "x": 510,
+            "y": 225.4375,
+            "width": 420,
+            "height": 449.109375,
+            "padding": "0px",
+            "background": "rgb(255, 255, 255)"
+          }
+        ],
+        "fields": [
+          {
+            "label": "",
+            "width": 588,
+            "height": 34
+          },
+          {
+            "label": "",
+            "width": 135,
+            "height": 36
+          },
+          {
+            "label": "Filtrar estado",
+            "width": 174,
+            "height": 36
+          },
+          {
+            "label": "Selecionar todos os orçamentos carregados",
+            "width": 16,
+            "height": 16
+          },
+          {
+            "label": "Selecionar ORC-2026-0003",
+            "width": 16,
+            "height": 16
+          }
+        ]
+      },
+      "violations": []
+    },
+    {
+      "name": "client-portal-mobile",
+      "file": "client-portal-mobile.png",
+      "geometry": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "cards": [],
+        "fields": []
+      },
+      "violations": []
+    }
+  ],
+  "browserErrors": [],
+  "failures": [],
+  "count": 50,
+  "violationCount": 0,
+  "overflows": []
+}

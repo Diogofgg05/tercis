@@ -1,0 +1,1 @@
+PASS: invalid cost/VAT never saved, exact quantity midpoint, valid save and public four-decimal units

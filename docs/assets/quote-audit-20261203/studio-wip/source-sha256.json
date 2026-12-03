@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "A9CE6B9DD9B94D1A327311D58EDF347C0CE8889E707AA021803597494E609F34",
+        "Path":  "C:\\Users\\Diogo\\Downloads\\tercis-fix-tercis-published-client-feed\\tercis-fix-tercis-published-client-feed\\src\\views\\BudgetEditor.tsx"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "24B2D9578A6DC1A24FAA1075E2CB70104D9DE313E72D8C5721ADF88BF80FF984",
+        "Path":  "C:\\Users\\Diogo\\Downloads\\tercis-fix-tercis-published-client-feed\\tercis-fix-tercis-published-client-feed\\src\\quotation\\ItemTechnicalDetails.tsx"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "25F150B32713D2CB0B060CA371BFFCD03C692FD64DC887D95BB6444A1C471775",
+        "Path":  "C:\\Users\\Diogo\\Downloads\\tercis-fix-tercis-published-client-feed\\tercis-fix-tercis-published-client-feed\\src\\quotation\\bom.ts"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "6F8C9CE370DCA7A37CD48C5DED600B8D42BF0942BA3AB619AE5E78D73366A2B5",
+        "Path":  "C:\\Users\\Diogo\\Downloads\\tercis-fix-tercis-published-client-feed\\tercis-fix-tercis-published-client-feed\\src\\design\\tercis-ui.tokens.json"
+    }
+]

@@ -1,0 +1,149 @@
+python.exe : Traceback (most recent call last):
+At line:4 char:1
++ & 'C:/Users/Diogo/AppData/Local/Programs/Python/Python312/python.exe' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\quotes-audit-20261203\tests\e2e\quote_experience.py", line 114, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\quotes-audit-20261203\tests\e2e\quote_experience.py", line 41, in main
+    expect(page.get_by_text('C�pia local de recupera��o atualizada neste dispositivo.',exact=True)).to_be_visible()
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\sync_api\_generated.py", line 14844, in to_be_visible
+    self._sync(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\assertions.py", line 869, in to_be_visible
+    await self._expect_impl(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\assertions.py", line 122, in _expect_impl
+    _record_soft_or_raise(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\_assertions.py", line 50, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" get_by_text("C�pia local de recupera��o atualizada neste dispositivo.", exact=True) with 
+timeout 5000ms
+  - waiting for get_by_text("C�pia local de recupera��o atualizada neste dispositivo.", exact=True)
+
+Aria snapshot:
+- main:
+  - navigation "Localiza��o do or�amento":
+    - button "Or�amentos"
+    - img
+    - text: Editar or�amento
+  - heading "Editar or�amento" [level=1]
+  - paragraph: Dados, condi��es e valores da tua proposta.
+  - 'button "Notifica��es: 3 por consultar"':
+    - img
+    - text: "3"
+  - button "Voltar":
+    - img
+    - text: Voltar
+  - button "Pr�-visualizar":
+    - img
+    - text: Pr�-visualizar
+  - button "Exportar PDF":
+    - img
+  - button "Submeter para aprova��o"
+  - button "Guardar":
+    - img
+    - text: Guardar
+  - status: Guardado �s 18:02 � confirmado no servidor
+  - navigation "Sec��es do or�amento":
+    - button "Dados" [pressed]
+    - button "Itens 1"
+    - button "Ficheiros e fotos"
+  - group:
+    - region "Informa��es do or�amento":
+      - heading "Informa��es do or�amento" [level=2]
+      - paragraph: Identifica��o, cliente e prazos do documento.
+      - text: N�mero do or�amento
+      - textbox "N�mero do or�amento": ORC-CONFIRMED
+      - text: Data de emiss�o
+      - textbox "Data de emiss�o": 2026-11-24
+      - text: V�lido at�
+      - textbox "V�lido at�": 2026-12-24
+      - text: Refer�ncia / assunto
+      - textbox "Refer�ncia / assunto":
+        - /placeholder: "Ex.: Quadro geral de baixa tens�o"
+        - text: Local title
+      - text: Selecionar cliente
+      - combobox "Selecionar cliente":
+        - option "Selecionar cliente�" [selected]
+      - text: Setor
+      - combobox "Setor":
+        - option "Selecionar setor�"
+        - option "Eletricidade" [selected]
+        - option "Eletricidade"
+        - option "Ilumina��o"
+        - option "Automa��o"
+      - status: Ainda n�o existem clientes reais dispon�veis. Crie o cliente na p�gina Clientes ou pe�a � 
+administra��o que o associe.
+    - heading "Documento comercial p�blico" [level=3]
+    - paragraph: Identifica��o e condi��es que aparecem na proposta enviada ao cliente.
+    - text: Nome legal do emitente
+    - textbox "Nome legal do emitente":
+      - /placeholder: Nome da empresa
+    - text: NIF / VAT do emitente
+    - textbox "NIF / VAT do emitente":
+      - /placeholder: NIF / VAT
+    - text: Morada do emitente
+    - textbox "Morada do emitente":
+      - /placeholder: Rua, c�digo postal e localidade
+    - text: Email do emitente
+    - textbox "Email do emitente":
+      - /placeholder: geral@empresa.pt
+    - text: Condi��es de pagamento
+    - textbox "Condi��es de pagamento":
+      - /placeholder: "Ex.: 30 dias ap�s emiss�o"
+    - text: Notas p�blicas da proposta
+    - textbox "Notas p�blicas da proposta":
+      - /placeholder: "Ex.: Prazo de entrega a acordar"
+    - region "Quadros e n�meros de s�rie":
+      - heading "Quadros e n�meros de s�rie" [level=2]
+      - paragraph: Cada quadro, uma identifica��o �nica.
+      - text: 0 quadros
+      - paragraph: Comece com um conjunto ou adicione um de cada vez.
+      - button "Adicionar quadro":
+        - img
+        - text: Adicionar quadro
+      - button "3 quadros"
+      - button "4 quadros"
+      - status
+    - complementary "Resumo e op��es do or�amento":
+      - region "Resumo financeiro":
+        - heading "Resumo financeiro" [level=2]
+        - paragraph: Valores atualizados com os itens do or�amento.
+        - term: Subtotal
+        - definition: 13,20 �
+        - term: Desconto nos itens
+        - definition: 0,00 �
+        - term: IVA
+        - definition: 0,00 �
+        - text: Total do or�amento
+        - strong: 13,20 �
+        - text: Sem IVA � EUR Taxa de IVA (%)
+        - spinbutton "Taxa de IVA (%)": "23"
+        - checkbox "Incluir IVA na proposta"
+        - text: Incluir IVA na proposta
+        - button "Pr�-visualizar or�amento":
+          - img
+          - text: Pr�-visualizar or�amento
+        - heading "Notas internas" [level=3]
+        - paragraph: Vis�veis apenas � tua equipa.
+        - textbox "Observa��es internas":
+          - /placeholder: Adicionar uma nota interna�
+          - text: Original note
+  - paragraph: Ctrl / \u2318 S � Guardar Alt I � Pesquisar artigos Os valores usam o mesmo c�lculo da proposta e do 
+PDF.

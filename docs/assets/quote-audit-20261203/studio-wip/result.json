@@ -1,0 +1,113 @@
+{
+  "scope": "uncommitted Studio/Design-System working tree; product baseline is separate",
+  "frontendTests": 149,
+  "migrations": 81,
+  "sqlRegressionFiles": 71,
+  "browserAudits": 62,
+  "browserPageErrors": [],
+  "functionalAssertionsReachedFinalAccessibilityCheck": true,
+  "overallBrowserSuitePassed": false,
+  "statesWithViolations": [
+    {
+      "state": "list-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".tercis-brand-copy > .text-\\[10px\\].block.text-muted"
+            ],
+            [
+              "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              ".tercis-sidebar-avatar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "overview-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".quote-financial-total > span"
+            ],
+            [
+              ".quote-financial-total > small"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "submitted-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".text-\\[10px\\].font-medium.block"
+            ],
+            [
+              "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              ".tercis-sidebar-avatar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "email-composer-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".text-\\[10px\\].block.font-medium"
+            ],
+            [
+              "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+            ],
+            [
+              ".tercis-sidebar-avatar"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "newSourceFixTests": [
+    "incomplete catalog results rejected",
+    "manufacturer reference precedes reused code",
+    "conflict merge prunes stale metadata links"
+  ],
+  "productionValidated": false
+}

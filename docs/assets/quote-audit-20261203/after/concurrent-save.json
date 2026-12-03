@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "scope": "real PostgreSQL, two concurrent writers, synthetic JWT/Auth",
+  "firstWriterHeldRowLock": true,
+  "secondWriterRejectedWith": "40001",
+  "initialVersion": 1,
+  "final": {
+    "name": "First writer wins",
+    "lines": [
+      {
+        "cost": 10,
+        "description": "Winning line"
+      }
+    ],
+    "version": 2
+  },
+  "productionValidated": false
+}

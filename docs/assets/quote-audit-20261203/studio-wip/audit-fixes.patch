@@ -1,0 +1,183 @@
+--- a/src/calc.ts
++++ b/src/calc.ts
+@@ -48,0 +49,6 @@
++/** Unit prices are calculated/stored at four decimals; totals stay at cents. */
++export function formatUnitPrice(value:number):string{
++  if(!Number.isFinite(value))return '—';
++  return value.toLocaleString('pt-PT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:4});
++}
++
+--- /dev/null
++++ b/src/lib/budgetNumbers.ts
+@@ -0,0 +1,22 @@
++import {roundDecimal} from '../domain/decimal';
++
++/** Matches PostgreSQL typmods. Invalid precision is rejected before saving. */
++export const budgetNumbers={
++ quantity:{places:3,min:0.001,max:9999999.999},
++ unit_cost:{places:4,min:0,max:9999999999.9999},
++ margin:{places:4,min:0,max:999999.9999},
++ discount:{places:4,min:0,max:100},
++ tax_rate:{places:2,min:0,max:100},
++} as const;
++export function validBudgetNumber(field:keyof typeof budgetNumbers,value:number):boolean{
++ const rule=budgetNumbers[field];
++ return Number.isFinite(value)&&value>=rule.min&&value<=rule.max&&roundDecimal(value,rule.places)===value;
++}
++
++/** Commit decimal text before displaying/quoting it, using the shared engine. */
++export function commitBudgetQuantity(text:string,previous:number):number{
++ const value=Number(text.trim().replace(',','.'));
++ if(!Number.isFinite(value)||value<=0)return previous;
++ const {min,max,places}=budgetNumbers.quantity;
++ return Math.max(min,Math.min(max,roundDecimal(value,places)));
++}
+--- a/src/lib/budgetItems.ts
++++ b/src/lib/budgetItems.ts
+@@ -2,0 +3 @@
++import {validBudgetNumber} from './budgetNumbers';
+@@ -11,0 +13 @@
++  if(!validBudgetNumber('unit_cost',cost))throw new Error('Usa até quatro casas decimais no custo de compra.');
+@@ -12,0 +15 @@
++  if(!validBudgetNumber('quantity',form.quantity))throw new Error('Usa até três casas decimais e uma quantidade até 9 999 999,999.');
+@@ -16,0 +20 @@
++  if(!validBudgetNumber('margin',form.margin))throw new Error('O acréscimo excede o limite permitido.');
+--- a/src/lib/budgetValidation.ts
++++ b/src/lib/budgetValidation.ts
+@@ -4,0 +5 @@
++import {validBudgetNumber} from './budgetNumbers';
+@@ -18,0 +20 @@
++ else if(b.tax_rate!=null&&!validBudgetNumber('tax_rate',b.tax_rate))add('tax_rate','Use até duas casas decimais na taxa de IVA.');
+@@ -31,0 +34 @@
++  else if(!validBudgetNumber('quantity',item.quantity))add('quantity',`${title}: use até três casas decimais e uma quantidade até 9 999 999,999.`,'items',item.id);
+@@ -33 +36 @@
+-  else if(roundDecimal(item.unit_cost??item.unit_price??0,4)!==(item.unit_cost??item.unit_price??0))add('unit_cost',`${title}: use até quatro casas decimais no custo de compra.`,'items',item.id);
++  else if(!validBudgetNumber('unit_cost',Number(item.unit_cost??item.unit_price)))add('unit_cost',`${title}: use até quatro casas decimais e um custo até 9 999 999 999,9999 €.`,'items',item.id);
+@@ -34,0 +38 @@
++  else if(Number(item.margin??0)>999999.9999)add('margin',`${title}: o acréscimo excede o limite permitido.`,'items',item.id);
+--- a/src/lib/budgetConflict.ts
++++ b/src/lib/budgetConflict.ts
+@@ -1,0 +2 @@
++import {pruneStudio} from '../quotation/studio';
+@@ -12,0 +14,3 @@
++ // Items, panels and metadata can be selected independently. Retain all valid
++ // choices, but never persist dangling links to a discarded revision's lines.
++ if(merged.studio)merged.studio=pruneStudio(merged.studio,merged.items??[],merged.panels);
+--- a/src/lib/quoteDocument.ts
++++ b/src/lib/quoteDocument.ts
+@@ -2 +2 @@
+-import {calcItem,formatCurrency,grandTotal,totalWithTax} from '../calc';
++import {calcItem,formatCurrency, formatUnitPrice,grandTotal,totalWithTax} from '../calc';
+@@ -15 +15 @@
+- const rows=items.map((item,index)=>'<tr><td class="document-line-number">'+String(index+1).padStart(2,'0')+'</td><td><strong>'+esc(item.description)+'</strong><small>'+esc([item.reference||item.code,item.brand].filter(Boolean).join(' · '))+'</small>'+(internal?p(item.notes):'')+'</td><td class="document-money">'+esc(formatCurrency(item.finalPrice))+'</td><td class="document-number">'+esc(item.quantity.toLocaleString('pt-PT',{maximumFractionDigits:6}))+'<small>'+esc(item.unit||'un')+'</small></td>'+(internal?'<td class="document-money">'+esc(formatCurrency(item.unit_cost??0))+'</td>':'')+'<td class="document-money">'+esc(formatCurrency(item.totalPrice))+'</td></tr>').join('');
++ const rows=items.map((item,index)=>'<tr><td class="document-line-number">'+String(index+1).padStart(2,'0')+'</td><td><strong>'+esc(item.description)+'</strong><small>'+esc([item.reference||item.code,item.brand].filter(Boolean).join(' · '))+'</small>'+(internal?p(item.notes):'')+'</td><td class="document-money">'+esc(formatUnitPrice(item.finalPrice))+'</td><td class="document-number">'+esc(item.quantity.toLocaleString('pt-PT',{maximumFractionDigits:6}))+'<small>'+esc(item.unit||'un')+'</small></td>'+(internal?'<td class="document-money">'+esc(formatUnitPrice(item.unit_cost??0))+'</td>':'')+'<td class="document-money">'+esc(formatCurrency(item.totalPrice))+'</td></tr>').join('');
+--- a/src/components/budget-editor/EditorFields.tsx
++++ b/src/components/budget-editor/EditorFields.tsx
+@@ -4,0 +5 @@
++import {commitBudgetQuantity} from '../../lib/budgetNumbers';
+@@ -63,4 +64 @@
+-    const parsed = Number(draft.trim().replace(',', '.'));
+-    const next = Number.isFinite(parsed) && parsed > 0
+-      ? Math.max(0.001, Math.min(9999999.999, Math.round(parsed * 1000) / 1000))
+-      : value;
++    const next = commitBudgetQuantity(draft,value);
+@@ -80 +77,0 @@
+-
+--- a/src/components/budget-editor/FinancialSummary.tsx
++++ b/src/components/budget-editor/FinancialSummary.tsx
+@@ -13,0 +14 @@
++  taxError?:string;
+@@ -20 +21 @@
+-export function FinancialSummary({budget,analysis:a,showInternal,onTaxRate,onIncludeTax,children}:Props){
++export function FinancialSummary({budget,analysis:a,showInternal,taxError,onTaxRate,onIncludeTax,children}:Props){
+@@ -32 +33 @@
+-      {budget.include_tax&&<FormField size="xs" label="Taxa de IVA (%)"><Input type="number" min="0" max="100" step="0.01" value={budget.tax_rate} onChange={e=>onTaxRate(roundDecimal(Math.max(0,Math.min(100,Number(e.target.value)||0)),2))}/></FormField>}
++      {(budget.include_tax||taxError)&&<FormField size="xs" label="Taxa de IVA (%)" field="tax_rate" error={taxError}><Input type="number" min="0" max="100" step="0.01" value={budget.tax_rate} onChange={e=>onTaxRate(roundDecimal(Math.max(0,Math.min(100,Number(e.target.value)||0)),2))}/></FormField>}
+--- a/src/views/BudgetEditor.tsx
++++ b/src/views/BudgetEditor.tsx
+@@ -35,0 +36 @@
++import {completeCatalogCandidates} from '../quotation/catalogLookup';
+@@ -269 +270 @@
+-  async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true})).items;}
++  async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):completeCatalogCandidates(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true}));}
+@@ -433 +434 @@
+-          <FinancialSummary budget={budget} analysis={analysis} showInternal={canSeeProfit}
++          <FinancialSummary budget={budget} analysis={analysis} showInternal={canSeeProfit} taxError={fieldErrors.tax_rate}
+--- a/src/views/BudgetDetail.tsx
++++ b/src/views/BudgetDetail.tsx
+@@ -12 +12 @@
+-import { calcItem, formatCurrency, grandTotal, totalWithTax } from '../calc';
++import { calcItem, formatCurrency, formatUnitPrice, grandTotal, totalWithTax } from '../calc';
+@@ -103 +103 @@
+-                  <strong className="tabular-nums">{formatCurrency(item.finalPrice)}</strong></div>
++                  <strong className="tabular-nums">{formatUnitPrice(item.finalPrice)}</strong></div>
+@@ -113 +113 @@
+-              <td className="tabular-nums">{formatCurrency(item.finalPrice)}</td>
++              <td className="tabular-nums">{formatUnitPrice(item.finalPrice)}</td>
+--- a/src/quotation/StudioItems.tsx
++++ b/src/quotation/StudioItems.tsx
+@@ -9 +9 @@
+-import {formatCurrency,calcItem,grandTotal} from '../calc';
++import {formatCurrency, formatUnitPrice,calcItem,grandTotal} from '../calc';
+@@ -56 +56 @@
+-     {(['cost','markup','discount'] as const).filter(c=>columns.includes(c)).map(c=>{const field=c==='cost'?'unit_cost':c==='markup'?'margin':'discount';return <td key={c} className={'qs-cell-'+c}><Input aria-invalid={Boolean(field==='unit_cost'&&item.price_pending)||errors.some(e=>e.field===field)} aria-label={extraColumns[c]+' da linha '+item.code} type="number" min="0" max={field==='discount'?100:undefined} step="0.0001" value={item[field]} onChange={e=>update(item.id,field,e.target.value===''?(field==='unit_cost'?'':0):Number(e.target.value))}/></td>;})}<td className="qs-money">{formatCurrency(price.finalPrice)}</td><td className="qs-money"><strong>{formatCurrency(price.totalPrice)}</strong></td><td><QuoteActionsMenu reference={item.code||item.description} actions={[{label:'Ficha técnica',icon:<BookOpen size={14}/>,onSelect:()=>onInspect(item)},{label:'Duplicar linha',icon:<Copy size={14}/>,onSelect:()=>duplicate(new Set([item.id]))},...(index>0?[{label:'Mover para cima',icon:<ArrowUp size={14}/>,onSelect:()=>move(item.id,-1)}]:[]),...(index<group.items.length-1?[{label:'Mover para baixo',icon:<ArrowDown size={14}/>,onSelect:()=>move(item.id,1)}]:[]),{label:'Remover linha',icon:<Trash2 size={14}/>,danger:true,onSelect:()=>commit(budget.items.filter(i=>i.id!==item.id))}]}/></td>
++     {(['cost','markup','discount'] as const).filter(c=>columns.includes(c)).map(c=>{const field=c==='cost'?'unit_cost':c==='markup'?'margin':'discount';return <td key={c} className={'qs-cell-'+c}><Input aria-invalid={Boolean(field==='unit_cost'&&item.price_pending)||errors.some(e=>e.field===field)} aria-label={extraColumns[c]+' da linha '+item.code} type="number" min="0" max={field==='discount'?100:undefined} step="0.0001" value={item[field]} onChange={e=>update(item.id,field,e.target.value===''?(field==='unit_cost'?'':0):Number(e.target.value))}/></td>;})}<td className="qs-money">{formatUnitPrice(price.finalPrice)}</td><td className="qs-money"><strong>{formatCurrency(price.totalPrice)}</strong></td><td><QuoteActionsMenu reference={item.code||item.description} actions={[{label:'Ficha técnica',icon:<BookOpen size={14}/>,onSelect:()=>onInspect(item)},{label:'Duplicar linha',icon:<Copy size={14}/>,onSelect:()=>duplicate(new Set([item.id]))},...(index>0?[{label:'Mover para cima',icon:<ArrowUp size={14}/>,onSelect:()=>move(item.id,-1)}]:[]),...(index<group.items.length-1?[{label:'Mover para baixo',icon:<ArrowDown size={14}/>,onSelect:()=>move(item.id,1)}]:[]),{label:'Remover linha',icon:<Trash2 size={14}/>,danger:true,onSelect:()=>commit(budget.items.filter(i=>i.id!==item.id))}]}/></td>
+--- a/src/quotation/ItemTechnicalDetails.tsx
++++ b/src/quotation/ItemTechnicalDetails.tsx
+@@ -5,0 +6 @@
++import {exactTechnicalMatches} from './catalogLookup';
+@@ -10,2 +11,2 @@
+- useEffect(()=>{let active=true;setBusy(true);setFound(null);setError('');const fold=(v:string|undefined)=>v?.trim().toUpperCase()??'';
+- void searchRef.current(reference||code).then(rows=>{if(!active)return;const exact=rows.filter(row=>(fold(reference)&&fold(row.reference)===fold(reference)||fold(code)&&fold(row.code)===fold(code))&&(!brand||fold(row.brand)===fold(brand)));
++ useEffect(()=>{let active=true;setBusy(true);setFound(null);setError('');
++ void searchRef.current(reference||code).then(rows=>{if(!active)return;const exact=exactTechnicalMatches({reference,code,brand},rows);
+--- /dev/null
++++ b/src/quotation/catalogLookup.ts
+@@ -0,0 +1,13 @@
++import type {EditorCatalogItem,EditorBudgetItem} from '../types';
++const fold=(value:string|undefined)=>value?.trim().toLocaleUpperCase('pt-PT')??'';
++
++/** An incomplete result set cannot establish a unique technical identity. */
++export function completeCatalogCandidates(page:{items:EditorCatalogItem[];total:number}):EditorCatalogItem[]{
++ if(!Number.isSafeInteger(page.total)||page.total<page.items.length||page.total>page.items.length)
++  throw Error('A pesquisa da referência não devolveu todos os resultados. Confirme uma identificação mais específica no catálogo antes de continuar.');
++ return page.items;
++}
++export function exactTechnicalMatches(item:Pick<EditorBudgetItem,'code'|'reference'|'brand'>,rows:EditorCatalogItem[]):EditorCatalogItem[]{
++ const reference=fold(item.reference),code=fold(item.code),brand=fold(item.brand);
++ return rows.filter(row=>(reference?fold(row.reference)===reference:Boolean(code)&&fold(row.code)===code)&&(!brand||fold(row.brand)===brand));
++}
+--- /dev/null
++++ b/tests/frontend/quotation-studio-audit.test.mjs
+@@ -0,0 +1,31 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import ts from 'typescript';
++async function url(file){let code=ts.transpileModule(await readFile(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;for(const m of [...code.matchAll(/from ['"]([^'"]+)['"]/g)])if(m[1].startsWith('.'))code=code.replace(m[0],`from '${await url(new URL(m[1]+'.ts',file))}'`);return 'data:text/javascript;base64,'+Buffer.from(code).toString('base64');}
++const load=async file=>import(await url(new URL('../../'+file,import.meta.url)));
++const {completeCatalogCandidates,exactTechnicalMatches}=await load('src/quotation/catalogLookup.ts');
++const {mergeBudgetConflict}=await load('src/lib/budgetConflict.ts');
++const {validateStudio}=await load('src/quotation/studio.ts');
++
++test('a truncated catalog page never establishes a unique BOM/technical match',()=>{
++ const row={id:'one',code:'C1',reference:'R1',brand:'ABB'};
++ assert.throws(()=>completeCatalogCandidates({items:[row],total:51}),/todos os resultados/);
++ assert.deepEqual(completeCatalogCandidates({items:[row],total:1}),[row]);
++});
++test('manufacturer reference takes precedence over a reused internal code',()=>{
++ const wrong={id:'wrong',code:'C1',reference:'OLD',brand:'ABB'};
++ const right={id:'right',code:'NEW',reference:'R1',brand:'ABB'};
++ assert.deepEqual(exactTechnicalMatches({code:'C1',reference:'R1',brand:'ABB'},[wrong,right]),[right]);
++ assert.deepEqual(exactTechnicalMatches({code:'C1',reference:'R1',brand:'ABB'},[wrong]),[]);
++ assert.deepEqual(exactTechnicalMatches({code:'C1',brand:'ABB'},[wrong,right]),[wrong]);
++});
++test('mixed conflict choices retain valid groups but remove stale item/panel links',()=>{
++ const group='00000000-0000-4000-8000-000000000101',panel='00000000-0000-4000-8000-000000000102';
++ const local={id:'q',organization_id:'org',version:1,items:[{id:'local'}],panels:[{id:panel}],studio:{schema:1,groups:[{id:group,name:'Materials',kind:'materials'}],assignments:{local:group},panel_specs:{[panel]:{width:600,group_id:group}}}};
++ const remote={...local,version:2,items:[{id:'remote'}],panels:[],studio:undefined};
++ const merged=mergeBudgetConflict(local,remote,['studio']);
++ assert.deepEqual(merged.studio.groups,local.studio.groups);assert.deepEqual(merged.studio.assignments,{});assert.deepEqual(merged.studio.panel_specs,{});
++ assert.equal(merged.version,2);assert.deepEqual(local.studio.assignments,{local:group});
++ assert.doesNotThrow(()=>validateStudio(merged.studio,merged.items,merged.panels));
++});
