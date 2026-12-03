@@ -1,0 +1,366 @@
+{
+  "screens": [
+    {
+      "state": "admin-summary",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-summary",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-companies",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-users",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-budgets",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-catalog",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-activity",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "admin-services",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "client-list",
+      "width": 360,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 768,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 430,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "client-detail",
+      "width": 360,
+      "violations": []
+    }
+  ],
+  "browserErrors": [],
+  "scope": "Synthetic admin and client roles; no hosted authorization verification."
+}

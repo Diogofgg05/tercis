@@ -158,16 +158,16 @@ export function Sidebar({ current, onChange, budgetCount = 0,organizationName }:
       data-open={drawerOpen}
       className={[
         'tercis-sidebar z-50 fixed lg:sticky top-0 h-dvh shrink-0 flex flex-col',
-        'border-r border-slate-200 bg-white text-slate-800',
+        'border-r border-border bg-surface text-ink',
         'transition-[width,transform] duration-200',
         collapsed ? 'lg:w-[76px]' : 'lg:w-[248px]',
         drawerOpen ? 'translate-x-0 w-[252px]' : '-translate-x-full lg:translate-x-0 w-[252px]',
       ].join(' ')}>
-      <div className="tercis-sidebar-brand border-b border-slate-200/80">
+      <div className="tercis-sidebar-brand border-b border-border/80">
         <BrandMark className="tercis-brand-symbol"/>
         <div className={'tercis-brand-copy min-w-0 flex-1 '+(collapsed?'lg:hidden':'')}>
           <strong className="block text-[15px] font-bold tracking-tight">TERCIS<span className="tercis-brand-period">.</span></strong>
-          <span className="block text-[10px] text-slate-500 font-medium">Espaço comercial</span>
+          <span className="block text-[10px] text-muted font-medium">Espaço comercial</span>
         </div>
         <button ref={closeRef} type="button" aria-label="Fechar navegação"
           onClick={() => closeDrawer(true)}
@@ -195,8 +195,8 @@ export function Sidebar({ current, onChange, budgetCount = 0,organizationName }:
                   title={label} aria-current={active ? 'page' : undefined}
                   onClick={() => navigate(id)}
                   className={'tercis-nav-link w-full flex items-center text-left gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-colors ' +
-                    (active ? 'tercis-nav-active bg-blue-50 text-blue-700 font-semibold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900')}>
+                    (active ? 'tercis-nav-active bg-selected-soft text-primary font-semibold'
+                      : 'text-muted hover:bg-surface-subtle hover:text-ink')}>
                   {active&&<motion.span className="studio-nav-selection" layoutId="workspace-navigation" transition={reduced?{duration:0}:studioSpring} aria-hidden="true"/>}
                   <Icon size={19} className="shrink-0" aria-hidden="true"/>
                   <span className={'truncate flex-1 '+(collapsed?'tercis-rail-label':'')}>{label}</span>
@@ -212,7 +212,7 @@ export function Sidebar({ current, onChange, budgetCount = 0,organizationName }:
         })}
       </nav>
 
-      <footer className="tercis-sidebar-footer border-t border-slate-200 p-3">
+      <footer className="tercis-sidebar-footer border-t border-border p-3">
         <div className="tercis-sidebar-profile">
           <button type="button" aria-label="Abrir definições da conta"
             title="Definições da conta" onClick={() => navigate('settings')}
@@ -220,7 +220,7 @@ export function Sidebar({ current, onChange, budgetCount = 0,organizationName }:
             <span className="tercis-sidebar-avatar shrink-0" aria-hidden="true">{initials}</span>
             <span className={'tercis-sidebar-user-copy flex-1 min-w-0 '+(collapsed?'lg:sr-only':'')}>
               <strong className="block text-xs font-semibold truncate">{profile?.full_name || 'Utilizador'}</strong>
-              <span className="block text-[10px] text-slate-500 truncate">
+              <span className="block text-[10px] text-muted truncate">
                 {profile?.platform_admin?'Administração da plataforma':ROLE_LABELS[profile?.role || 'client']}
               </span>
             </span>

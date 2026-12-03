@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "captures": 20,
+  "browserErrors": [],
+  "violations": 0,
+  "checks": [
+    "pointer and keyboard selection",
+    "search and option groups",
+    "disabled and validation states",
+    "native change event and server filter",
+    "Escape, Tab and outside focus",
+    "switch/checkbox/radio",
+    "nested dialog"
+  ]
+}

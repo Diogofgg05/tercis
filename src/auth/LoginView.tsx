@@ -43,65 +43,65 @@ export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'re
     } finally {setBusy(false);}
   }
 
-  return <main className="tercis-auth min-h-dvh bg-[#f5f7fa] flex items-center justify-center px-4 py-8 sm:p-8">
-    <div className="w-full max-w-[1040px] grid lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,.95fr)] overflow-hidden bg-white border border-[#e4e7eb] rounded-[24px] shadow-[0_14px_50px_rgba(30,41,59,.07)]">
+  return <main className="tercis-auth min-h-dvh bg-canvas flex items-center justify-center px-4 py-8 sm:p-8">
+    <div className="w-full max-w-[1040px] grid lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,.95fr)] overflow-hidden bg-surface border border-border rounded-[24px] shadow-[0_14px_50px_rgba(30,41,59,.07)]">
       <section className="px-6 py-8 sm:p-10 lg:p-12 flex flex-col">
         {onBack&&<button type="button" className="auth-public-back" onClick={onBack}><ArrowLeft size={14}/> Conhecer o Tercis</button>}
         <div className="flex items-center gap-3 mb-10">
           <BrandMark className="tercis-login-mark"/>
-          <span className="font-bold tracking-tight text-xl text-slate-900">Tercis</span>
-          <span className="ml-auto text-[10px] uppercase tracking-[.14em] font-bold text-slate-400">Workspace</span>
+          <span className="font-bold tracking-tight text-xl text-ink">Tercis</span>
+          <span className="ml-auto text-[10px] uppercase tracking-[.14em] font-bold text-subtle">Workspace</span>
         </div>
         <div className="mb-7">
           <p className="tercis-eyebrow mb-2">Acesso à plataforma</p>
-          <h1 className="text-3xl sm:text-[34px] leading-tight tracking-[-.04em] font-bold text-slate-900">{mode==='login'?'Bem-vindo de volta':mode==='reset'?'Recuperar acesso':'Criar conta'}</h1>
-          <p className="text-sm text-slate-500 mt-2 leading-6">{mode==='login'?'Aceda aos seus orçamentos, clientes e documentos.':mode==='reset'?'Enviaremos instruções para o seu email, caso exista uma conta.':'O acesso a dados empresariais depende de aprovação após o registo.'}</p>
+          <h1 className="text-3xl sm:text-[34px] leading-tight tracking-[-.04em] font-bold text-ink">{mode==='login'?'Bem-vindo de volta':mode==='reset'?'Recuperar acesso':'Criar conta'}</h1>
+          <p className="text-sm text-muted mt-2 leading-6">{mode==='login'?'Aceda aos seus orçamentos, clientes e documentos.':mode==='reset'?'Enviaremos instruções para o seu email, caso exista uma conta.':'O acesso a dados empresariais depende de aprovação após o registo.'}</p>
         </div>
         <form onSubmit={e=>{void submit(e)}} className="space-y-4">
-          {mode==='register' && <label className="block text-xs font-semibold text-slate-700">Nome completo
+          {mode==='register' && <label className="block text-xs font-semibold text-ink">Nome completo
             <Input type="text" autoComplete="name" value={name} onChange={e=>setName(e.target.value)}
               placeholder="Nome completo" required className="tercis-input mt-2"/>
           </label>}
-          <label className="block text-xs font-semibold text-slate-700">Email
+          <label className="block text-xs font-semibold text-ink">Email
             <Input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}
               placeholder="Email" required className="tercis-input mt-2"/>
           </label>
-          {mode!=='reset' && <label className="block text-xs font-semibold text-slate-700">Palavra-passe
+          {mode!=='reset' && <label className="block text-xs font-semibold text-ink">Palavra-passe
             <span className="relative block mt-2">
               <Input type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'}
                 value={password} onChange={e=>setPassword(e.target.value)} placeholder="Senha" required
                 className="tercis-input pr-12"/>
               <button type="button" onClick={()=>setShowPassword(value=>!value)}
                 aria-label={showPassword?'Ocultar palavra-passe':'Mostrar palavra-passe'}
-                aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+                aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-muted hover:bg-surface-subtle hover:text-ink">
                 {showPassword?<EyeOff size={17}/>:<Eye size={17}/>}
               </button>
             </span>
           </label>}
-          {error && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs p-3">{error}</p>}
-          {message && <p role="status" className="rounded-xl border border-blue-200 bg-blue-50 text-blue-800 text-xs p-3">{message}</p>}
+          {error && <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft text-danger-ink text-xs p-3">{error}</p>}
+          {message && <p role="status" className="rounded-xl border border-border bg-selected-soft text-primary text-xs p-3">{message}</p>}
           <button type="submit" disabled={busy}
             className="tercis-button tercis-button-primary w-full min-h-[45px] text-[13px] disabled:opacity-50">
             {busy?'A validar…':mode==='login'?'Iniciar Sessão':mode==='reset'?'Enviar ligação de recuperação':'Registar e aguardar aprovação'}<ArrowRight size={17}/>
           </button>
           {!demoMode && mode==='login' && <p className="text-right text-xs">
-            <button type="button" className="font-semibold text-blue-700 hover:underline"
+            <button type="button" className="font-semibold text-primary hover:underline"
               onClick={()=>{setMode('reset');setError('');setMessage('');}}>Esqueceu-se da palavra-passe?</button>
           </p>}
           {!demoMode && mode==='reset' && <button type="button"
-            className="w-full text-center text-xs font-semibold text-blue-700 hover:underline"
+            className="w-full text-center text-xs font-semibold text-primary hover:underline"
             onClick={()=>{setMode('login');setError('');setMessage('');}}>Voltar ao início de sessão</button>}
-          {!demoMode && mode!=='reset' && <p className="text-center text-xs text-slate-500">
+          {!demoMode && mode!=='reset' && <p className="text-center text-xs text-muted">
             {mode==='login'?'Ainda não tem conta?':'Já tem conta?'}
-            {' '}<button type="button" className="font-semibold text-blue-700 hover:underline" onClick={()=>{setMode(mode==='login'?'register':'login');setError('');setMessage('');}}>
+            {' '}<button type="button" className="font-semibold text-primary hover:underline" onClick={()=>{setMode(mode==='login'?'register':'login');setError('');setMessage('');}}>
               {mode==='login'?'Registar':'Iniciar sessão'}
             </button>
           </p>}
         </form>
-        <div className="mt-auto pt-8 text-[11px] text-slate-400">Tercis · Plataforma de gestão de propostas</div>
+        <div className="mt-auto pt-8 text-[11px] text-subtle">Tercis · Plataforma de gestão de propostas</div>
       </section>
-      <aside className="hidden lg:flex flex-col bg-[#f7f9fc] border-l border-slate-100 p-9">
-        <div className="flex items-center gap-2 text-[#1673e6] text-xs font-bold tracking-wide"><ShieldCheck size={17}/> Workspace organizado</div>
+      <aside className="hidden lg:flex flex-col bg-canvas border-l border-border p-9">
+        <div className="flex items-center gap-2 text-primary text-xs font-bold tracking-wide"><ShieldCheck size={17}/> Workspace organizado</div>
         <h2 className="mt-8">O detalhe faz<br/>a diferença.</h2>
         <p className="leading-6 mt-4 max-w-sm">As referências certas. Uma proposta clara.<br/>Tudo o que precisa para dar o próximo passo.</p>
         <ProjectScene presentation/>

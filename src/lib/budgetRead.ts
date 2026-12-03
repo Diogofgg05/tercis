@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Budget, BudgetItem } from '../types';
+import {validateStudio} from '../quotation/studio';
 
 export function validateBudgetRecord(value:unknown,id:string):Budget{
   if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Resposta inválida ao abrir o orçamento.');
@@ -30,6 +31,7 @@ export function validateBudgetRecord(value:unknown,id:string):Budget{
   if(row.commercial_document!=null&&(typeof row.commercial_document!=='object'||Array.isArray(row.commercial_document)
     ||Object.values(row.commercial_document).some(field=>typeof field!=='string')))
     throw new Error('O servidor não confirmou os dados comerciais da proposta.');
+  if(row.studio!==undefined)validateStudio(row.studio,row.items as BudgetItem[],row.panels as Budget['panels']);
   return value as Budget;
 }
 
@@ -86,6 +88,9 @@ export async function readBudgetForOpen(client: SupabaseClient, id: string, clie
     if(!data)throw new Error('Este orçamento já não está disponível no portal.');
     return validateBudgetRecord(data,id);
   }
+  const studio=await client.rpc('tercis_quote_studio',{p_budget_id:id});
+  if(!studio.error){if(!studio.data)throw new Error('Este orçamento já não está disponível.');return validateBudgetRecord(studio.data,id);}
+  if(studio.error.code!=='PGRST202')throw studio.error;
   const {data,error}=await client.from('budgets')
     .select('*, budget_items(*), company:companies(*)')
     .eq('id',id).single();

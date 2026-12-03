@@ -1,4 +1,5 @@
 import type {Budget} from '../types';
+import {validateStudio} from '../quotation/studio';
 
 export type DraftScope={userId:string;organizationId:string;demo:boolean};
 export type RecoveredDraft={format:1;scope:DraftScope;writer:string;updatedAt:string;baseVersion:number|null;budget:Budget;key:string};
@@ -9,9 +10,9 @@ const scopeKey=(scope:DraftScope)=>prefix+encodeURIComponent(JSON.stringify([sco
 /** Persist only editable fields, never joined customer/profile records or tokens. */
 export function draftFields(budget:Budget):Budget{
   const {id,ref,name,organization_id,company_id,assigned_to,status,sector,date,valid_until,notes,
-    commercial_document,panels,client_contact,client_email,include_tax,tax_rate,created_by,version,items,is_example}=budget;
+    commercial_document,panels,studio,client_contact,client_email,include_tax,tax_rate,created_by,version,items,is_example}=budget;
   return {id,ref,name,organization_id,company_id,assigned_to,status,sector,date,valid_until,notes,
-    commercial_document,panels,client_contact,client_email,include_tax,tax_rate,created_by,version,is_example,
+    commercial_document,panels,studio,client_contact,client_email,include_tax,tax_rate,created_by,version,is_example,
     items:(items??[]).map(({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,price_pending,quantity,margin,discount,notes,sort_order})=>
       ({id,code,description,reference,brand,category,sector,unit,unit_cost,unit_price,price_pending,quantity,margin,discount,notes,sort_order}))};
 }
@@ -26,6 +27,7 @@ function parse(raw:string,key:string,scope:DraftScope):RecoveredDraft|null{
       ||(b.organization_id??'')!==scope.organizationId||b.created_by!==scope.userId&&row.baseVersion===null
       ||typeof b.notes!=='string'||typeof b.date!=='string'||typeof b.valid_until!=='string'||b.status!=='rascunho')return null;
     if(b.items.some(i=>!i||typeof i.quantity!=='number'||!Number.isFinite(i.quantity)))return null;
+    if(b.studio)validateStudio(b.studio,b.items,b.panels);
     return {...row,budget:draftFields(b),key};
   }catch{return null;}
 }

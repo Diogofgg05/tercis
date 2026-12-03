@@ -6,7 +6,9 @@ const source=await readFile(new URL('../../src/lib/budgetItems.ts',import.meta.u
 const decimalSource=await readFile(new URL('../../supabase/functions/_shared/decimal.ts',import.meta.url),'utf8');
 const decimalURL='data:text/javascript;base64,'+Buffer.from(ts.transpileModule(decimalSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64');
 const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace('../domain/decimal',decimalURL);
-const {prepareBudgetItem}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const numberSource=await readFile(new URL('../../src/lib/budgetNumbers.ts',import.meta.url),'utf8');
+const numberURL='data:text/javascript;base64,'+Buffer.from(ts.transpileModule(numberSource,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace('../domain/decimal',decimalURL)).toString('base64');
+const {prepareBudgetItem}=await import('data:text/javascript;base64,'+Buffer.from(js.replace('./budgetNumbers',numberURL)).toString('base64'));
 const product={id:'catalog-1',code:'ABB-1',description:'Pending product',unit:'un',unit_cost:0,price_pending:true};
 const form={quantity:2,margin:30,discount:5,notes:'Mount inside the panel'};
 

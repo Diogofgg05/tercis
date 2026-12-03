@@ -1,0 +1,1 @@
+PASS: confirmed server prices, in-flight edits, four decimal percentages and approval read-only state

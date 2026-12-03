@@ -45,7 +45,7 @@ def test_desktop(browser):
         page.get_by_role("button",name="Segurança",exact=True).click()
         page.get_by_text("Sessões e dispositivos",exact=True).wait_for()
         page.get_by_role("button",name="Preferências",exact=True).click()
-        page.get_by_text("Densidade compacta",exact=True).wait_for()
+        page.get_by_role('combobox',name='Densidade visual',exact=True).wait_for()
         page.get_by_role("button",name="O meu perfil",exact=True).click()
         page.get_by_text("Informação profissional",exact=True).wait_for()
         page.screenshot(path="screenshots/phase24-definicoes.png",full_page=True)

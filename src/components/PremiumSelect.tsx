@@ -1,10 +1,11 @@
 import {forwardRef,lazy,Suspense,useCallback,useEffect,useImperativeHandle,useRef,useState} from 'react';
-import type {RefObject,SelectHTMLAttributes} from 'react';
+import type {ReactNode,RefObject,SelectHTMLAttributes} from 'react';
 import {createPortal} from 'react-dom';
 import {Loader2} from 'lucide-react';
 
 export type SelectOption={index:number;value:string;label:string;group:string;disabled:boolean};
-export type SelectPopupProps={anchor:RefObject<HTMLSelectElement>;options:SelectOption[];selected:string;label:string;query:string;onQuery:(query:string)=>void;onChoose:(option:SelectOption)=>void;onClose:()=>void;onListId:(id:string|undefined)=>void;onReady:(ready:boolean)=>void;onUnavailable:()=>void};
+export type SelectExtras={renderOption?:(value:string)=>ReactNode;optionKeywords?:(value:string)=>string;onSearch?:(query:string)=>void;searchLoading?:boolean};
+export type SelectPopupProps=SelectExtras&{anchor:RefObject<HTMLSelectElement>;options:SelectOption[];selected:string;label:string;query:string;onQuery:(query:string)=>void;onChoose:(option:SelectOption)=>void;onClose:()=>void;onListId:(id:string|undefined)=>void;onReady:(ready:boolean)=>void;onUnavailable:()=>void};
 function SelectUnavailable({onUnavailable}:SelectPopupProps){useEffect(onUnavailable,[onUnavailable]);return <></>;}
 const SelectPopup=lazy(()=>import('./SelectPopup').catch(error=>{console.warn('Tercis: a seleção usa temporariamente o menu do dispositivo.',error);return {default:SelectUnavailable};}));
 function PendingOptions({anchor}:{anchor:RefObject<HTMLSelectElement>}){
@@ -14,7 +15,7 @@ function PendingOptions({anchor}:{anchor:RefObject<HTMLSelectElement>}){
 }
 
 /** Custom picker over a real select: native values, forms and change events stay intact. */
-export const PremiumSelect=forwardRef<HTMLSelectElement,SelectHTMLAttributes<HTMLSelectElement>>(function PremiumSelect({children,className='',disabled,onPointerDown,onMouseDown,onClick,onKeyDown,...props},forwardedRef){
+export const PremiumSelect=forwardRef<HTMLSelectElement,SelectHTMLAttributes<HTMLSelectElement>&SelectExtras>(function PremiumSelect({children,className='',disabled,onPointerDown,onMouseDown,onClick,onKeyDown,renderOption,optionKeywords,onSearch,searchLoading,...props},forwardedRef){
  const native=useRef<HTMLSelectElement>(null);
  const [listId,setListId]=useState<string>();
  const [popupReady,setPopupReady]=useState(false),[nativeFallback,setNativeFallback]=useState(false);
@@ -68,6 +69,6 @@ export const PremiumSelect=forwardRef<HTMLSelectElement,SelectHTMLAttributes<HTM
      if(['ArrowDown','ArrowUp','Home','End','Enter',' ','F4'].includes(event.key)){event.preventDefault();if(!open)show();}
      else if(event.key.length===1&&!event.altKey){event.preventDefault();show(event.key,open);}
     }}>{children}</select>
-  {open&&<Suspense fallback={<PendingOptions anchor={native}/>}><SelectPopup anchor={native} options={options} selected={selected} label={label} onListId={setListId} query={query} onQuery={setQuery} onChoose={choose} onClose={()=>setOpen(false)} onReady={setPopupReady} onUnavailable={unavailable}/></Suspense>}
+  {open&&<Suspense fallback={<PendingOptions anchor={native}/>}><SelectPopup anchor={native} options={options} selected={selected} label={label} onListId={setListId} query={query} onQuery={value=>{setQuery(value);onSearch?.(value);}} renderOption={renderOption} optionKeywords={optionKeywords} searchLoading={searchLoading} onSearch={onSearch} onChoose={choose} onClose={()=>setOpen(false)} onReady={setPopupReady} onUnavailable={unavailable}/></Suspense>}
  </>;
 });

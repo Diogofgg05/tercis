@@ -16,7 +16,8 @@ def main():
   with sync_playwright() as pw:
    for factor in [1.25,1.5,2]:
     # Chromium stores default zoom by storage partition; "x" is the default one.
-    with tempfile.TemporaryDirectory(prefix='tercis-native-zoom-') as folder:
+    with tempfile.TemporaryDirectory(prefix='tercis-native-zoom-',dir=Path('.tools.local').resolve()) as folder:
+     assert Path(folder).resolve().is_relative_to(Path('.tools.local').resolve())
      profile=Path(folder);(profile/'Default').mkdir()
      (profile/'Default/Preferences').write_text(json.dumps({'partition':{'default_zoom_level':{'x':math.log(factor)/math.log(1.2)}}}),encoding='utf8')
      context=pw.chromium.launch_persistent_context(folder,executable_path=os.environ.get('TERCIS_BROWSER') or 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True,no_viewport=True,reduced_motion='reduce',args=['--window-size=1440,900'])
@@ -40,7 +41,9 @@ def main():
       nav('Catálogo');page.locator('.product-card-photo').first.click();expect(page.locator('.product-detail-drawer')).to_be_visible()
       box=page.get_by_role('dialog').bounding_box();assert box['y']+box['height']<=page.evaluate('innerHeight')+1,(factor,box)
       capture('product',False);page.keyboard.press('Escape')
-      nav('Orçamentos');page.get_by_role('button',name='Abrir ORC-2026-0001',exact=True).click();page.get_by_role('heading',name='Editar orçamento',exact=True).wait_for();capture('editor-info');page.keyboard.press('Alt+i');capture('editor-items')
+      nav('Orçamentos');page.get_by_role('button',name='Abrir ORC-2026-0001',exact=True).click();page.get_by_role('heading',name='Quadro geral de baixa tensão',exact=True).wait_for();capture('editor-info')
+      for name,label in [('items','Artigos e serviços'),('panels','Quadros elétricos'),('costs','Rentabilidade'),('documents','Documentos'),('history','Histórico')]:
+       page.get_by_role('navigation',name='Secções do orçamento').get_by_role('button',name=label,exact=False).click();capture('editor-'+name)
       print('PASS native browser zoom '+str(int(factor*100))+'%',flush=True)
      finally:context.close()
   (out/'accessibility.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2),encoding='utf8')

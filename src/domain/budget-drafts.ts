@@ -45,6 +45,9 @@ export function duplicateBudgetDraft(
   now: Date = new Date(),
 ): Budget {
   const manager = profile.role === 'admin' || profile.role === 'company_admin';
+  const clonedItems=(source.items??[]).map(item=>({...item,id:newItemId(),budget_id:undefined}));
+  const itemIds=new Map((source.items??[]).flatMap((item,index)=>item.id?[[item.id,clonedItems[index].id]]:[]));
+  const panelIds=new Map((source.panels??[]).map(panel=>[panel.id,newItemId()]));
   return {
     ...source,
     id, ref, name: `${source.name} (cópia)`,
@@ -64,10 +67,9 @@ export function duplicateBudgetDraft(
     can_respond: false, version: 1,
     created_by: profile.id,
     created_at: undefined, updated_at: undefined,
-    panels:source.panels?.map(panel=>({...panel,id:newItemId()})),
-    items: (source.items ?? []).map(item => ({
-      ...item, id: newItemId(), budget_id: undefined,
-    })),
+    studio:source.studio?{...source.studio,assignments:Object.fromEntries(Object.entries(source.studio.assignments).flatMap(([old,group])=>itemIds.has(old)?[[itemIds.get(old)!,group]]:[])),panel_specs:Object.fromEntries(Object.entries(source.studio.panel_specs).flatMap(([old,spec])=>panelIds.has(old)?[[panelIds.get(old)!,spec]]:[]))}:undefined,
+    panels:source.panels?.map(panel=>({...panel,id:panelIds.get(panel.id)!,serial_number:''})),
+    items:clonedItems,
   };
 }
 

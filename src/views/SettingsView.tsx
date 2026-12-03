@@ -1,6 +1,8 @@
+import {PageHeader} from '../components/Layout';
 import {FileInput,Input} from '../components/Input';
-import {readPreference,writePreference} from '../lib/browserStorage';
-import {Switch} from '../components/Switch';
+import {PremiumSelect} from '../components/PremiumSelect';
+import {applyDensity,readDensity} from '../design/density';
+import type {Density} from '../design/density';
 import { useEffect, useRef, useState } from 'react';
 import { LockKeyhole, Settings, ShieldCheck, UserRound, UploadCloud, Loader2, Video, Mail, CheckCircle2, Save,Building2 } from 'lucide-react';
 import { useAuth } from '../auth/context';
@@ -42,7 +44,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
   useUnsavedChanges(JSON.stringify(form)!==JSON.stringify(savedForm)||Boolean(password||passwordConfirm));
   const [confirmRevoke,setConfirmRevoke] = useState(false);
   const [uploading,setUploading] = useState(false);
-  const [compact,setCompact] = useState(()=>readPreference('tercis:compact-ui') !== 'false');
+  const [density,setDensity] = useState<Density>(readDensity);
 
   useEffect(()=>{
     if(!profile)return;
@@ -59,9 +61,8 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
   },[profile?.id,profile?.full_name,profile?.phone,profile?.job_title,profile?.department,profile?.address,profile?.postal_code,profile?.locality,profile?.website]);
 
   useEffect(()=>{
-    writePreference('tercis:compact-ui',String(compact));
-    document.documentElement.classList.toggle('tercis-compact',compact);
-  },[compact]);
+    applyDensity(density,true);
+  },[density]);
 
   async function saveProfile() {
     if(demoMode || !profile)return;
@@ -136,12 +137,12 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
   ];
 
   return <div className="tercis-page settings-page" data-settings-section={tab}>
-    <header className="tercis-head"><div>
+    <PageHeader className="tercis-head"><div>
       <p className="tercis-eyebrow">Tercis / Conta</p><h1 className="tercis-title">Definições</h1>
       <p className="tercis-subtitle">Um espaço de trabalho com a tua identidade.</p>
-    </div><span className="settings-private-label"><ShieldCheck size={16}/> A tua conta, sob controlo</span></header>
-    {error && <p role="alert" className="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3">{error}</p>}
-    {success && <p role="status" className="rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs p-3">{success}</p>}
+    </div><span className="settings-private-label"><ShieldCheck size={16}/> A tua conta, sob controlo</span></PageHeader>
+    {error && <p role="alert" className="rounded-xl bg-danger-soft border border-danger-border text-danger-ink text-xs p-3">{error}</p>}
+    {success && <p role="status" className="rounded-xl bg-selected-soft border border-success-border text-success-ink text-xs p-3">{success}</p>}
     <div className="settings-account-card"><div className="settings-account-identity"><ProfileImage path={profile?.avatar_url} name={profile?.full_name||'Perfil'}/><div><span className="tercis-eyebrow">O TEU ESPAÇO NA TERCIS</span><h2>{profile?.full_name||'O meu perfil'}</h2><p><Mail size={14}/>{profile?.email}</p></div></div><div className="settings-account-status"><span className="settings-role"><ShieldCheck size={16}/>{profile?.platform_admin?'Administrador da plataforma':profile?.role?roleTitles[profile.role]:'Conta'}</span><span><CheckCircle2 size={14}/> {profile?.active?'Conta ativa':'Conta pendente'}</span></div></div>
     <div className="settings-layout">
       <nav className="settings-navigation" aria-label="Secções das definições">
@@ -157,7 +158,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
         {tab==='company'&&<OrganizationCommercialSettings/>}
         {tab==='profile' && <>
           <div className="tercis-card-header settings-section-heading"><span className="settings-section-icon"><UserRound size={23}/></span><div><h2 className="tercis-card-title">Apresenta-te à tua equipa.</h2>
-            <p className="text-[11px] text-slate-500 mt-1">Mantém a tua informação atualizada para trabalhar mais perto dos teus colegas.</p></div></div>
+            <p className="text-[11px] text-muted mt-1">Mantém a tua informação atualizada para trabalhar mais perto dos teus colegas.</p></div></div>
           <div className="settings-profile-form">
             <div className="settings-photo"><ProfileImage path={profile?.avatar_url} name={profile?.full_name||'Perfil'}/><div><h3>Fotografia de perfil</h3><p>Ajuda os teus colegas e parceiros a reconhecer-te.</p><label className={`tercis-button tercis-button-neutral inline-flex mt-3 ${uploading?'opacity-50':''}`}>
               {uploading?<Loader2 size={17} className="animate-spin"/>:<UploadCloud size={17}/>} {uploading?'A enviar…':'Carregar fotografia'}
@@ -249,22 +250,22 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
           </FormSection>
         </div>}
         {tab==='preferences' && <div className="p-4 sm:p-5 space-y-5">
-          <div><h2 className="tercis-card-title">Apresentação</h2><p className="text-xs text-slate-500 mt-1">Preferências locais deste dispositivo.</p></div>
-          <label className="flex items-center justify-between gap-4 border border-slate-200 rounded-xl px-4 py-3 cursor-pointer">
-            <span><strong className="text-xs block">Densidade compacta</strong><span className="text-[11px] text-slate-500">Menos espaçamento em tabelas e cartões.</span></span>
-            <Switch aria-label="Densidade compacta" checked={compact} onChange={e=>setCompact(e.target.checked)}/>
+          <div><h2 className="tercis-card-title">Apresentação</h2><p className="text-xs text-muted mt-1">Preferências locais deste dispositivo.</p></div>
+          <label className="flex items-center justify-between gap-4 border border-border rounded-xl px-4 py-3 cursor-pointer">
+            <span><strong className="text-xs block">Densidade visual</strong><span className="text-[11px] text-muted">Ajuste o espaço em formulários, tabelas e cartões.</span></span>
+            <PremiumSelect aria-label="Densidade visual" value={density} onChange={e=>setDensity(e.target.value as Density)}><option value="compact">Compacta</option><option value="comfortable">Confortável</option><option value="spacious">Espaçosa</option></PremiumSelect>
           </label>
-          <div className="border-t border-slate-100 pt-4 text-xs text-slate-500">Idioma: Português (Portugal) · Moeda: EUR. A alteração de idioma e moeda ainda não está disponível.</div>
+          <div className="border-t border-border pt-4 text-xs text-muted">Idioma: Português (Portugal) · Moeda: EUR. A alteração de idioma e moeda ainda não está disponível.</div>
         </div>}
         {tab==='about' && <div className="p-4 sm:p-5 space-y-4">
           <div><h2 className="tercis-card-title">Tercis</h2>
-            <p className="text-xs text-slate-500 mt-2 leading-5">Sistema de gestão de orçamentos, clientes e catálogo. As funcionalidades comerciais dependem das permissões e serviços da conta real.</p></div>
-          <div className="border border-slate-100 rounded-xl p-4">
+            <p className="text-xs text-muted mt-2 leading-5">Sistema de gestão de orçamentos, clientes e catálogo. As funcionalidades comerciais dependem das permissões e serviços da conta real.</p></div>
+          <div className="border border-border rounded-xl p-4">
             <h3 className="font-semibold text-xs">O meu papel</h3>
-            <p className="text-[14px] font-semibold text-blue-800 mt-1">
+            <p className="text-[14px] font-semibold text-primary mt-1">
               {profile?.platform_admin?'Administrador da plataforma':profile?.role?roleTitles[profile.role]:'Indisponível'}
             </p>
-            <p className="text-[11px] text-slate-500 mt-2">Consulta a matriz para perceber quais as ações disponíveis e os estados de orçamento permitidos.</p>
+            <p className="text-[11px] text-muted mt-2">Consulta a matriz para perceber quais as ações disponíveis e os estados de orçamento permitidos.</p>
             {onOpenAccess && <button type="button" onClick={onOpenAccess} className="tercis-button tercis-button-neutral mt-3">Ver perfis e permissões</button>}
           </div>
           <div className="tercis-note">Precisas de alterar as tuas permissões? Contacta o administrador da tua empresa.</div>
@@ -278,7 +279,7 @@ export function SettingsView({onOpenAccess}:{onOpenAccess?:()=>void}) {
       onClose={()=>setConfirmRevoke(false)}
       onConfirm={()=>{void revokeOtherSessions();}}>
       <p>Os tokens JWT já emitidos podem continuar válidos até à expiração. A sessão atual não será terminada.</p>
-      {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-700 p-3">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-xl border border-danger-border bg-danger-soft text-xs text-danger-ink p-3">{error}</p>}
     </ConfirmActionDialog>
   </div>;
 }

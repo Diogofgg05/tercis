@@ -266,7 +266,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       <span className="file-library-mark"><FolderOpen size={23}/></span>
       <div>
         <h2 className="tercis-card-title">Ficheiros e fotografias</h2>
-        <p className="text-xs text-slate-500 mt-1">{budget.ref} · Documentação técnica da proposta</p>
+        <p className="text-xs text-muted mt-1">{budget.ref} · Documentação técnica da proposta</p>
       </div>
     </header>
     <dl className="attachment-library-summary" aria-label="Resumo dos anexos">
@@ -285,12 +285,12 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
         onDragOver={event => {event.preventDefault();setDragging(true);}}
         onDragLeave={event => {event.preventDefault();setDragging(false);}}
         onDrop={event => {event.preventDefault();setDragging(false);selectFiles(Array.from(event.dataTransfer.files||[]));}}>
-        <span className="w-11 h-11 bg-white border border-blue-100 rounded-xl grid place-items-center text-blue-700 mb-3">
+        <span className="w-11 h-11 bg-surface border border-border rounded-xl grid place-items-center text-primary mb-3">
           <UploadCloud size={21}/>
         </span>
-        <strong className="text-[13px] text-slate-900">Adicionar fotografias e ficheiros</strong>
-        <span className="text-[11px] text-slate-500 mt-1">Clique para escolher ou arraste para esta área</span>
-        <span className="text-[10px] text-slate-400 mt-2">PNG, JPEG, WebP, PDF, TXT · até 10 MB por ficheiro · máximo 5 de cada vez</span>
+        <strong className="text-[13px] text-ink">Adicionar fotografias e ficheiros</strong>
+        <span className="text-[11px] text-muted mt-1">Clique para escolher ou arraste para esta área</span>
+        <span className="text-[10px] text-subtle mt-2">PNG, JPEG, WebP, PDF, TXT · até 10 MB por ficheiro · máximo 5 de cada vez</span>
         <FileInput type="file" multiple className="sr-only" disabled={busy}
           accept=".pdf,.png,.jpg,.jpeg,.webp,.txt"
           onChange={event => {
@@ -299,18 +299,18 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
           }}/>
       </label>
 
-      {pending && <div className="rounded-xl border border-slate-200 p-3 flex gap-3 items-center">
+      {pending && <div className="rounded-xl border border-border p-3 flex gap-3 items-center">
         {localPreview
           ? <img src={localPreview} alt="Pré-visualização local da fotografia selecionada"
-              className="h-16 w-16 rounded-lg object-cover border border-slate-100"/>
+              className="h-16 w-16 rounded-lg object-cover border border-border"/>
           : <div className="tercis-attachment-icon shrink-0"><FileText size={20}/></div>}
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-[12px] truncate" title={pending.name}>{pending.name}</p>
-          <p className="text-[11px] text-slate-500 mt-1">{(pending.size/1024/1024).toFixed(2)} MB · ainda não enviado</p>
+          <p className="text-[11px] text-muted mt-1">{(pending.size/1024/1024).toFixed(2)} MB · ainda não enviado</p>
           {pendingFiles.length>1&&<ul className="mt-2 space-y-1">
             {pendingFiles.slice(1).map(file=><li
               key={file.name+'-'+file.lastModified+'-'+file.size}
-              className="text-[11px] text-slate-600 truncate">
+              className="text-[11px] text-muted truncate">
               + {file.name} · {(file.size/1024/1024).toFixed(2)} MB
             </li>)}
           </ul>}
@@ -326,20 +326,20 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       </div>}
     </>}
 
-    {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}<button type="button" disabled={busy||loading} className="tercis-button tercis-button-neutral ml-2" onClick={()=>{void refresh();}}>Tentar novamente</button></p>}
+    {error && <p role="alert" className="rounded-lg border border-danger-border bg-danger-soft px-3 py-2 text-xs text-danger-ink">{error}<button type="button" disabled={busy||loading} className="tercis-button tercis-button-neutral ml-2" onClick={()=>{void refresh();}}>Tentar novamente</button></p>}
     {progress.budgetId===budget.id&&progress.entries.length>0&&<ul className="upload-progress-list" aria-label="Progresso dos ficheiros">{progress.entries.map((entry,index)=><li key={index}><span>{entry.name}</span><progress max={100} value={entry.percent} aria-label={'Progresso de '+entry.name}/><small>{entry.state==='error'?'Falhou — tenta novamente':entry.state==='complete'?'Em quarentena':entry.state==='waiting'?'A aguardar':entry.percent+'%'}</small></li>)}</ul>}
-    {notice && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-700">{notice}</p>}
+    {notice && <p role="status" className="rounded-lg border border-border bg-selected-soft px-3 py-2 text-xs text-primary">{notice}</p>}
 
     <div className="attachment-inventory">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <h3 className="text-[12px] font-bold text-slate-800">Anexos do orçamento</h3>
-        <span className="text-[11px] text-slate-500">{fileSize(items.reduce((sum,item)=>sum+item.size_bytes,0))}{more?' carregados':''}</span>
+        <h3 className="text-[12px] font-bold text-ink">Anexos do orçamento</h3>
+        <span className="text-[11px] text-muted">{fileSize(items.reduce((sum,item)=>sum+item.size_bytes,0))}{more?' carregados':''}</span>
       </div>
       {items.length>0&&<div className="attachment-library-tools">
         <div className="attachment-filters" role="group" aria-label="Tipos de anexos">{([['all','Todos',items.length],['documents','Documentos',items.length-photoCount],['photos','Fotografias',photoCount],['review','Por validar',items.length-readyCount]] as const).map(([key,label,count])=><button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label}<span>{count}</span></button>)}</div>
         <label className="attachment-search"><Search size={15}/><Input bare type="search" aria-label="Pesquisar anexos carregados" placeholder="Pesquisar ficheiros…" value={query} onChange={event=>setQuery(event.target.value)}/></label>
       </div>}
-      {loading ? <p className="text-xs text-slate-500 p-3">A atualizar anexos…</p> :
+      {loading ? <p className="text-xs text-muted p-3">A atualizar anexos…</p> :
         filteredItems.length === 0 ? <div className="attachment-empty"><FolderOpen size={25}/><strong>{items.length?'Nenhum ficheiro encontrado':'Ainda não existem anexos neste orçamento.'}</strong><p>{items.length?'Experimenta outro nome ou tipo de ficheiro.':'Adiciona esquemas, fichas técnicas ou fotografias para reunir a documentação desta proposta.'}</p>{items.length>0&&<button type="button" onClick={()=>{setQuery('');setFilter('all');}} className="tercis-button tercis-button-neutral">Limpar pesquisa</button>}</div> :
         <ul className="attachment-file-list">
           {filteredItems.map(item => <li key={item.id} className="tercis-attachment-row">
@@ -348,13 +348,13 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
                 {item.mime_type.startsWith('image/') ? <Image size={19}/> : <FileText size={19}/>}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-[12px] font-semibold text-slate-900" title={item.file_name}>{item.file_name}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="truncate text-[12px] font-semibold text-ink" title={item.file_name}>{item.file_name}</p>
+                <p className="text-[11px] text-muted">
                   {Math.ceil(item.size_bytes / 1024)} KB · {new Date(item.created_at).toLocaleDateString('pt-PT')}
                 </p>
               </div>
             </div>
-            <span className={`inline-flex gap-1 items-center text-[11px] font-semibold ${item.scan_status==='clean'?'text-emerald-700':item.scan_status==='infected'?'text-rose-700':'text-amber-700'}`}>
+            <span className={`inline-flex gap-1 items-center text-[11px] font-semibold ${item.scan_status==='clean'?'text-success-ink':item.scan_status==='infected'?'text-danger-ink':'text-warning-ink'}`}>
               {item.scan_status==='clean' && <CheckCircle2 size={14}/>}
               {LABELS[item.scan_status] || 'Em quarentena'}
             </span>

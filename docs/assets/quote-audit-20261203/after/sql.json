@@ -1,0 +1,26 @@
+{
+  "scope": "two-local-postgres-clusters",
+  "generatedAt": "2026-12-03T19:08:17.068Z",
+  "image": "public.ecr.aws/supabase/postgres:17.12.0.000",
+  "migrations": 80,
+  "sqlRegressions": 70,
+  "tables": 29,
+  "budgetRows": 9,
+  "backupSha256": "bd5c131056cca2fa1369f0e8a30fb93554503d8cae8d1701686edbe32cfb17d6",
+  "policiesFunctionsOwnersAndAclsMatch": true,
+  "privateSchemaGrantCorruptionDetected": true,
+  "concurrentLoad": {
+    "clients": 30,
+    "transactions": 38156,
+    "failures": 0
+  },
+  "rlsDenialAfterRestore": true,
+  "archiveFiles": 2,
+  "corruptFileDetected": true,
+  "durationMs": 110453,
+  "independentClusters": true,
+  "independentHost": false,
+  "realAuthService": false,
+  "realStorageApi": false,
+  "productionValidated": false
+}

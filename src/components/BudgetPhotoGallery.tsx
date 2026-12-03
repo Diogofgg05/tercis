@@ -82,13 +82,13 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
   },[open,budgetId,visibleKey,revision]);
 
   if(photos.length===0)return null;
-  return <section className="photo-gallery rounded-xl border border-slate-200 bg-[#fbfcfe] p-3.5">
+  return <section className="photo-gallery rounded-xl border border-border bg-surface p-3.5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h3 className="flex items-center gap-2 text-[12px] font-bold text-slate-800">
-          <Images size={16} className="text-blue-700"/> Fotografias validadas
+        <h3 className="flex items-center gap-2 text-[12px] font-bold text-ink">
+          <Images size={16} className="text-primary"/> Fotografias validadas
         </h3>
-        <p className="text-[11px] text-slate-500 mt-1">
+        <p className="text-[11px] text-muted mt-1">
           {photos.length} {photos.length===1?'imagem':'imagens'} privadas · antivírus concluído
         </p>
       </div>
@@ -98,7 +98,7 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
       </button>
     </div>
     {open&&<div className="mt-4">
-      {loading&&<p role="status" className="text-xs text-slate-500 flex items-center gap-2">
+      {loading&&<p role="status" className="text-xs text-muted flex items-center gap-2">
         <RefreshCw size={14} className="animate-spin"/> A carregar fotografias privadas…
       </p>}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
@@ -108,14 +108,14 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
             disabled={!preview}
             aria-label={'Ver fotografia '+item.file_name}
             onClick={()=>setSelected(item.id)}
-            className="group overflow-hidden rounded-xl bg-white border border-slate-200 text-left disabled:cursor-default">
+            className="group overflow-hidden rounded-xl bg-surface border border-border text-left disabled:cursor-default">
             {preview?<img src={preview.url} alt={item.file_name}
               className="w-full aspect-[4/3] object-cover transition-transform duration-200 group-hover:scale-[1.03]"/>
-              :<div className="w-full aspect-[4/3] flex flex-col gap-2 items-center justify-center text-slate-400">
+              :<div className="w-full aspect-[4/3] flex flex-col gap-2 items-center justify-center text-subtle">
                 <Images size={23}/>
                 <span className="text-[10px]">Indisponível</span>
               </div>}
-            <span className="block px-2.5 py-2 text-[11px] font-medium text-slate-700 truncate">
+            <span className="block px-2.5 py-2 text-[11px] font-medium text-ink truncate">
               {item.file_name}
             </span>
           </button>;
@@ -125,7 +125,7 @@ export function BudgetPhotoGallery({budgetId,items}:{budgetId:string;items:Clean
         className="tercis-button tercis-button-neutral mt-3" onClick={()=>setShowCount(v=>v+6)}>
         Mostrar mais fotografias
       </button>}
-      {error&&<p role="alert" className="text-xs text-rose-700 mt-2">{error} <button type="button" className="underline" onClick={()=>setRevision(value=>value+1)}>Voltar a carregar</button></p>}
+      {error&&<p role="alert" className="text-xs text-danger-ink mt-2">{error} <button type="button" className="underline" onClick={()=>setRevision(value=>value+1)}>Voltar a carregar</button></p>}
     </div>}
     <WorkspaceDialog open={Boolean(selectedPhoto)} onClose={()=>setSelected(null)}
       title={selectedPhoto?.name||'Fotografia'} size="wide" icon={<Images size={23}/>} eyebrow="Galeria técnica"

@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-03",
+  "baselineRevision": "4e86f5e7666ae73204748eb26a287672d50273d7",
+  "baselineEvidenceCommit": "8b9d70c",
+  "financialFixCommit": "6d24b1f",
+  "branch": "audit/quotes-20261203",
+  "branchTests": 135,
+  "branchMigrations": 80,
+  "branchSqlRegressions": 70,
+  "branchBrowserCaptures": 50,
+  "branchAxeViolations": 0,
+  "concurrentWriteRacePassed": true,
+  "pdfPagesRenderedAndVisuallyReviewed": 4,
+  "wip": {
+    "scope": "uncommitted Studio/Design-System working tree; product baseline is separate",
+    "frontendTests": 149,
+    "migrations": 81,
+    "sqlRegressionFiles": 71,
+    "browserAudits": 62,
+    "browserPageErrors": [],
+    "functionalAssertionsReachedFinalAccessibilityCheck": true,
+    "overallBrowserSuitePassed": false,
+    "statesWithViolations": [
+      {
+        "state": "list-1440",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".tercis-brand-copy > .text-\\[10px\\].block.text-muted"
+              ],
+              [
+                "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                ".tercis-sidebar-avatar"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "state": "overview-1440",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".quote-financial-total > span"
+              ],
+              [
+                ".quote-financial-total > small"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "state": "submitted-1440",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".text-\\[10px\\].font-medium.block"
+              ],
+              [
+                "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                ".tercis-sidebar-avatar"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "state": "email-composer-1440",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".text-\\[10px\\].block.font-medium"
+              ],
+              [
+                "section[aria-label=\"Principal\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Gestão\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                "section[aria-label=\"Administração\"] > .tercis-sidebar-section-title"
+              ],
+              [
+                ".tercis-sidebar-avatar"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "newSourceFixTests": [
+      "incomplete catalog results rejected",
+      "manufacturer reference precedes reused code",
+      "conflict merge prunes stale metadata links"
+    ],
+    "productionValidated": false
+  },
+  "files": [
+    {
+      "file": "after/before-nonfinite-postgres.json",
+      "sha256": "deace7988140a421e46cd3919f2eabf0b92397b674ed62e23e663affd7b510e8"
+    },
+    {
+      "file": "after/build.txt",
+      "sha256": "413b8bef92ebd850bc59062897123cd7d96bcc55d0dc7805a927975e9046ae2a"
+    },
+    {
+      "file": "after/captures.json",
+      "sha256": "542dcb9bf66c58a4663148586ace2d5b03da0394d250646c2fd355e031788242"
+    },
+    {
+      "file": "after/captures.txt",
+      "sha256": "8f0b3bc4e1ab1580f5411a13d1ef731c45998f022aa1fd98aac94f2e50fc501e"
+    },
+    {
+      "file": "after/concurrent-save.json",
+      "sha256": "3ed6e4f27815acebfaebad6ae8059e74935b3f52d0401b0a3a16ea6b53841bc0"
+    },
+    {
+      "file": "after/concurrent.txt",
+      "sha256": "881d6fca070440c0c2330d6b1b5f5ce37dbd7e0683ea6d4a0b3ad49dd3f6cc28"
+    },
+    {
+      "file": "after/cost-blocked.png",
+      "sha256": "a08089d9f87288d53ed9249ca1b16e8b2985620100ef7fef922c0ff8ee11ee1f"
+    },
+    {
+      "file": "after/experience.txt",
+      "sha256": "861fdba1d6561288641b30394a6cfef15819bf4a914ee3c6075e41de151e3499"
+    },
+    {
+      "file": "after/financial-inputs.json",
+      "sha256": "72dafeca54a11e4dfa3a6b8ac15203c8a160300aaaf1412c456b3b14929a278f"
+    },
+    {
+      "file": "after/frontend.txt",
+      "sha256": "aedafee74664b4d6b12a1b0e6f5548f5d825c2b55e965abf93b07261abefdf51"
+    },
+    {
+      "file": "after/lint.txt",
+      "sha256": "4c4fefc196b8e7b838285556eec248f5847ba3c1288f00cfc83dfb6d0a694d35"
+    },
+    {
+      "file": "after/numeric-browser.txt",
+      "sha256": "07e9b1022a297d8e17faee68f9b871559641981c2fee74965b0a803cc10a3d86"
+    },
+    {
+      "file": "after/pdf.json",
+      "sha256": "abf42cb5e5e38432355aa275315afaf0f7810ced2737845daa236e5b7c66cf60"
+    },
+    {
+      "file": "after/pdf.txt",
+      "sha256": "f41f3ddaa0ae6b08118530c51272d3607813c84b8b9ee92a96e4bad2a027c6a2"
+    },
+    {
+      "file": "after/preview-desktop.png",
+      "sha256": "0c134f06bcff5a79bd23554d8ed4d5ee57720c8a431bd7add01d64c05ab6bd7d"
+    },
+    {
+      "file": "after/quote-1-page-1.png",
+      "sha256": "55c3b2eeea08cc8fe169d3d36e7ac926a1c50b2cb4e999aed371fac4c79f8ea2"
+    },
+    {
+      "file": "after/quote-60-page-1.png",
+      "sha256": "c53c977310be0c365713730aa9ffd0b11b94bcbd1a92e0675aba73e0b7085034"
+    },
+    {
+      "file": "after/quote-60-page-2.png",
+      "sha256": "51fcbd4a88967bece45bfe1a87d362ae600d148cfa96deefb5002f78469cc56e"
+    },
+    {
+      "file": "after/quote-60-page-3.png",
+      "sha256": "08c1bca20275f3728dc4e99c28144546c39fd3f90c4bba193d8ffe3fca6e810d"
+    },
+    {
+      "file": "after/sql.json",
+      "sha256": "b721938e80e3f09cafb81539bcea1359020c7948661aa199e3f927c9c717193c"
+    },
+    {
+      "file": "after/sql.txt",
+      "sha256": "e51bd5f2f8cfc070efeb0e560d57cf2792dd0761d4997e4d3322c96d3871d359"
+    },
+    {
+      "file": "after/typecheck.txt",
+      "sha256": "e71481b5494689eba7da25f945d1135361cb2ac499d4f5c4df50aa9beb89857e"
+    },
+    {
+      "file": "after/unit-price.png",
+      "sha256": "33e83194fa8385282a6eadda16c40417540ad06f30f3e5b613991973c7adbf55"
+    },
+    {
+      "file": "after/workflow-browser.txt",
+      "sha256": "5c4dd28999814b974e98fc049ce6e767f26550af48640af887c02696358ef8f4"
+    },
+    {
+      "file": "baseline/build.txt",
+      "sha256": "5603caa8f6f0397a48361be913a234716af9728503ba4f954d9046e74e62a983"
+    },
+    {
+      "file": "baseline/captures.json",
+      "sha256": "4a41cba2e0490142b2cdf35564eebca7a592405ce949a0ae33daf5084f74bcd5"
+    },
+    {
+      "file": "baseline/client-portal-mobile.png",
+      "sha256": "3c44498d2334d3c31b956db9d2904355da5d3ed9e662513e4604978187ad6d58"
+    },
+    {
+      "file": "baseline/client-response-confirm.png",
+      "sha256": "ab11380aff292cf8b56028c70b62e394dea865c0f09a6fd79c95618e2ddfc455"
+    },
+    {
+      "file": "baseline/consultation-drawer.png",
+      "sha256": "7c2be63409a4a956a54d20d09322681deceae54aebfa7efdec527a92a28b1401"
+    },
+    {
+      "file": "baseline/editor-files-1440.png",
+      "sha256": "56fdf0e58cacce2a088e907b8a9990e6b9b652ede191cbca71e7a6fecef0efb0"
+    },
+    {
+      "file": "baseline/editor-info-1920.png",
+      "sha256": "9677856e88fc59c46b7905cac988c7e7fb02fe587ec07f18662f4acf7b427a86"
+    },
+    {
+      "file": "baseline/editor-info-390.png",
+      "sha256": "e39e7038ffdf18b67e8007375138548867c3fa6773b5cf805e5081eb527e3656"
+    },
+    {
+      "file": "baseline/editor-items-1440.png",
+      "sha256": "cdbcb1d880ff7f3e1bddef6c89ae0ea91491abf0c9a9b33df00edbc8dcfc9311"
+    },
+    {
+      "file": "baseline/experience.txt",
+      "sha256": "1e012ba35b5d687531c0d9a88ba446ecd3c3ba92ae2009846ad2191833bf3ef1"
+    },
+    {
+      "file": "baseline/financial-client.json",
+      "sha256": "1a1895e9d4561a770e81ccc646c90d72cbe78cb5bd838ade5c8b8549564b4dac"
+    },
+    {
+      "file": "baseline/financial-postgres.json",
+      "sha256": "2a1a6b2beca108c0f565f668b06af63bfde9b6853fb38cbba7bcca239b19914a"
+    },
+    {
+      "file": "baseline/frontend.txt",
+      "sha256": "d5e2a1ce43be8de0037cb01689518f0b62d3b37b3c0198ac466eba6176b2919f"
+    },
+    {
+      "file": "baseline/interactions.txt",
+      "sha256": "8c2b14eb63802b753a90d6e69c35ea0fcc53083a596f343ff41c8cb712d862dc"
+    },
+    {
+      "file": "baseline/lint.txt",
+      "sha256": "4c4fefc196b8e7b838285556eec248f5847ba3c1288f00cfc83dfb6d0a694d35"
+    },
+    {
+      "file": "baseline/list-board-1024.png",
+      "sha256": "674d57f3f7dd7fcc02dd1710ccc36eb5caae2fc955575e42c3f37c323a6d3186"
+    },
+    {
+      "file": "baseline/list-cards-390.png",
+      "sha256": "cea05c8ee21b2f36be5cfcd637b431606c17e5ed1edba3eba4cbc193031e3f9a"
+    },
+    {
+      "file": "baseline/list-table-1440.png",
+      "sha256": "61499fa4a229d1ba77e1b0a1ca38f02c414e9969c222d277056ce47e10479dac"
+    },
+    {
+      "file": "baseline/manifest.json",
+      "sha256": "74170cfa33dcedf5fc822f27bdc5a1ac62e0310c4e39ef29e1c1345e544b910a"
+    },
+    {
+      "file": "baseline/preview-desktop.png",
+      "sha256": "57ef7f1ff3ae3805a1a2f79deafee7a11ff5cb064dfc498159b9982a28295154"
+    },
+    {
+      "file": "baseline/preview-mobile.png",
+      "sha256": "b1f56f49f27a173e08e3b4c62eeed873c8ecdb670c0a2baf38e18443ee9e702e"
+    },
+    {
+      "file": "baseline/published-detail-email-history.png",
+      "sha256": "26e9df8a1fa049fade1613a53604c41c80f8c07e2992c554afa2cbdcccc914a7"
+    },
+    {
+      "file": "baseline/sql-baseline.json",
+      "sha256": "a6187a85550f59e5c3205eb46a3435f4ddcd02a86c94f801b3245c52ab97534e"
+    },
+    {
+      "file": "baseline/sql.txt",
+      "sha256": "0c65baf3bea9fad9243d6335c7cd292c7c3afe82e152f2d9942f7f856edd8437"
+    },
+    {
+      "file": "baseline/typecheck.txt",
+      "sha256": "e71481b5494689eba7da25f945d1135361cb2ac499d4f5c4df50aa9beb89857e"
+    },
+    {
+      "file": "baseline/workflow-confirm.png",
+      "sha256": "9c83ba103babfa193a16e2ad04b4ec5ed923e0b161d8ad7cf5a8c2dbf82ef23b"
+    },
+    {
+      "file": "baseline/workspace.txt",
+      "sha256": "22475d2825097ea59973be2a8f9599a9cd3d86d892f481b8dad5b7b09c1c6a56"
+    },
+    {
+      "file": "studio-wip/after-browser.txt",
+      "sha256": "e8fe0ad080c8402f0453d79aa38a030a825f6a603f476cc3537f3367cb771392"
+    },
+    {
+      "file": "studio-wip/after-build.txt",
+      "sha256": "51bae8dda60462a3c211a7cb1eaaceedc9abf167cf10672b50a026c66e5bf2b8"
+    },
+    {
+      "file": "studio-wip/audit-fixes.json",
+      "sha256": "e4365e1988192ba0e5e78991b18272b9736504be0e89d0888147a21bf0d200e0"
+    },
+    {
+      "file": "studio-wip/audit-fixes.patch",
+      "sha256": "d85f76d65e80c9d62127ffc65d31f050d8d8c9679ff0d106e6ca15e49358c580"
+    },
+    {
+      "file": "studio-wip/email-composer-1440.png",
+      "sha256": "58a6244215f65ec3eab489f7a52b1d13b685dd1db44fbb32aab2437cdf052ae4"
+    },
+    {
+      "file": "studio-wip/failure.json",
+      "sha256": "c384c47db6fb0d4233ed014d8ece4341e35b3ddc847ec6208d38a238b165180d"
+    },
+    {
+      "file": "studio-wip/frontend.txt",
+      "sha256": "df4eb9243b8f5f67b1a8c474576ada1a183f25feb71557dde9c1f16f9f4b39c9"
+    },
+    {
+      "file": "studio-wip/items-1440.png",
+      "sha256": "381f2eb9d5543ddabdc711591f85c32c16afebe0215d0f8af8416b2eae2a42ed"
+    },
+    {
+      "file": "studio-wip/lint.txt",
+      "sha256": "4c4fefc196b8e7b838285556eec248f5847ba3c1288f00cfc83dfb6d0a694d35"
+    },
+    {
+      "file": "studio-wip/list-1440.png",
+      "sha256": "c4031e044d022969b59f271c4e56212865937f26027c4d3d7aa9a75334b9824d"
+    },
+    {
+      "file": "studio-wip/overview-1440.png",
+      "sha256": "c4f6320956a5debbaa025859a4a9d54fde5cdf078c136a802b9d91d88667aa14"
+    },
+    {
+      "file": "studio-wip/panels-1440.png",
+      "sha256": "bc6d6e1a4f4ee01f949b97bf1369abf4628b771d7828c1e2c38ce5b58be1ab59"
+    },
+    {
+      "file": "studio-wip/result.json",
+      "sha256": "0d6f576754da16de9a3aabbeada6b12ca9cc4e27684f4890aa57c65bf9135429"
+    },
+    {
+      "file": "studio-wip/source-sha256.json",
+      "sha256": "7ce5e993515c89389d25fbcb8afead2916a0217c4a411e86e2fb158c77e01509"
+    },
+    {
+      "file": "studio-wip/sql.txt",
+      "sha256": "5951ca8e62107441bf9a3471a2cc3298809fa7bcf86503c74d819ca095f4203f"
+    },
+    {
+      "file": "studio-wip/typecheck.txt",
+      "sha256": "e71481b5494689eba7da25f945d1135361cb2ac499d4f5c4df50aa9beb89857e"
+    }
+  ]
+}

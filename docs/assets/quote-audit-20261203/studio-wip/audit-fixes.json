@@ -1,0 +1,77 @@
+{
+  "scope": "Critical/correctness changes applied to the preserved, uncommitted Studio tree after its real captures. This patch is a review artifact against that snapshot, not against 4e86f5e. The numeric SQL migration and common baseline tests are committed separately in 6d24b1f.",
+  "format": "Unified diff with zero context; git apply requires --unidiff-zero. Changes are already applied in the main working tree.",
+  "patchSha256": "d85f76d65e80c9d62127ffc65d31f050d8d8c9679ff0d106e6ca15e49358c580",
+  "files": [
+    {
+      "file": "src/calc.ts",
+      "beforeSha256": "449ab0461ee07c42ccce446aebe3c80a4606e1c2904d76fac235b9fc1a408a37",
+      "afterSha256": "12f362b325800ba6d98c34399311f7a582b25012b9125aad2a278fdb5434cbee"
+    },
+    {
+      "file": "src/lib/budgetNumbers.ts",
+      "beforeSha256": null,
+      "afterSha256": "b845dd7877db576d171cb7ec616e4e8a8982e70919e8d149e672103ea18f8b00"
+    },
+    {
+      "file": "src/lib/budgetItems.ts",
+      "beforeSha256": "3eb0720b0d51d4dca3add1854fd656b01585d776feeddd96c4c7f9f62613d934",
+      "afterSha256": "ca7a3b4d9f5936f3351636046204a13fc94f3ceaf0c29bcafe31e33ec730d829"
+    },
+    {
+      "file": "src/lib/budgetValidation.ts",
+      "beforeSha256": "d4e20f00fb66ef145acee8ddf39c263c8d74cecf687cbcc6a71feade422d36e0",
+      "afterSha256": "be5ecf4763e019d77120bd2db1dfba2aeaee2f77dd2924327c5fb218e840a434"
+    },
+    {
+      "file": "src/lib/budgetConflict.ts",
+      "beforeSha256": "147876c96dca3cdfea77260b71d38f80e891184c2eb8c3daffc064568e4d8634",
+      "afterSha256": "99b77ddeed4d6ddfda84b4715100c35d9c38bb5ce1e47cac8cec97f8b58cfaf2"
+    },
+    {
+      "file": "src/lib/quoteDocument.ts",
+      "beforeSha256": "f475bbc8be4b86b7505510f9bfd798644049bfecec17867384d19b0aeebfec97",
+      "afterSha256": "ec7bc83381cc3630dd972521c02f85fcbd1f36728dcd3b603cae14ebf0298963"
+    },
+    {
+      "file": "src/components/budget-editor/EditorFields.tsx",
+      "beforeSha256": "ddfe9c9507e3c55c21583a2b680991403cd364ac1e7035e5762460ee2c2a0a21",
+      "afterSha256": "5477e7428707bdc4f67133a1de52be84dda850e3ae8a06e8a217088cc798b0ac"
+    },
+    {
+      "file": "src/components/budget-editor/FinancialSummary.tsx",
+      "beforeSha256": "8c3adc3d5c709198fc805251af33df24bcd452948ef957f4461e91890252edd9",
+      "afterSha256": "8c76616938dacbc7fe29eebad46ef6ff7a07653e43f44f4ae8298a756faaadbd"
+    },
+    {
+      "file": "src/views/BudgetEditor.tsx",
+      "beforeSha256": "a9ce6b9dd9b94d1a327311d58edf347c0ce8889e707aa021803597494e609f34",
+      "afterSha256": "e9ef00798e099d967ebb46012fe84ff0dd0d688f36196e605f06291b97951729"
+    },
+    {
+      "file": "src/views/BudgetDetail.tsx",
+      "beforeSha256": "321bdc81d07d56aeb32c43a1848c48d08d498dccf5591f772e52ddaa100ce8c5",
+      "afterSha256": "1e851ab5d524a22d82e4c915d60a83d0c28aa41002287ea3a7e41b58132eb331"
+    },
+    {
+      "file": "src/quotation/StudioItems.tsx",
+      "beforeSha256": "876a1f4a172977736e909cd13e5da362f45bd77e762a846600f9f28ba7b6d31c",
+      "afterSha256": "a9b0e90b64ff7514c10f9b5c88cd1b66c5d4824e248b2e37754f186a75434ea8"
+    },
+    {
+      "file": "src/quotation/ItemTechnicalDetails.tsx",
+      "beforeSha256": "24b2d9578a6dc1a24faa1075e2cb70104d9de313e72d8c5721adf88bf80ff984",
+      "afterSha256": "ecfab9e8267022db9d6392ffebb4bdc83b86acc1743d176ed0f5d2bafd40959f"
+    },
+    {
+      "file": "src/quotation/catalogLookup.ts",
+      "beforeSha256": null,
+      "afterSha256": "014743f3147c26cd60d074fa7a03713ed2e9995b61068a775e216128057a9ed8"
+    },
+    {
+      "file": "tests/frontend/quotation-studio-audit.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "f5f820361de22afb44e52c2f8bdc55efe57d06d2c058d75f067e0ab1606440f5"
+    }
+  ]
+}

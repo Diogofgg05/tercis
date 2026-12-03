@@ -576,6 +576,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_panels_regression.sql
       - name: Verify saved percentages and published quote totals agree
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_money_consistency_regression.sql
+      - name: Reject silent financial rounding and non-finite quote values
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/quote_numeric_contract_regression.sql
       - name: Verify complete customer history and literal quote search
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/portal_pagination_literal_search_regression.sql
       - name: Verify client directory counts include all scoped quotes
@@ -614,6 +616,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/operational_health_regression.sql
       - name: Verify consent-based multi-tenant client/supplier links
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/intercompany_business_links_regression.sql
+      - name: Verify Quotation Studio atomic saves, history, isolation, MFA and email copy
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/quotation_studio.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

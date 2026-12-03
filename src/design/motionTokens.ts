@@ -1,2 +1,3 @@
-export const studioMotion={duration:.22,ease:[.2,.75,.25,1] as [number,number,number,number]};
-export const studioSpring={type:'spring' as const,stiffness:430,damping:38,mass:.8};
+import {tercisUI,uiDuration} from './tercis-ui';
+export const studioMotion={duration:uiDuration.normal,ease:tercisUI.motion.ease as [number,number,number,number]};
+export const studioSpring={type:'spring' as const,stiffness:tercisUI.motion.stiffness,damping:tercisUI.motion.damping,mass:tercisUI.motion.mass};

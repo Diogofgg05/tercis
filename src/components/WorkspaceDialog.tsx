@@ -113,8 +113,8 @@ export function WorkspaceDialog({
           <span className="tercis-dialog-mark" aria-hidden="true">{icon??<Layers size={21}/>}</span>
           <div className="min-w-0 flex-1">
             <span className="tercis-dialog-eyebrow">{eyebrow}</span>
-            <h2 id={headingId} className="text-[17px] font-bold tracking-tight text-slate-900">{title}</h2>
-            {description && <p id={descriptionId} className="text-xs text-slate-500 mt-1 leading-5">{description}</p>}
+            <h2 id={headingId} className="text-[17px] font-bold tracking-tight text-ink">{title}</h2>
+            {description && <p id={descriptionId} className="text-xs text-muted mt-1 leading-5">{description}</p>}
           </div>
           <Button variant="ghost" size="icon" onClick={() => closeRef.current()} disabled={busy}
             aria-label="Fechar janela" className="tercis-modal-close"><X size={19}/></Button>

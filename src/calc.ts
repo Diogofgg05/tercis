@@ -46,6 +46,12 @@ export function formatCurrency(value: number): string {
   return value.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
 }
 
+/** Unit prices are calculated/stored at four decimals; totals stay at cents. */
+export function formatUnitPrice(value:number):string{
+  if(!Number.isFinite(value))return '—';
+  return value.toLocaleString('pt-PT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:4});
+}
+
 export function formatPercent(value: number, digits = 1): string {
   return value.toFixed(digits) + '%';
 }

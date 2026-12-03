@@ -26,7 +26,7 @@ export function PlatformOperationsPage(){
   useAutomaticRead('platform-services',load,true,()=>!loading,60000);
   const turnConfigured=(()=>{try{return JSON.parse(import.meta.env.VITE_RTC_ICE_SERVERS_JSON||'[]').some((s:{urls:string|string[]})=>(Array.isArray(s.urls)?s.urls:[s.urls]).some(url=>/^turns?:/.test(url)));}catch{return false;}})();
   return <div className="platform-operations space-y-4">
-    <p className="text-xs text-slate-500">Configuração da plataforma. Disponível apenas ao proprietário.</p>
+    <p className="text-xs text-muted">Configuração da plataforma. Disponível apenas ao proprietário.</p>
     {error&&<p role="alert" className="chat-error">{error}</p>}
     <div className="platform-service-grid">
       <article className="tercis-card"><Mail size={22}/><div><h3>Email de propostas</h3><span className="platform-service-state">{!services?'Por verificar':services.email.ready?'Configurado':services.email.state==='disabled'?'Desativado':'Configuração incompleta'}</span><p>Prepara a proposta, confirma o destinatário e acompanha a entrega. A publicação no portal é independente do email.</p>{services?.email.state!=='configured'&&<small>Falta configurar remetente, domínio e serviço de envio.</small>}</div></article>
