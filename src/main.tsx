@@ -25,6 +25,7 @@ import './design/workspace-ui.css';
 import './quotation/studio.css';
 import './design/tercis-components.css';
 import './design/cards.css';
+import './quotation/operations.css';
 
 // Apply saved density before first paint to prevent layout jumping.
 applyDensity(readDensity());

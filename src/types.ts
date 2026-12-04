@@ -170,7 +170,7 @@ export interface CommercialDocument {
   public_notes?:string;
 }
 export interface BudgetPanel {id:string;name:string;serial_number:string}
-export type QuoteGroupKind='materials'|'labour'|'overheads'|'services'|'unclassified';
+export type QuoteGroupKind='materials'|'labour'|'programming'|'assembly'|'transport'|'travel'|'consumables'|'overheads'|'services'|'unclassified';
 export interface QuoteGroup {id:string;name:string;kind:QuoteGroupKind}
 export interface QuoteStudio {
   schema:1;

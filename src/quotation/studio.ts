@@ -4,7 +4,8 @@ import {addCents,roundDecimal,totalAfterTax} from '../domain/decimal';
 import {percentageRatio} from '../../supabase/functions/_shared/decimal';
 
 export const emptyStudio=():QuoteStudio=>({schema:1,groups:[],assignments:{},panel_specs:{}});
-export const groupKinds={materials:'Materiais',labour:'Mão de obra',overheads:'Encargos',services:'Serviços',unclassified:'Por classificar'} as const;
+export const MAX_QUOTE_ITEMS=5000;
+export const groupKinds={materials:'Materiais',labour:'Mão de obra',programming:'Programação',assembly:'Montagem',transport:'Transporte',travel:'Deslocações',consumables:'Consumíveis',overheads:'Custos indiretos',services:'Serviços',unclassified:'Por classificar'} as const;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function validateStudio(value:unknown,items:BudgetItem[],panels:Budget['panels']=[]):QuoteStudio{
  if(!value||typeof value!=='object')throw Error('Estrutura do workspace inválida.');
@@ -21,7 +22,8 @@ export function validateStudio(value:unknown,items:BudgetItem[],panels:Budget['p
  return s;
 }
 export function pruneStudio(studio:QuoteStudio,items:BudgetItem[],panels:Budget['panels']):QuoteStudio{
- return {...studio,assignments:Object.fromEntries(Object.entries(studio.assignments).filter(([id,group])=>items.some(i=>i.id===id)&&studio.groups.some(g=>g.id===group))),panel_specs:Object.fromEntries(Object.entries(studio.panel_specs).filter(([id])=>panels?.some(p=>p.id===id)).map(([id,spec])=>{if(spec.group_id&&!studio.groups.some(g=>g.id===spec.group_id)){const copy={...spec};delete copy.group_id;return [id,copy];}return [id,spec];}))};
+ const ids=new Set(items.map(i=>i.id)),groups=new Set(studio.groups.map(g=>g.id));
+ return {...studio,assignments:Object.fromEntries(Object.entries(studio.assignments).filter(([id,group])=>ids.has(id)&&groups.has(group))),panel_specs:Object.fromEntries(Object.entries(studio.panel_specs).filter(([id])=>panels?.some(p=>p.id===id)).map(([id,spec])=>{if(spec.group_id&&!groups.has(spec.group_id)){const copy={...spec};delete copy.group_id;return [id,copy];}return [id,spec];}))};
 }
 export function quotationAnalysis(budget:Pick<Budget,'items'|'include_tax'|'tax_rate'|'studio'>){
  const items=budget.items??[],net=grandTotal(items),gross=totalAfterTax(net,budget.tax_rate,budget.include_tax);
@@ -29,8 +31,9 @@ export function quotationAnalysis(budget:Pick<Budget,'items'|'include_tax'|'tax_
  const beforeDiscount=addCents(items.map(i=>calcItem({...i,discount:0}).subtotal));
  const profit=addCents([net,-costs]);
  const ratio=percentageRatio;
+ const kinds=new Map(budget.studio?.groups.map(g=>[g.id,g.kind]));
  const distribution=Object.fromEntries(Object.keys(groupKinds).map(kind=>[kind,addCents(items.filter(i=>{
-  const group=budget.studio?.groups.find(g=>g.id===budget.studio?.assignments[i.id??'']);return (group?.kind??'unclassified')===kind;
+  return (kinds.get(budget.studio?.assignments[i.id??'']??'')??'unclassified')===kind;
  }).map(i=>calcItem({...i,margin:0,discount:0}).subtotal))])) as Record<keyof typeof groupKinds,number>;
  return {net,gross,costs,beforeDiscount,discount:addCents([beforeDiscount,-net]),profit,vat:addCents([gross,-net]),margin:ratio(profit,net),markup:ratio(profit,costs),distribution,pending:items.filter(i=>i.price_pending).length};
 }

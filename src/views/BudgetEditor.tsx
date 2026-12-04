@@ -32,6 +32,7 @@ import {StudioHistory} from '../quotation/StudioHistory';
 import {PanelSpecifications} from '../quotation/PanelSpecifications';
 import {BomImport} from '../quotation/BomImport';
 import {MaterialSets} from '../quotation/MaterialSets';
+import {DocumentTemplates} from '../quotation/DocumentTemplates';
 import {ItemTechnicalDetails} from '../quotation/ItemTechnicalDetails';
 import {completeCatalogCandidates} from '../quotation/catalogLookup';
 import {emptyStudio,pruneStudio,quotationAnalysis} from '../quotation/studio';
@@ -124,6 +125,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const readOnly=initialBudget.status!=='rascunho'||Boolean(initialBudget.archived_at);
   const [railOpen,setRailOpen]=useState(()=>window.matchMedia('(min-width:1181px)').matches),[importOpen,setImportOpen]=useState(false),[setsOpen,setSetsOpen]=useState(false),[previewZoom,setPreviewZoom]=useState(100);
   const [templateSelection,setTemplateSelection]=useState<string[]|null>(null);
+  const [documentTemplatesOpen,setDocumentTemplatesOpen]=useState(false);
   const [technicalItem,setTechnicalItem]=useState<BudgetItem|null>(null);
   const [selectedPanel,setSelectedPanel]=useState('');
   useEffect(()=>{const media=window.matchMedia('(min-width:1181px)'),collapse=(event:MediaQueryListEvent)=>{if(!event.matches)setRailOpen(false);};media.addEventListener('change',collapse);return()=>media.removeEventListener('change',collapse);},[]);
@@ -267,7 +269,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     onChange(updated);
   }, [budget, onChange,readOnly,studio.available]);
   function replaceBudget(value:SharedBudget){if(readOnly)return;const next=normaliseEditorBudget({...value,...(studio.available&&!value.studio?{studio:emptyStudio()}: {})});setBudget(next);onChange(next);}
-  function appendItems(items:BudgetItem[]){if(readOnly||budget.items.length+items.length>500)return;replaceBudget({...budget,items:[...budget.items,...items]});setActiveSection('items');}
+  function appendItems(items:BudgetItem[]){if(readOnly||budget.items.length+items.length>5000)return;replaceBudget({...budget,items:[...budget.items,...items]});setActiveSection('items');}
   async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):completeCatalogCandidates(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true}));}
 
   function selectCustomer(id:string){
@@ -280,7 +282,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   }
 
   const addItem = useCallback(() => {
-    if(readOnly||budget.items.length>=500){setItemError('Esta proposta admite no máximo 500 linhas.');return;}
+    if(readOnly||budget.items.length>=5000){setItemError('Esta proposta admite no máximo 5000 linhas.');return;}
     if(!selectedComponent){setItemError('Seleciona primeiro um artigo ou serviço.');return;}
     let newItem:BudgetItem;
     try{newItem=prepareBudgetItem(selectedComponent,itemForm,pendingCost,crypto.randomUUID());}
@@ -330,7 +332,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
             <button type="button" onClick={()=>setPreviewOpen(true)} className="tercis-button tercis-button-neutral"><Eye size={16}/><span>Pré-visualizar</span></button>
             {onTransition&&availableStatuses.length>0&&!budget.is_example&&<div className="quote-workflow-actions">{availableStatuses.slice(0,1).map(target=><button key={target} type="button" disabled={saving||transitioning||unsaved} className={'tercis-button '+(readOnly?'tercis-button-primary':'tercis-button-neutral')} title={unsaved?'Aguarde a gravação das alterações.':undefined} onClick={()=>requestTransition(target)}>{transitionLabel(target)}</button>)}</div>}
             {!readOnly&&<button type="button" onClick={saveBudget} disabled={saving} className="tercis-button tercis-button-primary"><Save size={16}/><span>{saving?'A guardar…':'Guardar'}</span></button>}
-            <QuoteActionsMenu reference={budget.ref||'proposta'} actions={[{label:'Exportar PDF',icon:<Download size={16}/>,onSelect:exportDocument,disabled:!hasItems},...(onTransition&&!budget.is_example?availableStatuses.slice(1).map(target=>({label:transitionLabel(target),icon:<ChevronRight size={16}/>,onSelect:()=>requestTransition(target),disabled:saving||transitioning||unsaved})):[])]}/>
+            <QuoteActionsMenu reference={budget.ref||'proposta'} actions={[...(!readOnly?[{label:'Modelos de orçamento',icon:<FileText size={16}/>,onSelect:()=>setDocumentTemplatesOpen(true)}]:[]),{label:'Exportar PDF',icon:<Download size={16}/>,onSelect:exportDocument,disabled:!hasItems},...(onTransition&&!budget.is_example?availableStatuses.slice(1).map(target=>({label:transitionLabel(target),icon:<ChevronRight size={16}/>,onSelect:()=>requestTransition(target),disabled:saving||transitioning||unsaved})):[])]}/>
           </div>
         </div>
         <div className="quote-editor-meta">
@@ -403,7 +405,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
           {activeSection==='items'&&<>
             <section className="quote-editor-card quote-item-entry">
-              <header className="quote-card-heading quote-entry-heading"><span className="quote-entry-icon" aria-hidden="true"><PackagePlus size={21}/></span><div><h2>Adicionar artigo ou serviço</h2><p>Catálogo autorizado · pesquise por referência, nome, marca ou categoria.</p></div><button type="button" className="tercis-button tercis-button-neutral qs-import-trigger" onClick={()=>setImportOpen(true)} disabled={itemCount>=500}><FileSpreadsheet size={16}/> Importar BOM</button></header>
+              <header className="quote-card-heading quote-entry-heading"><span className="quote-entry-icon" aria-hidden="true"><PackagePlus size={21}/></span><div><h2>Adicionar artigo ou serviço</h2><p>Catálogo autorizado · pesquise por referência, nome, marca ou categoria.</p></div><button type="button" className="tercis-button tercis-button-neutral qs-import-trigger" onClick={()=>setImportOpen(true)} disabled={itemCount>=5000}><FileSpreadsheet size={16}/> Importar BOM</button></header>
               {isLoadingCatalog&&<p className="quote-field-note" role="status">A pesquisar catálogo…</p>}
               {catalogLoadError&&<div role="alert" className="quote-editor-alert">Não foi possível consultar o catálogo. <button type="button" onClick={()=>setCatalogRetry(value=>value+1)} className="underline">Tentar novamente</button></div>}
               <div className="quote-item-entry-grid" data-needs-cost={selectedComponent?.price_pending||undefined}>
@@ -444,8 +446,9 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         </aside>}
       </div>
       </fieldset>
-      {importOpen&&<BomImport open onClose={()=>setImportOpen(false)} onImport={appendItems} search={searchCatalog} remaining={500-itemCount}/>}
-      {setsOpen&&<MaterialSets key={profile?.id+':'+profile?.organization_id} open onClose={()=>setSetsOpen(false)} items={budget.items.filter(i=>!templateSelection||templateSelection.includes(i.id))} onInsert={appendItems} remaining={500-itemCount}/>}
+      {documentTemplatesOpen&&<DocumentTemplates budget={budget} canSave={persisted&&!unsaved&&!saving} onApply={replaceBudget} onClose={()=>setDocumentTemplatesOpen(false)}/>}
+      {importOpen&&<BomImport open onClose={()=>setImportOpen(false)} onImport={appendItems} search={searchCatalog} remaining={5000-itemCount}/>}
+      {setsOpen&&<MaterialSets key={profile?.id+':'+profile?.organization_id} open onClose={()=>setSetsOpen(false)} items={budget.items.filter(i=>!templateSelection||templateSelection.includes(i.id))} onInsert={appendItems} remaining={5000-itemCount}/>}
       {technicalItem&&<ItemTechnicalDetails key={technicalItem.id} item={technicalItem} search={searchCatalog} onClose={()=>setTechnicalItem(null)}/>}
       <p className="quote-editor-keyboard">Ctrl / ⌘ S · Guardar &nbsp; Alt I · Pesquisar artigos &nbsp; Os valores usam o mesmo cálculo da proposta e do PDF.</p>
       <WorkspaceDialog open={previewOpen} onClose={()=>setPreviewOpen(false)} title="Pré-visualização do orçamento" size="wide" icon={<FileText size={23}/>} eyebrow="Documento comercial · A4"

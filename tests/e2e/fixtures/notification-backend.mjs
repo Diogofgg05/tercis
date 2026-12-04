@@ -20,6 +20,17 @@ function query(table){
   const filters={};const qa=window.__qa;let selection='',offset=0,limit=Infinity,insertion=null,deleting=false;
   const execute=async(single=false)=>{
     qa.calls.push({table,filters:{...filters},single});
+    if(table==='quote_document_templates'){
+      const all=qa.documentTemplates??=[];
+      if(insertion){
+        if(all.some(row=>row.id===insertion.id))return {data:null,error:{code:'23505'}};
+        const source=qa.saved[insertion.source_budget_id]??qa.workspaceBudgets?.find(b=>b.id===insertion.source_budget_id);
+        if(!source||source.version!==insertion.source_version)return {data:null,error:{code:'40001'}};
+        all.unshift({...insertion,snapshot:{budget:source,items:source.budget_items??source.items,studio:source.studio}});return ok(null);
+      }
+      const rows=all.filter(row=>!filters.id||row.id===filters.id);
+      return ok(single?rows[0]:rows.slice(offset,offset+limit));
+    }
     if(table==='quote_material_templates'){
       const all=qa.materialSets??=[];
       if(deleting){qa.materialSets=all.filter(row=>row.id!==filters.id);return ok(null);}

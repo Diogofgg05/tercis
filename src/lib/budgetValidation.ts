@@ -13,6 +13,7 @@ export const commercialRequirements=[
 export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
  const issues:BudgetIssue[]=[];
  const add=(field:string,message:string,section:'info'|'items'='info',itemId?:string)=>issues.push({field,message,section,itemId});
+ if((b.items?.length??0)>5000)add('items','A proposta admite no máximo 5000 linhas.','items');
  if(!b.name.trim())add('name','Indique a referência / assunto da proposta.');
  if(!b.date)add('date','Indique a data de emissão.');
  if(!b.valid_until||Boolean(b.date&&b.valid_until<b.date))add('valid_until','A validade deve ser igual ou posterior à emissão.');

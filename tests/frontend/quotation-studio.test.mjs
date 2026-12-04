@@ -8,15 +8,51 @@ async function moduleURL(url){
  return 'data:text/javascript;base64,'+Buffer.from(source+'\n//# sourceURL='+url.href).toString('base64');
 }
 const load=async path=>import(await moduleURL(new URL('../../'+path,import.meta.url)));
-const {emptyStudio,validateStudio,pruneStudio,quotationAnalysis,simulateQuotation}=await load('src/quotation/studio.ts');
+const {emptyStudio,validateStudio,pruneStudio,quotationAnalysis,simulateQuotation,groupKinds}=await load('src/quotation/studio.ts');
 const {bomNumber,bomToItems,matchBom,readBom}=await load('src/quotation/bom.ts');
 const {duplicateBudgetDraft}=await load('src/domain/budget-drafts.ts');
 const {percentageRatio}=await load('supabase/functions/_shared/decimal.ts');
 const {saveBudgetCompatible}=await load('src/lib/budgetSave.ts');
 const {readBudgetForOpen}=await load('src/lib/budgetRead.ts');
 const {draftFields}=await load('src/lib/draftRecovery.ts');
+const {applyDocumentTemplate}=await load('src/quotation/templateContent.ts');
+const {parseQuoteMetrics}=await load('src/lib/quoteMetrics.ts');
+const {quotePreferenceKey,parseBudgetFilters}=await load('src/lib/quotePreferences.ts');
+test('metrics reject partial, corrupt and out-of-range server responses',()=>{
+ const valid={count:0,total:0,negotiation:0,approved:0,pending:0,expired:0,conversion:null};assert.deepEqual(parseQuoteMetrics(valid),valid);
+ for(const invalid of [{},{...valid,total:NaN},{...valid,pending:1},{...valid,conversion:101},{...valid,conversion:undefined},{...valid,count:.5}])assert.throws(()=>parseQuoteMetrics(invalid));
+});
+test('quote preferences isolate identities and tenants and constrain restored filters',()=>{
+ const a={id:'a',organization_id:'one',role:'company_admin'};
+ for(const other of [{...a,id:'b'},{...a,organization_id:'two'},{...a,role:'client'},{...a,company_id:'customer'}])assert.notEqual(quotePreferenceKey(a,'filters'),quotePreferenceKey(other,'filters'));
+ const f=parseBudgetFilters({query:'x'.repeat(1000),status:'constructor',archived:'true',sort:'sql',dateFrom:'not-a-date',companyId:'customer'});
+ assert.equal(f.query.length,100);assert.equal(f.status,'todos');assert.equal(f.sort,'date_desc');assert.equal(f.archived,false);assert.equal(f.dateFrom,'');assert.equal(f.companyId,'customer');
+});
 const group='00000000-0000-4000-8000-000000000101',panel='00000000-0000-4000-8000-000000000102';
 const quote={id:'q',ref:'Q1',name:'QA',status:'rascunho',version:2,organization_id:'org-a',include_tax:true,tax_rate:23,panels:[{id:panel,name:'Q1',serial_number:'SN'}],items:[{id:'one',description:'Material',unit_cost:10,quantity:100,margin:100,discount:0},{id:'two',description:'Labour',unit_cost:100,quantity:1,margin:0,discount:0}]};
+test('full templates copy content while preserving destination customer, version and identity',()=>{
+ const target={...quote,id:'destination',ref:'DEST',name:'Current proposal',version:17,company_id:'current-customer',created_by:'current-actor',date:'2026-12-03',valid_until:'2027-01-03',status:'rascunho'};
+ let id=0;const result=applyDocumentTemplate({budget:{...quote,company_id:'source-customer',status:'enviado'},items:quote.items},target,{id:'current-actor',role:'company_admin',organization_id:'org-a'},()=>String(++id));
+ for(const key of ['id','ref','name','version','company_id','created_by','date','valid_until','status'])assert.equal(result[key],target[key]);
+ assert.deepEqual(result.items.map(i=>i.id),['1','2']);assert.ok(result.items.every(i=>i.price_pending));assert.equal(result.panels[0].serial_number,'');
+ assert.equal(quote.items[0].id,'one');assert.equal(quote.panels[0].serial_number,'SN');
+});
+test('industrial cost categories reconcile without double counting revenue or cost',()=>{
+ for(const kind of Object.keys(groupKinds)){
+  const studio={...emptyStudio(),groups:[{id:group,name:'Industrial cost',kind}],assignments:{one:group}};
+  validateStudio(studio,quote.items,quote.panels);
+  const analysis=quotationAnalysis({...quote,studio});
+  assert.equal(analysis.costs,1100);assert.equal(analysis.net,2100);
+  if(kind!=='unclassified')assert.equal(analysis.distribution[kind],1000);
+  assert.equal(Object.values(analysis.distribution).reduce((a,b)=>a+b,0),1100);
+ }
+});
+test('five thousand assignments prune deleted lines without losing remaining classifications',()=>{
+ const items=Array.from({length:5000},(_,i)=>({id:'industrial-'+i}));
+ const studio={...emptyStudio(),groups:[{id:group,name:'Montagem',kind:'assembly'}],assignments:Object.fromEntries(items.map(i=>[i.id,group]))};
+ const result=pruneStudio(studio,items.slice(1),[]);
+ assert.equal(Object.keys(result.assignments).length,4999);assert.equal(result.assignments['industrial-0'],undefined);assert.equal(result.assignments['industrial-4999'],group);
+});
 test('profitability uses exact line cents and weighted gross margin, separate from cost markup',()=>{
  const a=quotationAnalysis(quote);assert.equal(a.net,2100);assert.equal(a.gross,2583);assert.equal(a.costs,1100);assert.equal(a.profit,1000);assert.equal(a.margin,47.619);assert.equal(a.markup,90.9091);assert.equal(a.distribution.unclassified,1100);
  assert.equal(percentageRatio(1,6),16.6667);assert.equal(percentageRatio(-1,6),-16.6667);assert.equal(percentageRatio(1,0),null);
