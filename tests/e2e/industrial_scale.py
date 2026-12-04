@@ -16,7 +16,7 @@ def main():
   try:
    page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    page.goto(f'http://127.0.0.1:{server.server_port}/.tools.local/phase30/index.html');expect(page.get_by_role('heading',name='Visão geral',exact=True)).to_be_visible();seed_design_workspace(page)
-   page.evaluate("""()=>{const q=window.__qa;q.workspaceBudgets[0].items=Array.from({length:5000},(_,i)=>({id:crypto.randomUUID(),code:'IND-'+i,description:'Industrial line '+i,quantity:1,unit_cost:12.3456,margin:30,discount:5}));q.changeProfile({full_name:'Industrial QA'});} """)
+   page.evaluate("""()=>{const q=window.__qa;q.workspaceBudgets[0].items=Array.from({length:5000},(_,i)=>({id:crypto.randomUUID(),code:'IND-'+i,description:'Industrial line '+i,quantity:1,unit_cost:12.3456,margin:30,discount:5}));q.workspaceBudgets[0].commercial_config={schema:1,markup:10,discount:5,sections:[],assignments:{},optionals:{},alternatives:[]};q.changeProfile({full_name:'Industrial QA'});} """)
    page.locator('aside.tercis-sidebar').get_by_role('button',name='Orçamentos',exact=True).click()
    page.get_by_role('button',name='Abrir ORC-2026-0001',exact=True).click()
    started=time.perf_counter();page.get_by_role('navigation',name='Secções do orçamento').get_by_role('button',name='Artigos e serviços',exact=False).click()
@@ -36,7 +36,7 @@ def main():
    for width in [1440,390]:
     page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1');page.screenshot(path=str(out/f'editor-{width}.png'))
    assert not errors,errors
-   (out/'results.json').write_text(json.dumps({'items':5000,'mountedRows':100,'openItemsMs':ready_ms,'searchMs':search_ms,'crossPageSelection':True,'savedItems':5000,'browserErrors':errors,'scope':'Real UI; synthetic transport. Local timing, not a production SLA.'},indent=2),encoding='utf8')
+   (out/'results.json').write_text(json.dumps({'items':5000,'mountedRows':100,'openItemsMs':ready_ms,'searchMs':search_ms,'crossPageSelection':True,'savedItems':5000,'browserErrors':errors,'globalComposition':True,'scope':'Real UI with independent global terms; synthetic transport. Local timing, not a production SLA.'},indent=2),encoding='utf8')
    print('PASS: 5000 items, 100 mounted rows, cross-page selection, full bulk update/save')
   finally:browser.close();server.shutdown();server.server_close()
 

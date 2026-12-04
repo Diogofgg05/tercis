@@ -1,4 +1,5 @@
 // Deterministic transport fixture. No identities, messages or writes are real.
+import {projectCommercial} from '../../../supabase/functions/_shared/commercial';
 export const isSupabaseConfigured=true,isDemoAllowed=false;
 export const supabaseUrl='https://fixture.example.test',supabaseKey='public-fixture';
 const actor='00000000-0000-4000-8000-000000000001';
@@ -129,15 +130,15 @@ export const supabase={from:query,
       ((qa.histories??={})[id]??=[]).unshift({key:'response-'+(current+1),kind:'transition',version:current+1,created_at:new Date().toISOString(),from_status:'enviado',to_status:args.p_to,reason:args.p_reason??''});
       return ok({id,status:args.p_to,version:current+1});
     }};
-    if(['save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
-    if(['save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
+    if(['save_quotation_composition','save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
+    if(['save_quotation_composition','save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
       window.__qa.saves.push(args);
       const finish=()=>{
       const id=args.p_budget.id,previous=window.__qa.versions[id]??(id.startsWith('quote-')?9:0);
       if(previous&&previous!==args.p_budget.version)return {data:null,error:{code:'40001',message:'Version conflict'}};
       const version=previous+1;window.__qa.versions[id]=version;
-      window.__qa.saved[id]={...args.p_budget,version,ref:'ORC-CONFIRMED',created_by:actor,organization_id:'org-a',created_at:'2026-11-20T12:00:00Z',budget_items:args.p_items};
-      if(name==='save_quotation_studio'){const revisions=window.__qa.revisions??={};(revisions[id]??=[]).unshift({version,actor_id:actor,actor_name:profile.full_name,created_at:new Date().toISOString(),snapshot:{budget:{...args.p_budget,version},items:args.p_items,studio:args.p_budget.studio}});}
+      window.__qa.saved[id]={...args.p_budget,version,ref:'ORC-CONFIRMED',created_by:actor,organization_id:'org-a',created_at:'2026-11-20T12:00:00Z',budget_items:projectCommercial(args.p_items,args.p_budget.commercial_config)};
+      if((name==='save_quotation_studio'||name==='save_quotation_composition')){const revisions=window.__qa.revisions??={};(revisions[id]??=[]).unshift({version,actor_id:actor,actor_name:profile.full_name,created_at:new Date().toISOString(),snapshot:{budget:{...args.p_budget,version},items:args.p_items,studio:args.p_budget.studio}});}
       return window.__qa.invalidReceipt?ok(null):ok({id,version,ref:'ORC-CONFIRMED'});
       };
       if(window.__qa.holdSave)return new Promise(resolve=>window.__qa.saveResolvers.push(()=>resolve(finish())));

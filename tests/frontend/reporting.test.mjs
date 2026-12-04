@@ -7,7 +7,7 @@ async function moduleUrl(file,imports={}){
  for(const [name,url] of Object.entries(imports))output=output.replaceAll("'"+name+"'","'"+url+"'").replaceAll('"'+name+'"','"'+url+'"');
  return 'data:text/javascript;base64,'+Buffer.from(output).toString('base64');
 }
-const decimal=await moduleUrl('../supabase/functions/_shared/decimal.ts'),calc=await moduleUrl('calc.ts',{'./domain/decimal':decimal}),workflow=await moduleUrl('domain/workflow.ts');
+const decimal=await moduleUrl('../supabase/functions/_shared/decimal.ts'),commercial=await moduleUrl('../supabase/functions/_shared/commercial.ts',{'./decimal.ts':decimal}),calc=await moduleUrl('calc.ts',{'./domain/decimal':decimal,'../supabase/functions/_shared/commercial':commercial}),workflow=await moduleUrl('domain/workflow.ts');
 const {validateReportRange,previousReportRange,presetReportRange,parseReportComparison,parseReportDocuments,summarizeLocalDocuments,reportVariation}=await import(await moduleUrl('lib/reporting.ts',{'../calc':calc,'../domain/workflow':workflow}));
 const {accountState}=await import(await moduleUrl('lib/teamState.ts'));
 test('inclusive comparison windows handle leap years and month boundaries without overlap',()=>{

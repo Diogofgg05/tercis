@@ -1,6 +1,7 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 /** Old databases may save old documents; never discard a new commercial field. */
 export async function saveBudgetCompatible(client:Pick<SupabaseClient,'rpc'>,budget:Record<string,unknown>,items:Record<string,unknown>[],legacyDocument:boolean){
+  if(budget.commercial_config!==undefined)return client.rpc('save_quotation_composition',{p_budget:budget,p_items:items}).single<unknown>();
   if(budget.studio!==undefined)return client.rpc('save_quotation_studio',{p_budget:budget,p_items:items}).single<unknown>();
   if(budget.panels!==undefined)return client.rpc('save_budget_with_panels',{p_budget:budget,p_items:items}).single<unknown>();
   const response=await client.rpc('save_budget_commercial',{p_budget:budget,p_items:items}).single<unknown>();

@@ -33,6 +33,7 @@ import {PanelSpecifications} from '../quotation/PanelSpecifications';
 import {BomImport} from '../quotation/BomImport';
 import {MaterialSets} from '../quotation/MaterialSets';
 import {DocumentTemplates} from '../quotation/DocumentTemplates';
+import {CommercialComposition} from '../quotation/CommercialComposition';
 import {ItemTechnicalDetails} from '../quotation/ItemTechnicalDetails';
 import {completeCatalogCandidates} from '../quotation/catalogLookup';
 import {emptyStudio,pruneStudio,quotationAnalysis} from '../quotation/studio';
@@ -145,10 +146,10 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     const document=withIssuerDefaults(budget.commercial_document,issuer.source.document);
     if(JSON.stringify(document)===JSON.stringify(budget.commercial_document??{}))return;
     const updated={...budget,commercial_document:document,...(studio.available&&!budget.studio?{studio:emptyStudio()}: {})};
-    setBudget(updated);onChange(updated);
+    setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));
   },[issuer.source,budget,initialBudget.sent_at,onChange,studio.available]);
 
-  const [activeSection, setActiveSection] = useState<'info' | 'items' | 'panels' | 'costs' | 'files' | 'history'>('info');
+  const [activeSection, setActiveSection] = useState<'info' | 'items' | 'composition' | 'panels' | 'costs' | 'files' | 'history'>('info');
   useEffect(()=>{if(activeSection==='items'&&window.matchMedia('(max-width:1599px)').matches)setRailOpen(false);},[activeSection]);
   const [selectedComponent, setSelectedComponent] = useState<CatalogItem | null>(null);
   const [pendingCost,setPendingCost]=useState('');
@@ -209,7 +210,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   // No simulated approvals or delayed status transitions.
   const saveBudget = () => {
     if(saving||transitioning||readOnly)return;
-    if(studio.available&&!budget.studio){const updated={...budget,studio:emptyStudio()};setBudget(updated);onChange(updated);requestAnimationFrame(()=>shortcutSave.current());return;}
+    if(studio.available&&!budget.studio){const updated={...budget,studio:emptyStudio()};setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));requestAnimationFrame(()=>shortcutSave.current());return;}
     setValidationMode('save');
     const issues=validateBudget(budget);
     if(issues.length){focusIssue(issues[0],'save');return;}
@@ -278,7 +279,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     // One selection supplies the customer snapshot; never retain the previous
     // customer's contact/email when associating a different company.
     const updated={...budget,company_id:id||null,company,client_contact:'',client_email:company?.email??'',...(studio.available&&!budget.studio?{studio:emptyStudio()}: {})};
-    setBudget(updated);onChange(updated);
+    setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));
   }
 
   const addItem = useCallback(() => {
@@ -347,7 +348,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         {readOnly&&<p className="qs-notice" role="status">A proposta está em consulta. Os dados comerciais estão bloqueados neste estado.</p>}
         {studio.error&&<p className="qs-notice" role="status">{studio.error}</p>}
         <nav className="quote-editor-tabs" aria-label="Secções do orçamento">
-          {([['info','Visão geral'],['items','Artigos e serviços'],['panels','Quadros elétricos'],...(canSeeProfit?[['costs','Rentabilidade'] as const]:[]),['files','Documentos'],['history','Histórico']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
+          {([['info','Visão geral'],['items','Artigos e serviços'],['composition','Composição comercial'],['panels','Quadros elétricos'],...(canSeeProfit?[['costs','Rentabilidade'] as const]:[]),['files','Documentos'],['history','Histórico']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
             {activeSection===section&&<motion.span className="quote-tab-highlight" aria-hidden="true" layoutId="quote-editor-active-tab" transition={reducedMotion?{duration:0}:{type:'spring',stiffness:450,damping:36}}/>}
             <span className="quote-tab-step" aria-hidden="true">{index+1}</span>{label}{section==='items'&&hasItems&&<small>{itemCount}</small>}
           </button>)}
@@ -393,6 +394,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
               errors={fieldErrors} sourceName={issuer.source?.name} onUseDefaults={issuer.source?()=>updateBudget('commercial_document',{...budget.commercial_document,...issuer.source!.document}):undefined}/>
           </div>}
 
+          {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
           {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)}/>{studio.available&&<PanelSpecifications budget={budget} onChange={replaceBudget} selectedId={budget.panels?.some(panel=>panel.id===selectedPanel)?selectedPanel:budget.panels?.[0]?.id} onSelect={setSelectedPanel}/>}</div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
           {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}

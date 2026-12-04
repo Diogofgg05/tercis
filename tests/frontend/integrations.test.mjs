@@ -8,17 +8,27 @@ const source=await readFile(new URL('../../supabase/functions/_shared/integratio
 const configuration=await import(`data:text/javascript;base64,${Buffer.from(transpile(source)).toString('base64')}`);
 const bearer=await import('data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/bearer-auth.ts',import.meta.url),'utf8'))).toString('base64'));
 const decimal=await import('data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/decimal.ts',import.meta.url),'utf8'))).toString('base64'));
+const decimalURL='data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/decimal.ts',import.meta.url),'utf8'))).toString('base64');
+const commercial=await import('data:text/javascript;base64,'+Buffer.from(transpile(await readFile(new URL('../../supabase/functions/_shared/commercial.ts',import.meta.url),'utf8')).replaceAll("'./decimal.ts'",JSON.stringify(decimalURL))).toString('base64'));
 const env={EMAIL_WORKER_SECRET:'test-worker',RESEND_API_KEY:'private-provider-key',RESEND_WEBHOOK_SECRET:'private-signature',TERCIS_EMAIL_FROM:'propostas@example.test',TERCIS_APP_URL:'https://example.test'};
+
+test('email commercial composition matches the contracted total and labels excluded options',async()=>{
+ const r=await runtime('quote-email-worker');
+ const items=[{description:'Base',quantity:1,unit_cost:100,margin:20,discount:10,commercial_included:true},{description:'Optional',quantity:2,unit_cost:50,commercial_included:false},{description:'Alternative A',quantity:1,unit_cost:30,commercial_included:true},{description:'Alternative B',quantity:1,unit_cost:40,commercial_included:false}].map(i=>({...i,global_markup:10,global_discount:5,notes:'PRIVATE-COST',commercial_section:'Industrial section'}));
+ const html=r.renderQuote({budget:{ref:'C-1',include_tax:true,tax_rate:23,notes:'PRIVATE-HEADER'},items}).html;
+ assert.match(html,/177,38/);assert.match(html,/Não incluído no total/);assert.match(html,/Industrial section/);assert.ok(!html.includes('PRIVATE'));assert.ok(!html.includes('unit_cost'));
+});
 
 async function runtime(file,values=env,{session=true,owner=true,aal2=true}={}){
   const source=(await readFile(new URL(`../../supabase/functions/${file}/index.ts`,import.meta.url),'utf8'))
     .replace(/import\s*\{\s*createClient\s*\}[^;]+;/,'const createClient=globalThis.testCreateClient;')
     .replace(/import\s*\{[^}]+\}[^;]*integration-config.ts';/,'const {emailConfiguration,integrationConfiguration}=globalThis.configuration;')
     .replace(/import[^;]+bearer-auth.ts';/,'const {bearerAuthorization,verifiedBearerUser}=globalThis.bearer;')
+    .replace(/import[^;]+commercial.ts';/,'const {commercialPrice}=globalThis.commercial;')
     .replace(/import[^;]+decimal.ts';/,'const {priceLine,addCents,totalAfterTax}=globalThis.decimal;');
   let handler;const calls=[];
   const client={auth:{getUser:async()=>({data:{user:session?{id:'actor'}:null},error:null})},rpc:async name=>{calls.push(name);return {data:aal2?{platform_admin:owner}:null,error:aal2?null:{message:'MFA required'}};}};
-  const context={Request,Response,URL,console,configuration,bearer,decimal,Deno:{env:{get:name=>values[name]},serve:fn=>{handler=fn;}},testCreateClient:()=>{calls.push('client');return client;}};
+  const context={Request,Response,URL,console,configuration,bearer,decimal,commercial,Deno:{env:{get:name=>values[name]},serve:fn=>{handler=fn;}},testCreateClient:()=>{calls.push('client');return client;}};
   vm.runInNewContext(transpile(source)+'\nif(typeof describeQuote!=="undefined")globalThis.renderQuote=describeQuote;',context);
   return {calls,renderQuote:context.renderQuote,invoke:headers=>handler(new Request('https://example.test/function',{method:'POST',headers}))};
 }

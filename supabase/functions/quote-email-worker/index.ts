@@ -3,7 +3,9 @@
 // Uses service credentials ONLY inside the trusted Edge runtime.
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 import {emailConfiguration} from '../_shared/integration-config.ts';
-import {priceLine,addCents,totalAfterTax} from '../_shared/decimal.ts';
+import {addCents,totalAfterTax} from '../_shared/decimal.ts';
+
+import {commercialPrice} from '../_shared/commercial.ts';
 
 function env(name: string): string {
   const value = Deno.env.get(name);
@@ -25,10 +27,10 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
     const markup = Math.max(0, Number(item.margin) || 0);
     const discount = Math.max(0, Math.min(100, Number(item.discount) || 0));
     const qty = Math.max(0, Number(item.quantity) || 0);
-    const {subtotal} = priceLine(cost,markup,discount,qty);
-    return { description: htmlEscape(item.description), qty, subtotal };
+    const {subtotal} = commercialPrice({unit_cost:cost,margin:markup,discount,quantity:qty,global_markup:Number(item.global_markup)||0,global_discount:Number(item.global_discount)||0});
+    return { description: htmlEscape(item.description), section:htmlEscape(item.commercial_section), included:item.commercial_included!==false, qty, subtotal };
   });
-  const total = addCents(rows.map(row=>row.subtotal));
+  const total = addCents(rows.filter(row=>row.included).map(row=>row.subtotal));
   const gross = totalAfterTax(total,taxRate,includeTax);
   const money = (value: number) => new Intl.NumberFormat('pt-PT', {
     style: 'currency', currency: 'EUR',
@@ -50,7 +52,7 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
       <section style="white-space:pre-wrap"><strong>${htmlEscape(commercial.issuer_name)}</strong><p>${htmlEscape(commercial.issuer_tax_id)}</p><p>${htmlEscape(commercial.issuer_address)}</p><p>${htmlEscape(commercial.issuer_email)}</p><strong>Condições de pagamento</strong><p>${htmlEscape(commercial.payment_terms)}</p><strong>Notas públicas</strong><p>${htmlEscape(commercial.public_notes)}</p></section>
       <table style="width:100%;border-collapse:collapse">
       <thead><tr><th align="left">Descrição</th><th>Qtd.</th><th align="right">Subtotal</th></tr></thead>
-      <tbody>${rows.map(item => `<tr><td>${item.description}</td><td align="center">${item.qty}</td>
+      <tbody>${rows.map(item => `<tr><td>${item.section?item.section+' · ':''}${item.description}${item.included?'':' · Não incluído no total'}</td><td align="center">${item.qty}</td>
       <td align="right">${money(item.subtotal)}</td></tr>`).join('')}</tbody></table>
       <p><strong>Total: ${money(gross)}</strong></p>
       <p>Para consultar ou responder à proposta, entre no portal da sua empresa:

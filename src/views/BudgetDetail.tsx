@@ -92,7 +92,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
             {lines.map((item,i)=><article key={item.id||i} className="p-4 space-y-3">
               <div className="flex justify-between gap-2 items-start">
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold text-[13px] text-ink break-words">{item.description||'Sem descrição'}</p>
+                  <p className="font-bold text-[13px] text-ink break-words">{item.description||'Sem descrição'}</p>{item.commercial_section&&<small>{item.commercial_section}</small>}{item.commercial_included===false&&<p className="qs-warning">{item.commercial_kind==='alternative'?'Alternativa não selecionada':'Opcional não selecionado'} · não incluído no total</p>}
                   <p className="text-[11px] font-mono text-muted mt-1">{item.reference||item.code||'Sem referência'}</p>
                 </div>
                 <strong className="text-[13px] whitespace-nowrap tabular-nums">{formatCurrency(item.subtotal)}</strong>
@@ -108,7 +108,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
           <div className="hidden md:block overflow-x-auto"><table className="tercis-table min-w-[590px]">
             <thead><tr><th>Descrição</th><th>Quantidade</th><th>Preço unitário</th><th className="text-right">Subtotal</th></tr></thead>
             <tbody>{lines.map((item,i)=><tr key={item.id||i}>
-              <td><div className="font-semibold text-ink">{item.description||'Sem descrição'}</div>
+              <td><div className="font-semibold text-ink">{item.description||'Sem descrição'}</div>{item.commercial_section&&<small>{item.commercial_section}</small>}{item.commercial_included===false&&<p className="qs-warning">{item.commercial_kind==='alternative'?'Alternativa não selecionada':'Opcional não selecionado'} · não incluído no total</p>}
                 <p className="text-[11px] text-muted">{item.reference||item.code||''}</p></td>
               <td className="tabular-nums">{item.quantity} {item.unit||'un'}</td>
               <td className="tabular-nums">{formatUnitPrice(item.finalPrice)}</td>

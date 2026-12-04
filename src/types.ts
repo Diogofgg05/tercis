@@ -135,6 +135,12 @@ export type BudgetStatus =
   | 'concluido';
 
 export interface BudgetItem {
+  commercial_included?:boolean;
+  commercial_section?:string;
+  commercial_path?:{id:string;name:string;kind:string}[];
+  commercial_kind?:string;
+  global_markup?:number;
+  global_discount?:number;
   price_pending?: boolean;
   id?: string;
   budget_id?: string;
@@ -179,6 +185,7 @@ export interface QuoteStudio {
   panel_specs:Record<string,{type?:string;width?:number;height?:number;depth?:number;hours?:number;group_id?:string}>;
 }
 export interface Budget {
+  commercial_config?:import('../supabase/functions/_shared/commercial').CommercialConfig;
   studio?:QuoteStudio;
   panels?:BudgetPanel[];
   commercial_document?:CommercialDocument;

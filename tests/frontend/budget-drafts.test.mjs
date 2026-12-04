@@ -3,13 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 
-async function loadTypeScript(relativePath) {
-  const source = await readFile(new URL(relativePath, import.meta.url), 'utf8');
-  const output = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(output.outputText).toString('base64')}`);
-}
+async function moduleURL(file){let code=ts.transpileModule(await readFile(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;for(const m of [...code.matchAll(/from ['"]([^'"]+)['"]/g)])if(m[1].startsWith('.'))code=code.replace(m[0],`from '${await moduleURL(new URL(m[1]+(m[1].endsWith('.ts')?'':'.ts'),file))}'`);return 'data:text/javascript;base64,'+Buffer.from(code).toString('base64');}
+async function loadTypeScript(relativePath){return import(await moduleURL(new URL(relativePath,import.meta.url)));}
 
 const { createBudgetDraft, duplicateBudgetDraft,createRealBudgetFromExample } = await loadTypeScript('../../src/domain/budget-drafts.ts');
 const { canWorkOnBudget, canEditBudget, canDeleteBudget, canDuplicateBudget } =

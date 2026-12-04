@@ -1,5 +1,6 @@
 import type { BudgetItem, CalculatedItem, Budget } from './types';
-import { addCents, priceLine, roundDecimal, totalAfterTax } from './domain/decimal';
+import { addCents, roundDecimal, totalAfterTax } from './domain/decimal';
+import {commercialPrice} from '../supabase/functions/_shared/commercial';
 
 type PricedItem = BudgetItem | CalculatedItem;
 
@@ -12,7 +13,7 @@ export function calcItem(item: BudgetItem): CalculatedItem {
   const markup = item.margin ?? 0;
   const discount = item.discount ?? 0;
   const quantity = item.quantity ?? 0;
-  const priced = priceLine(baseCost, markup, discount, quantity);
+  const priced = commercialPrice({...item,unit_cost:baseCost,margin:markup,discount,quantity});
   return {
     ...item, unit_cost: baseCost,
     pvp: priced.pvp, finalPrice: priced.finalPrice,
@@ -21,7 +22,7 @@ export function calcItem(item: BudgetItem): CalculatedItem {
 }
 
 export function grandTotal(items: PricedItem[]): number {
-  return addCents(items.map(item => {
+  return addCents(items.filter(item=>item.commercial_included!==false).map(item => {
     if ('subtotal' in item && typeof item.subtotal === 'number') return item.subtotal;
     if ('totalPrice' in item && typeof item.totalPrice === 'number') return item.totalPrice;
     return calcItem(item).subtotal;

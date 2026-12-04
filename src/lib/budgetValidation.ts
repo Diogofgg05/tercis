@@ -1,3 +1,4 @@
+import {projectCommercial,validateCommercial} from '../../supabase/functions/_shared/commercial';
 import type {Budget,EditorBudget} from '../types';
 import {panelIssues} from './budgetPanels';
 import {roundDecimal} from '../domain/decimal';
@@ -19,6 +20,7 @@ export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
  if(!b.valid_until||Boolean(b.date&&b.valid_until<b.date))add('valid_until','A validade deve ser igual ou posterior à emissão.');
  if(b.tax_rate!=null&&(!Number.isFinite(b.tax_rate)||b.tax_rate<0||b.tax_rate>100))add('tax_rate','A taxa de IVA deve estar entre 0 e 100%.');
  else if(b.tax_rate!=null&&!validBudgetNumber('tax_rate',b.tax_rate))add('tax_rate','Use até duas casas decimais na taxa de IVA.');
+ if(b.commercial_config){try{validateCommercial(b.commercial_config,new Set((b.items??[]).flatMap(i=>i.id?[i.id]:[])));}catch(cause){add('commercial_config',cause instanceof Error?cause.message:'Composição inválida.','items');}}
  if(b.studio){try{validateStudio(b.studio,b.items??[],b.panels);}catch(cause){add('studio',cause instanceof Error?cause.message:'Verifique os grupos e configurações.','items');}}
  for(const issue of panelIssues(b.panels,submission))add('panel-'+issue.id,issue.message);
  if(submission){
@@ -46,5 +48,6 @@ export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
  return issues;
 }
 export function normaliseEditorBudget(source:Budget):EditorBudget{
- return {...source,date:typeof source.date==='string'?source.date.slice(0,10):'',valid_until:typeof source.valid_until==='string'?source.valid_until.slice(0,10):'',items:(source.items||[]).map(item=>({...item,price_pending:item.price_pending??(item.unit_cost==null&&item.unit_price==null),id:item.id||crypto.randomUUID(),code:item.code||'',description:item.description||'',unit:item.unit||'un',unit_cost:item.unit_cost??item.unit_price??0,quantity:item.quantity??1,margin:item.margin??0,discount:item.discount??0,notes:item.notes||''}))};
+ const normalized={...source,date:typeof source.date==='string'?source.date.slice(0,10):'',valid_until:typeof source.valid_until==='string'?source.valid_until.slice(0,10):'',items:(source.items||[]).map(item=>({...item,price_pending:item.price_pending??(item.unit_cost==null&&item.unit_price==null),id:item.id||crypto.randomUUID(),code:item.code||'',description:item.description||'',unit:item.unit||'un',unit_cost:item.unit_cost??item.unit_price??0,quantity:item.quantity??1,margin:item.margin??0,discount:item.discount??0,notes:item.notes||''}))};
+ return {...normalized,items:projectCommercial(normalized.items,source.commercial_config)};
 }

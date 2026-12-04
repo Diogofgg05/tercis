@@ -348,9 +348,9 @@ function AppInner() {
         // One PostgreSQL transaction (migration 20261117112500_atomic_budget_save.sql).
         // Never delete line items in the client before the replacement succeeds.
         const { id, ref, name, company_id, assigned_to, status, sector, date, valid_until,
-          notes, commercial_document, panels,studio,client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
+          notes, commercial_document, commercial_config, panels,studio,client_contact, client_email, include_tax, tax_rate, version } = activeBudget;
         const p_budget = { id, ref, name, company_id, assigned_to, status, sector, date,
-          valid_until, notes, commercial_document:commercial_document??{},...(panels!==undefined?{panels}:{}),...(studio?{studio}:{}), client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
+          valid_until, notes, ...(commercial_config?{commercial_config}:{}), commercial_document:commercial_document??{},...(panels!==undefined?{panels}:{}),...(studio?{studio}:{}), client_contact, client_email, include_tax, tax_rate, version: version ?? 1 };
         const p_items = (activeBudget.items ?? []).map((item, index) => ({
           id: item.id, code: item.code ?? '', description: item.description ?? '',
           reference: item.reference ?? '', brand: item.brand ?? '',

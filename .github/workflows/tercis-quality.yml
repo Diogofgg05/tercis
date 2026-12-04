@@ -622,6 +622,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/intercompany_business_links_regression.sql
       - name: Verify Quotation Studio atomic saves, history, isolation, MFA and email copy
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/quotation_studio.sql
+      - name: Verify industrial commercial composition and publication privacy
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_composition.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

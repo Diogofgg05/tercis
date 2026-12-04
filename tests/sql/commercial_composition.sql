@@ -1,0 +1,33 @@
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+DO $$
+DECLARE q uuid=gen_random_uuid();root uuid=gen_random_uuid();a uuid=gen_random_uuid();b uuid=gen_random_uuid();i1 uuid=gen_random_uuid();i2 uuid=gen_random_uuid();i3 uuid=gen_random_uuid();i4 uuid=gen_random_uuid();c jsonb;h jsonb;items jsonb;receipt record;v integer;published jsonb;metrics jsonb;actual numeric;
+BEGIN
+ c:=jsonb_build_object('schema',1,'markup',10,'discount',5,'sections',jsonb_build_array(jsonb_build_object('id',root,'name','Installation','kind','subquote'),jsonb_build_object('id',a,'name','Option A','kind','section','parent_id',root),jsonb_build_object('id',b,'name','Option B','kind','section','parent_id',root)),'assignments',jsonb_build_object(i1::text,root,i2::text,root,i3::text,a,i4::text,b),'optionals',jsonb_build_object(i2::text,false),'alternatives',jsonb_build_array(jsonb_build_object('id',gen_random_uuid(),'name','Control','choices',jsonb_build_array(a,b),'selected',a)));
+ items:=jsonb_build_array(jsonb_build_object('id',i1,'description','Base','quantity',1,'unit_cost',100,'margin',20,'discount',10,'notes','PRIVATE-COST'),jsonb_build_object('id',i2,'description','Optional','quantity',2,'unit_cost',50,'margin',0,'discount',0),jsonb_build_object('id',i3,'description','Alternative A','quantity',1,'unit_cost',30,'margin',0,'discount',0),jsonb_build_object('id',i4,'description','Alternative B','quantity',1,'unit_cost',40,'margin',0,'discount',0));
+ h:=jsonb_build_object('id',q,'ref','COMPOSITION-QA','name','Composition SQL QA','status','rascunho','company_id','00000000-0000-4000-8000-000000000100','assigned_to',auth.uid(),'date',current_date,'valid_until',current_date+30,'version',1,'include_tax',true,'tax_rate',23,'panels','[]'::jsonb,'commercial_config',c,'commercial_document',jsonb_build_object('issuer_name','SQL QA','issuer_tax_id','PT500000001','issuer_address','Local QA','payment_terms','30 days'));
+ SELECT * INTO receipt FROM public.save_quotation_composition(h,items);
+ IF (SELECT commercial_price FROM public.budget_items WHERE id=i1)<>112.86 OR (SELECT commercial_included FROM public.budget_items WHERE id=i2) OR (SELECT commercial_included FROM public.budget_items WHERE id=i4) THEN RAISE EXCEPTION 'Selection or global rounding mismatch';END IF;
+ UPDATE public.budget_items SET commercial_price=1,global_markup=0,commercial_included=true WHERE id=i2;
+ IF (SELECT commercial_price FROM public.budget_items WHERE id=i2)<>52.25 OR (SELECT commercial_included FROM public.budget_items WHERE id=i2) THEN RAISE EXCEPTION 'Derived prices can be forged';END IF;
+ SELECT amount INTO actual FROM public.tercis_budget_workspace_rows(p_query=>'Composition SQL QA');
+ IF actual<>177.38 THEN RAISE EXCEPTION 'Workspace total mismatch: %',actual;END IF;
+ metrics:=public.tercis_quote_studio_metrics(p_query=>'Composition SQL QA');IF (metrics->>'total')::numeric<>177.38 THEN RAISE EXCEPTION 'Metric total mismatch: %',metrics;END IF;
+ h:=h||jsonb_build_object('version',receipt.version);
+ BEGIN PERFORM public.save_quotation_composition(jsonb_set(h,'{commercial_config,discount}','101'),items);RAISE EXCEPTION 'Invalid global discount accepted';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
+ BEGIN PERFORM public.save_quotation_composition(jsonb_set(h,'{commercial_config,sections,0,parent_id}',to_jsonb(a)),items);RAISE EXCEPTION 'Cycle accepted';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
+ BEGIN PERFORM public.save_quotation_composition(h,items-3);RAISE EXCEPTION 'Dangling assignments accepted';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
+ IF (SELECT version FROM public.budgets WHERE id=q)<>receipt.version THEN RAISE EXCEPTION 'Rejected composition changed the version';END IF;
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'pendente_aprovacao',receipt.version);
+ BEGIN UPDATE public.budgets SET commercial_config=jsonb_set(c,'{discount}','90') WHERE id=q;RAISE EXCEPTION 'Submitted composition changed';EXCEPTION WHEN insufficient_privilege THEN NULL;END;
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'aprovado',v);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'enviado',v);
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ published:=public.tercis_client_quote(q);
+ IF published?'commercial_config' OR published::text LIKE '%PRIVATE-COST%' OR published::text LIKE '%unit_cost%' OR published::text LIKE '%global_markup%' THEN RAISE EXCEPTION 'Private composition leaked';END IF;
+ SELECT sum(round((value->>'unit_price')::numeric*(value->>'quantity')::numeric,2)) INTO actual FROM jsonb_array_elements(published->'items') WHERE coalesce((value->>'commercial_included')::boolean,true);
+ IF actual<>144.21 OR (SELECT (value->>'unit_price')::numeric FROM jsonb_array_elements(published->'items') WHERE value->>'id'=i2::text)<>52.25 THEN RAISE EXCEPTION 'Published optional/contracted amounts diverge';END IF;
+ IF (SELECT value->>'commercial_section' FROM jsonb_array_elements(published->'items') WHERE value->>'id'=i3::text)<>'Installation / Option A' THEN RAISE EXCEPTION 'Commercial section lost';END IF;
+END $$;
+ROLLBACK;

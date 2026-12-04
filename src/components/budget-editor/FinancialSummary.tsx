@@ -24,7 +24,7 @@ export function FinancialSummary({budget,analysis:a,showInternal,taxError,onTaxR
     <header className="quote-card-heading"><div><span className="qs-eyebrow">Proposta comercial</span><h2 id="quote-financial-heading">Resumo financeiro</h2></div><span className="qs-live-dot" title="Cálculo atualizado com os artigos"/></header>
     <dl className="quote-financial-lines">
       <div><dt>Subtotal antes de desconto</dt><dd>{formatCurrency(a.beforeDiscount)}</dd></div>
-      <div><dt>Descontos nos artigos</dt><dd>− {formatCurrency(a.discount)}</dd></div>
+      <div><dt>Descontos aplicados</dt><dd>− {formatCurrency(a.discount)}</dd></div>
       <div><dt>Base tributável</dt><dd>{formatCurrency(a.net)}</dd></div>
       <div><dt>IVA{budget.include_tax?` · ${budget.tax_rate}%`:''}</dt><dd>{formatCurrency(a.vat)}</dd></div>
     </dl>

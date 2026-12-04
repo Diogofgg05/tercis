@@ -10,9 +10,10 @@ async function moduleUrl(file,imports={}){
   return 'data:text/javascript;base64,'+Buffer.from(output).toString('base64');
 }
 const decimal=await moduleUrl('../supabase/functions/_shared/decimal.ts');
-const calc=await moduleUrl('calc.ts',{'./domain/decimal':decimal});
+const commercial=await moduleUrl('../supabase/functions/_shared/commercial.ts',{'./decimal.ts':decimal});
+const calc=await moduleUrl('calc.ts',{'./domain/decimal':decimal,'../supabase/functions/_shared/commercial':commercial});
 const dates=await moduleUrl('lib/formatDate.ts');
-const {quoteDocumentHtml,companyMarkSvg}=await import(await moduleUrl('lib/quoteDocument.ts',{'../calc':calc,'./formatDate':dates}));
+const {quoteDocumentHtml,companyMarkSvg}=await import(await moduleUrl('lib/quoteDocument.ts',{'../calc':calc,'./formatDate':dates,'../../supabase/functions/_shared/commercial':commercial}));
 const {withIssuerDefaults,readOrganizationCommercial}=await import(await moduleUrl('lib/organizationCommercial.ts'));
 
 test('issuer defaults fill missing fields without replacing custom values or intentional clearing',()=>{

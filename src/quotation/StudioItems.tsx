@@ -12,6 +12,7 @@ import {WorkspaceDialog} from '../components/WorkspaceDialog';
 import {FormField} from '../components/FormLayout';
 import {roundDecimal} from '../domain/decimal';
 import {QuotationPhoto} from './QuotationPhoto';
+import {pruneCommercial} from '../../supabase/functions/_shared/commercial';
 const extraColumns={photo:'Fotografia',brand:'Marca',cost:'Custo',markup:'Acréscimo',discount:'Desconto'};
 function LineDescription({item,onChange,invalid}:{item:EditorBudgetItem;onChange:(value:string)=>void;invalid:boolean}){
  const field=useRef<HTMLTextAreaElement>(null);
@@ -37,7 +38,7 @@ export function StudioItems({budget,onChange,issues,studioAvailable,onTemplates,
  const pageIds=new Set(filtered.slice(currentPage*100,currentPage*100+100).map(i=>i.id));
  useEffect(()=>{const id=issues.find(i=>i.itemId)?.itemId;if(!id)return;const index=filtered.findIndex(i=>i.id===id);if(index>=0)setPage(Math.floor(index/100));},[issues,filtered]);
  const chosen=budget.items.filter(i=>selection.has(i.id));
- function commit(items:EditorBudgetItem[],studio=s){onChange({...budget,items:items.map((i,sort_order)=>({...i,sort_order})),...(budget.studio||studioAvailable?{studio:pruneStudio(studio,items,budget.panels)}:{})});}
+ function commit(items:EditorBudgetItem[],studio=s){onChange({...budget,commercial_config:pruneCommercial(budget.commercial_config,items),items:items.map((i,sort_order)=>({...i,sort_order})),...(budget.studio||studioAvailable?{studio:pruneStudio(studio,items,budget.panels)}:{})});}
  function update(id:string,field:keyof EditorBudgetItem,value:string|number){commit(budget.items.map(i=>i.id===id?{...i,[field]:field==='unit_cost'&&value===''?0:value,...(field==='unit_cost'?{price_pending:value===''}:{})}:i));}
  function toggle(id:string){setSelection(current=>{const next=new Set(current);if(next.has(id))next.delete(id);else next.add(id);return next;});}
  function duplicate(ids:Set<string>){if(budget.items.length+ids.size>MAX_QUOTE_ITEMS){setNotice('A proposta admite no máximo '+MAX_QUOTE_ITEMS+' linhas.');return;}const assignments={...s.assignments};const items=budget.items.flatMap(i=>{if(!ids.has(i.id))return [i];const id=crypto.randomUUID();if(assignments[i.id])assignments[id]=assignments[i.id];return [i,{...i,id}];});commit(items,{...s,assignments});}

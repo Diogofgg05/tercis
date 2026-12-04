@@ -15,5 +15,5 @@ try{
  console.log('PASS '+migrations.length+' migrations in clean PostgreSQL');
  const workflow=await readFile('.github/workflows/tercis-quality.yml','utf8');
  const regressions=[...workflow.matchAll(/run: psql -v ON_ERROR_STOP=1 -f (tests\/sql\/[\w./-]+\.sql)/g)].map(m=>m[1]);
- for(const file of [...new Set([...regressions,'tests/sql/quotation_studio.sql','tests/sql/industrial_quote_scale.sql','tests/sql/full_quote_templates.sql'])]){try{sql(await readFile(file,'utf8'));console.log('PASS '+file);}catch(e){throw Error(file+': '+e.stderr?.toString());}}
+ for(const file of [...new Set([...regressions,'tests/sql/quotation_studio.sql','tests/sql/industrial_quote_scale.sql','tests/sql/full_quote_templates.sql','tests/sql/commercial_composition.sql'])]){try{sql(await readFile(file,'utf8'));console.log('PASS '+file);}catch(e){throw Error(file+': '+e.stderr?.toString());}}
 }finally{try{docker(['rm','-f',name]);}catch{/* Already removed. */}}

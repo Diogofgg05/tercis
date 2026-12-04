@@ -1,3 +1,4 @@
+import {remapCommercial} from '../../supabase/functions/_shared/commercial';
 import type { Budget, Profile } from '../types';
 
 /** Use local calendar dates to avoid UTC midnight changing the displayed day. */
@@ -67,6 +68,7 @@ export function duplicateBudgetDraft(
     can_respond: false, version: 1,
     created_by: profile.id,
     created_at: undefined, updated_at: undefined,
+    commercial_config:remapCommercial(source.commercial_config,itemIds as Map<string,string>),
     studio:source.studio?{...source.studio,assignments:Object.fromEntries(Object.entries(source.studio.assignments).flatMap(([old,group])=>itemIds.has(old)?[[itemIds.get(old)!,group]]:[])),panel_specs:Object.fromEntries(Object.entries(source.studio.panel_specs).flatMap(([old,spec])=>panelIds.has(old)?[[panelIds.get(old)!,spec]]:[]))}:undefined,
     panels:source.panels?.map(panel=>({...panel,id:panelIds.get(panel.id)!,serial_number:''})),
     items:clonedItems,

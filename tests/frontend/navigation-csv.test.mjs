@@ -7,7 +7,7 @@ async function moduleURL(url){
   const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
   source=outputText;
   for(const match of [...source.matchAll(/from ['"]([^'"]+)['"]/g)]){
-    if(match[1].startsWith('.'))source=source.replace(match[0],`from '${await moduleURL(new URL(match[1]+'.ts',url))}'`);
+    if(match[1].startsWith('.'))source=source.replace(match[0],`from '${await moduleURL(new URL(match[1]+(match[1].endsWith('.ts')?'':'.ts'),url))}'`);
   }
   return 'data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 }
