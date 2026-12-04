@@ -38,8 +38,8 @@ Nos cartões/Kanban, contagens por coluna dizem respeito aos documentos carregad
 
 [Galeria de capturas](assets/quote-operations-20261204/index.html) e [manifesto SHA-256](assets/quote-operations-20261204/manifest.json). Capturas e resultados completos em `output/design-review/quote-operations/`; seleção preservada em `docs/assets/quote-operations-20261204/`. Dados e perfis dos testes são sintéticos. Não constituem validação de contas reais, Auth/RLS alojados ou entrega real de email.
 
-## Limites e trabalho industrial ainda aberto
+## Instalação e validação externa pendentes
 
-As duas migrações industriais estão preparadas e testadas localmente, sem aplicação ao projeto alojado. Modelos completos e capacidade de 5 000 linhas dependem dessa instalação. A configuração de envio real de email continua pendente.
+As migrações industriais estão preparadas e testadas localmente, sem aplicação ao projeto alojado. Modelos completos, capacidade de 5 000 linhas e composição comercial dependem dessa instalação. A configuração de envio real de email continua pendente.
 
-O pedido industrial anterior ainda tem requisitos abertos: suborçamentos consolidados, opcionais, alternativas comerciais persistentes, secções comerciais e ajustes globais independentes. As funções existentes não foram apresentadas como substituto desses contratos financeiros. O estado detalhado está na auditoria industrial ligada acima.
+Na continuação desta entrega foram implementados suborçamentos consolidados, opcionais, alternativas persistentes, secções comerciais e ajustes globais independentes. O [relatório de composição comercial](composicao-comercial-20261204.md) contém os contratos e a evidência posterior: 161 testes frontend, 84 migrações e 74 ficheiros de regressão SQL. Faltam staging pago autorizado, instalação e testes através da API alojada com contas reais.
