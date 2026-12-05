@@ -624,6 +624,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/quotation_studio.sql
       - name: Verify industrial commercial composition and publication privacy
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_composition.sql
+      - name: Verify industrial panels, private models, attachment links and versions
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_workspace.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

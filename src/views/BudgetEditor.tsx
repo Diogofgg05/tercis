@@ -36,12 +36,14 @@ import {DocumentTemplates} from '../quotation/DocumentTemplates';
 import {CommercialComposition} from '../quotation/CommercialComposition';
 import {ItemTechnicalDetails} from '../quotation/ItemTechnicalDetails';
 import {completeCatalogCandidates} from '../quotation/catalogLookup';
-import {emptyStudio,pruneStudio,quotationAnalysis} from '../quotation/studio';
+import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis} from '../quotation/studio';
 import {useStudio} from '../quotation/useStudio';
+import {insertPanelItems,panelItems} from '../quotation/panelWorkspace';
+import '../quotation/panels.css';
 
 
 export type {BudgetStatus} from '../types';
-import type {BudgetStatus,EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget} from '../types';
+import type {BudgetStatus,QuoteGroupKind,EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget} from '../types';
 export type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget,EditorCalculatedItem as CalculatedItem} from '../types';
 import {normaliseEditorBudget,validateBudget} from '../lib/budgetValidation';
 import type {BudgetIssue} from '../lib/budgetValidation';
@@ -129,6 +131,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const [documentTemplatesOpen,setDocumentTemplatesOpen]=useState(false);
   const [technicalItem,setTechnicalItem]=useState<BudgetItem|null>(null);
   const [selectedPanel,setSelectedPanel]=useState('');
+  const [panelTarget,setPanelTarget]=useState<{id:string;kind:QuoteGroupKind}|null>(null);
   useEffect(()=>{const media=window.matchMedia('(min-width:1181px)'),collapse=(event:MediaQueryListEvent)=>{if(!event.matches)setRailOpen(false);};media.addEventListener('change',collapse);return()=>media.removeEventListener('change',collapse);},[]);
   const [previewOpen,setPreviewOpen]=useState(false);
   const [validationMode,setValidationMode]=useState<'save'|'submit'|null>(null);
@@ -140,6 +143,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   // The local editor needs concrete defaults, whereas Supabase rows can be nullable.
   const [budget, setBudget] = useState<Budget>(() => normaliseEditorBudget(initialBudget));
   const persisted=Boolean(initialBudget.created_at||lastSaved);
+  const currentPanelId=budget.panels?.some(panel=>panel.id===selectedPanel)?selectedPanel:budget.panels?.[0]?.id;
   const issuer=useOrganizationCommercial();
   useEffect(()=>{
     if(!issuer.source||initialBudget.sent_at||budget.status!=='rascunho')return;
@@ -270,7 +274,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     onChange(updated);
   }, [budget, onChange,readOnly,studio.available]);
   function replaceBudget(value:SharedBudget){if(readOnly)return;const next=normaliseEditorBudget({...value,...(studio.available&&!value.studio?{studio:emptyStudio()}: {})});setBudget(next);onChange(next);}
-  function appendItems(items:BudgetItem[]){if(readOnly||budget.items.length+items.length>5000)return;replaceBudget({...budget,items:[...budget.items,...items]});setActiveSection('items');}
+  function appendItems(items:BudgetItem[]){if(readOnly||budget.items.length+items.length>5000)return;try{replaceBudget(panelTarget?insertPanelItems(budget,panelTarget.id,items,panelTarget.kind):{...budget,items:[...budget.items,...items]});setActiveSection(panelTarget?'panels':'items');}catch(cause){setItemError((cause as Error).message);}}
   async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):completeCatalogCandidates(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true}));}
 
   function selectCustomer(id:string){
@@ -288,14 +292,15 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     let newItem:BudgetItem;
     try{newItem=prepareBudgetItem(selectedComponent,itemForm,pendingCost,crypto.randomUUID());}
     catch(cause){setItemError(cause instanceof Error?cause.message:'Verifica os dados do produto.');return;}
-    const updated = { ...budget, items: [...budget.items, newItem],...(studio.available&&!budget.studio?{studio:emptyStudio()}: {}) };
+    let updated:Budget;
+    try{updated=panelTarget?insertPanelItems(budget,panelTarget.id,[newItem],panelTarget.kind):{ ...budget, items: [...budget.items, newItem],...(studio.available&&!budget.studio?{studio:emptyStudio()}: {}) };}catch(cause){setItemError((cause as Error).message);return;}
     setBudget(updated);
     onChange(updated);
     setSelectedComponent(null);
     setPendingCost('');setItemError('');
     dispatchItemForm({ type: 'RESET' });
-    setActiveSection('items');
-  }, [selectedComponent, itemForm, pendingCost, budget, onChange,readOnly,studio.available]);
+    setActiveSection(panelTarget?'panels':'items');
+  }, [selectedComponent, itemForm, pendingCost, budget, onChange,readOnly,studio.available,panelTarget]);
 
   function selectComponent(component:CatalogItem|null){
     setSelectedComponent(component);setPendingCost('');setItemError('');
@@ -355,7 +360,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         </nav>
       </header>
 
-      <fieldset disabled={transitioning||readOnly&&!['history','files'].includes(activeSection)} className="contents">
+      <fieldset disabled={transitioning||readOnly&&!['history','files','panels'].includes(activeSection)} className="contents">
       <div key={activeSection} className="quote-composer" data-section={activeSection}>
         <div className="quote-composer-fields">
           {activeSection==='info'&&<div className="quote-data-stack" aria-label="Dados do orçamento">
@@ -395,7 +400,8 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           </div>}
 
           {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
-          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)}/>{studio.available&&<PanelSpecifications budget={budget} onChange={replaceBudget} selectedId={budget.panels?.some(panel=>panel.id===selectedPanel)?selectedPanel:budget.panels?.[0]?.id} onSelect={setSelectedPanel}/>}</div>}
+          {activeSection==='panels'&&studio.available&&!studio.panels&&<p className="qs-notice" role="status">A configuração industrial de quadros exige a migração industrial_panel_workspace no ambiente ligado. A identificação dos quadros continua disponível.</p>}
+          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
           {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}
 
@@ -406,6 +412,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           </div>}
 
           {activeSection==='items'&&<>
+            {panelTarget&&<p className="qs-notice">Os novos artigos serão associados a {budget.panels?.find(p=>p.id===panelTarget.id)?.name} · {groupKinds[panelTarget.kind]}. As quantidades introduzidas são totais para esta configuração. <button type="button" onClick={()=>setPanelTarget(null)}>Adicionar sem quadro</button></p>}
             <section className="quote-editor-card quote-item-entry">
               <header className="quote-card-heading quote-entry-heading"><span className="quote-entry-icon" aria-hidden="true"><PackagePlus size={21}/></span><div><h2>Adicionar artigo ou serviço</h2><p>Catálogo autorizado · pesquise por referência, nome, marca ou categoria.</p></div><button type="button" className="tercis-button tercis-button-neutral qs-import-trigger" onClick={()=>setImportOpen(true)} disabled={itemCount>=5000}><FileSpreadsheet size={16}/> Importar BOM</button></header>
               {isLoadingCatalog&&<p className="quote-field-note" role="status">A pesquisar catálogo…</p>}
@@ -430,7 +437,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
               {itemError&&<p role="alert" className="quote-editor-alert">{itemError}</p>}
               {selectedComponent&&previewPrice&&<div className="quote-item-price"><div className="quote-item-selected"><small>{selectedComponent.code}</small><strong>{selectedComponent.description}</strong></div><dl><div><dt>PVP</dt><dd>{formatCurrency(previewPrice.pvp)}</dd></div><div><dt>Total do item</dt><dd>{formatCurrency(previewPrice.final)}</dd></div></dl></div>}
             </section>
-            <StudioItems budget={budget} onChange={replaceBudget} issues={issues} studioAvailable={studio.available} onTemplates={items=>{setTemplateSelection(items.map(i=>i.id));setSetsOpen(true);}} onInspect={setTechnicalItem}/>
+            <StudioItems budget={budget} onChange={replaceBudget} issues={issues} studioAvailable={studio.available} onTemplates={items=>{setPanelTarget(null);setTemplateSelection(items.map(i=>i.id));setSetsOpen(true);}} onInspect={setTechnicalItem}/>
           </>}
         </div>
 
@@ -450,7 +457,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
       </fieldset>
       {documentTemplatesOpen&&<DocumentTemplates budget={budget} canSave={persisted&&!unsaved&&!saving} onApply={replaceBudget} onClose={()=>setDocumentTemplatesOpen(false)}/>}
       {importOpen&&<BomImport open onClose={()=>setImportOpen(false)} onImport={appendItems} search={searchCatalog} remaining={5000-itemCount}/>}
-      {setsOpen&&<MaterialSets key={profile?.id+':'+profile?.organization_id} open onClose={()=>setSetsOpen(false)} items={budget.items.filter(i=>!templateSelection||templateSelection.includes(i.id))} onInsert={appendItems} remaining={5000-itemCount}/>}
+      {setsOpen&&<MaterialSets key={profile?.id+':'+profile?.organization_id} open onClose={()=>setSetsOpen(false)} items={panelTarget?panelItems(budget,panelTarget.id) as BudgetItem[]:budget.items.filter(i=>!templateSelection||templateSelection.includes(i.id))} onInsert={appendItems} remaining={5000-itemCount}/>}
       {technicalItem&&<ItemTechnicalDetails key={technicalItem.id} item={technicalItem} search={searchCatalog} onClose={()=>setTechnicalItem(null)}/>}
       <p className="quote-editor-keyboard">Ctrl / ⌘ S · Guardar &nbsp; Alt I · Pesquisar artigos &nbsp; Os valores usam o mesmo cálculo da proposta e do PDF.</p>
       <WorkspaceDialog open={previewOpen} onClose={()=>setPreviewOpen(false)} title="Pré-visualização do orçamento" size="wide" icon={<FileText size={23}/>} eyebrow="Documento comercial · A4"

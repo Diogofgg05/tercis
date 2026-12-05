@@ -3,7 +3,7 @@ import {useCallback,useEffect,useId,useRef,useState} from 'react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
 import {Check,ChevronLeft,ChevronRight,Hash,Layers,Plus,Trash2} from 'lucide-react';
 import type {KeyboardEvent} from 'react';
-import type {BudgetPanel} from '../types';
+import type {BudgetPanel,PanelSpecification} from '../types';
 import {panelIssues} from '../lib/budgetPanels';
 import {FormField} from './FormLayout';
 
@@ -11,9 +11,13 @@ interface Props {
   panels:BudgetPanel[];
   onChange:(panels:BudgetPanel[])=>void;
   submission?:boolean;
+  readOnly?:boolean;
+  selectedId?:string;
+  onSelect?:(id:string)=>void;
+  specs?:Record<string,PanelSpecification>;
 }
 
-export function QuotePanels({panels,onChange,submission=false}:Props){
+export function QuotePanels({panels,onChange,submission=false,readOnly=false,selectedId,onSelect,specs={}}:Props){
   const reduced=useReducedMotion();
   const trackRef=useRef<HTMLDivElement>(null);
   const addedPanelRef=useRef<string|null>(null);
@@ -47,7 +51,7 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
   },[panels.length,reduced,updateNavigation]);
 
   function add(count=1){
-    if(panels.length+count>100)return;
+    if(readOnly||panels.length+count>100)return;
     const names=new Set(panels.map(panel=>panel.name.trim()));
     let number=panels.length+1;
     const added=Array.from({length:count},()=>{
@@ -58,11 +62,12 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
     });
     addedPanelRef.current=added[0].id;
     onChange([...panels,...added]);
+    onSelect?.(added[0].id);
     setNotice(count===1?'Quadro adicionado.':count+' quadros adicionados.');
   }
 
   function update(id:string,field:'name'|'serial_number',value:string){
-    onChange(panels.map(panel=>panel.id===id?{...panel,[field]:value}:panel));
+    if(!readOnly)onChange(panels.map(panel=>panel.id===id?{...panel,[field]:value}:panel));
   }
 
   function move(direction:number){
@@ -71,6 +76,10 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
     if(!track||!card)return;
     const gap=parseFloat(getComputedStyle(track).columnGap)||0;
     track.scrollBy({left:direction*(card.offsetWidth+gap),behavior:reduced?'instant':'smooth'});
+  }
+  function reorder(index:number,direction:number){
+    const target=index+direction;if(readOnly||target<0||target>=panels.length)return;
+    const next=[...panels];[next[index],next[target]]=[next[target],next[index]];onChange(next);
   }
 
   function onTrackKey(event:KeyboardEvent<HTMLDivElement>){
@@ -97,7 +106,7 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
       <span className="quote-panels-empty-icon" aria-hidden="true"><Hash size={25}/></span>
       <strong>Quantos quadros inclui esta proposta?</strong>
       <p>Comece com um conjunto ou adicione um de cada vez.</p>
-      <div><button type="button" className="quote-panel-add" onClick={()=>add()}><Plus size={15}/> Adicionar quadro</button><button type="button" onClick={()=>add(3)}>3 quadros</button><button type="button" onClick={()=>add(4)}>4 quadros</button></div>
+      <div><button type="button" disabled={readOnly} className="quote-panel-add" onClick={()=>add()}><Plus size={15}/> Adicionar quadro</button><button type="button" disabled={readOnly} onClick={()=>add(3)}>3 quadros</button><button type="button" disabled={readOnly} onClick={()=>add(4)}>4 quadros</button></div>
     </div>}
 
     {panels.length>0&&<div ref={trackRef} className="quote-panels-track" role="region" aria-roledescription="carrossel"
@@ -115,28 +124,31 @@ export function QuotePanels({panels,onChange,submission=false}:Props){
             role="group" aria-label={'Quadro '+(index+1)+' de '+panels.length}>
             <div className="quote-panel-card-top">
               <div className="quote-panel-number"><span>{String(index+1).padStart(2,'0')}</span><strong>QUADRO</strong></div>
-              <button type="button" aria-label={'Remover '+panel.name} onClick={()=>{
+              <button type="button" disabled={readOnly||index===0} aria-label={'Mover '+panel.name+' antes'} onClick={()=>reorder(index,-1)}><ChevronLeft size={15}/></button>
+              <button type="button" disabled={readOnly||index===panels.length-1} aria-label={'Mover '+panel.name+' depois'} onClick={()=>reorder(index,1)}><ChevronRight size={15}/></button>
+              <button type="button" disabled={readOnly} title="Remove a identificação do quadro; os artigos permanecem na proposta." aria-label={'Remover '+panel.name} onClick={()=>{
                 onChange(panels.filter(current=>current.id!==panel.id));setNotice('Quadro removido.');
               }}><Trash2 size={15}/></button>
             </div>
             <FormField label={'Designação do quadro '+(index+1)} error={nameError?.message}>
-              <Input className="tercis-input" maxLength={120} value={panel.name} onChange={event=>update(panel.id,'name',event.target.value)}/>
+              <Input disabled={readOnly} className="tercis-input" maxLength={120} value={panel.name} onChange={event=>update(panel.id,'name',event.target.value)}/>
             </FormField>
             <FormField label={'Número de série do quadro '+(index+1)} error={serialError?.message}>
-              <Input className="tercis-input quote-panel-serial" maxLength={120} placeholder="Ex.: QD-2026-001" value={panel.serial_number}
+              <Input disabled={readOnly} className="tercis-input quote-panel-serial" maxLength={120} placeholder="Ex.: QD-2026-001" value={panel.serial_number}
                 onChange={event=>update(panel.id,'serial_number',event.target.value)}/>
             </FormField>
             <span className={'quote-panel-ready '+(ready?'is-ready':errors.length?'has-error':'')}>
               {ready?<Check size={12} aria-hidden="true"/>:<span aria-hidden="true"/>}
               {ready?'Identificado':errors.length?'Rever identificação':'Série por preencher'}
             </span>
+            {onSelect&&<><small className="qs-panel-card-meta">{specs[panel.id]?.reference||'Referência por definir'} · {specs[panel.id]?.quantity??1} un. · {specs[panel.id]?.type||'Tipo por definir'}</small><button type="button" className="tercis-button tercis-button-neutral" aria-pressed={selectedId===panel.id} onClick={()=>onSelect(panel.id)}>Configurar {panel.name}</button></>}
           </motion.div>;
         })}
       </AnimatePresence>
     </div>}
 
     {panels.length>0&&<footer className="quote-panels-footer">
-      <button type="button" className="tercis-button tercis-button-neutral quote-panel-add" disabled={panels.length>=100} onClick={()=>add()}>
+      <button type="button" className="tercis-button tercis-button-neutral quote-panel-add" disabled={readOnly||panels.length>=100} onClick={()=>add()}>
         <Plus size={15}/> Adicionar quadro
       </button>
       {panels.length>0&&<div className="quote-panels-navigation">

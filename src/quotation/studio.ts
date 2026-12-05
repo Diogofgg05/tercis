@@ -3,6 +3,7 @@ import type {Budget,BudgetItem,QuoteStudio} from '../types';
 import {calcItem,grandTotal} from '../calc';
 import {addCents,roundDecimal,totalAfterTax} from '../domain/decimal';
 import {percentageRatio} from '../../supabase/functions/_shared/decimal';
+import {panelGroupIds,validatePanelSpecs} from './panelContracts';
 
 export const emptyStudio=():QuoteStudio=>({schema:1,groups:[],assignments:{},panel_specs:{}});
 export const MAX_QUOTE_ITEMS=5000;
@@ -15,16 +16,17 @@ export function validateStudio(value:unknown,items:BudgetItem[],panels:Budget['p
  const groups=new Set<string>(),ids=new Set(items.map(i=>i.id));
  for(const g of s.groups){if(!g||Object.keys(g).some(k=>!['id','name','kind'].includes(k))||!uuid.test(g.id)||groups.has(g.id)||typeof g.name!=='string'||!g.name.trim()||g.name.length>120||!Object.prototype.hasOwnProperty.call(groupKinds,g.kind))throw Error('Grupo de artigos inválido.');groups.add(g.id);}
  for(const [id,group] of Object.entries(s.assignments))if(!ids.has(id)||!groups.has(group))throw Error('O grupo não corresponde aos artigos desta versão.');
- for(const [id,spec] of Object.entries(s.panel_specs)){
-  if(!panels?.some(p=>p.id===id)||!spec||typeof spec!=='object'||Object.keys(spec).some(k=>!['type','width','height','depth','hours','group_id'].includes(k))||spec.group_id!==undefined&&!groups.has(spec.group_id))throw Error('Configuração de quadro inválida.');
-  if(spec.type!==undefined&&(typeof spec.type!=='string'||spec.type.length>120))throw Error('Tipo de quadro inválido.');
-  for(const key of ['width','height','depth','hours'] as const)if(spec[key]!==undefined&&(!Number.isFinite(spec[key])||spec[key]!<0||spec[key]!>1000000))throw Error('Dimensão ou horas inválidas.');
- }
+ validatePanelSpecs(s,new Set(panels?.map(p=>p.id)));
  return s;
 }
 export function pruneStudio(studio:QuoteStudio,items:BudgetItem[],panels:Budget['panels']):QuoteStudio{
  const ids=new Set(items.map(i=>i.id)),groups=new Set(studio.groups.map(g=>g.id));
- return {...studio,assignments:Object.fromEntries(Object.entries(studio.assignments).filter(([id,group])=>ids.has(id)&&groups.has(group))),panel_specs:Object.fromEntries(Object.entries(studio.panel_specs).filter(([id])=>panels?.some(p=>p.id===id)).map(([id,spec])=>{if(spec.group_id&&!groups.has(spec.group_id)){const copy={...spec};delete copy.group_id;return [id,copy];}return [id,spec];}))};
+ return {...studio,assignments:Object.fromEntries(Object.entries(studio.assignments).filter(([id,group])=>ids.has(id)&&groups.has(group))),panel_specs:Object.fromEntries(Object.entries(studio.panel_specs).filter(([id])=>panels?.some(p=>p.id===id)).map(([id,spec])=>{
+  const copy={...spec};if(copy.group_id&&!groups.has(copy.group_id))delete copy.group_id;
+  if(copy.group_ids)copy.group_ids=copy.group_ids.filter(g=>groups.has(g));
+  if(copy.item_zones)copy.item_zones=Object.fromEntries(Object.entries(copy.item_zones).filter(([line])=>ids.has(line)&&panelGroupIds(copy).includes(studio.assignments[line])));
+  return [id,copy];
+ }))};
 }
 export function quotationAnalysis(budget:Pick<Budget,'items'|'include_tax'|'tax_rate'|'studio'|'commercial_config'>){
  const items=projectCommercial(budget.items??[],budget.commercial_config).filter(i=>i.commercial_included!==false),net=grandTotal(items),gross=totalAfterTax(net,budget.tax_rate,budget.include_tax);

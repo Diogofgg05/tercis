@@ -1,0 +1,45 @@
+import type {Budget,EditorBudget,EditorBudgetItem,PanelSpecification,QuoteGroupKind} from '../types';
+import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis,validateStudio} from './studio';
+import {panelGroupIds} from './panelContracts';
+import {normaliseEditorBudget} from '../lib/budgetValidation';
+import {projectCommercial} from '../../supabase/functions/_shared/commercial';
+
+export function panelItems(budget:Budget,id:string){
+  const s=budget.studio??emptyStudio(),ids=new Set(panelGroupIds(s.panel_specs[id]??{}));
+  return (budget.items??[]).filter(i=>ids.has(s.assignments[i.id??'']));
+}
+export function panelAnalysis(budget:Budget,id:string){const ids=new Set(panelItems(budget,id).map(i=>i.id));return quotationAnalysis({...budget,items:projectCommercial(budget.items??[],budget.commercial_config).filter(i=>ids.has(i.id)),commercial_config:undefined});}
+
+export function insertPanelItems(budget:EditorBudget,id:string,lines:EditorBudgetItem[],kind:QuoteGroupKind='materials'):EditorBudget{
+  if(!budget.panels?.some(p=>p.id===id))throw Error('O quadro já não existe nesta proposta.');
+  if(budget.items.length+lines.length>5000)throw Error('A proposta admite até 5000 artigos.');
+  const s=budget.studio??emptyStudio(),spec=s.panel_specs[id]??{},gids=panelGroupIds(spec);
+  let group=s.groups.find(g=>gids.includes(g.id)&&g.kind===kind);
+  const groups=[...s.groups];
+  if(!group){if(groups.length>=100)throw Error('A proposta admite até 100 grupos de artigos.');group={id:crypto.randomUUID(),name:(budget.panels.find(p=>p.id===id)!.name+' · '+groupKinds[kind]).slice(0,120),kind};groups.push(group);}
+  const next={...budget,items:[...budget.items,...lines],studio:{...s,groups,assignments:{...s.assignments,...Object.fromEntries(lines.map(i=>[i.id,group!.id]))},panel_specs:{...s.panel_specs,[id]:{...spec,group_ids:[...new Set([...gids,group.id])]}}}};
+  validateStudio(next.studio,next.items,next.panels);
+  return normaliseEditorBudget(next);
+}
+
+export type PanelTemplateSnapshot={panel:{id:string;name:string;serial_number:string};spec:PanelSpecification;groups:NonNullable<Budget['studio']>['groups'];assignments:Record<string,string>;items:NonNullable<Budget['items']>};
+export function panelSnapshot(budget:Budget,id:string):PanelTemplateSnapshot{
+  const panel=budget.panels?.find(p=>p.id===id);if(!panel)throw Error('Quadro inexistente.');
+  const s=budget.studio??emptyStudio(),spec=s.panel_specs[id]??{},gids=new Set(panelGroupIds(spec)),items=panelItems(budget,id),ids=new Set(items.map(i=>i.id));
+  return {panel:{...panel,serial_number:''},spec:{...spec,attachment_ids:[]},groups:s.groups.filter(g=>gids.has(g.id)),assignments:Object.fromEntries(Object.entries(s.assignments).filter(([line])=>ids.has(line))),items};
+}
+
+export function applyPanelTemplate(budget:EditorBudget,snapshot:PanelTemplateSnapshot,reconfirm=true):EditorBudget{
+  if(!snapshot?.panel||!snapshot.spec||!Array.isArray(snapshot.items)||!Array.isArray(snapshot.groups)||snapshot.items.length>5000)throw Error('Modelo de quadro inválido.');
+  validateStudio({schema:1,groups:snapshot.groups,assignments:snapshot.assignments,panel_specs:{[snapshot.panel.id]:snapshot.spec}},snapshot.items,[snapshot.panel]);
+  if((budget.panels?.length??0)>=100||budget.items.length+snapshot.items.length>5000)throw Error('Limite de quadros ou artigos atingido.');
+  const s=budget.studio??emptyStudio();if(s.groups.length+snapshot.groups.length>100)throw Error('A proposta admite até 100 grupos.');
+  const id=crypto.randomUUID(),groups=new Map(snapshot.groups.map(g=>[g.id,crypto.randomUUID()])),lines=new Map(snapshot.items.map(i=>[i.id!,crypto.randomUUID()])),zones=new Map(snapshot.spec.zones?.map(z=>[z.id,crypto.randomUUID()]));
+  const spec={...snapshot.spec,group_id:undefined,group_ids:panelGroupIds(snapshot.spec).map(g=>groups.get(g)!),attachment_ids:[],zones:snapshot.spec.zones?.map(z=>({...z,id:zones.get(z.id)!})),item_zones:Object.fromEntries(Object.entries(snapshot.spec.item_zones??{}).map(([line,zone])=>[lines.get(line)!,zones.get(zone)!]))};
+  const items=snapshot.items.map(i=>{const copy={...i};for(const key of ['global_markup','global_discount','commercial_included','commercial_section','commercial_kind','commercial_path'] as const)delete copy[key];return {...copy,id:lines.get(i.id!)!,budget_id:undefined,price_pending:reconfirm||i.price_pending};});
+  // Commercial membership is preserved only when duplicating within this quote.
+  const c=budget.commercial_config;
+  const commercial_config=!reconfirm&&c?{...c,assignments:{...c.assignments,...Object.fromEntries([...lines].filter(([old])=>c.assignments[old]).map(([old,newId])=>[newId,c.assignments[old]]))},optionals:{...c.optionals,...Object.fromEntries([...lines].filter(([old])=>Object.prototype.hasOwnProperty.call(c.optionals,old)).map(([old,newId])=>[newId,c.optionals[old]]))}}:c;
+  const next=normaliseEditorBudget({...budget,commercial_config,panels:[...(budget.panels??[]),{...snapshot.panel,id,name:(snapshot.panel.name+' · cópia').slice(0,120),serial_number:''}],items:[...budget.items,...items],studio:{...s,groups:[...s.groups,...snapshot.groups.map(g=>({...g,id:groups.get(g.id)!}))],assignments:{...s.assignments,...Object.fromEntries(Object.entries(snapshot.assignments).map(([line,group])=>[lines.get(line)!,groups.get(group)!]))},panel_specs:{...s.panel_specs,[id]:spec}}});
+  next.studio=pruneStudio(next.studio!,next.items,next.panels);validateStudio(next.studio,next.items,next.panels);return next;
+}

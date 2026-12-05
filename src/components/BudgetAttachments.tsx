@@ -27,7 +27,7 @@ const LABELS: Record<PrivateAttachment['scan_status'],string> = {
 
 /** Images can be previewed locally before upload and after a CLEAN antivirus
  * verdict. Files remain private; no signed public URL is generated. */
-export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;readOnly?:boolean }) {
+export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget: Budget;readOnly?:boolean;panelLink?:{ids:string[];onChange:(ids:string[])=>void;readOnly?:boolean} }) {
   const { profile, demoMode } = useAuth();
   const [rows,setRows] = useState<{budgetId:string;items:PrivateAttachment[]}>({
     budgetId:budget.id,items:[],
@@ -172,6 +172,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
     setBusy(true);setError('');setNotice('');
     const failed:File[]=[];
     let uploaded=0;
+    const uploadedIds:string[]=[];
     let lastError='';
     for(const [index,file] of files.entries()){
       if(!ACCEPTED.includes(file.type)||file.size<1||file.size>MAX_BYTES){
@@ -186,7 +187,9 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       try{
         updateProgress(index,0,'uploading');
         await uploadPrivateFile(BUCKET,path,file,percent=>updateProgress(index,percent,'uploading'),controller.signal);
+        const attachmentId=crypto.randomUUID();
         const {error:metadataError}=await supabase.from('budget_attachments').insert({
+          id:attachmentId,
           budget_id:originatingBudgetId,company_id:companyId,
           uploaded_by:profile.id,file_name:file.name,file_path:path,
           mime_type:file.type,size_bytes:file.size,visibility:'internal',
@@ -198,6 +201,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
           throw new Error('Ficheiro recebido sem registo final. Será necessária reconciliação do anexo em quarentena.');
         }
         uploaded+=1;
+        uploadedIds.push(attachmentId);
         updateProgress(index,100,'complete');
       }catch(reason){
         failed.push(file);
@@ -206,6 +210,7 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
       }
     }
     if(currentBudgetRef.current===originatingBudgetId){
+      if(uploadedIds.length&&panelLink&&!panelLink.readOnly)panelLink.onChange([...new Set([...panelLink.ids,...uploadedIds])]);
       setPendingSelection(failed.length?{budgetId:originatingBudgetId,files:failed}:null);
       if(uploaded>0)
         setNotice(`${uploaded} ${uploaded===1?'ficheiro enviado':'ficheiros enviados'} para quarentena e análise antivírus.`);
@@ -358,7 +363,8 @@ export function BudgetAttachments({ budget,readOnly=false }: { budget: Budget;re
               {item.scan_status==='clean' && <CheckCircle2 size={14}/>}
               {LABELS[item.scan_status] || 'Em quarentena'}
             </span>
-            <div className="attachment-file-actions flex items-center gap-1">
+            <div className="attachment-file-actions flex flex-wrap items-center gap-1">
+              {panelLink&&<button type="button" className="tercis-button tercis-button-neutral" disabled={panelLink.readOnly||busy} aria-pressed={panelLink.ids.includes(item.id)} onClick={()=>panelLink.onChange(panelLink.ids.includes(item.id)?panelLink.ids.filter(id=>id!==item.id):[...panelLink.ids,item.id])}>{panelLink.ids.includes(item.id)?'Associado ao quadro':'Associar ao quadro'}</button>}
               {item.scan_status==='clean' && item.mime_type.startsWith('image/') && <button type="button"
                 onClick={() => {void showImage(item);}} className="tercis-button tercis-button-neutral">
                 <Eye size={14}/> Ver

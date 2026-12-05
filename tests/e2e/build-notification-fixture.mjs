@@ -25,6 +25,9 @@ await build({stdin:{contents:"import React from 'react';import {createRoot} from
     b.onLoad({filter:/notification-backend\.mjs$/},()=>({contents:mock,loader:'js'}));
   }}],
 });
-const css=await fixtureStyles();
+// esbuild extracts styles imported by lazy production modules into app.css.
+// Include them too: the real Vite app loads the matching route CSS chunk.
+const moduleCss=await readFile(output+'/app.css','utf8').catch(error=>{if(error.code==='ENOENT')return '';throw error;});
+const css=await fixtureStyles()+moduleCss;
 await writeFile(output+'/index.html','<!doctype html><html lang="pt"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tercis — isolated QA</title><style>'+css+'</style><div id="root"></div><script src="app.js"></script></html>');
 console.log('Isolated notification fixture: '+output+'/index.html');

@@ -178,11 +178,19 @@ export interface CommercialDocument {
 export interface BudgetPanel {id:string;name:string;serial_number:string}
 export type QuoteGroupKind='materials'|'labour'|'programming'|'assembly'|'transport'|'travel'|'consumables'|'overheads'|'services'|'unclassified';
 export interface QuoteGroup {id:string;name:string;kind:QuoteGroupKind}
+export interface PanelSpecification {
+  reference?:string;type?:string;quantity?:number;
+  width?:number;height?:number;depth?:number;hours?:number;
+  group_id?:string;group_ids?:string[];
+  zones?:{id:string;name:string}[];
+  item_zones?:Record<string,string>;
+  attachment_ids?:string[];
+}
 export interface QuoteStudio {
   schema:1;
   groups:QuoteGroup[];
   assignments:Record<string,string>;
-  panel_specs:Record<string,{type?:string;width?:number;height?:number;depth?:number;hours?:number;group_id?:string}>;
+  panel_specs:Record<string,PanelSpecification>;
 }
 export interface Budget {
   commercial_config?:import('../supabase/functions/_shared/commercial').CommercialConfig;

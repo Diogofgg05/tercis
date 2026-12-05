@@ -1,5 +1,6 @@
 // Deterministic transport fixture. No identities, messages or writes are real.
 import {projectCommercial} from '../../../supabase/functions/_shared/commercial';
+import {panelSnapshot} from '../../../src/quotation/panelWorkspace';
 export const isSupabaseConfigured=true,isDemoAllowed=false;
 export const supabaseUrl='https://fixture.example.test',supabaseKey='public-fixture';
 const actor='00000000-0000-4000-8000-000000000001';
@@ -21,6 +22,17 @@ function query(table){
   const filters={};const qa=window.__qa;let selection='',offset=0,limit=Infinity,insertion=null,deleting=false;
   const execute=async(single=false)=>{
     qa.calls.push({table,filters:{...filters},single});
+    if(table==='quote_panel_templates'){
+      const all=qa.panelTemplates??=[];
+      if(deleting){qa.panelTemplates=all.filter(row=>row.id!==filters.id);return ok(null);}
+      if(insertion){
+        if(all.some(row=>row.id===insertion.id))return {data:null,error:{code:'23505'}};
+        const source=qa.saved[insertion.source_budget_id]??qa.workspaceBudgets?.find(b=>b.id===insertion.source_budget_id);
+        if(!source||source.version!==insertion.source_version)return {data:null,error:{code:'40001'}};
+        all.unshift({...insertion,snapshot:panelSnapshot({...source,items:source.budget_items??source.items},insertion.source_panel_id)});return ok(null);
+      }
+      const rows=all.filter(row=>!filters.id||row.id===filters.id);return ok(single?rows[0]:rows.slice(offset,offset+limit));
+    }
     if(table==='quote_document_templates'){
       const all=qa.documentTemplates??=[];
       if(insertion){
@@ -146,7 +158,7 @@ export const supabase={from:query,
     }};
     const run=async()=>{
     window.__qa.calls.push({rpc:name,args});
-    if(name==='tercis_studio_capabilities')return window.__qa.studioUnavailable?{data:null,error:{code:'PGRST202'}}:ok({available:true});
+    if(name==='tercis_studio_capabilities')return window.__qa.studioUnavailable?{data:null,error:{code:'PGRST202'}}:ok({available:true,panel_workspace:true});
     if(name==='tercis_quote_studio'){
       if(window.__qa.studioUnavailable)return {data:null,error:{code:'PGRST202'}};
       const result=await query('budgets').eq('id',args.p_budget_id).single();if(result.error)return result;
