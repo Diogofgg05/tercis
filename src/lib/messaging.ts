@@ -9,9 +9,10 @@ export function errorMessage(error:unknown,fallback='Não foi possível concluir
  return typeof error==='object' && error!==null && 'message' in error && typeof error.message==='string' ? error.message : fallback;
 }
 export function initials(name:string):string {return name.trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('').toLocaleUpperCase('pt-PT')||'?';}
-export async function downloadChatFile(message:DirectMessage) {
+export async function downloadChatFile(message:DirectMessage,isCurrent:()=>boolean) {
  if(!message.attachment_path)return;
  const {data,error}=await supabase.storage.from(CHAT_BUCKET).download(message.attachment_path);
+ if(!isCurrent())return;
  if(error)throw error;
  const url=URL.createObjectURL(data);
  const link=document.createElement('a');link.href=url;link.download=(message.attachment_name||'anexo').replace(/[\\/]/g,'_');

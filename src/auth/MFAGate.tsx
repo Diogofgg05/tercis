@@ -57,7 +57,7 @@ export function MFAGate({ children }: { children: ReactNode }) {
       if (active) { setRequired(true); setError(cause instanceof Error ? cause.message : 'Não foi possível verificar o estado de segurança.'); }
     });
     return () => { active = false; };
-  }, [session?.user.id, profile?.role, profile?.active, privileged, recheckKey]);
+  }, [session?.user.id, session?.access_token, profile?.role, profile?.active, privileged, recheckKey]);
 
   async function verify() {
     if (!factorId || !/^\d{6}$/.test(code)) {

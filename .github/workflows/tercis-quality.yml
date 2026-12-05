@@ -1,7 +1,7 @@
 name: Tercis quality
 on:
   push:
-    branches: ['feat/tercis-reliable-budgets', 'fix/tercis-quote-privacy-and-editor-bugs', 'feat/tercis-organization-isolation', 'fix/tercis-commercial-integrity-phase1', 'fix/tercis-published-client-feed', 'fix/tercis-client-response-integrity', 'fix/tercis-atomic-save-version', 'fix/tercis-catalog-integrity', 'feat/tercis-production-foundations', 'fix/tercis-launch-hardening', 'feat/tercis-operational-hardening', 'fix/tercis-staging-production-verification', 'release/tercis-integrated-hardening', 'feat/tercis-business-completion', 'feat/tercis-release-readiness-phase15', 'fix/tercis-tenant-drafts-and-pagination-phase16', 'fix/tercis-stable-cursor-pagination-phase17', 'fix/tercis-concurrency-money-phase18', 'fix/tercis-critical-release-gates-phase19', 'fix/tercis-scan-race-storage-immutability-phase20', 'feat/tercis-premium-workspace-phase21', 'feat/tercis-unified-forms-media-phase22', 'feat/tercis-unified-interactive-workspace-phase23', 'feat/tercis-page-redesign-phase24', 'feat/tercis-chat-clients-phase25', 'feat/tercis-system-wide-quality-phase26', 'feat/tercis-sidebar-navigation-phase27', 'feat/tercis-real-companies-media-relations-phase28', 'feat/tercis-29-integration-quality', 'feat/tercis-30-hardening', 'feat/tercis-30-complete-integration']
+    branches: ['main', 'audit/**', 'feat/**', 'fix/**', 'release/**']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -122,6 +122,12 @@ jobs:
           done
           tail -80 /tmp/tercis-vite.log
           exit 1
+      - name: Select browser for all Playwright scripts
+        shell: bash
+        run: |
+          tercis_browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$tercis_browser"
+          printf 'TERCIS_BROWSER=%s\n' "$tercis_browser" >> "$GITHUB_ENV"
       - name: Smoke test demo login and main screens
         shell: bash
         run: |
@@ -380,6 +386,7 @@ jobs:
       - name: Verify notification refresh and concurrent quote navigation
         run: |
           node tests/e2e/build-notification-fixture.mjs
+          python tests/e2e/full_audit_regressions.py
           python tests/e2e/dashboard_workspace.py
           python tests/e2e/quotes_workspace.py
           python tests/e2e/quote_experience.py
@@ -626,6 +633,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_composition.sql
       - name: Verify industrial panels, private models, attachment links and versions
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_workspace.sql
+      - name: Verify current platform authority and tenant organization reads for all roles
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/organization_read_authority_regression.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

@@ -1,6 +1,6 @@
 -- End-to-end SQL checks with real PostgreSQL RLS and role switching.
 -- The fixture is disposable and includes NO customer data.
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+-- Preserve the actual grants established by migrations throughout this suite.
 
 INSERT INTO auth.users (id,email,raw_user_meta_data) VALUES
   ('00000000-0000-4000-8000-000000000001','admin@example.test','{"full_name":"Demo Admin"}'),

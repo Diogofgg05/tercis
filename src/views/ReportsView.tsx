@@ -20,11 +20,13 @@ import {localReportDocuments,parseReportComparison,parseReportDocuments,presetRe
 import type {ReportComparison,ReportRange,ReportDocument} from '../lib/reporting';
 import type {Budget,BudgetStatus,Company,Profile} from '../types';
 import {useWorkspacePulse} from '../hooks/useWorkspaceSync';
+import {useOperationScope} from '../hooks/useOperationScope';
 
 type Props={budgets:Budget[];companies:Company[];team:Profile[];partial?:boolean};
 type Drill=ReportRange&{status:string;companyId:string|null;withoutCompany:boolean;label:string};
 const rangeLabel=(range:ReportRange)=>formatDatePt(range.from)+' — '+formatDatePt(range.to);
 export function ReportsView({budgets,companies}:Props){
+ const exportScope=useOperationScope();
  const pulse=useWorkspacePulse();
  const {demoMode,profile}=useAuth();
  const [period,setPeriod]=useState<'6'|'12'|'custom'>('6');
@@ -59,13 +61,15 @@ export function ReportsView({budgets,companies}:Props){
   return()=>{alive=false;};
  },[drill,page,revision,demoMode,budgets,pulse]);
  async function exportDocuments(scope:Drill){
+  const isCurrent=exportScope.capture();
   if(exporting)return;setExporting(true);setExportError('');
   try{
    let rows:ReportDocument[];
    if(demoMode)rows=localReportDocuments(budgets,scope,scope.status,scope.companyId,scope.withoutCompany);
    else{const {data,error}=await supabase.rpc('tercis_report_documents_page',documentArgs(scope,true));if(error)throw error;rows=parseReportDocuments(data,scope,0,true).items;}
+   if(!isCurrent())return;
    downloadCompleteCsv(rows.map(row=>({...row,company:row.company_name||'',valid_until:row.valid_until||''})),'tercis-relatorio-documentos-'+scope.from+'-'+scope.to+'.csv');
-  }catch(reason){setExportError(reason instanceof Error?reason.message:'Não foi possível exportar.');}finally{setExporting(false);}
+  }catch(reason){if(isCurrent())setExportError(reason instanceof Error?reason.message:'Não foi possível exportar.');}finally{if(isCurrent())setExporting(false);}
  }
  function exportSummary(){
   if(!report)return;

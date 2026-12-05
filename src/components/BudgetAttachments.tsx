@@ -1,3 +1,4 @@
+import {useOperationScope} from '../hooks/useOperationScope';
 import {FileInput,Input} from './Input';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Eye, FileText, FileUp, Image, UploadCloud, X,Search,FolderOpen,Download } from 'lucide-react';
@@ -34,6 +35,7 @@ export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget:
   });
   const items=rows.budgetId===budget.id?rows.items:[];
   const requestRef=useRef(0);
+  const downloadScope=useOperationScope();
   const currentBudgetRef=useRef(budget.id);
   currentBudgetRef.current=budget.id;
   const [loading,setLoading] = useState(false);
@@ -228,11 +230,12 @@ export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget:
   }
 
   async function downloadPrivate(item:PrivateAttachment) {
+    const isCurrent=downloadScope.capture();
     const originatingBudgetId=budget.id;
     setError('');
     try {
       const blob=await downloadBlob(item);
-      if(currentBudgetRef.current!==originatingBudgetId)return;
+      if(!isCurrent()||currentBudgetRef.current!==originatingBudgetId)return;
       const objectUrl=URL.createObjectURL(blob);
       const link=document.createElement('a');
       link.href=objectUrl;
@@ -242,16 +245,19 @@ export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget:
       link.remove();
       window.setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
     } catch(cause) {
-      if(currentBudgetRef.current===originatingBudgetId)
+      if(isCurrent()&&currentBudgetRef.current===originatingBudgetId)
         setError(cause instanceof Error?cause.message:'Não foi possível descarregar.');
     }
   }
 
   async function showImage(item:PrivateAttachment) {
+    const isCurrent=downloadScope.capture();
+    const originatingBudgetId=budget.id;
     if (item.scan_status!=='clean' || !item.mime_type.startsWith('image/'))return;
     setError('');
     try {
       const blob=await downloadBlob(item);
+      if(!isCurrent()||currentBudgetRef.current!==originatingBudgetId)return;
       if (!['image/png','image/jpeg','image/webp'].includes(blob.type) && !['image/png','image/jpeg','image/webp'].includes(item.mime_type)) {
         throw new Error('Pré-visualização não suportada para este formato.');
       }

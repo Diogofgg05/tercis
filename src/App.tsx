@@ -25,7 +25,8 @@ import { ConfirmActionDialog } from './components/ConfirmActionDialog';
 import type { ToastType } from './components/Toast';
 import { Dashboard } from './views/Dashboard';
 import {downloadCompleteCsv} from './lib/budgetCsv';
-import type { CsvBudgetRow } from './lib/budgetCsv';
+import {parseWorkspaceExport} from './lib/budgetCsv';
+import {useOperationScope} from './hooks/useOperationScope';
 import { CallProvider } from './components/CallProvider';
 import { isDemoAllowed, isSupabaseConfigured, supabase } from './lib/supabase';
 import type { Budget, BudgetStatus, Company, Profile,CatalogItem } from './types';
@@ -285,16 +286,14 @@ function AppInner() {
     return()=>window.removeEventListener('tercis:quotes-changed',refresh);
   },[loadBudgets,budgetFilters]);
 
+  const exportScope=useOperationScope();
     async function exportAllBudgets(){
+    const isCurrent=exportScope.capture();
     if(demoMode||isClientUser(profile))throw new Error('Exportação disponível apenas para a equipa autorizada.');
     const {data,error}=await supabase.rpc('tercis_budget_workspace_export',budgetFilterArgs(budgetFilters));
+    if(!isCurrent())return;
     if(error)throw new Error(error.message);
-    if(!Array.isArray(data))throw new Error('Resposta inválida na exportação dos orçamentos.');
-    const rows=(data as CsvBudgetRow[]).map(row=>({
-      ...row,amount:Number(row.amount||0),
-    }));
-    if(rows.some(row=>!Number.isFinite(row.amount)))
-      throw new Error('O servidor devolveu um valor financeiro inválido.');
+    const rows=parseWorkspaceExport(data);
     downloadCompleteCsv(rows);
     notify(rows.length+' propostas exportadas com os filtros atuais.','success');
   }

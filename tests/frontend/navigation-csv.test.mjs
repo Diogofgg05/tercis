@@ -12,7 +12,22 @@ async function moduleURL(url){
   return 'data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 }
 const {canAccessView}=await import(await moduleURL(new URL('../../src/domain/access.ts',import.meta.url)));
-const {downloadCompleteCsv}=await import(await moduleURL(new URL('../../src/lib/budgetCsv.ts',import.meta.url)));
+const {downloadCompleteCsv,parseWorkspaceExport}=await import(await moduleURL(new URL('../../src/lib/budgetCsv.ts',import.meta.url)));
+const {createOperationScope}=await import(await moduleURL(new URL('../../src/lib/operationScope.ts',import.meta.url)));
+
+test('financial export refuses missing, coerced, negative and non-finite amounts',()=>{
+ const row={ref:'A',name:'Quote',company:null,status:'rascunho',date:'2026-12-01',valid_until:null,amount:0};
+ assert.deepEqual(parseWorkspaceExport([row]),[{...row,company:'',valid_until:''}]);
+ for(const amount of [null,undefined,'', '12.30',NaN,Infinity,-1])assert.throws(()=>parseWorkspaceExport([{...row,amount}]),/inválido/);
+ for(const patch of [{date:'2026-02-30'},{date:undefined},{company:42},{status:'invalid'},{ref:null}])assert.throws(()=>parseWorkspaceExport([{...row,...patch}]),/inválido/);
+});
+
+test('operation scopes invalidate all pending deliveries without cancelling parallel legitimate reads',()=>{
+ const scope=createOperationScope(),a=scope.capture(),b=scope.capture();
+ assert.equal(a(),true);assert.equal(b(),true);
+ scope.invalidate();assert.equal(a(),false);assert.equal(b(),false);
+ const c=scope.capture();assert.equal(c(),true);assert.equal(a(),false);
+});
 const views=['dashboard','budgets','editor','viewer','catalog','companies','team','reports','settings','chat','access','platform'];
 
 test('navigation rejects every page without an active profile and gates all main modules by role',()=>{

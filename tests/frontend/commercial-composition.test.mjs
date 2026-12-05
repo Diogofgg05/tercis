@@ -11,10 +11,50 @@ const {quoteDocumentHtml}=await load('src/lib/quoteDocument.ts');
 const {duplicateBudgetDraft}=await load('src/domain/budget-drafts.ts');
 const {draftFields}=await load('src/lib/draftRecovery.ts');
 const {saveBudgetCompatible}=await load('src/lib/budgetSave.ts');
+const {duplicateQuoteLines}=await load('src/quotation/lineOperations.ts');
+const {excelDocumentXml}=await load('src/excel.ts');
 const id=n=>'10000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const lines=[100,50,30,40].map((cost,i)=>({id:id(i+1),description:'Line '+i,quantity:i===1?2:1,unit_cost:cost,margin:i===0?20:0,discount:i===0?10:0,notes:'PRIVATE-COST'}));
 const config={...emptyCommercial(),markup:10,discount:5,sections:[{id:id(10),name:'Instalação',kind:'subquote'},{id:id(11),name:'Opção A',kind:'section',parent_id:id(10)},{id:id(12),name:'Opção B',kind:'section',parent_id:id(10)}],assignments:{[id(1)]:id(10),[id(2)]:id(10),[id(3)]:id(11),[id(4)]:id(12)},optionals:{[id(2)]:false},alternatives:[{id:id(20),name:'Controlo',choices:[id(11),id(12)],selected:id(11)}]};
 const budget={id:id(100),ref:'C-1',name:'Composition QA',organization_id:'org-a',status:'rascunho',version:3,company_id:null,assigned_to:null,include_tax:true,tax_rate:23,notes:'PRIVATE-HEADER',panels:[],items:lines,commercial_config:config};
+
+test('SpreadsheetML has direct data cells and reconciles selected commercial content and sector totals',()=>{
+ const xml=excelDocumentXml({...budget,name:'<A&B>'});
+ assert.match(xml,/&lt;A&amp;B&gt;/);assert.doesNotMatch(xml,/PRIVATE-|Custo Un\./);
+ assert.doesNotMatch(xml,/<Cell[^>]*>\s*<Cell/);
+ assert.match(xml,/<Cell[^>]*ss:Index="10"[^>]*><Data ss:Type="String">Subtotal:/);
+ assert.match(xml,/<Data ss:Type="Number">144\.21<\/Data>/);
+ assert.match(xml,/<Data ss:Type="Number">177\.38<\/Data>/);
+ assert.doesNotMatch(xml,/>Line 1<|>Line 3</);
+ assert.match(excelDocumentXml(budget,{internal:true}),/PRIVATE-HEADER/);
+});
+
+test('inline copies preserve optional and alternative exclusions, section, group and panel zone',()=>{
+ const group=id(30),panel=id(31),zone=id(32);
+ const input={...budget,panels:[{id:panel,name:'Panel',serial_number:''}],studio:{schema:1,groups:[{id:group,name:'Materials',kind:'materials'}],assignments:{[id(2)]:group},panel_specs:{[panel]:{group_ids:[group],zones:[{id:zone,name:'Zone'}],item_zones:{[id(2)]:zone}}}}};
+ let n=200;const result=duplicateQuoteLines(input,new Set([id(2),id(4),'stale-selection']),()=>id(n++));
+ assert.equal(result.items.length,6);
+ assert.equal(quotationAnalysis(result).net,quotationAnalysis(input).net);
+ assert.equal(result.commercial_config.optionals[id(200)],false);
+ assert.equal(result.commercial_config.assignments[id(201)],id(12));
+ assert.equal(result.studio.assignments[id(200)],group);
+ assert.equal(result.studio.panel_specs[panel].item_zones[id(200)],zone);
+ assert.equal(result.items.find(i=>i.id===id(201)).commercial_included,false);
+ assert.equal(result.items.find(i=>i.id===id(201)).commercial_section,'Instalação / Opção B');
+ assert.equal(input.items.length,4);assert.equal(input.commercial_config.optionals[id(200)],undefined);
+ assert.deepEqual(result.items.map(i=>i.sort_order),[0,1,2,3,4,5]);
+});
+
+test('inline copies preserve explicitly accepted options and enforce the real 5000-row limit',()=>{
+ const accepted={...budget,commercial_config:{...config,optionals:{[id(2)]:true}}};
+ const result=duplicateQuoteLines(accepted,new Set([id(2)]),()=>id(200));
+ assert.equal(result.commercial_config.optionals[id(200)],true);
+ assert.equal(quotationAnalysis(result).net,353.21);
+ const full={...budget,commercial_config:undefined,items:Array.from({length:5000},(_,i)=>({...lines[0],id:id(i+1000)}))};
+ assert.throws(()=>duplicateQuoteLines(full,new Set([full.items[0].id])),/5000/);
+ assert.equal(duplicateQuoteLines(full,new Set(['absent'])).items.length,5000);
+ assert.throws(()=>duplicateQuoteLines(budget,new Set([id(1)]),()=>id(1)),/duplicado/);
+});
 test('independent global conditions preserve per-line terms and reconcile exact totals',()=>{
  const items=projectCommercial(lines,config);assert.equal(items[0].margin,20);assert.equal(items[0].discount,10);
  assert.equal(grandTotal(items),144.21);assert.equal(totalWithTax(budget,items),177.38);

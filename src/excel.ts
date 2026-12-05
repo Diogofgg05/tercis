@@ -1,5 +1,6 @@
 import type { Budget, CalculatedItem } from './types';
 import { calcItem, grandTotal, roundCurrency, totalWithTax as calculateTotalWithTax } from './calc';
+import {projectCommercial} from '../supabase/functions/_shared/commercial';
 
 // Escape every XML text node, including headers/titles. Raw customer fields
 // must never be able to break the SpreadsheetML document.
@@ -19,8 +20,8 @@ function cell(v: string | number | undefined, t: 'String'|'Number' = 'String') {
   return `<Cell><Data ss:Type="${t}">${xmlText(v)}</Data></Cell>`;
 }
 function hdr(v: string) { return `<Cell ss:StyleID="h"><Data ss:Type="String">${xmlText(v)}</Data></Cell>`; }
-function ttl(v: string|number, t: 'String'|'Number'='String') { return `<Cell ss:StyleID="t"><Data ss:Type="${t}">${xmlText(v)}</Data></Cell>`; }
-function lbl(v: string) { return `<Cell ss:StyleID="l"><Data ss:Type="String">${xmlText(v)}</Data></Cell>`; }
+function ttl(v: string|number, t: 'String'|'Number'='String', index?:number) { return `<Cell ss:StyleID="t"${index?` ss:Index="${index}"`:''}><Data ss:Type="${t}">${xmlText(v)}</Data></Cell>`; }
+function lbl(v: string,index?:number) { return `<Cell ss:StyleID="l"${index?` ss:Index="${index}"`:''}><Data ss:Type="String">${xmlText(v)}</Data></Cell>`; }
 
 function safeFilename(value: string): string {
   return Array.from(value)
@@ -34,9 +35,9 @@ function dateLabel(value: string): string {
 }
 
 /** Commercial export hides internal cost breakdowns unless explicitly requested. */
-export function exportToExcel(budget: Budget, options: { internal?: boolean } = {}): void {
+export function excelDocumentXml(budget: Budget, options: { internal?: boolean } = {}): string {
   const showInternal = options.internal === true;
-  const items: CalculatedItem[] = (budget.items ?? []).map(calcItem);
+  const items: CalculatedItem[] = projectCommercial(budget.items ?? [],budget.commercial_config).filter(item=>item.commercial_included!==false).map(calcItem);
   const total = grandTotal(items);
   const totalFinal = calculateTotalWithTax(budget, items);
   const taxAmt = budget.include_tax ? roundCurrency(totalFinal - total) : 0;
@@ -51,18 +52,18 @@ export function exportToExcel(budget: Budget, options: { internal?: boolean } = 
       ${cell(item.quantity,'Number')}
       ${showInternal ? `
         ${cell(parseFloat((item.unit_cost ?? 0).toFixed(4)),'Number')}
-        ${cell(parseFloat((item.margin ?? 0).toFixed(2)),'Number')}
+        ${cell(parseFloat((item.margin ?? 0).toFixed(4)),'Number')}
         ${cell(parseFloat(item.pvp.toFixed(4)),'Number')}
-        ${cell(parseFloat((item.discount ?? 0).toFixed(2)),'Number')}
+        ${cell(parseFloat((item.discount ?? 0).toFixed(4)),'Number')}
       ` : ''}
       ${cell(parseFloat(item.finalPrice.toFixed(4)),'Number')}
       ${cell(parseFloat(item.subtotal.toFixed(2)),'Number')}
       ${showInternal ? cell(item.notes||'') : ''}
     </Row>`).join('');
 
-  const catMap = new Map<string, number>();
-  items.forEach(i => catMap.set(i.sector ?? 'Outros', (catMap.get(i.sector ?? 'Outros')??0)+i.subtotal));
-  const catRows = Array.from(catMap.entries()).map(([cat,v]) => `<Row>${cell(cat)}${cell(parseFloat(v.toFixed(2)),'Number')}</Row>`).join('');
+  const catMap = new Map<string, CalculatedItem[]>();
+  items.forEach(i => {const key=i.sector??'Outros',group=catMap.get(key);if(group)group.push(i);else catMap.set(key,[i]);});
+  const catRows = Array.from(catMap.entries()).map(([cat,lines]) => `<Row>${cell(cat)}${cell(grandTotal(lines),'Number')}</Row>`).join('');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
@@ -95,9 +96,9 @@ export function exportToExcel(budget: Budget, options: { internal?: boolean } = 
   </Row>
   ${dataRows}
   <Row/>
-  <Row><Cell ss:Index="${showInternal ? 14 : 10}">${lbl('Subtotal:')}</Cell>${cell(parseFloat(total.toFixed(2)),'Number')}</Row>
-  ${budget.include_tax?`<Row><Cell ss:Index="${showInternal ? 14 : 10}">${lbl(`IVA ${budget.tax_rate}%:`)}</Cell>${cell(parseFloat(taxAmt.toFixed(2)),'Number')}</Row>`:''}
-  <Row><Cell ss:Index="${showInternal ? 14 : 10}">${ttl('TOTAL:')}</Cell>${ttl(parseFloat(totalFinal.toFixed(2)),'Number')}</Row>
+  <Row>${lbl('Subtotal:',showInternal ? 14 : 10)}${cell(parseFloat(total.toFixed(2)),'Number')}</Row>
+  ${budget.include_tax?`<Row>${lbl(`IVA ${budget.tax_rate}%:`,showInternal ? 14 : 10)}${cell(parseFloat(taxAmt.toFixed(2)),'Number')}</Row>`:''}
+  <Row>${ttl('TOTAL:','String',showInternal ? 14 : 10)}${ttl(parseFloat(totalFinal.toFixed(2)),'Number')}</Row>
 </Table></Worksheet>
 <Worksheet ss:Name="Por Setor">
 <Table>
@@ -109,8 +110,11 @@ export function exportToExcel(budget: Budget, options: { internal?: boolean } = 
   <Row/><Row>${ttl('TOTAL')}${ttl(parseFloat(total.toFixed(2)),'Number')}</Row>
 </Table></Worksheet>
 </Workbook>`;
+  return xml;
+}
 
-  const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+export function exportToExcel(budget: Budget, options: { internal?: boolean } = {}): void {
+  const blob = new Blob([excelDocumentXml(budget,options)], { type: 'application/vnd.ms-excel;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

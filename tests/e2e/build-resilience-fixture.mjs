@@ -7,7 +7,12 @@ import {MFAGate} from './src/auth/MFAGate';import {MFASettings} from './src/comp
 function Probe(){const [crash,setCrash]=useState(false);if(crash)throw Error('Controlled render failure');return <MFAGate><MFASettings demoMode={false}/><button onClick={()=>setCrash(true)}>Testar recuperação</button></MFAGate>;}
 createRoot(document.getElementById('root')).render(<AppErrorBoundary><Probe/></AppErrorBoundary>);
 `,resolveDir:process.cwd(),loader:'tsx'},bundle:true,platform:'browser',format:'iife',outfile:out+'/app.js',jsx:'automatic',logLevel:'silent',plugins:[{name:'mfa-transport',setup(b){
- b.onLoad({filter:/[\\/]auth[\\/]context\.ts$/},()=>({loader:'js',contents:`export const useAuth=()=>({profile:{id:'actor',role:'company_admin',active:true},session:{user:{id:'actor'}},signOut:async()=>{window.__qa.signedOut=true;}});`}));
+ b.onLoad({filter:/[\\/]auth[\\/]context\.ts$/},()=>({loader:'js',contents:`
+ import {useEffect,useState} from 'react';
+ const subscribers=new Set();
+ export function useAuth(){const [token,setToken]=useState('initial');useEffect(()=>{subscribers.add(setToken);return()=>subscribers.delete(setToken);},[]);
+ window.__qa.rotateToken=()=>{window.__qa.level='aal1';subscribers.forEach(set=>set(value=>value+'-rotated'));};
+ return {profile:{id:'actor',role:'company_admin',active:true},session:{user:{id:'actor'},access_token:token},signOut:async()=>{window.__qa.signedOut=true;}};}`}));
  b.onLoad({filter:/[\\/]lib[\\/]supabase\.ts$/},()=>({loader:'js',contents:`
  const qa=window.__qa={level:'aal1',signedOut:false,factors:[{id:'primary',status:'verified',friendly_name:'Principal'},{id:'backup',status:'verified',friendly_name:'Reserva'}],verified:[]};
  const ok=data=>({data,error:null});export const supabase={auth:{mfa:{

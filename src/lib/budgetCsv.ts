@@ -10,6 +10,15 @@ export type CsvBudgetRow={
   ref:string;name:string;company:string;status:BudgetStatus;
   date:string;valid_until:string;amount:number;
 };
+export function parseWorkspaceExport(data:unknown):CsvBudgetRow[]{
+  if(!Array.isArray(data))throw Error('Resposta inválida na exportação dos orçamentos.');
+  const validDate=(value:unknown)=>value===null||typeof value==='string'&&(value===''||/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value);
+  return data.map(row=>{
+    if(!row||typeof row!=='object'||['ref','name'].some(key=>typeof row[key]!=='string')||row.company!==null&&typeof row.company!=='string'||!Object.prototype.hasOwnProperty.call(labels,row.status)||!validDate(row.date)||!validDate(row.valid_until)||typeof row.amount!=='number'||!Number.isFinite(row.amount)||row.amount<0)
+      throw Error('O servidor devolveu um documento ou valor financeiro inválido.');
+    return {ref:row.ref,name:row.name,company:row.company??'',status:row.status,date:row.date??'',valid_until:row.valid_until??'',amount:row.amount};
+  });
+}
 export function downloadCompleteCsv(rows:CsvBudgetRow[], filename='tercis-orcamentos-completos.csv') {
   const contents: (string|number)[][]=[
     ['Referência','Nome','Cliente','Estado','Data','Válido até','Total (EUR)'],

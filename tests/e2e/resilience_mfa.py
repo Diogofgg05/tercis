@@ -13,6 +13,13 @@ def main():
    page.get_by_placeholder('000000').fill('123456')
    page.get_by_role('button',name='Confirmar código',exact=True).click()
    expect(page.get_by_text('2FA ativo',exact=True)).to_have_count(2)
+   # Same actor, different token: a downgraded session must close the app gate.
+   page.evaluate('window.__qa.rotateToken()')
+   expect(page.get_by_role('button',name='Confirmar código',exact=True)).to_be_visible()
+   expect(page.get_by_role('button',name='Testar recuperação',exact=True)).to_have_count(0)
+   page.get_by_placeholder('000000').fill('123456')
+   page.get_by_role('button',name='Confirmar código',exact=True).click()
+   expect(page.get_by_role('button',name='Testar recuperação',exact=True)).to_be_visible()
    assert page.evaluate('window.__qa.verified[0]')=='backup'
    page.get_by_role('button',name='Adicionar outro fator',exact=True).click()
    page.get_by_role('button',name='Cancelar',exact=True).click()

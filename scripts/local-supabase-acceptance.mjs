@@ -4,8 +4,15 @@ import {randomUUID,randomBytes,createHmac,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {createClient} from '@supabase/supabase-js';
 
-const directory='.tools.local/local-integration';
-const config=JSON.parse((await readFile(directory+'/status.json','utf8')).replace(/^\uFEFF/,''));
+const directory=process.argv.includes('--workdir')?process.argv[process.argv.indexOf('--workdir')+1]:'.tools.local/local-integration';
+// Prefer piping `supabase status --output json`: credentials never touch disk.
+let configText='';
+if(process.argv.includes('--stdin')){for await(const chunk of process.stdin)configText+=chunk;}
+else configText=await readFile(directory+'/status.json','utf8');
+let config;
+try{config=JSON.parse(configText.replace(/^\uFEFF/,'').replace(/^[^{]*/,''));}
+catch{throw Error('Local Supabase configuration unavailable; credentials omitted');}
+configText='';
 const url=config.API_URL??config.api_url;
 const publicKey=config.ANON_KEY??config.anon_key,serviceKey=config.SERVICE_ROLE_KEY??config.service_role_key;
 if(!url||new URL(url).hostname!=='127.0.0.1'||new URL(url).port!=='54321'||!publicKey||!serviceKey)throw Error('Only isolated localhost:54321 credentials are accepted');
@@ -91,7 +98,7 @@ assert.ok((await client(publicKey).auth.signInWithPassword({email:accounts.membe
 success(await client(publicKey).auth.signInWithPassword({email:accounts.member,password:changedPassword}),'Sign in with recovered password');
 assert.ok((await recovering.rpc('tercis_company_team')).error,'Password recovery must not activate the suspended account');
 pass('Real recovery email captured locally, token verification and password change without reactivating a suspended account');
-const report={scope:'isolated-real-local-supabase',project:'tercis30-acceptance-local',createdAt:new Date().toISOString(),checks,organizations:[orgA,orgB],users:Object.values(users).map(user=>user.id),budgetId,photoPath:path,photoSha256:photoHash,productionValidated:false};
+const report={scope:'isolated-real-local-supabase',project:'localhost:54321',workspace:directory,createdAt:new Date().toISOString(),checks,organizations:[orgA,orgB],users:Object.values(users).map(user=>user.id),budgetId,photoPath:path,photoSha256:photoHash,productionValidated:false};
 await writeFile(directory+'/acceptance.json',JSON.stringify(report,null,2)+'\n');
 for(const c of [a,b,member,recovering])c.auth.stopAutoRefresh();
 console.log(JSON.stringify({checks:checks.length,report:directory+'/acceptance.json',productionValidated:false}));

@@ -130,6 +130,11 @@ export const supabase={from:query,
     },
   })},
   rpc:(name,args)=>{
+    if(name==='tercis_budget_workspace_export'){
+      const finish=()=>ok(window.__qa.exportRows??[]);
+      if(window.__qa.holdExport)return new Promise(resolve=>{window.__qa.finishExport=()=>resolve(finish());});
+      return Promise.resolve(finish());
+    }
     if(name==='tercis_transition_budget'||name==='tercis_transition_quote')return {single:async()=>{
       const qa=window.__qa,id=args.p_budget_id,current=qa.versions[id]??9;
       qa.calls.push({rpc:name,args});
