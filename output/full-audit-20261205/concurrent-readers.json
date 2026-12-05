@@ -1,0 +1,8 @@
+{
+  "scope": "local PostgreSQL, synthetic users and JWT settings; no hosted Auth",
+  "clients": 30,
+  "durationSeconds": 12,
+  "transactions": 49494,
+  "failures": 0,
+  "output": "pgbench (17.12)\ntransaction type: /tmp/tenant-read-load.sql\nscaling factor: 1\nquery mode: simple\nnumber of clients: 30\nnumber of threads: 4\nmaximum number of tries: 1\nduration: 12 s\nnumber of transactions actually processed: 49494\nnumber of failed transactions: 0 (0.000%)\nlatency average = 7.266 ms\ninitial connection time = 28.055 ms\ntps = 4128.973399 (without initial connection time)\n"
+}

@@ -1,0 +1,1093 @@
+{
+  "files": 201,
+  "frontendFiles": 191,
+  "reachableFrontendFiles": [
+    "src/App.tsx",
+    "src/auth/AuthContext.tsx",
+    "src/auth/CallContext.ts",
+    "src/auth/LoginView.tsx",
+    "src/auth/MFAGate.tsx",
+    "src/auth/PasswordRecoveryView.tsx",
+    "src/auth/PendingApprovalView.tsx",
+    "src/auth/context.ts",
+    "src/calc.ts",
+    "src/catalog.ts",
+    "src/components/AccountDirectory.tsx",
+    "src/components/AppErrorBoundary.tsx",
+    "src/components/BudgetAttachments.tsx",
+    "src/components/BudgetConflictDialog.tsx",
+    "src/components/BudgetConsultation.tsx",
+    "src/components/BudgetConsultationDialog.tsx",
+    "src/components/BudgetPhotoGallery.tsx",
+    "src/components/BusinessLinksPanel.tsx",
+    "src/components/Button.tsx",
+    "src/components/CallProvider.tsx",
+    "src/components/Card.tsx",
+    "src/components/CatalogCost.tsx",
+    "src/components/CatalogSpecificationsEditor.tsx",
+    "src/components/ChatContactsDialog.tsx",
+    "src/components/CommercialDocumentFields.tsx",
+    "src/components/CompanyCRMPanel.tsx",
+    "src/components/CompanyMergeDialog.tsx",
+    "src/components/ConfirmActionDialog.tsx",
+    "src/components/CreateAccountDialog.tsx",
+    "src/components/DemoAttachmentPreview.tsx",
+    "src/components/DeviceCheck.tsx",
+    "src/components/DraftRecovery.tsx",
+    "src/components/FormLayout.tsx",
+    "src/components/GlobalSearch.tsx",
+    "src/components/IconButton.tsx",
+    "src/components/Input.tsx",
+    "src/components/Layout.tsx",
+    "src/components/MFASettings.tsx",
+    "src/components/ManufacturerLibrary.tsx",
+    "src/components/NotificationCenter.tsx",
+    "src/components/OrganizationCommercialSettings.tsx",
+    "src/components/PremiumSelect.tsx",
+    "src/components/ProductCard.tsx",
+    "src/components/ProductDetails.tsx",
+    "src/components/ProfileImage.tsx",
+    "src/components/QuoteActionsMenu.tsx",
+    "src/components/QuoteEmailDelivery.tsx",
+    "src/components/QuoteHistory.tsx",
+    "src/components/QuotePanels.tsx",
+    "src/components/QuotePreview.tsx",
+    "src/components/SelectOptions.tsx",
+    "src/components/SelectPopup.tsx",
+    "src/components/Sidebar.tsx",
+    "src/components/Skeleton.tsx",
+    "src/components/StatusBadge.tsx",
+    "src/components/Switch.tsx",
+    "src/components/Toast.tsx",
+    "src/components/UnsavedChangesDialog.tsx",
+    "src/components/ViewSwitcher.tsx",
+    "src/components/WorkspaceDataStatus.tsx",
+    "src/components/WorkspaceDialog.tsx",
+    "src/components/WorkspacePrimitives.tsx",
+    "src/components/WorkspaceTopbar.tsx",
+    "src/components/WorkspaceUI.tsx",
+    "src/components/budget-editor/EditorFields.tsx",
+    "src/components/budget-editor/FinancialSummary.tsx",
+    "src/components/draftRecoveryContext.ts",
+    "src/components/fields/DateCalendar.tsx",
+    "src/components/fields/DateInput.tsx",
+    "src/components/useIncomingCallTone.ts",
+    "src/data/automationCatalog.ts",
+    "src/data/catalog.ts",
+    "src/data/electricalCatalog.ts",
+    "src/data/industrialCatalog.ts",
+    "src/data/otherCatalog.ts",
+    "src/demoData.ts",
+    "src/design/BrandMark.tsx",
+    "src/design/ClientOverview.tsx",
+    "src/design/DesignSystemLab.tsx",
+    "src/design/MonthlyTrend.tsx",
+    "src/design/OverviewSurface.tsx",
+    "src/design/ProjectScene.tsx",
+    "src/design/density.ts",
+    "src/design/motion.tsx",
+    "src/design/motionTokens.ts",
+    "src/design/tercis-ui.ts",
+    "src/domain/access.ts",
+    "src/domain/budget-actions.ts",
+    "src/domain/budget-drafts.ts",
+    "src/domain/catalog-sector.ts",
+    "src/domain/decimal.ts",
+    "src/domain/workflow.ts",
+    "src/hooks/useBudgetFeed.ts",
+    "src/hooks/useOrganizationCommercial.ts",
+    "src/hooks/useWorkspaceSync.ts",
+    "src/lib/attachmentPages.ts",
+    "src/lib/browserStorage.ts",
+    "src/lib/budgetConflict.ts",
+    "src/lib/budgetCsv.ts",
+    "src/lib/budgetFilters.ts",
+    "src/lib/budgetItems.ts",
+    "src/lib/budgetNumbers.ts",
+    "src/lib/budgetPanels.ts",
+    "src/lib/budgetRead.ts",
+    "src/lib/budgetSave.ts",
+    "src/lib/budgetValidation.ts",
+    "src/lib/budgetWorkspace.ts",
+    "src/lib/catalogBrowse.ts",
+    "src/lib/catalogCsv.ts",
+    "src/lib/catalogImport.ts",
+    "src/lib/catalogQuality.ts",
+    "src/lib/chatDrafts.ts",
+    "src/lib/chatSync.ts",
+    "src/lib/commercialCatalog.ts",
+    "src/lib/commercialReceipts.ts",
+    "src/lib/companyDuplicates.ts",
+    "src/lib/dashboardSummary.ts",
+    "src/lib/dataError.ts",
+    "src/lib/demoBudgets.ts",
+    "src/lib/directorySearch.ts",
+    "src/lib/draftRecovery.ts",
+    "src/lib/features.ts",
+    "src/lib/formatDate.ts",
+    "src/lib/manufacturerCatalog.ts",
+    "src/lib/manufacturerPhotos.ts",
+    "src/lib/messageSearch.ts",
+    "src/lib/messaging.ts",
+    "src/lib/notifications.ts",
+    "src/lib/organizationCommercial.ts",
+    "src/lib/quoteDocument.ts",
+    "src/lib/quoteMetrics.ts",
+    "src/lib/quotePreferences.ts",
+    "src/lib/quoteWorkflow.ts",
+    "src/lib/recoveryPolling.ts",
+    "src/lib/reporting.ts",
+    "src/lib/requestGuard.ts",
+    "src/lib/rtc.ts",
+    "src/lib/supabase.ts",
+    "src/lib/teamState.ts",
+    "src/lib/unsavedChanges.ts",
+    "src/lib/uploadProgress.ts",
+    "src/lib/workspaceSync.ts",
+    "src/main.tsx",
+    "src/pdf.ts",
+    "src/quotation/BomImport.tsx",
+    "src/quotation/CommercialComposition.tsx",
+    "src/quotation/DocumentTemplates.tsx",
+    "src/quotation/ItemTechnicalDetails.tsx",
+    "src/quotation/MaterialSets.tsx",
+    "src/quotation/PanelSpecifications.tsx",
+    "src/quotation/PanelTemplates.tsx",
+    "src/quotation/Profitability.tsx",
+    "src/quotation/QuotationPhoto.tsx",
+    "src/quotation/QuoteMetrics.tsx",
+    "src/quotation/StudioHistory.tsx",
+    "src/quotation/StudioItems.tsx",
+    "src/quotation/bom.ts",
+    "src/quotation/catalogLookup.ts",
+    "src/quotation/panelContracts.ts",
+    "src/quotation/panelWorkspace.ts",
+    "src/quotation/studio.ts",
+    "src/quotation/templateContent.ts",
+    "src/quotation/useStudio.ts",
+    "src/types.ts",
+    "src/views/AccessView.tsx",
+    "src/views/BudgetDetail.tsx",
+    "src/views/BudgetEditor.tsx",
+    "src/views/BudgetList.tsx",
+    "src/views/CatalogView.tsx",
+    "src/views/ChatView.tsx",
+    "src/views/CompaniesView.tsx",
+    "src/views/Dashboard.tsx",
+    "src/views/PlatformAdminView.tsx",
+    "src/views/PlatformDataPage.tsx",
+    "src/views/PlatformOperationsPage.tsx",
+    "src/views/PublicView.tsx",
+    "src/views/ReportsView.tsx",
+    "src/views/SettingsView.tsx",
+    "src/views/TeamView.tsx",
+    "src/views/chat/DirectChatView.tsx",
+    "supabase/functions/_shared/commercial.ts",
+    "supabase/functions/_shared/decimal.ts"
+  ],
+  "unreachableFromEntry": [
+    "src/components/Modal.tsx",
+    "src/data/suppliers.ts",
+    "src/excel.ts",
+    "src/storage.ts",
+    "src/views/chat/components.tsx",
+    "src/views/chat/data.ts",
+    "src/views/chat/hooks.ts",
+    "src/views/chat/types.ts",
+    "src/views/chat/utils.ts",
+    "src/views/chat.tsx",
+    "src/vite-env.d.ts"
+  ],
+  "edgeFunctions": [
+    "attachment-scan-worker",
+    "create-team-account",
+    "operations-health",
+    "platform-readiness",
+    "quote-email-webhook",
+    "quote-email-worker"
+  ],
+  "rpcCount": 69,
+  "calls": [
+    {
+      "file": "src/App.tsx",
+      "line": 115,
+      "kind": "from",
+      "name": "organizations"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 229,
+      "kind": "rpc",
+      "name": "tercis_company_team"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 248,
+      "kind": "rpc",
+      "name": "tercis_platform_organizations"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 290,
+      "kind": "rpc",
+      "name": "tercis_budget_workspace_export"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 569,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 592,
+      "kind": "rpc",
+      "name": "tercis_set_budget_archive"
+    },
+    {
+      "file": "src/auth/AuthContext.tsx",
+      "line": 41,
+      "kind": "from",
+      "name": "profiles"
+    },
+    {
+      "file": "src/auth/AuthContext.tsx",
+      "line": 49,
+      "kind": "rpc",
+      "name": "tercis_is_platform_admin"
+    },
+    {
+      "file": "src/auth/PendingApprovalView.tsx",
+      "line": 36,
+      "kind": "rpc",
+      "name": "tercis_accept_organization_invite"
+    },
+    {
+      "file": "src/components/AccountDirectory.tsx",
+      "line": 21,
+      "kind": "rpc",
+      "name": "tercis_account_directory"
+    },
+    {
+      "file": "src/components/BudgetAttachments.tsx",
+      "line": 191,
+      "kind": "from",
+      "name": "budget_attachments"
+    },
+    {
+      "file": "src/components/BudgetPhotoGallery.tsx",
+      "line": 58,
+      "kind": "storage",
+      "name": "tercis-private-attachments"
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "line": 71,
+      "kind": "rpc",
+      "name": "tercis_list_business_links"
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "line": 85,
+      "kind": "rpc",
+      "name": "tercis_create_business_link_invite"
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "line": 106,
+      "kind": "rpc",
+      "name": "tercis_preview_business_link_invite"
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "line": 137,
+      "kind": "rpc",
+      "name": "tercis_accept_business_link_invite"
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "line": 152,
+      "kind": "rpc",
+      "name": "tercis_revoke_business_link"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 49,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 57,
+      "kind": "rpc",
+      "name": "tercis_add_call_ice"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 68,
+      "kind": "from",
+      "name": "tercis_call_ice"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 98,
+      "kind": "rpc",
+      "name": "tercis_start_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 100,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 101,
+      "kind": "from",
+      "name": "tercis_calls"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 103,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 107,
+      "kind": "from",
+      "name": "tercis_calls"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 110,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 123,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 157,
+      "kind": "rpc",
+      "name": "tercis_chat_contacts"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 165,
+      "kind": "from",
+      "name": "tercis_calls"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 194,
+      "kind": "rpc",
+      "name": "tercis_update_call"
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "line": 210,
+      "kind": "rpc",
+      "name": "tercis_call_heartbeat"
+    },
+    {
+      "file": "src/components/ChatContactsDialog.tsx",
+      "line": 12,
+      "kind": "rpc",
+      "name": "tercis_chat_contact_requests"
+    },
+    {
+      "file": "src/components/ChatContactsDialog.tsx",
+      "line": 14,
+      "kind": "rpc",
+      "name": "tercis_request_chat_contact"
+    },
+    {
+      "file": "src/components/ChatContactsDialog.tsx",
+      "line": 15,
+      "kind": "rpc",
+      "name": "tercis_respond_chat_contact"
+    },
+    {
+      "file": "src/components/CompanyCRMPanel.tsx",
+      "line": 30,
+      "kind": "rpc",
+      "name": "tercis_company_team"
+    },
+    {
+      "file": "src/components/CompanyCRMPanel.tsx",
+      "line": 46,
+      "kind": "rpc",
+      "name": "tercis_save_company_contact"
+    },
+    {
+      "file": "src/components/CompanyCRMPanel.tsx",
+      "line": 49,
+      "kind": "from",
+      "name": "company_followups"
+    },
+    {
+      "file": "src/components/CompanyCRMPanel.tsx",
+      "line": 49,
+      "kind": "from",
+      "name": "company_followups"
+    },
+    {
+      "file": "src/components/CompanyMergeDialog.tsx",
+      "line": 20,
+      "kind": "rpc",
+      "name": "tercis_company_merge_preview"
+    },
+    {
+      "file": "src/components/CompanyMergeDialog.tsx",
+      "line": 27,
+      "kind": "rpc",
+      "name": "tercis_merge_companies"
+    },
+    {
+      "file": "src/components/ManufacturerLibrary.tsx",
+      "line": 43,
+      "kind": "from",
+      "name": "custom_catalog_items"
+    },
+    {
+      "file": "src/components/OrganizationCommercialSettings.tsx",
+      "line": 29,
+      "kind": "from",
+      "name": "organizations"
+    },
+    {
+      "file": "src/components/QuoteEmailDelivery.tsx",
+      "line": 47,
+      "kind": "from",
+      "name": "quote_email_outbox"
+    },
+    {
+      "file": "src/components/QuoteHistory.tsx",
+      "line": 20,
+      "kind": "rpc",
+      "name": "tercis_quote_history"
+    },
+    {
+      "file": "src/lib/attachmentPages.ts",
+      "line": 4,
+      "kind": "from",
+      "name": "budget_attachments"
+    },
+    {
+      "file": "src/lib/budgetRead.ts",
+      "line": 54,
+      "kind": "rpc",
+      "name": "tercis_client_quote_page"
+    },
+    {
+      "file": "src/lib/budgetRead.ts",
+      "line": 72,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/budgetRead.ts",
+      "line": 86,
+      "kind": "rpc",
+      "name": "tercis_client_quote"
+    },
+    {
+      "file": "src/lib/budgetRead.ts",
+      "line": 91,
+      "kind": "rpc",
+      "name": "tercis_quote_studio"
+    },
+    {
+      "file": "src/lib/budgetRead.ts",
+      "line": 94,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/budgetSave.ts",
+      "line": 4,
+      "kind": "rpc",
+      "name": "save_quotation_composition"
+    },
+    {
+      "file": "src/lib/budgetSave.ts",
+      "line": 5,
+      "kind": "rpc",
+      "name": "save_quotation_studio"
+    },
+    {
+      "file": "src/lib/budgetSave.ts",
+      "line": 6,
+      "kind": "rpc",
+      "name": "save_budget_with_panels"
+    },
+    {
+      "file": "src/lib/budgetSave.ts",
+      "line": 7,
+      "kind": "rpc",
+      "name": "save_budget_commercial"
+    },
+    {
+      "file": "src/lib/budgetSave.ts",
+      "line": 11,
+      "kind": "rpc",
+      "name": "save_budget_atomic_with_ref"
+    },
+    {
+      "file": "src/lib/budgetWorkspace.ts",
+      "line": 6,
+      "kind": "rpc",
+      "name": "tercis_budget_workspace_page"
+    },
+    {
+      "file": "src/lib/commercialCatalog.ts",
+      "line": 49,
+      "kind": "rpc",
+      "name": "tercis_catalog_categories"
+    },
+    {
+      "file": "src/lib/companyDuplicates.ts",
+      "line": 8,
+      "kind": "rpc",
+      "name": "tercis_company_duplicate_matches"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 17,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 34,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 40,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 52,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 69,
+      "kind": "rpc",
+      "name": "tercis_company_history_page"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 70,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/directorySearch.ts",
+      "line": 81,
+      "kind": "rpc",
+      "name": "tercis_budget_search_cursor"
+    },
+    {
+      "file": "src/lib/manufacturerCatalog.ts",
+      "line": 10,
+      "kind": "from",
+      "name": "custom_catalog_items"
+    },
+    {
+      "file": "src/lib/manufacturerCatalog.ts",
+      "line": 33,
+      "kind": "from",
+      "name": "custom_catalog_items"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 9,
+      "kind": "rpc",
+      "name": "tercis_client_quote_feed"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 9,
+      "kind": "rpc",
+      "name": "tercis_client_message_feed"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 16,
+      "kind": "from",
+      "name": "budget_messages"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 29,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 44,
+      "kind": "from",
+      "name": "budget_messages"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 63,
+      "kind": "rpc",
+      "name": "tercis_conversation_previews"
+    },
+    {
+      "file": "src/lib/messageSearch.ts",
+      "line": 85,
+      "kind": "from",
+      "name": "tercis_direct_messages"
+    },
+    {
+      "file": "src/lib/notifications.ts",
+      "line": 15,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/notifications.ts",
+      "line": 16,
+      "kind": "from",
+      "name": "budgets"
+    },
+    {
+      "file": "src/lib/notifications.ts",
+      "line": 18,
+      "kind": "from",
+      "name": "tercis_direct_messages"
+    },
+    {
+      "file": "src/lib/notifications.ts",
+      "line": 20,
+      "kind": "rpc",
+      "name": "tercis_chat_contact_requests"
+    },
+    {
+      "file": "src/lib/organizationCommercial.ts",
+      "line": 22,
+      "kind": "from",
+      "name": "organizations"
+    },
+    {
+      "file": "src/lib/organizationCommercial.ts",
+      "line": 27,
+      "kind": "from",
+      "name": "organizations"
+    },
+    {
+      "file": "src/lib/quoteWorkflow.ts",
+      "line": 7,
+      "kind": "rpc",
+      "name": "tercis_transition_quote"
+    },
+    {
+      "file": "src/quotation/DocumentTemplates.tsx",
+      "line": 16,
+      "kind": "from",
+      "name": "quote_document_templates"
+    },
+    {
+      "file": "src/quotation/DocumentTemplates.tsx",
+      "line": 21,
+      "kind": "from",
+      "name": "quote_document_templates"
+    },
+    {
+      "file": "src/quotation/DocumentTemplates.tsx",
+      "line": 22,
+      "kind": "from",
+      "name": "quote_document_templates"
+    },
+    {
+      "file": "src/quotation/DocumentTemplates.tsx",
+      "line": 27,
+      "kind": "from",
+      "name": "quote_document_templates"
+    },
+    {
+      "file": "src/quotation/DocumentTemplates.tsx",
+      "line": 28,
+      "kind": "from",
+      "name": "quote_document_templates"
+    },
+    {
+      "file": "src/quotation/MaterialSets.tsx",
+      "line": 16,
+      "kind": "from",
+      "name": "quote_material_templates"
+    },
+    {
+      "file": "src/quotation/MaterialSets.tsx",
+      "line": 17,
+      "kind": "from",
+      "name": "quote_material_templates"
+    },
+    {
+      "file": "src/quotation/MaterialSets.tsx",
+      "line": 18,
+      "kind": "from",
+      "name": "quote_material_templates"
+    },
+    {
+      "file": "src/quotation/MaterialSets.tsx",
+      "line": 19,
+      "kind": "from",
+      "name": "quote_material_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 17,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 21,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 22,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 27,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 28,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/PanelTemplates.tsx",
+      "line": 29,
+      "kind": "from",
+      "name": "quote_panel_templates"
+    },
+    {
+      "file": "src/quotation/QuoteMetrics.tsx",
+      "line": 21,
+      "kind": "rpc",
+      "name": "tercis_quote_studio_metrics"
+    },
+    {
+      "file": "src/quotation/StudioHistory.tsx",
+      "line": 15,
+      "kind": "from",
+      "name": "quote_studio_revisions"
+    },
+    {
+      "file": "src/quotation/StudioHistory.tsx",
+      "line": 16,
+      "kind": "from",
+      "name": "quote_studio_revisions"
+    },
+    {
+      "file": "src/quotation/useStudio.ts",
+      "line": 7,
+      "kind": "rpc",
+      "name": "tercis_studio_capabilities"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 116,
+      "kind": "rpc",
+      "name": "tercis_catalog_summary"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 183,
+      "kind": "rpc",
+      "name": "tercis_catalog_price_history"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 210,
+      "kind": "from",
+      "name": "custom_catalog_items"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 211,
+      "kind": "from",
+      "name": "custom_catalog_items"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 222,
+      "kind": "rpc",
+      "name": "tercis_confirm_catalog_price"
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "line": 240,
+      "kind": "rpc",
+      "name": "tercis_import_catalog_batch"
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "line": 83,
+      "kind": "rpc",
+      "name": "tercis_chat_contacts"
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "line": 86,
+      "kind": "rpc",
+      "name": "tercis_chat_contact_requests"
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "line": 104,
+      "kind": "from",
+      "name": "tercis_direct_messages"
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "line": 156,
+      "kind": "rpc",
+      "name": "tercis_mark_direct_messages_read"
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "line": 181,
+      "kind": "rpc",
+      "name": "tercis_send_direct_message"
+    },
+    {
+      "file": "src/views/ChatView.tsx",
+      "line": 147,
+      "kind": "rpc",
+      "name": "tercis_send_internal_budget_message"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 97,
+      "kind": "storage",
+      "name": "tercis-company-media"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 99,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 102,
+      "kind": "storage",
+      "name": "tercis-company-media"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 109,
+      "kind": "rpc",
+      "name": "tercis_company_budget_counts"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 227,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "line": 228,
+      "kind": "from",
+      "name": "companies"
+    },
+    {
+      "file": "src/views/Dashboard.tsx",
+      "line": 37,
+      "kind": "rpc",
+      "name": "tercis_dashboard_summary"
+    },
+    {
+      "file": "src/views/PlatformAdminView.tsx",
+      "line": 23,
+      "kind": "rpc",
+      "name": "tercis_platform_organizations"
+    },
+    {
+      "file": "src/views/PlatformAdminView.tsx",
+      "line": 25,
+      "kind": "rpc",
+      "name": "tercis_enter_organization"
+    },
+    {
+      "file": "src/views/PlatformAdminView.tsx",
+      "line": 26,
+      "kind": "rpc",
+      "name": "tercis_platform_create_organization"
+    },
+    {
+      "file": "src/views/PlatformDataPage.tsx",
+      "line": 19,
+      "kind": "rpc",
+      "name": "tercis_platform_data_page"
+    },
+    {
+      "file": "src/views/ReportsView.tsx",
+      "line": 47,
+      "kind": "rpc",
+      "name": "tercis_report_range"
+    },
+    {
+      "file": "src/views/ReportsView.tsx",
+      "line": 57,
+      "kind": "rpc",
+      "name": "tercis_report_documents_page"
+    },
+    {
+      "file": "src/views/ReportsView.tsx",
+      "line": 66,
+      "kind": "rpc",
+      "name": "tercis_report_documents_page"
+    },
+    {
+      "file": "src/views/SettingsView.tsx",
+      "line": 72,
+      "kind": "from",
+      "name": "profiles"
+    },
+    {
+      "file": "src/views/SettingsView.tsx",
+      "line": 92,
+      "kind": "storage",
+      "name": "tercis-profile-media"
+    },
+    {
+      "file": "src/views/SettingsView.tsx",
+      "line": 94,
+      "kind": "from",
+      "name": "profiles"
+    },
+    {
+      "file": "src/views/SettingsView.tsx",
+      "line": 98,
+      "kind": "storage",
+      "name": "tercis-profile-media"
+    },
+    {
+      "file": "src/views/TeamView.tsx",
+      "line": 39,
+      "kind": "rpc",
+      "name": "tercis_team_budget_counts"
+    },
+    {
+      "file": "src/views/TeamView.tsx",
+      "line": 73,
+      "kind": "rpc",
+      "name": "tercis_team_invitation_directory"
+    },
+    {
+      "file": "src/views/TeamView.tsx",
+      "line": 144,
+      "kind": "rpc",
+      "name": "tercis_revoke_organization_invites"
+    },
+    {
+      "file": "src/views/TeamView.tsx",
+      "line": 163,
+      "kind": "rpc",
+      "name": "tercis_create_named_team_invite"
+    },
+    {
+      "file": "supabase/functions/attachment-scan-worker/index.ts",
+      "line": 41,
+      "kind": "rpc",
+      "name": "tercis_claim_attachment_scans_v2"
+    },
+    {
+      "file": "supabase/functions/attachment-scan-worker/index.ts",
+      "line": 50,
+      "kind": "storage",
+      "name": "tercis-private-attachments"
+    },
+    {
+      "file": "supabase/functions/attachment-scan-worker/index.ts",
+      "line": 79,
+      "kind": "rpc",
+      "name": "tercis_complete_attachment_scan_v2"
+    },
+    {
+      "file": "supabase/functions/create-team-account/index.ts",
+      "line": 22,
+      "kind": "rpc",
+      "name": "tercis_provisioning_scope"
+    },
+    {
+      "file": "supabase/functions/create-team-account/index.ts",
+      "line": 31,
+      "kind": "rpc",
+      "name": "tercis_complete_team_account"
+    },
+    {
+      "file": "supabase/functions/create-team-account/index.ts",
+      "line": 34,
+      "kind": "from",
+      "name": "profiles"
+    },
+    {
+      "file": "supabase/functions/operations-health/index.ts",
+      "line": 25,
+      "kind": "rpc",
+      "name": "tercis_operational_health"
+    },
+    {
+      "file": "supabase/functions/platform-readiness/index.ts",
+      "line": 17,
+      "kind": "rpc",
+      "name": "tercis_provisioning_scope"
+    },
+    {
+      "file": "supabase/functions/quote-email-webhook/index.ts",
+      "line": 51,
+      "kind": "rpc",
+      "name": "tercis_record_quote_email_event"
+    },
+    {
+      "file": "supabase/functions/quote-email-worker/index.ts",
+      "line": 81,
+      "kind": "rpc",
+      "name": "tercis_claim_quote_email_jobs"
+    },
+    {
+      "file": "supabase/functions/quote-email-worker/index.ts",
+      "line": 110,
+      "kind": "rpc",
+      "name": "tercis_register_quote_email_provider"
+    },
+    {
+      "file": "supabase/functions/quote-email-worker/index.ts",
+      "line": 123,
+      "kind": "from",
+      "name": "quote_email_outbox"
+    }
+  ],
+  "issues": [],
+  "limits": [
+    "Checks literal table and RPC names and literal argument objects only. Does not certify columns, dynamic calls, privileges or RLS.",
+    "Unreachable from src/main.tsx can still be used by tests, scripts or external consumers."
+  ]
+}

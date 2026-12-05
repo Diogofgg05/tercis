@@ -1,0 +1,25 @@
+{
+  "files": 196,
+  "frontendFiles": 186,
+  "reachableFrontendFiles": 185,
+  "unreachableFromEntry": [
+    "src/excel.ts",
+    "src/storage.ts",
+    "src/vite-env.d.ts"
+  ],
+  "edgeFunctions": [
+    "attachment-scan-worker",
+    "create-team-account",
+    "operations-health",
+    "platform-readiness",
+    "quote-email-webhook",
+    "quote-email-worker"
+  ],
+  "rpcCount": 69,
+  "calls": 146,
+  "issues": [],
+  "limits": [
+    "Checks literal table and RPC names and literal argument objects only. Does not certify columns, dynamic calls, privileges or RLS.",
+    "Unreachable from src/main.tsx can still be used by tests, scripts or external consumers."
+  ]
+}

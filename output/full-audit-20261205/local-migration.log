@@ -1,0 +1,9 @@
+npx.cmd : Target: local stack (127.0.0.1:54322)
+At line:2 char:1
++ npx.cmd --yes supabase@3.5.0 db push --workdir .tools.local/full-audi ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Target: local stack (127.0.0.1:54322):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Applying migration 20261205140153_audit_organization_read_authority.sql...
+{"upToDate":false,"dryRun":false,"migrations":["20261205140153_audit_organization_read_authority.sql"],"seeds":[],"roles":[],"message":"Finished supabase db push.","target":{"kind":"local","host":"127.0.0.1","port":54322}}

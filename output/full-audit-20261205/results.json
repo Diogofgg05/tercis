@@ -1,0 +1,48 @@
+{
+  "scope": "local engineering audit; not production acceptance",
+  "codeCommit": "6e258be",
+  "baseline": "6cace00",
+  "branch": "audit/full-software-20261205",
+  "confirmedFixed": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 7,
+    "P3": 3
+  },
+  "frontendTests": 171,
+  "edgeFunctionsTypechecked": 6,
+  "migrations": 86,
+  "sqlRegressionFiles": 76,
+  "playwrightFunctionalChecks": 12,
+  "quotationAccessibilityAudits": 62,
+  "viewports": 8,
+  "roleUiScopes": [
+    "platform administrator",
+    "company administrator",
+    "collaborator",
+    "client"
+  ],
+  "npmKnownVulnerabilities": 0,
+  "concurrentWriteConflict": "passed",
+  "concurrentReaders": 30,
+  "readTransactions": 49494,
+  "readFailures": 0,
+  "independentLocalRestore": "passed",
+  "realLocalSupabaseAcceptanceGroups": 5,
+  "productionValidated": false,
+  "independentReviewer": false,
+  "textEvidenceEncoding": "UTF-8 LF; logs converted from PowerShell UTF-16 where needed",
+  "candidate": {
+    "path": ".tools.local\\release\\tercis-audit-20261205.zip",
+    "sha256": "211d2aa35a51d4ed974a33f2ede01e46df9e119cf7cb2638f90c44ff7d4cd610",
+    "files": 1827,
+    "sourceSha256": "b0e894b2fae4137744a245bb299f767ba76da635c817bad04a13a06d331990c9",
+    "database": {
+      "status": "not-verified",
+      "matched": 0,
+      "localOnly": [],
+      "remoteOnly": []
+    },
+    "deployed": false
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "scope": "local PostgreSQL with synthetic data and real RLS",
+  "contacts": 200,
+  "messages": 10000,
+  "httpRequestsBefore": 200,
+  "httpRequestsAfter": 1,
+  "executionMs": 316.047,
+  "plan": [
+    {
+      "Plan": {
+        "Node Type": "Result",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 5,
+        "Total Cost": 5.26,
+        "Plan Rows": 1,
+        "Plan Width": 32,
+        "Actual Startup Time": 316.034,
+        "Actual Total Time": 316.034,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 81356,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Function Scan",
+            "Parent Relationship": "InitPlan",
+            "Subplan Name": "InitPlan 1",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Function Name": "generate_series",
+            "Alias": "n",
+            "Startup Cost": 0,
+            "Total Cost": 5,
+            "Plan Rows": 200,
+            "Plan Width": 16,
+            "Actual Startup Time": 0.024,
+            "Actual Total Time": 0.185,
+            "Actual Rows": 200,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.043,
+      "Triggers": [],
+      "Execution Time": 316.047
+    }
+  ]
+}

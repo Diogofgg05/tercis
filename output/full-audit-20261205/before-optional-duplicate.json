@@ -1,0 +1,7 @@
+{
+  "scope": "real React with synthetic transport; pre-fix reproduction",
+  "before": "100,00 €",
+  "after": "300,00 €",
+  "expectedAfter": "100,00 €",
+  "bugReproduced": true
+}

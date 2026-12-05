@@ -1,0 +1,1 @@
+PASS: competing save waits for row lock, rejects stale version, retains winning header/items and increments once
