@@ -1,7 +1,6 @@
 import {Input} from '../components/Input';
 import { useState } from 'react';
-import { ArrowLeft,ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
-import {ProjectScene} from '../design/ProjectScene';
+import { ArrowLeft,ArrowRight, Eye, EyeOff, ShieldCheck,FileText,Building2,CheckCheck } from 'lucide-react';
 import {BrandMark} from '../design/BrandMark';
 import { useAuth } from './context';
 import { supabase } from '../lib/supabase';
@@ -43,7 +42,7 @@ export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'re
     } finally {setBusy(false);}
   }
 
-  return <main className="tercis-auth min-h-dvh bg-canvas flex items-center justify-center px-4 py-8 sm:p-8">
+  return <main className="tercis-auth tercis-login-page min-h-dvh bg-canvas flex items-center justify-center px-4 py-8 sm:p-8">
     <div className="w-full max-w-[1040px] grid lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,.95fr)] overflow-hidden bg-surface border border-border rounded-[24px] shadow-[0_14px_50px_rgba(30,41,59,.07)]">
       <section className="px-6 py-8 sm:p-10 lg:p-12 flex flex-col">
         {onBack&&<button type="button" className="auth-public-back" onClick={onBack}><ArrowLeft size={14}/> Conhecer o Tercis</button>}
@@ -100,13 +99,14 @@ export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'re
         </form>
         <div className="mt-auto pt-8 text-[11px] text-subtle">Tercis · Plataforma de gestão de propostas</div>
       </section>
-      <aside className="hidden lg:flex flex-col bg-canvas border-l border-border p-9">
-        <div className="flex items-center gap-2 text-primary text-xs font-bold tracking-wide"><ShieldCheck size={17}/> Workspace organizado</div>
-        <h2 className="mt-8">O detalhe faz<br/>a diferença.</h2>
-        <p className="leading-6 mt-4 max-w-sm">As referências certas. Uma proposta clara.<br/>Tudo o que precisa para dar o próximo passo.</p>
-        <ProjectScene presentation/>
-        <div className="tercis-auth-steps" aria-label="Do projeto à proposta"><span><i>01</i> Preparar</span><ArrowRight size={13}/><span><i>02</i> Orçamentar</span><ArrowRight size={13}/><span><i>03</i> Avançar</span></div>
-        <div className="mt-auto pt-6 border-t">O seu trabalho, num espaço pensado ao pormenor.<br/>Tercis · Plataforma de propostas comerciais</div>
+      <aside className="auth-context hidden lg:flex flex-col bg-canvas border-l border-border p-9">
+        <div className="auth-context-label"><ShieldCheck size={16}/> O seu espaço comercial</div>
+        <h2>O trabalho ligado.<br/>Os detalhes no lugar.</h2>
+        <p>Da primeira referência à resposta do cliente, mantenha o contexto de cada proposta.</p>
+        <div className="auth-context-features">
+          {[{icon:FileText,title:'Propostas com contexto',detail:'Artigos, versões e documentos no mesmo fluxo.'},{icon:Building2,title:'Uma visão da relação',detail:'Clientes e catálogo ligados ao trabalho comercial.'},{icon:CheckCheck,title:'Cada pessoa no seu lugar',detail:'Acesso de acordo com o perfil e as permissões.'}].map(({icon:Icon,title,detail})=><article key={title}><span><Icon size={18}/></span><div><h3>{title}</h3><p>{detail}</p></div></article>)}
+        </div>
+        <div className="auth-context-footer">TERCIS · Plataforma de propostas comerciais</div>
       </aside>
     </div>
   </main>;

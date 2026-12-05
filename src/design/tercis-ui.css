@@ -1,9 +1,9 @@
 /* TERCIS UI. Navigation in ink, work on paper, context in mineral tones. */
 
 .tercis-app .tercis-sidebar {
-  background: var(--studio-night-deep) !important;
+  background: var(--studio-night-deep);
   color: var(--tc-color-on-primary-muted);
-  border: 0 !important;
+  border: 0;
   box-shadow: none;
   border-radius: 0;
 }
@@ -44,7 +44,7 @@
 
 .tercis-brand-copy>span {
   font-size: var(--tc-font-size-xs);
-  color: var(--tc-color-subtle) !important;
+  color: var(--tc-color-subtle);
 }
 
 .tercis-organization {
@@ -94,7 +94,7 @@
 }
 
 .tercis-sidebar-nav {
-  padding: 0 var(--tc-space-3) var(--tc-space-3) !important;
+  padding: 0 var(--tc-space-3) var(--tc-space-3);
 }
 
 .tercis-sidebar-section+.tercis-sidebar-section {
@@ -104,7 +104,7 @@
 .tercis-sidebar-section-title {
   font-size: var(--tc-font-size-xs);
   letter-spacing: .1em;
-  color: var(--tc-color-subtle) !important;
+  color: var(--tc-color-subtle);
   margin: 0 var(--tc-space-2) var(--tc-space-2);
 }
 
@@ -114,7 +114,7 @@
   min-height: 39px;
   border: 0;
   border-radius: var(--tc-radius-sm);
-  background: transparent !important;
+  background: transparent;
   color: var(--tc-color-on-primary-muted);
   font-size: var(--tc-font-size-sm);
   font-weight: var(--tc-font-weight-regular);
@@ -123,14 +123,14 @@
 }
 
 .tercis-sidebar .tercis-nav-link:hover {
-  background: rgb(var(--tc-color-surface-rgb) / 0.043) !important;
+  background: rgb(var(--tc-color-surface-rgb) / 0.043);
   color: var(--tc-color-on-primary);
 }
 
 .tercis-sidebar .tercis-nav-link[aria-current=page] {
   color: var(--tc-color-on-primary-muted);
   font-weight: var(--tc-font-weight-semibold);
-  background: transparent !important;
+  background: transparent;
 }
 
 .studio-nav-selection {
@@ -144,15 +144,15 @@
 }
 
 .tercis-sidebar-count {
-  background: rgb(var(--tc-color-surface-subtle-rgb) / 0.102) !important;
-  color: var(--tc-color-on-primary-muted) !important;
+  background: rgb(var(--tc-color-surface-subtle-rgb) / 0.102);
+  color: var(--tc-color-on-primary-muted);
   font-size: var(--tc-font-size-xs);
 }
 
 .tercis-sidebar-footer {
-  padding: var(--tc-space-3) !important;
-  background: transparent !important;
-  border-color: rgb(var(--tc-color-on-primary-rgb) / 0.09) !important;
+  padding: var(--tc-space-3);
+  background: transparent;
+  border-color: rgb(var(--tc-color-on-primary-rgb) / 0.09);
 }
 
 .tercis-sidebar-user {
@@ -167,29 +167,29 @@
 }
 
 .tercis-sidebar-user-copy>span {
-  color: var(--tc-color-on-primary-muted) !important;
+  color: var(--tc-color-on-primary-muted);
   font-size: var(--tc-font-size-xs);
 }
 
 .tercis-sidebar-avatar {
   width: 31px;
   height: 31px;
-  border: var(--tc-border-width-default) solid rgb(var(--tc-color-border-control-rgb) / 0.314) !important;
-  background: var(--tc-color-secondary) !important;
-  color: var(--tc-color-on-primary-muted) !important;
+  border: var(--tc-border-width-default) solid rgb(var(--tc-color-border-control-rgb) / 0.314);
+  background: var(--tc-color-secondary);
+  color: var(--tc-color-on-primary-muted);
   border-radius: var(--tc-radius-md);
   font-size: var(--tc-font-size-xs);
 }
 
 .tercis-sidebar-signout,.tercis-sidebar-collapse,.tercis-sidebar-close {
-  color: var(--tc-color-on-primary-muted) !important;
-  background: transparent !important;
-  border-color: transparent !important;
+  color: var(--tc-color-on-primary-muted);
+  background: transparent;
+  border-color: transparent;
 }
 
 .tercis-sidebar-signout:hover,.tercis-sidebar-collapse:hover,.tercis-sidebar-close:hover {
-  color: var(--tc-color-on-primary) !important;
-  background: rgb(var(--tc-color-surface-rgb) / 0.043) !important;
+  color: var(--tc-color-on-primary);
+  background: rgb(var(--tc-color-surface-rgb) / 0.043);
 }
 
 .tercis-sidebar-collapse {
@@ -1523,7 +1523,7 @@
     display: none;
   }
   .tercis-app .tercis-sidebar[data-collapsed=true] .tercis-sidebar-nav {
-    padding: 0 var(--tc-space-2) var(--tc-space-2) !important;
+    padding: 0 var(--tc-space-2) var(--tc-space-2);
   }
   .tercis-app .tercis-sidebar[data-collapsed=true] .tercis-sidebar-section+.tercis-sidebar-section {
     margin-top: var(--tc-space-4);

@@ -1,7 +1,7 @@
 name: Tercis quality
 on:
   push:
-    branches: ['main', 'audit/**', 'feat/**', 'fix/**', 'release/**']
+    branches: ['main', 'audit/**', 'design/**', 'feat/**', 'fix/**', 'release/**']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -396,6 +396,7 @@ jobs:
           python tests/e2e/maintenance_regressions.py
           npm install --prefix .tools.local/accessibility --no-save --package-lock=false axe-core@4.11.0
           node tests/e2e/build-design-states-fixture.mjs
+          python tests/e2e/premium_platform_review.py
           TERCIS_DESIGN_PASS=after python tests/e2e/redesign_review.py
           TERCIS_DESIGN_PASS=empty TERCIS_DESIGN_SCENARIO=empty python tests/e2e/redesign_review.py
           python tests/e2e/design_states.py

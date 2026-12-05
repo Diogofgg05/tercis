@@ -16,7 +16,7 @@ export function Toast({message,type,onDismiss}:Props){
   },[message,type,onDismiss]);
   const {icon:Icon,style}=CFG[type];
   return <div role={type==='error'?'alert':'status'} aria-live={type==='error'?'assertive':'polite'}
-    className={`tercis-toast fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[210] w-auto sm:w-[390px] max-w-full rounded-[14px] border p-3 shadow-[0_14px_45px_rgba(15,23,42,.16)] flex items-start gap-3 animate-slide-up ${style}`}>
+    data-tone={type} className={`tercis-toast fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[210] w-auto sm:w-[390px] max-w-full border p-3 flex items-start gap-3 animate-slide-up ${style}`}>
     <span className="grid place-items-center shrink-0 w-9 h-9 rounded-xl bg-surface"><Icon size={19}/></span>
     <p className="flex-1 text-[12px] font-medium leading-5 text-ink pt-1.5">{message}</p>
     <button type="button" onClick={onDismiss}

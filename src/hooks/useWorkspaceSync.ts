@@ -13,14 +13,14 @@ export function useWorkspaceSync(scope:string,organizationId:string|null|undefin
     const sync=createWorkspaceSync({read:()=>tasks.current.read(),canRead:()=>tasks.current.canRead(),online:()=>navigator.onLine,visible:()=>document.visibilityState==='visible',onState:value=>{if(alive)setState(value);}});
     const wake=()=>sync.wake();
     sync.start();
-    window.addEventListener('focus',wake);window.addEventListener('online',wake);window.addEventListener('offline',wake);document.addEventListener('visibilitychange',wake);
+    window.addEventListener('focus',wake);window.addEventListener('online',wake);window.addEventListener('offline',wake);window.addEventListener('tercis:retry-sync',wake);document.addEventListener('visibilitychange',wake);
     let channel:ReturnType<typeof supabase.channel>|undefined;
     if(organizationId){
       channel=supabase.channel('workspace-refresh:'+crypto.randomUUID());
       for(const table of ['budgets','companies','profiles','custom_catalog_items'])channel.on('postgres_changes',{event:'*',schema:'public',table,filter:'organization_id=eq.'+organizationId},wake);
       channel.subscribe(); // Polling remains available when a table has no realtime publication.
     }
-    return()=>{alive=false;sync.dispose();window.removeEventListener('focus',wake);window.removeEventListener('online',wake);window.removeEventListener('offline',wake);document.removeEventListener('visibilitychange',wake);if(channel)void supabase.removeChannel(channel);};
+    return()=>{alive=false;sync.dispose();window.removeEventListener('focus',wake);window.removeEventListener('online',wake);window.removeEventListener('offline',wake);window.removeEventListener('tercis:retry-sync',wake);document.removeEventListener('visibilitychange',wake);if(channel)void supabase.removeChannel(channel);};
   },[scope,organizationId,enabled]);
   return state;
 }

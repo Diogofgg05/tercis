@@ -1,0 +1,5 @@
+
+> vite-react-typescript-starter@0.30.0-rc.4 ui:check
+> node scripts/build-tercis-ui-tokens.mjs --check
+
+TERCIS UI: 43 semantic colors; 14 contrast pairs passed.

@@ -1,7 +1,7 @@
 # TERCIS UI — contrato de implementação
 
-Revisão local de 3 de dezembro de 2026, branch `design/tercis-ui-global-20261203`.
-Este documento descreve o código disponível; a validação e as limitações estão em [validação global](tercis-ui-validacao-20261203.md). A auditoria funcional anterior permanece em [auditoria dos orçamentos](auditoria-orcamentos-2026-12-03.md).
+Revisão local de 5 de dezembro de 2026, TERCIS UI 1.1, branch `design/premium-workspace-20261205`.
+Este documento descreve o código disponível; a validação atual e as capturas estão em [revisão premium](TERCIS-PREMIUM-PLATFORM-20261205.md). A [validação anterior](tercis-ui-validacao-20261203.md) e a [auditoria funcional](TERCIS-AUDITORIA-INTEGRAL-20261205.md) conservam os seus resultados históricos.
 
 ## Fonte de verdade
 
@@ -9,9 +9,9 @@ Este documento descreve o código disponível; a validação e as limitações e
 
 | Fundação | Contrato |
 | --- | --- |
-| Marca | Primary `#166534`, hover `#14532D`, accent `#10B981`. Accent não serve de fundo para texto branco pequeno. |
-| Superfícies | Canvas `#F7F9F8`, superfície branca, superfícies secundárias neutras. Utilizar `inverse` e `on-primary` em áreas escuras. |
-| Estados | Success `#15803D`, warning `#B45309`, danger `#DC2626`, info `#2563EB`, com pares ink/soft próprios. Texto e ícone devem acompanhar a cor. |
+| Marca | Primary `#203D31`, hover `#162E24`, secondary `#427557`, accent `#CDE5B5`. Accent não serve de fundo para texto branco pequeno. |
+| Superfícies | Canvas `#F4F6F3`, superfície branca, superfícies secundárias neutras. Texto principal `#202823` e secundário `#5F6C63`; o verde identifica ações e seleção. Utilizar `inverse` e `on-primary` em áreas escuras. |
+| Estados | Success `#298451`, warning `#B45309`, danger `#C34747`, info `#2563EB`, com pares ink/soft próprios. Texto e ícone devem acompanhar a cor. |
 | Tipografia | Manrope local; números tabulares para valores financeiros. Preço unitário conserva quatro casas quando necessário; totais monetários usam duas. |
 | Espaço | 4, 8, 12, 16, 20, 24, 32, 40 e 48 px. |
 | Dimensão | Campos XS 104, SM 160, MD 240 e LG 380 px, limitados à largura disponível; FULL para conteúdo extenso. |
@@ -37,6 +37,8 @@ Alguns módulos antigos ainda têm regras de geometria específicas. Os tokens d
 | Tabelas e tabs | Preservam os componentes especializados e os padrões partilhados de foco, borda, seleção e estado. Não substituir dados reais por métricas de demonstração. |
 
 `cards.css` é a única definição da anatomia dos cartões. `tercis-components.css` contém os estados e variantes de superfície. Foram retiradas as definições duplicadas de padding no cabeçalho/corpo que ampliavam os espaços.
+
+`premium-workspace.css` aplica a composição global da versão 1.1: shell claro, hierarquia neutra, densidade dos módulos, painel de sincronização e apresentação pública. Não contém regras de permissões ou cálculo. As antigas exceções que forçavam cores inversas na sidebar, gradiente na autenticação e um verde distinto nos botões do editor foram retiradas na origem. Os restantes estilos especializados continuam disponíveis; a limpeza não equivale a uma reescrita completa do CSS histórico.
 
 ## Composição das páginas
 

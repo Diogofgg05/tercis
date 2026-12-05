@@ -1,7 +1,7 @@
 /* Commercial workspace: compact controls, deliberate contrast and quiet motion. */
-.tercis-main[data-view="budgets"]{overflow-x:clip;background:radial-gradient(ellipse at 95% 0,rgb(var(--tc-color-canvas-rgb) / 0.502),transparent 42%),var(--tc-color-canvas)}
+.tercis-main[data-view="budgets"]{overflow-x:clip;background:var(--tc-color-canvas)}
 .tercis-page.quotes-workspace{
-  --quotes-ink:var(--tc-color-primary);--quotes-muted:var(--tc-color-primary);--quotes-line:var(--tc-color-border);--quotes-blue:var(--tc-color-primary);
+  --quotes-ink:var(--tc-color-ink);--quotes-muted:var(--tc-color-muted);--quotes-line:var(--tc-color-border);--quotes-blue:var(--tc-color-primary);
   width:100%;max-width:1512px;margin-inline:auto;padding:var(--tc-space-8) clamp(var(--tc-space-4),2.7vw,calc(var(--tc-space-8) * 1.25)) calc(var(--tc-space-8) * 1.25);
   color:var(--quotes-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
 }

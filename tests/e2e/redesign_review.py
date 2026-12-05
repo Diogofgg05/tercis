@@ -37,6 +37,7 @@ def main():
      page.locator('aside.tercis-sidebar').get_by_role('button',name=label,exact=True).click()
      page.wait_for_function('(view)=>document.querySelector("main[data-view]")?.dataset.view===view',arg=key)
      page.wait_for_timeout(250)
+     if key=='budgets':expect(page.locator('.qs-list-metrics')).to_have_attribute('aria-busy','false')
      # Full-page capture must trigger native lazy loading below the viewport.
      page.evaluate('async()=>{for(let y=0;y<document.documentElement.scrollHeight;y+=innerHeight){scrollTo(0,y);await new Promise(r=>setTimeout(r,35));}scrollTo(0,0);}')
      page.wait_for_function('Array.from(document.images).filter(image=>image.getClientRects().length).every(image=>image.complete)',timeout=10000)

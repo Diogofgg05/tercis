@@ -15,21 +15,21 @@ export function PageScene({view,children}:{view:string;children:ReactNode}){
     return()=>{saved.set(view,window.scrollY);};
   },[view]);
   return <motion.div key={view} className="studio-page-scene" data-scene={view}
-    initial={reduced?false:{opacity:.55,y:8}} animate={{opacity:1,y:0}}
+    initial={reduced?false:{opacity:.92,y:4}} animate={{opacity:1,y:0}}
     transition={reduced?{duration:0}:studioMotion}>{children}</motion.div>;
 }
 export function Reveal({children,className=''}:{children:ReactNode;className?:string}){
   const reduced=useReducedMotion();
-  return <motion.div className={className} data-reveal initial={reduced?false:{opacity:0,y:14}}
+  return <motion.div className={className} data-reveal initial={reduced?false:{opacity:0,y:4}}
     whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.1}}
-    transition={reduced?{duration:0}:{duration:.42,ease:studioMotion.ease}}>{children}</motion.div>;
+    transition={reduced?{duration:0}:studioMotion}>{children}</motion.div>;
 }
 /** Animate counts only; monetary values always show their exact final amount. */
 export function AnimatedCount({value}:{value:number}){
   const reduced=useReducedMotion(),previous=useRef(value),[displayed,setDisplayed]=useState(value);
   useEffect(()=>{
     if(reduced){setDisplayed(value);previous.current=value;return;}
-    const control=animate(previous.current,value,{duration:.4,ease:studioMotion.ease,onUpdate:next=>setDisplayed(Math.round(next))});
+    const control=animate(previous.current,value,{...studioMotion,onUpdate:next=>setDisplayed(Math.round(next))});
     previous.current=value;return()=>control.stop();
   },[value,reduced]);
   return <span className="studio-number"><span aria-hidden="true">{displayed}</span><span className="sr-only">{value}</span></span>;

@@ -1,6 +1,7 @@
 ﻿import {readPreference} from '../lib/browserStorage';
 import {lazy,Suspense,useEffect,useState} from 'react';
-import {ChevronRight,Search,WifiOff,RefreshCw} from 'lucide-react';
+import {ChevronRight,Search,WifiOff} from 'lucide-react';
+import {SyncIndicator} from './SyncIndicator';
 import type {SyncState} from '../lib/workspaceSync';
 import {useAuth} from '../auth/context';
 import {canAccessView,VIEW_LABELS} from '../domain/access';
@@ -35,10 +36,10 @@ export function WorkspaceTopbar({current,onChange,online,onChat,onBudget,onDraft
    <div className="tercis-topbar-trail" aria-label="Localização atual"><span className="hidden sm:inline text-subtle">Área de trabalho</span><ChevronRight aria-hidden="true" size={13} className="hidden sm:block text-on-primary-muted"/><span className="truncate font-semibold text-ink">{VIEW_LABELS[page]}</span></div>
    <div className="tercis-topbar-actions">
     <time className="workspace-today" dateTime={new Date().toLocaleDateString('sv-SE')}>{new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'long'}).format(new Date())}</time>
-    {online&&sync&&<span className="studio-sync" data-state={sync.phase} title={sync.checkedAt?'Última consulta: '+new Date(sync.checkedAt).toLocaleTimeString('pt-PT'):'As listas são atualizadas em segundo plano. A edição aberta é preservada.'}>{sync.phase==='syncing'?<RefreshCw size={12} aria-hidden="true"/>:<span className="studio-sync-dot" aria-hidden="true"/>}{sync.phase==='syncing'?'A sincronizar…':sync.phase==='error'?'A recuperar ligação':sync.phase==='paused'?'Em pausa':'Sincronizado'}</span>}
-    <button type="button" className="tercis-search-trigger" onClick={()=>setOpen(true)} aria-label="Pesquisar páginas e registos" aria-haspopup="dialog" aria-expanded={open}><Search size={16} aria-hidden="true"/><span className="hidden sm:inline">Pesquisar no Tercis</span><kbd className="hidden md:inline">⌘ K</kbd></button>
+    {sync&&<SyncIndicator online={online} state={sync} onRetry={()=>window.dispatchEvent(new Event('tercis:retry-sync'))}/>}
+    <button type="button" className="tercis-search-trigger" onClick={()=>setOpen(true)} aria-label="Pesquisar páginas e registos" aria-haspopup="dialog" aria-expanded={open}><Search size={16} aria-hidden="true"/><span className="hidden sm:inline">Pesquisar no Tercis</span><kbd className="hidden md:inline">{navigator.platform.toLowerCase().includes('mac')?'⌘':'Ctrl'} K</kbd></button>
     {!platformOnly&&onChat&&onBudget&&<NotificationCenter onChat={onChat} onBudget={onBudget} onDrafts={onDrafts}/>}
-    {!online&&<span className="tercis-topbar-state text-warning-ink"><WifiOff size={13}/> Sem rede</span>}
+    {!online&&!sync&&<span className="tercis-topbar-state text-warning-ink"><WifiOff size={13}/> Sem rede</span>}
    </div>
   </header>
   {open&&<Suspense fallback={null}><GlobalSearch key={scope} open onClose={()=>setOpen(false)} links={links} onNavigate={onChange} budgets={budgets} companies={companies} onBudget={onBudget} onCompany={onCompany} onProduct={onProduct}/></Suspense>}

@@ -245,6 +245,9 @@ function AppInner() {
       const tasks:Promise<unknown>[]=[loadCompanies(),loadTeam()];
       if(view==='budgets')tasks.push(loadBudgets(false,budgetFilters,true));
       await Promise.all(tasks);
+    }else if(isClientUser(profile)){
+      // Confirm the authorized public feed before reporting synchronization.
+      await loadBudgets(false,budgetFilters,true);
     }else if(view==='platform'){
       const {error}=await supabase.rpc('tercis_platform_organizations');if(error)throw error;
     }
