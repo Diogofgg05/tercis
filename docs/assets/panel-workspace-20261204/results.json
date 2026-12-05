@@ -1,0 +1,70 @@
+{
+  "scope": "Real production components with synthetic transport; hosted Auth/MFA not verified.",
+  "panelSubtotal": 257.07,
+  "panelCost": 230,
+  "quantityNotMultiplied": true,
+  "privateAttachmentLinkSaved": true,
+  "duplicateBomAndClearSerial": true,
+  "templateSaveAndReuse": true,
+  "catalogIntegration": true,
+  "materialSetReuse": true,
+  "categoryZoneFilter": true,
+  "costPermissionRespected": true,
+  "panel5000Items": true,
+  "mountedRows": 100,
+  "audits": [
+    {
+      "view": "private-files",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "view": "private-files",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "view": "panel-models",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "view": "panel-models",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "violations": []
+    },
+    {
+      "width": 430,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 360,
+      "violations": []
+    }
+  ],
+  "browserErrors": []
+}
