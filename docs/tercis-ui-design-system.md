@@ -1,16 +1,16 @@
 # TERCIS UI — contrato de implementação
 
-Revisão local de 5 de dezembro de 2026, TERCIS UI 1.1, branch `design/premium-workspace-20261205`.
+Revisão local de 5 de dezembro de 2026, TERCIS UI 1.1.1, branch `design/premium-workspace-20261205`. O [ajuste de tonalidade](TERCIS-TONALIDADE-20261205.md) substitui a navegação clara da revisão inicial.
 Este documento descreve o código disponível; a validação atual e as capturas estão em [revisão premium](TERCIS-PREMIUM-PLATFORM-20261205.md). A [validação anterior](tercis-ui-validacao-20261203.md) e a [auditoria funcional](TERCIS-AUDITORIA-INTEGRAL-20261205.md) conservam os seus resultados históricos.
 
 ## Fonte de verdade
 
-`src/design/tercis-ui.tokens.json` define cores semânticas, famílias/pesos/tamanhos de letra, espaçamento, raios, alturas, larguras, bordas, sombras, duração, curvas, breakpoints, níveis de sobreposição, opacidades e densidade. Executar `npm run ui:tokens` gera `tercis-ui.tokens.css`; `npm run ui:check` verifica sincronização e os 14 pares de contraste declarados. Nunca editar o CSS gerado.
+`src/design/tercis-ui.tokens.json` define cores semânticas, famílias/pesos/tamanhos de letra, espaçamento, raios, alturas, larguras, bordas, sombras, duração, curvas, breakpoints, níveis de sobreposição, opacidades e densidade. Executar `npm run ui:tokens` gera `tercis-ui.tokens.css`; `npm run ui:check` verifica sincronização e os 22 pares de contraste declarados. Nunca editar o CSS gerado.
 
 | Fundação | Contrato |
 | --- | --- |
-| Marca | Primary `#203D31`, hover `#162E24`, secondary `#427557`, accent `#CDE5B5`. Accent não serve de fundo para texto branco pequeno. |
-| Superfícies | Canvas `#F4F6F3`, superfície branca, superfícies secundárias neutras. Texto principal `#202823` e secundário `#5F6C63`; o verde identifica ações e seleção. Utilizar `inverse` e `on-primary` em áreas escuras. |
+| Marca | Primary `#203D31`, hover `#162E24`, secondary `#365F46`, accent `#CDE5B5`. Accent não serve de fundo para texto branco pequeno. |
+| Superfícies | Canvas `#E1E6E0`, cartões `#F7F9F5`, superfícies secundárias `#D9E1D8`. Texto principal `#202823` e secundário `#4C5B50`. Navegação verde profundo `#172D23`, com papéis próprios de texto, hover, seleção e borda. |
 | Estados | Success `#298451`, warning `#B45309`, danger `#C34747`, info `#2563EB`, com pares ink/soft próprios. Texto e ícone devem acompanhar a cor. |
 | Tipografia | Manrope local; números tabulares para valores financeiros. Preço unitário conserva quatro casas quando necessário; totais monetários usam duas. |
 | Espaço | 4, 8, 12, 16, 20, 24, 32, 40 e 48 px. |
@@ -38,7 +38,7 @@ Alguns módulos antigos ainda têm regras de geometria específicas. Os tokens d
 
 `cards.css` é a única definição da anatomia dos cartões. `tercis-components.css` contém os estados e variantes de superfície. Foram retiradas as definições duplicadas de padding no cabeçalho/corpo que ampliavam os espaços.
 
-`premium-workspace.css` aplica a composição global da versão 1.1: shell claro, hierarquia neutra, densidade dos módulos, painel de sincronização e apresentação pública. Não contém regras de permissões ou cálculo. As antigas exceções que forçavam cores inversas na sidebar, gradiente na autenticação e um verde distinto nos botões do editor foram retiradas na origem. Os restantes estilos especializados continuam disponíveis; a limpeza não equivale a uma reescrita completa do CSS histórico.
+`premium-workspace.css` aplica a composição global da versão 1.1: navegação escura e fundos neutros, hierarquia neutra, densidade dos módulos, painel de sincronização e apresentação pública. Não contém regras de permissões ou cálculo. As antigas exceções que forçavam cores inversas na sidebar, gradiente na autenticação e um verde distinto nos botões do editor foram retiradas na origem. Os restantes estilos especializados continuam disponíveis; a limpeza não equivale a uma reescrita completa do CSS histórico.
 
 ## Composição das páginas
 

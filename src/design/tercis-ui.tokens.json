@@ -1,27 +1,33 @@
 {
   "name": "TERCIS UI",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "color": {
     "primary": "#203D31",
     "primary-hover": "#162E24",
     "primary-active": "#102319",
-    "secondary": "#427557",
-    "secondary-hover": "#315C43",
+    "secondary": "#365F46",
+    "secondary-hover": "#2B5039",
     "accent": "#CDE5B5",
-    "canvas": "#F4F6F3",
-    "surface": "#FFFFFF",
-    "surface-subtle": "#F0F3EF",
-    "surface-muted": "#E6EBE5",
-    "border": "#DCE2DC",
+    "canvas": "#E1E6E0",
+    "surface": "#F7F9F5",
+    "surface-subtle": "#D9E1D8",
+    "surface-muted": "#CCD7CD",
+    "border": "#B7C4B8",
     "border-hover": "#A7B89D",
-    "border-control": "#7E8C81",
+    "border-control": "#728174",
     "border-strong": "#64795B",
     "ink": "#202823",
-    "muted": "#5F6C63",
-    "subtle": "#657168",
+    "muted": "#4C5B50",
+    "subtle": "#526355",
     "on-primary": "#FFFFFF",
     "on-primary-muted": "#F1F6EC",
     "inverse": "#172D23",
+    "navigation": "#172D23",
+    "navigation-ink": "#F1F6EC",
+    "navigation-muted": "#BECDC2",
+    "navigation-hover": "#244033",
+    "navigation-selected": "#31533E",
+    "navigation-border": "#45634F",
     "selected": "#CDE5B5",
     "selected-soft": "#E8F0E4",
     "selected-border": "#6E8D59",
@@ -221,6 +227,46 @@
     {
       "foreground": "info-ink",
       "background": "info-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-muted",
+      "background": "navigation",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation-hover",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-muted",
+      "background": "navigation-hover",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation-selected",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent",
+      "background": "navigation-selected",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "secondary",
+      "background": "canvas",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "secondary",
+      "background": "surface-subtle",
       "minimum": 4.5
     }
   ],

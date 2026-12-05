@@ -8,7 +8,7 @@ from design_fixtures import seed_design_workspace
 def main():
  phase=os.environ.get('TERCIS_PREMIUM_PHASE','after')
  baseline='/.tools.local/premium-baseline' if phase=='before' else ''
- out=Path('output/premium-platform-20261205')/phase;out.mkdir(parents=True,exist_ok=True)
+ out=Path(os.environ.get('TERCIS_PREMIUM_OUTPUT','output/premium-platform-20261205'))/phase;out.mkdir(parents=True,exist_ok=True)
  class Handler(SimpleHTTPRequestHandler):
   def translate_path(self,path):return super().translate_path(baseline+'/public'+path if path.startswith(('/fonts/','/preview/','/catalog/')) else path)
   def log_message(self,*args):pass

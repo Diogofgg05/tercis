@@ -1,5 +1,7 @@
 # TERCIS UI 1.1 — plataforma premium
 
+Revisão histórica do primeiro redesign. A [revisão 1.1.1 de tonalidade](TERCIS-TONALIDADE-20261205.md), feita após feedback de luminosidade excessiva, escurece a navegação e os fundos; as capturas desta revisão inicial permanecem preservadas.
+
 Implementação local na branch `design/premium-workspace-20261205`, a partir da revisão auditada `41e96c3`. A main, as migrações e a base de dados de produção não foram alteradas.
 
 ## Resultado implementado

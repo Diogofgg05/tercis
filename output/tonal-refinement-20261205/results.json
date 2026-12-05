@@ -1,0 +1,12 @@
+{
+  "baseline": "0d1f4a4",
+  "designVersion": "1.1.1",
+  "scope": "Darker navigation and neutral reading surfaces; synthetic data and real browser",
+  "operationalCaptures": 18,
+  "supplementalCaptures": 28,
+  "interactionChecks": 5,
+  "axeViolations": 0,
+  "contrastPairs": 22,
+  "colors": 49,
+  "productionChanged": false
+}
