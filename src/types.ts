@@ -183,11 +183,23 @@ export type QuoteGroupKind='materials'|'labour'|'engineering'|'installation'|'te
 export interface QuoteGroup {id:string;name:string;kind:QuoteGroupKind}
 export interface PanelSpecification {
   reference?:string;type?:string;quantity?:number;
+  identification?:string;manufacturer?:string;characteristics?:string;observations?:string;
+  state?:'planning'|'estimating'|'review'|'released'|'archived';responsible_id?:string;
+  dimensions_verified?:boolean;dimensions_source?:string;
+  layout?:PanelLayout;
+  document_kinds?:Record<string,'photo'|'schematic'|'technical'|'bom'|'drawing'|'datasheet'|'test'|'delivery'>;
   width?:number;height?:number;depth?:number;hours?:number;
   group_id?:string;group_ids?:string[];
-  zones?:{id:string;name:string}[];
+  zones?:{id:string;name:string;kind?:string;bounds?:PanelRectangle}[];
   item_zones?:Record<string,string>;
   attachment_ids?:string[];
+}
+export type PanelRectangle={x:number;y:number;width:number;height:number};
+export interface PanelLayout {
+ schema:1;
+ plate?:PanelRectangle&{source:string;verified:boolean};
+ structures:(PanelRectangle&{id:string;kind:'rail'|'duct';label:string;source:string;verified:boolean})[];
+ placements:Record<string,{x:number;y:number;width?:number;height?:number;source?:string;verified?:boolean}>;
 }
 export interface QuoteStudio {
   schema:1;

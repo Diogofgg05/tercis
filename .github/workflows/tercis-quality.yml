@@ -646,6 +646,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/industrial_rules_regression.sql
       - name: Verify complete commercial metrics and deduplicated authorized alerts
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_operations.sql
+      - name: Verify panel geometry, ownership, private documents and financial integrity
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_configurator.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

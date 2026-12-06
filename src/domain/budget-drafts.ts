@@ -1,3 +1,4 @@
+import {remapPanelLayout} from '../quotation/panelLayout';
 import type { Budget, Profile } from '../types';
 
 /** Use local calendar dates to avoid UTC midnight changing the displayed day. */
@@ -75,7 +76,7 @@ export function duplicateBudgetDraft(
     created_by: profile.id,
     created_at: undefined, updated_at: undefined,
     commercial_config:commercial?{...commercial,...(!reuse.conditions?{markup:0,discount:0}:{})}:undefined,
-    studio:source.studio?{...source.studio,groups:source.studio.groups.map(group=>({...group,id:groupIds.get(group.id)!})),assignments:Object.fromEntries(Object.entries(source.studio.assignments).flatMap(([old,group])=>itemIds.has(old)?[[itemIds.get(old)!,groupIds.get(group)!]]:[])),panel_specs:Object.fromEntries(Object.entries(source.studio.panel_specs).flatMap(([old,spec])=>panelIds.has(old)?[[panelIds.get(old)!,{...spec,group_id:spec.group_id?groupIds.get(spec.group_id):undefined,group_ids:spec.group_ids?.map(id=>groupIds.get(id)!),zones:spec.zones?.map(zone=>({...zone,id:zoneIds.get(zone.id)!})),attachment_ids:[],item_zones:spec.item_zones?Object.fromEntries(Object.entries(spec.item_zones).flatMap(([line,zone])=>itemIds.has(line)?[[itemIds.get(line)!,zoneIds.get(zone)!]]:[])):undefined}]]:[]))}:undefined,
+    studio:source.studio?{...source.studio,groups:source.studio.groups.map(group=>({...group,id:groupIds.get(group.id)!})),assignments:Object.fromEntries(Object.entries(source.studio.assignments).flatMap(([old,group])=>itemIds.has(old)?[[itemIds.get(old)!,groupIds.get(group)!]]:[])),panel_specs:Object.fromEntries(Object.entries(source.studio.panel_specs).flatMap(([old,spec])=>panelIds.has(old)?[[panelIds.get(old)!,{...spec,dimensions_verified:false,identification:'',responsible_id:undefined,state:'planning',layout:remapPanelLayout(spec.layout,itemIds,newItemId),document_kinds:{},group_id:spec.group_id?groupIds.get(spec.group_id):undefined,group_ids:spec.group_ids?.map(id=>groupIds.get(id)!),zones:spec.zones?.map(zone=>({...zone,id:zoneIds.get(zone.id)!})),attachment_ids:[],item_zones:spec.item_zones?Object.fromEntries(Object.entries(spec.item_zones).flatMap(([line,zone])=>itemIds.has(line)?[[itemIds.get(line)!,zoneIds.get(zone)!]]:[])):undefined}]]:[]))}:undefined,
     panels:source.panels?.map(panel=>({...panel,id:panelIds.get(panel.id)!,serial_number:''})),
     items:clonedItems,
   };

@@ -8,6 +8,9 @@ import { WorkspaceDialog } from './WorkspaceDialog';
 import { BudgetPhotoGallery } from './BudgetPhotoGallery';
 import {uploadPrivateFile} from '../lib/uploadProgress';
 import type { Budget } from '../types';
+import type {PanelSpecification} from '../types';
+import {documentKinds} from '../quotation/panelLayout';
+import {PremiumSelect} from './PremiumSelect';
 import {readAttachmentPage} from '../lib/attachmentPages';
 import {useAutomaticRead} from '../hooks/useWorkspaceSync';
 
@@ -28,7 +31,7 @@ const LABELS: Record<PrivateAttachment['scan_status'],string> = {
 
 /** Images can be previewed locally before upload and after a CLEAN antivirus
  * verdict. Files remain private; no signed public URL is generated. */
-export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget: Budget;readOnly?:boolean;panelLink?:{ids:string[];onChange:(ids:string[])=>void;readOnly?:boolean} }) {
+export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget: Budget;readOnly?:boolean;panelLink?:{ids:string[];onChange:(ids:string[])=>void;readOnly?:boolean;kinds?:PanelSpecification['document_kinds'];onKindChange?:(id:string,kind:NonNullable<PanelSpecification['document_kinds']>[string])=>void} }) {
   const { profile, demoMode } = useAuth();
   const [rows,setRows] = useState<{budgetId:string;items:PrivateAttachment[]}>({
     budgetId:budget.id,items:[],
@@ -370,6 +373,7 @@ export function BudgetAttachments({ budget,readOnly=false,panelLink }: { budget:
               {LABELS[item.scan_status] || 'Em quarentena'}
             </span>
             <div className="attachment-file-actions flex flex-wrap items-center gap-1">
+              {panelLink?.ids.includes(item.id)&&panelLink.onKindChange&&<PremiumSelect aria-label={'Classificação de '+item.file_name} disabled={panelLink.readOnly||busy} value={panelLink.kinds?.[item.id]??''} onChange={e=>{if(e.target.value)panelLink.onKindChange?.(item.id,e.target.value as NonNullable<PanelSpecification['document_kinds']>[string]);}}><option value="">Classificar documento</option>{Object.entries(documentKinds).map(([v,label])=><option key={v} value={v}>{label}</option>)}</PremiumSelect>}
               {panelLink&&<button type="button" className="tercis-button tercis-button-neutral" disabled={panelLink.readOnly||busy} aria-pressed={panelLink.ids.includes(item.id)} onClick={()=>panelLink.onChange(panelLink.ids.includes(item.id)?panelLink.ids.filter(id=>id!==item.id):[...panelLink.ids,item.id])}>{panelLink.ids.includes(item.id)?'Associado ao quadro':'Associar ao quadro'}</button>}
               {item.scan_status==='clean' && item.mime_type.startsWith('image/') && <button type="button"
                 onClick={() => {void showImage(item);}} className="tercis-button tercis-button-neutral">

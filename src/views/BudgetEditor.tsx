@@ -42,6 +42,7 @@ import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis} from '../quotation
 import {useStudio} from '../quotation/useStudio';
 import {insertPanelItems,panelItems} from '../quotation/panelWorkspace';
 import '../quotation/panels.css';
+import '../quotation/panel-configurator.css';
 import '../quotation/industrial.css';
 
 
@@ -63,6 +64,7 @@ type ExternalTeamMember = {
   id?: string | number;
   ID?: string | number;
   full_name?: string;
+  active?:boolean;
   nome_completo?: string;
   name?: string;
   nome?: string;
@@ -112,6 +114,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   notifications,
   budget: initialBudget,
   companies: externalCompanies,
+  team: externalTeam=[],
   onChange,
   onBack,
   onSave,
@@ -404,7 +407,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
 
           {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
           {activeSection==='panels'&&studio.available&&!studio.panels&&<p className="qs-notice" role="status">A configuração industrial de quadros exige a migração industrial_panel_workspace no ambiente ligado. A identificação dos quadros continua disponível.</p>}
-          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
+          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onInspect={setTechnicalItem} team={externalTeam.filter(p=>p.active!==false).map(p=>({id:String(p.id??p.ID??''),name:p.full_name??p.nome_completo??p.name??p.nome??'Responsável'}))} onImport={id=>{setPanelTarget({id,kind:'materials'});setImportOpen(true);}} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
           {activeSection==='industrial'&&<div className="quote-data-stack"><IndustrialCosts budget={budget} onChange={replaceBudget} readOnly={readOnly}/><IndustrialGovernance budget={budget} persisted={persisted&&!unsaved&&!saving}/></div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
           {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}

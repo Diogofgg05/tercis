@@ -6,6 +6,7 @@ import type {KeyboardEvent} from 'react';
 import type {BudgetPanel,PanelSpecification} from '../types';
 import {panelIssues} from '../lib/budgetPanels';
 import {FormField} from './FormLayout';
+import {panelStates} from '../quotation/panelLayout';
 
 interface Props {
   panels:BudgetPanel[];
@@ -141,7 +142,7 @@ export function QuotePanels({panels,onChange,submission=false,readOnly=false,sel
               {ready?<Check size={12} aria-hidden="true"/>:<span aria-hidden="true"/>}
               {ready?'Identificado':errors.length?'Rever identificação':'Série por preencher'}
             </span>
-            {onSelect&&<><small className="qs-panel-card-meta">{specs[panel.id]?.reference||'Referência por definir'} · {specs[panel.id]?.quantity??1} un. · {specs[panel.id]?.type||'Tipo por definir'}</small><button type="button" className="tercis-button tercis-button-neutral" aria-pressed={selectedId===panel.id} onClick={()=>onSelect(panel.id)}>Configurar {panel.name}</button></>}
+            {onSelect&&<><small className="qs-panel-card-meta">{specs[panel.id]?.reference||'Referência por definir'} · {specs[panel.id]?.quantity??1} un. · {specs[panel.id]?.type||'Tipo por definir'}</small><span className="panel-card-state">{panelStates[specs[panel.id]?.state??'planning']}</span><button type="button" className="tercis-button tercis-button-neutral" aria-pressed={selectedId===panel.id} onClick={()=>onSelect(panel.id)}>Configurar {panel.name}</button></>}
           </motion.div>;
         })}
       </AnimatePresence>
