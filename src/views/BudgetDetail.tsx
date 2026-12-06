@@ -18,6 +18,24 @@ import type { Budget, BudgetStatus } from '../types';
 import {CommercialDocumentDetails} from '../components/CommercialDocumentFields';
 import {StudioHistory} from '../quotation/StudioHistory';
 import {useStudio} from '../quotation/useStudio';
+import {hasPermission} from '../domain/workflow';
+import {supabase} from '../lib/supabase';
+import {addCents} from '../domain/decimal';
+
+function AuthorizedFinancialSummary({budget}:{budget:Budget}){
+ const {profile,demoMode}=useAuth();const key=JSON.stringify([budget.id,budget.version,profile?.id,profile?.organization_id,profile?.role,profile?.permissions]);
+ const [state,setState]=useState<{key:string;net:number;costs:number;profit:number;margin:number|null}|null>(null);
+ const authorized=!demoMode&&hasPermission(profile,'view_reports')&&!isClientUser(profile);
+ const incomplete=Boolean(budget.items?.some(i=>i.price_pending));
+ useEffect(()=>{let alive=true;if(!authorized||incomplete)return;void Promise.resolve(supabase.rpc('tercis_industrial_financials',{p_budget_id:budget.id})).then(({data,error})=>{
+  if(alive&&!error&&data&&[data.net,data.costs,data.profit].every(n=>typeof n==='number'&&Number.isFinite(n))&&data.net>=0&&data.costs>=0&&addCents([data.net,-data.costs])===data.profit&&(data.margin===null||typeof data.margin==='number'&&Number.isFinite(data.margin)))setState({key,...data});
+ });return()=>{alive=false;};
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[key,authorized,incomplete]);
+ if(authorized&&incomplete)return <p className="text-xs text-muted">Rentabilidade indisponível: existem preços por confirmar.</p>;
+ if(!authorized||state?.key!==key)return null;
+ return <section className="tercis-card p-4 space-y-3"><h2 className="tercis-card-title">Rentabilidade estimada · interna</h2><dl className="quote-detail-meta">{[['Venda sem IVA',formatCurrency(state.net)],['Custo',formatCurrency(state.costs)],['Lucro bruto',formatCurrency(state.profit)],['Margem',state.margin==null?'—':state.margin.toLocaleString('pt-PT',{maximumFractionDigits:2})+'%']].map(([label,value])=><div key={label} className="flex justify-between gap-3 text-xs"><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>;
+}
 
 function InternalHistory({budget}:{budget:Budget}){
   const studio=useStudio();
@@ -25,10 +43,10 @@ function InternalHistory({budget}:{budget:Budget}){
 }
 
 type Props={
-  budget:Budget;onBack:()=>void;onTransition?:(status:BudgetStatus,reason?:string,selections?:Record<string,string>)=>Promise<void>;transitionBusy?:boolean;readOnly?:boolean;embedded?:boolean;
+  budget:Budget;onBack:()=>void;onTransition?:(status:BudgetStatus,reason?:string,selections?:Record<string,string>)=>Promise<void>;transitionBusy?:boolean;readOnly?:boolean;embedded?:boolean;workflow?:boolean;responsibleName?:string;
 };
 
-export function BudgetDetail({budget:originalBudget,onBack,onTransition,transitionBusy=false,readOnly=false,embedded=false}:Props) {
+export function BudgetDetail({budget:originalBudget,onBack,onTransition,transitionBusy=false,readOnly=false,embedded=false,workflow=false,responsibleName}:Props) {
   const [configuration,setConfiguration]=useState<{quote:Budget|null;choices:Record<string,string>|undefined;pending:boolean}>({quote:null,choices:undefined,pending:false});
   useEffect(()=>setConfiguration({quote:null,choices:undefined,pending:false}),[originalBudget.id,originalBudget.version,originalBudget.status]);
   const budget=configuration.quote??originalBudget;
@@ -57,7 +75,7 @@ export function BudgetDetail({budget:originalBudget,onBack,onTransition,transiti
   ].filter(([,value])=>Boolean(value));
   const hasCommercialData=Object.values(budget.commercial_document??{}).some(value=>value?.trim());
   async function applyStatus(){
-    if(readOnly||!onTransition||!pendingStatus||changingRef.current||transitionBusy)return;
+    if(readOnly&&!workflow||!onTransition||!pendingStatus||changingRef.current||transitionBusy)return;
     if(!allowed.includes(pendingStatus)){setError('Esta resposta já não está disponível. Atualize a proposta antes de continuar.');return;}
     changingRef.current=true;setChanging(true);setError('');
     try {
@@ -140,14 +158,16 @@ export function BudgetDetail({budget:originalBudget,onBack,onTransition,transiti
           <dl className="quote-detail-meta">{[
             ['Referência',budget.ref],
             ['Cliente',budget.company?.name||'Não associado'],
+            ...(!portal?[['Responsável',responsibleName||(budget.assigned_to?'Responsável atribuído':'Sem responsável')]]:[]),
             ['Data',formatDatePt(budget.date)],
             ['Válido até',formatDatePt(budget.valid_until)],
           ].map(([label,value])=><div key={label} className="flex justify-between gap-3 text-xs border-b border-border pb-2 last:border-0">
             <dt className="text-muted">{label}</dt><dd className="text-right font-medium">{value}</dd>
           </div>)}</dl>
         </section>
-        {!portal&&!readOnly&&onTransition&&<section className="tercis-card p-4 space-y-3">
-          <h2 className="tercis-card-title">Fluxo de aprovação</h2>
+        {!portal&&<AuthorizedFinancialSummary budget={budget}/>}
+        {!portal&&(!readOnly||workflow)&&onTransition&&<section className="tercis-card p-4 space-y-3">
+          <h2 className="tercis-card-title">{workflow?'Próxima ação permitida':'Fluxo de aprovação'}</h2>
           {allowed.length===0 ? <p className="text-xs text-muted">Não há transições disponíveis para o teu papel neste estado.</p> :
             <div className="flex flex-wrap gap-2">{allowed.map(to=>
               <button type="button" key={to} disabled={changing||transitionBusy||to==='aceite'&&configuration.pending} onClick={()=>{setError('');setReason('');setPendingDocument({id:budget.id,version:budget.version});setPendingStatus(to);}}

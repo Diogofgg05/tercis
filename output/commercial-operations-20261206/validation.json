@@ -1,0 +1,129 @@
+{
+  "recordedAt": "2026-12-06T16:14:31.150Z",
+  "branch": "feat/commercial-operations-center-20261206",
+  "baseline": "20942b38883e039127eabfef9e94ac528eb0eb06",
+  "scope": "Local source, disposable PostgreSQL with real migration grants/RLS and synthetic Auth, real Edge with synthetic API. No hosted database or real email delivery validated.",
+  "frontend": {
+    "tests": 190,
+    "passed": 190
+  },
+  "postgres": {
+    "migrations": 88,
+    "suites": 81
+  },
+  "browser": {
+    "checks": 25,
+    "accessibilityAudits": 74,
+    "violations": 0
+  },
+  "concurrency": {
+    "save": "first commit retained; stale 40001",
+    "customerAcceptance": "first commit retained; stale 40001"
+  },
+  "baselineEvidence": {
+    "frontendTests": 184,
+    "captures": 4
+  },
+  "code": [
+    {
+      "path": ".github/workflows/tercis-quality.yml",
+      "sha256": "3d3425b8695ae009bc9868b83f8e3e2c26c45ba3b14a17325f2f9ebae7f9225c"
+    },
+    {
+      "path": "docs/TERCIS-COMMERCIAL-OPERATIONS-20261206.md",
+      "sha256": "6031029aec7f5065d3aa3b004bdbf034c6b3df054de125471f867378caf0a55d"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "0ba28e962ec6a443e5184c292f175e3d9c7cf9cb10ec8a496b52b76d8fc1e4c3"
+    },
+    {
+      "path": "src/components/BudgetConsultation.tsx",
+      "sha256": "a9839dda1ac3abd1b6ed571609cedefc1a67a4fb7ab9ee1f3aca03790ee31846"
+    },
+    {
+      "path": "src/components/BudgetConsultationDialog.tsx",
+      "sha256": "d039fb0e0ebbd59ab5b6418e3c6cd74204e0e7f3c02f69781a7f34b85133f2c8"
+    },
+    {
+      "path": "src/components/NotificationCenter.tsx",
+      "sha256": "380ecdc89b80dbde6aa6a6e413808b08ba795cd0718bd631636acc2d98869834"
+    },
+    {
+      "path": "src/hooks/useCommercialOperations.ts",
+      "sha256": "49978cfa37c5544f80f43754669a730c746efa3325142ecfc1b57c2931ed3ffc"
+    },
+    {
+      "path": "src/lib/budgetSave.ts",
+      "sha256": "9659bbbf426538c3a301384971865ad5918c7d13cd4ad8b7031676d725760bb5"
+    },
+    {
+      "path": "src/lib/commercialOperations.ts",
+      "sha256": "13238248b7613eb162b7b3e49b272c9886ad57257699b4f3c5e89e828990277a"
+    },
+    {
+      "path": "src/lib/notifications.ts",
+      "sha256": "31360f74d0f8c3e5211052e7c1d47f25a8d9aabd2dbf5828a377e91df2664998"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "8c5423895fa83528f369ac38bca30dfaff4124a0fc947cb46114f4590da11ad3"
+    },
+    {
+      "path": "src/quotation/CommercialCenter.tsx",
+      "sha256": "28c9d3ca937254770264f220e123818c72e94dfabd59b53dfb685bcc4cdec49f"
+    },
+    {
+      "path": "src/quotation/QuoteMetrics.tsx",
+      "sha256": "f1aec169a4df3c10896dac6d0b69721ab18fa16b7e2613042f7e1c38515445f5"
+    },
+    {
+      "path": "src/quotation/commercial-center.css",
+      "sha256": "15002f43e912b04033886f38f1f3233d3efb725bebd06931c5bb7c1902646c8f"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "8d3c16c50edf343ff507518763b3382215307db54a7c1df2bda9556f55f86e4d"
+    },
+    {
+      "path": "src/views/BudgetDetail.tsx",
+      "sha256": "1dd859c1a66f5fda0eb503056184dd3a5ed772d4ef6e717ebefef88b8cbdc932"
+    },
+    {
+      "path": "src/views/BudgetList.tsx",
+      "sha256": "24f66958a76ed5ebbe7297f51efe1f54a113ca5508b67c78f31f26c73f046bf6"
+    },
+    {
+      "path": "supabase/migrations/20261206143922_commercial_operations_center.sql",
+      "sha256": "9e6bcca9d8900084a837410e52648e384d8af2ede5a682163246c44367c31e0b"
+    },
+    {
+      "path": "tests/e2e/build-notification-fixture.mjs",
+      "sha256": "75b5d259ee6326f48f2582995032ca23d7b7fd7870ca591ce15a41d3c8e1ebca"
+    },
+    {
+      "path": "tests/e2e/commercial_operations.py",
+      "sha256": "563071e406d04e214543eddd124a213c223de123100d1008bf66572edc7d3554"
+    },
+    {
+      "path": "tests/e2e/fixtures/notification-backend.mjs",
+      "sha256": "0c72081a9e5ca63577e53e1e5e1c71efcb9b2736778a6fc1e84dacb4414acbd1"
+    },
+    {
+      "path": "tests/e2e/quotation_studio3.py",
+      "sha256": "7c73fec1636f151b26556f27dcdeb7336ab085e88992a4cfa2893b08b2a70d65"
+    },
+    {
+      "path": "tests/frontend/commercial-operations.test.mjs",
+      "sha256": "12ee4bb7516aa76d3ec7e3407276c566fe0fd05af8b6d2c944b5edcb20c50352"
+    },
+    {
+      "path": "tests/frontend/notification-flow.test.mjs",
+      "sha256": "7c7355d629da0a76a9f0bff715baf8f66ab56591515e654545f005a7f14e704a"
+    },
+    {
+      "path": "tests/sql/commercial_operations.sql",
+      "sha256": "eecdf5383994152b4b6a4ac725124892d1a57f7c486258582e3fe2e3c4d26e25"
+    }
+  ]
+}

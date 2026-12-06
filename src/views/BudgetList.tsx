@@ -19,7 +19,8 @@ import {downloadCompleteCsv} from '../lib/budgetCsv';
 import {useAuth} from '../auth/context';
 import {ViewSwitcher} from '../components/ViewSwitcher';
 import {readPreference,writePreference} from '../lib/browserStorage';
-import {QuoteMetrics} from '../quotation/QuoteMetrics';
+import {QuoteMetrics} from '../quotation/CommercialCenter';
+import {useCommercialOperations} from '../hooks/useCommercialOperations';
 import {quotePreferenceKey,readQuotePresets} from '../lib/quotePreferences';
 import type {SavedQuoteFilter} from '../lib/quotePreferences';
 
@@ -52,7 +53,8 @@ function Validity({budget}:{budget:Budget}){
   </span>;
 }
 
-export function BudgetList({budgets,companies,team,filters,onFilters,loading=false,loadingMore=false,error,moreError,updatedAt,total,onRetry,onNew,onEdit,onDelete,onDuplicate,canCreate=true,canDelete=()=>false,canDuplicate=()=>false,canEdit=()=>false,canManage=()=>false,canArchive=false,onArchive,hasMore=false,onLoadMore,onExportAll,searchQuery,onSearchQuery,selectedStatus,onSelectedStatus,archivedOnly,onArchivedOnly,serverFiltered=false}:Props){
+export function BudgetList(props:Props){const {profile}=useAuth();return <BudgetListSession key={quotePreferenceKey(profile,'view')} {...props}/>;}
+function BudgetListSession({budgets,companies,team,filters,onFilters,loading=false,loadingMore=false,error,moreError,updatedAt,total,onRetry,onNew,onEdit,onDelete,onDuplicate,canCreate=true,canDelete=()=>false,canDuplicate=()=>false,canEdit=()=>false,canManage=()=>false,canArchive=false,onArchive,hasMore=false,onLoadMore,onExportAll,searchQuery,onSearchQuery,selectedStatus,onSelectedStatus,archivedOnly,onArchivedOnly,serverFiltered=false}:Props){
   const {demoMode,profile}=useAuth();
   const clientPortal=isClientUser(profile);
   const viewScope=quotePreferenceKey(profile,'view');
@@ -60,7 +62,7 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
   const [presetName,setPresetName]=useState('');
   const [preferenceNotice,setPreferenceNotice]=useState('');
   const columnScope='tercis:quotes:columns:'+JSON.stringify([profile?.organization_id,profile?.id,clientPortal]);
-  const [hiddenColumns,setHiddenColumns]=useState<string[]>(()=>{try{const value=JSON.parse(readPreference(columnScope)||'[]');return Array.isArray(value)?value.filter(k=>['client','status','validity'].includes(k)):[];}catch{return [];}});
+  const [hiddenColumns,setHiddenColumns]=useState<string[]>(()=>{try{const value=JSON.parse(readPreference(columnScope)||'[]');return Array.isArray(value)?value.filter(k=>['client','status','validity','date','margin'].includes(k)):[];}catch{return [];}});
   function toggleColumn(key:string){const next=hiddenColumns.includes(key)?hiddenColumns.filter(c=>c!==key):[...hiddenColumns,key];setHiddenColumns(next);writePreference(columnScope,JSON.stringify(next));}
   const [local,setLocal]=useState(DEFAULT_BUDGET_FILTERS);
   const [advancedOpen,setAdvancedOpen]=useState(false);
@@ -69,8 +71,12 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
   const [layout,setLayout]=useState<'table'|'cards'|'board'>(()=>{const saved=readPreference(viewScope);return saved==='cards'||saved==='board'?saved:'table';});
   const [selection,setSelection]=useState<Set<string>>(new Set());
   const selectAllRef=useRef<HTMLInputElement>(null);
+  const pageRef=useRef<HTMLDivElement>(null);
+  function closeMenus(){pageRef.current?.querySelectorAll<HTMLDetailsElement>('.qs-columns[open]').forEach(menu=>{menu.open=false;});}
   const active=useMemo(()=>filters??{...local,query:searchQuery??local.query,status:selectedStatus??local.status,archived:archivedOnly??local.archived},[filters,local,searchQuery,selectedStatus,archivedOnly]);
   const filtered=useMemo(()=>serverFiltered?budgets:filterBudgets(budgets,active),[budgets,active,serverFiltered]);
+  const operations=useCommercialOperations(active,filtered,updatedAt);
+  const financialRows=operations.data?.can_financial?operations.data.rows:{};
   const teamNames=useMemo(()=>new Map(team.map(member=>[member.id,member.full_name])),[team]);
   const invalidDates=Boolean(active.dateFrom&&active.dateTo&&active.dateFrom>active.dateTo);
   const searching=loading&&!invalidDates&&!error;
@@ -85,7 +91,7 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
   const groups=useMemo(()=>Object.entries(labels).map(([status,label])=>({status,label,items:filtered.filter(budget=>budget.status===status)})).filter(group=>group.items.length),[filtered]);
   function changeLayout(value:typeof layout){setLayout(value);writePreference(viewScope,value);}
   function savePresets(next:SavedQuoteFilter[]){setPresets(next);const saved=writePreference(quotePreferenceKey(profile,'presets'),JSON.stringify(next));setPreferenceNotice(saved?'Filtros guardados neste navegador, para este utilizador e empresa.':'Não foi possível guardar a preferência neste navegador.');}
-  function savePreset(){const name=presetName.trim();if(!name)return;savePresets([{name,filters:{...active}},...presets.filter(p=>p.name.toLocaleLowerCase('pt-PT')!==name.toLocaleLowerCase('pt-PT'))].slice(0,20));setPresetName('');}
+  function savePreset(){const name=presetName.trim();if(!name)return;savePresets([{name,filters:{...active}},...presets.filter(p=>p.name.toLocaleLowerCase('pt-PT')!==name.toLocaleLowerCase('pt-PT'))].slice(0,20));setPresetName('');closeMenus();}
   function toggle(id:string){setSelection(current=>{const next=new Set(current);if(next.has(id))next.delete(id);else next.add(id);return next;});}
 
   function update(patch:Partial<BudgetFilters>){
@@ -97,7 +103,6 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
   function open(budget:Budget){if(canEdit(budget)||canManage(budget))onEdit(budget);else setConsulting(budget.id);}
   function actions(budget:Budget):QuoteAction[]{
     const items:QuoteAction[]=[];
-    if(canEdit(budget)||canManage(budget))items.push({label:'Consultar',icon:<Eye size={15}/>,onSelect:()=>setConsulting(budget.id)});
     if(canDuplicate(budget))items.push({label:'Duplicar',icon:<Copy size={15}/>,onSelect:()=>onDuplicate(budget)});
     if(canArchive&&onArchive)items.push({label:budget.archived_at?'Recuperar':'Arquivar',icon:budget.archived_at?<RotateCcw size={15}/>:<Archive size={15}/>,onSelect:()=>onArchive(budget,!budget.archived_at)});
     if(canDelete(budget))items.push({label:'Eliminar',icon:<Trash2 size={15}/>,onSelect:()=>onDelete(budget.id),danger:true});
@@ -128,13 +133,13 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
   if(active.dateFrom||active.dateTo)chips.push({key:'dates',label:[active.dateFrom&&'Desde '+formatDatePt(active.dateFrom),active.dateTo&&'até '+formatDatePt(active.dateTo)].filter(Boolean).join(' '),remove:()=>update({dateFrom:'',dateTo:''})});
   if(active.validity!=='all')chips.push({key:'validity',label:validityLabels[active.validity],remove:()=>update({validity:'all'})});
 
-  return <div className="tercis-page quotes-workspace quotes-operations" aria-busy={searching||loadingMore}>
-    {consulting&&<BudgetConsultationDialog presentation="drawer" budgetId={consulting} demoBudget={demoMode?budgets.find(budget=>budget.id===consulting):undefined} onClose={()=>setConsulting(null)}/>}
+  return <div ref={pageRef} className="tercis-page quotes-workspace quotes-operations" aria-busy={searching||loadingMore} onKeyDown={event=>{if(event.key==='Escape'){const menu=(event.target as HTMLElement).closest('details.qs-columns');closeMenus();menu?.querySelector<HTMLElement>('summary')?.focus();}}}>
+    {consulting&&<BudgetConsultationDialog presentation="drawer" responsible={(()=>{const id=budgets.find(b=>b.id===consulting)?.assigned_to;return id&&teamNames.has(id)?{id,name:teamNames.get(id)!}:undefined;})()} budgetId={consulting} demoBudget={demoMode?budgets.find(budget=>budget.id===consulting):undefined} onClose={()=>setConsulting(null)} onOpenEditor={budget=>{setConsulting(null);onEdit(budget);}}/>}
     <header className="quotes-header">
       <div className="quotes-heading"><span className="quotes-heading-mark" aria-hidden="true"><FileText size={24}/></span><div><p className="quotes-eyebrow">{clientPortal?'PORTAL DO CLIENTE':'ESPAÇO COMERCIAL'}</p><h1>Orçamentos</h1><p className="quotes-subtitle">{clientPortal?'Documentos partilhados consigo, com o estado atualizado.':'Da primeira ideia à proposta aprovada.'}</p></div></div>
       <div className="quotes-header-actions">
-        <details className="qs-columns quotes-presets"><summary>Filtros guardados{presets.length?' · '+presets.length:''}</summary><div><label>Nome do filtro<Input aria-label="Nome do filtro guardado" maxLength={60} value={presetName} onChange={e=>setPresetName(e.target.value)}/></label><button type="button" className="tercis-button tercis-button-neutral" disabled={!presetName.trim()} onClick={savePreset}>Guardar filtros atuais</button>{presets.map(preset=><div className="quote-preset-row" key={preset.name}><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>update(preset.filters)}>{preset.name}</button><button type="button" aria-label={'Eliminar filtro '+preset.name} onClick={()=>savePresets(presets.filter(p=>p.name!==preset.name))}><X size={14}/></button></div>)}</div></details>
-        <details className="qs-columns"><summary><Columns3 size={15}/> Colunas</summary><div>{Object.entries({client:'Cliente / responsável',status:'Estado',validity:'Validade'}).map(([key,label])=><label key={key}><Checkbox checked={!hiddenColumns.includes(key)} onChange={()=>toggleColumn(key)}/>{label}</label>)}</div></details>
+        <details className="qs-columns quotes-presets"><summary>Filtros guardados{presets.length?' · '+presets.length:''}</summary><div><label>Nome do filtro<Input aria-label="Nome do filtro guardado" maxLength={60} value={presetName} onChange={e=>setPresetName(e.target.value)}/></label><button type="button" className="tercis-button tercis-button-neutral" disabled={!presetName.trim()} onClick={savePreset}>Guardar filtros atuais</button>{presets.map(preset=><div className="quote-preset-row" key={preset.name}><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{update(preset.filters);closeMenus();}}>{preset.name}</button><button type="button" aria-label={'Eliminar filtro '+preset.name} onClick={()=>savePresets(presets.filter(p=>p.name!==preset.name))}><X size={14}/></button></div>)}</div></details>
+        <details className="qs-columns"><summary><Columns3 size={15}/> Colunas</summary><div>{Object.entries({client:'Cliente / responsável',status:'Estado',date:'Emissão',validity:'Validade',...(operations.data?.can_financial?{margin:'Margem autorizada'}:{})}).map(([key,label])=><label key={key}><Checkbox checked={!hiddenColumns.includes(key)} onChange={()=>toggleColumn(key)}/>{label}</label>)}</div></details>
         <button type="button" className="tercis-button tercis-button-neutral" disabled={exporting||searching||invalidDates||Boolean(error)||(!onExportAll&&!filtered.length)} onClick={()=>{void exportCsv();}}>
           {exporting?<Loader2 size={15} className="animate-spin"/>:<FileDown size={15}/>}<span>{exporting?'A exportar…':onExportAll?'Exportar CSV completo':'Exportar CSV'}</span>
         </button>
@@ -171,7 +176,7 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
       {(chips.length>0||active.archived)&&<div className="quotes-filter-chips" aria-label="Filtros ativos">{chips.map(chip=><button key={chip.key} type="button" aria-label={'Remover filtro: '+chip.label} onClick={chip.remove}>{chip.label}<X size={12}/></button>)}<button type="button" className="quotes-clear-filters" onClick={clear}>Limpar filtros</button></div>}
     </section>
 
-    {!clientPortal&&<QuoteMetrics filters={active} budgets={filtered} serverFiltered={serverFiltered} updatedAt={updatedAt}/>}
+    {!clientPortal&&<QuoteMetrics filters={active} operations={operations} onOpen={setConsulting}/>}
     <div className="quotes-results-heading"><p role="status">{searching?'A pesquisar orçamentos…':invalidDates?'Reveja o intervalo de datas.':error?'Pesquisa indisponível':count==null?'Orçamentos':serverFiltered&&count>filtered.length?`Mostrados ${filtered.length} de ${count} orçamentos`:`${filtered.length} ${filtered.length===1?'orçamento':'orçamentos'}`}</p>
       <div className="quote-results-tools">{!searching&&!error&&updatedAt&&<span><CheckCheck size={13}/> {new Date(updatedAt).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}</span>}<ViewSwitcher value={layout} onChange={changeLayout} label="Vista dos orçamentos" options={[{value:'table',label:'Tabela',icon:<List size={15}/>},{value:'cards',label:'Cartões',icon:<LayoutGrid size={15}/>},{value:'board',label:'Por estado',icon:<Columns3 size={15}/>} ]}/></div>
     </div>
@@ -183,13 +188,13 @@ export function BudgetList({budgets,companies,team,filters,onFilters,loading=fal
       :!filtered.length?<div className="quotes-empty"><WorkspaceEmptyState icon={<FileText size={26}/>} title={hasFilters?'Nenhum resultado para estes filtros':'Ainda não existem orçamentos'} description={hasFilters?'Experimente outros critérios ou volte a ver todos os documentos.':'Crie uma proposta, associe o cliente e transforme os seus artigos num orçamento.'} action={hasFilters?<button type="button" className="tercis-button tercis-button-neutral" onClick={clear}>Limpar filtros</button>:canCreate?<button type="button" className="tercis-button tercis-button-primary" onClick={onNew}><Plus size={16}/> Criar orçamento</button>:undefined}/></div>
       :<>
         {layout==='board'?<><p className="quotes-board-hint">Agrupado por estado · {filtered.length} documentos carregados{hasMore?' · carregue mais para completar a vista':''}. As alterações de estado são confirmadas na proposta.</p><div className="quotes-board" aria-label="Orçamentos por estado">{groups.map(group=><section className="quotes-board-column" key={group.status} aria-label={group.label}><header><i aria-hidden="true"/>{group.label}<span>{group.items.length}</span></header>{group.items.map(documentCard)}</section>)}</div></>:layout==='cards'?<div className="quotes-card-grid">{filtered.map(documentCard)}</div>:<>
-        <div className="quotes-desktop-list"><table className="quotes-table"><thead><tr><th scope="col"><Checkbox ref={selectAllRef} type="checkbox" className="quote-select" aria-label="Selecionar todos os orçamentos carregados" checked={allSelected} onChange={()=>setSelection(allSelected?new Set():new Set(filtered.map(budget=>budget.id)))}/></th><th scope="col">Orçamento</th>{!hiddenColumns.includes('client')&&<th scope="col">Cliente / responsável</th>}{!hiddenColumns.includes('status')&&<th scope="col">Estado</th>}{!hiddenColumns.includes('validity')&&<th scope="col">Validade</th>}<th scope="col">Total</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead><tbody>
+        <div className="quotes-desktop-list"><table className="quotes-table"><thead><tr><th scope="col"><Checkbox ref={selectAllRef} type="checkbox" className="quote-select" aria-label="Selecionar todos os orçamentos carregados" checked={allSelected} onChange={()=>setSelection(allSelected?new Set():new Set(filtered.map(budget=>budget.id)))}/></th><th scope="col" className="quote-cell-document">Orçamento</th>{!hiddenColumns.includes('client')&&<th scope="col" className="quote-cell-client">Cliente / responsável</th>}{!hiddenColumns.includes('status')&&<th scope="col">Estado</th>}{!hiddenColumns.includes('validity')&&<th scope="col">Validade</th>}{!hiddenColumns.includes('date')&&<th scope="col" className="quote-cell-date">Emissão</th>}{operations.data?.can_financial&&!hiddenColumns.includes('margin')&&<th scope="col" className="quote-row-total">Margem</th>}<th scope="col" className="quote-row-total quote-cell-total">Total</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead><tbody>
           {filtered.map(budget=><tr key={budget.id} data-selected={selection.has(budget.id)}>
             <td><Checkbox type="checkbox" className="quote-select" aria-label={'Selecionar '+budget.ref} checked={selection.has(budget.id)} onChange={()=>toggle(budget.id)}/></td>
-            <td><div className="quote-row-document"><span className="quote-row-icon" aria-hidden="true"><FileText size={18}/></span><div><button type="button" onClick={()=>setConsulting(budget.id)} className="quote-name">{budget.name||'Sem nome'}</button><p className="quote-reference">{budget.ref}<span>·</span>{formatDatePt(budget.date)}{Boolean(budget.panels?.length)&&<span>{budget.panels!.length} quadros</span>}</p>{budget.is_example&&<span className="example-record-badge">Demonstração</span>}</div></div></td>
-            {!hiddenColumns.includes('client')&&<td><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>}
+            <td className="quote-cell-document"><div className="quote-row-document"><span className="quote-row-icon" aria-hidden="true"><FileText size={18}/></span><div><button type="button" onClick={()=>setConsulting(budget.id)} className="quote-name">{budget.name||'Sem nome'}</button><p className="quote-reference">{budget.ref}<span>·</span>{formatDatePt(budget.date)}{Boolean(budget.panels?.length)&&<span>{budget.panels!.length} quadros</span>}</p>{budget.is_example&&<span className="example-record-badge">Demonstração</span>}</div></div></td>
+            {!hiddenColumns.includes('client')&&<td className="quote-cell-client"><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>}
             {!hiddenColumns.includes('status')&&<td><StatusBadge status={budget.status} size="sm"/></td>}{!hiddenColumns.includes('validity')&&<td><Validity budget={budget}/></td>}
-            <td className="quote-row-total">{formatCurrency(totalWithTax(budget,budget.items||[]))}<small>{budget.include_tax?'IVA incluído':'Sem IVA'}</small></td>
+            {!hiddenColumns.includes('date')&&<td className="quote-cell-date"><time dateTime={budget.date}>{formatDatePt(budget.date)}</time><small className="quote-assignee">Versão {budget.version??1}</small></td>}{operations.data?.can_financial&&!hiddenColumns.includes('margin')&&<td className="quote-row-total">{financialRows[budget.id]?.margin==null?'—':financialRows[budget.id].margin!.toLocaleString('pt-PT',{maximumFractionDigits:2})+'%'}</td>}<td className="quote-row-total quote-cell-total">{formatCurrency(totalWithTax(budget,budget.items||[]))}<small>{budget.include_tax?'IVA incluído':'Sem IVA'}</small></td>
             <td><div className="quote-row-actions"><IconButton className="quote-icon-button is-open" label={'Abrir '+budget.ref} tooltip={canEdit(budget)?'Editar orçamento':canManage(budget)?'Gerir proposta':'Consultar orçamento'} onClick={()=>open(budget)}>{canEdit(budget)?<Pencil size={16}/>:<Eye size={16}/>}</IconButton><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></div></td>
           </tr>)}
         </tbody></table></div>

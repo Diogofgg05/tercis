@@ -364,7 +364,7 @@ function AppInner() {
           unit: item.unit ?? 'un', quantity: item.quantity,
           unit_cost: item.unit_cost ?? item.unit_price ?? 0,
           margin: item.margin ?? 0, discount: item.discount ?? 0,
-          notes: item.notes ?? '', cost_source:item.cost_source?{id:item.cost_source.id,kind:item.cost_source.kind}:null, unit_sale:item.unit_sale??null, sort_order: index,
+          notes: item.notes ?? '', cost_source:item.cost_source?{id:item.cost_source.id,kind:item.cost_source.kind}:null, unit_sale:item.unit_sale??null, price_pending:item.price_pending===true, sort_order: index,
         }));
         const { data, error } = await saveBudgetCompatible(supabase,p_budget,p_items,commercial_document===undefined);
         if(error?.code==='40001'){void compareConflict(activeBudget.id);throw Object.assign(new Error('Existe uma versão mais recente. Compare as alterações antes de guardar.'),{code:'40001'});}

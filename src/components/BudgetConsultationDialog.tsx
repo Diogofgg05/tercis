@@ -4,6 +4,7 @@ import {useAuth} from '../auth/context';
 import {supabase} from '../lib/supabase';
 import {readBudgetForOpen} from '../lib/budgetRead';
 import {isClientUser} from '../domain/workflow';
+import {canEditBudget,canWorkOnBudget} from '../domain/budget-actions';
 import {exportToPDF} from '../pdf';
 import {transitionQuote} from '../lib/quoteWorkflow';
 import type {Budget,BudgetStatus} from '../types';
@@ -12,17 +13,18 @@ import {useAutomaticRead} from '../hooks/useWorkspaceSync';
 import {createRequestGuard} from '../lib/requestGuard';
 const BudgetDetail=lazy(()=>import('../views/BudgetDetail').then(module=>({default:module.BudgetDetail})));
 
-type Props={budgetId:string;demoBudget?:Budget;onClose:()=>void;presentation?:'dialog'|'drawer'};
+type Props={budgetId:string;demoBudget?:Budget;onClose:()=>void;presentation?:'dialog'|'drawer';onOpenEditor?:(budget:Budget)=>void;responsible?:{id:string;name:string}};
 
 /** A new account, tenant or quote gets a fresh session before its first paint. */
 export function BudgetConsultationDialog(props:Props){
   const {profile,demoMode}=useAuth();
   const clientPortal=isClientUser(profile);
-  const scope=JSON.stringify([props.budgetId,profile?.id,profile?.organization_id,profile?.role,profile?.company_id,profile?.active,clientPortal,demoMode]);
+  const scope=JSON.stringify([props.budgetId,profile?.id,profile?.organization_id,profile?.role,profile?.company_id,profile?.active,profile?.permissions,clientPortal,demoMode]);
   return <ConsultationSession key={scope} {...props} clientPortal={clientPortal} demoMode={demoMode}/>;
 }
 
-function ConsultationSession({budgetId,demoBudget,onClose,clientPortal,demoMode,presentation='dialog'}:Props&{clientPortal:boolean;demoMode:boolean}){
+function ConsultationSession({budgetId,demoBudget,onClose,onOpenEditor,responsible,clientPortal,demoMode,presentation='dialog'}:Props&{clientPortal:boolean;demoMode:boolean}){
+  const {profile}=useAuth();
   const [budget,setBudget]=useState<Budget|null>(null);
   const [loading,setLoading]=useState(true),[error,setError]=useState('');
   const [responding,setResponding]=useState(false),[notice,setNotice]=useState(''),[downloadError,setDownloadError]=useState('');
@@ -48,17 +50,17 @@ function ConsultationSession({budgetId,demoBudget,onClose,clientPortal,demoMode,
     void load();
   }
   async function respond(target:BudgetStatus,reason='',selections?:Record<string,string>){
-    if(!budget||!clientPortal||demoMode)throw new Error('A proposta não está disponível para resposta. Aguarde a consulta do documento.');
+    if(!budget||demoMode||!clientPortal&&!canWorkOnBudget(profile,budget))throw new Error('A proposta não está disponível para resposta. Aguarde a consulta do documento.');
     if(responseInFlight.current)throw new Error('Aguarde a confirmação da resposta em curso.');
     responseInFlight.current=true;setResponding(true);setNotice('');setDownloadError('');
     reads.current.invalidate(); // An older background read cannot undo the confirmed response.
     try{
-      await transitionQuote(supabase,budget,target,reason,selections);
+      const receipt=await transitionQuote(supabase,budget,target,reason,selections);
       // Keep the document's published version; only its workflow lock advanced.
       if(mounted.current){
-        setBudget({...budget,status:target,can_respond:false});
-        setNotice('Resposta confirmada e registada no servidor.');
-        if(selections)void load(true);
+        setBudget({...budget,status:target,version:clientPortal?budget.version:receipt.version,can_respond:clientPortal?false:budget.can_respond});
+        setNotice('Alteração confirmada e registada no servidor.');
+        void load(true);
       }
       window.dispatchEvent(new Event('tercis:quotes-changed'));
     }finally{
@@ -77,6 +79,7 @@ function ConsultationSession({budgetId,demoBudget,onClose,clientPortal,demoMode,
     description={clientPortal?'Proposta publicada · consulte o documento e responda aqui':'Documento completo · consulta sem alterar o orçamento'}
     footer={<>
       <button type="button" className="tercis-button tercis-button-neutral" disabled={!budget||loading||responding} onClick={download}><Download size={15}/> Exportar PDF</button>
+      {budget&&onOpenEditor&&canEditBudget(profile,budget)&&<button type="button" className="tercis-button tercis-button-primary" disabled={loading||responding} onClick={()=>onOpenEditor(budget)}>Abrir editor</button>}
       <button type="button" className="tercis-button tercis-button-primary" disabled={responding} onClick={close}>Fechar consulta</button>
     </>}>
     {notice&&<p role="status" className="quote-consultation-feedback is-success"><CheckCheck size={17}/>{notice}</p>}
@@ -84,7 +87,7 @@ function ConsultationSession({budgetId,demoBudget,onClose,clientPortal,demoMode,
     {loading&&<div role="status" className="quote-consultation-loading"><RefreshCw size={21} className="animate-spin"/><p>A consultar o orçamento completo…</p></div>}
     {error&&<div role="alert" className="quote-consultation-feedback is-error"><WifiOff size={20}/><div><p>{error}</p><button type="button" className="tercis-button tercis-button-neutral mt-3" onClick={refresh}>Tentar novamente</button></div></div>}
     {!loading&&budget&&<Suspense fallback={<p role="status">A preparar a apresentação…</p>}>
-      <BudgetDetail budget={budget} onBack={close} readOnly={!clientPortal||demoMode} onTransition={clientPortal&&!demoMode?respond:undefined} transitionBusy={responding} embedded/>
+      <BudgetDetail budget={budget} responsibleName={responsible?.id===budget.assigned_to?responsible.name:undefined} onBack={close} readOnly={!clientPortal||demoMode} workflow={!clientPortal&&!demoMode&&canWorkOnBudget(profile,budget)} onTransition={!demoMode&&(clientPortal||canWorkOnBudget(profile,budget))?respond:undefined} transitionBusy={responding} embedded/>
     </Suspense>}
   </WorkspaceDialog>;
 }

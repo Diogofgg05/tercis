@@ -211,6 +211,7 @@ export interface Budget {
   customer_type_id?: string | null;
   version?: number;
   sent_at?: string | null;
+  accepted_at?: string | null;
   archived_at?: string | null;
   archived_by?: string | null;
   can_respond?: boolean;

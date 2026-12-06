@@ -1,6 +1,9 @@
 // Deterministic transport fixture. No identities, messages or writes are real.
 import {projectCommercial} from '../../../supabase/functions/_shared/commercial';
 import {panelSnapshot} from '../../../src/quotation/panelWorkspace';
+import {demoCommercialOperations} from '../../../src/lib/commercialOperations';
+import {filterBudgets,DEFAULT_BUDGET_FILTERS} from '../../../src/lib/budgetFilters';
+import {hasPermission} from '../../../src/domain/workflow';
 export const isSupabaseConfigured=true,isDemoAllowed=false;
 export const supabaseUrl='https://fixture.example.test',supabaseKey='public-fixture';
 const actor='00000000-0000-4000-8000-000000000001';
@@ -163,8 +166,8 @@ export const supabase={from:query,
       ((qa.histories??={})[id]??=[]).unshift({key:'response-'+(current+1),kind:'transition',version:current+1,created_at:new Date().toISOString(),from_status:'enviado',to_status:args.p_to,reason:args.p_reason??''});
       return ok({id,status:args.p_to,version:current+1});
     }};
-    if(['save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
-    if(['save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
+    if(['save_quotation_cost_confirmation','save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
+    if(['save_quotation_cost_confirmation','save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
       window.__qa.saves.push(args);
       const finish=()=>{
       const id=args.p_budget.id,previous=window.__qa.versions[id]??(id.startsWith('quote-')?9:0);
@@ -179,6 +182,17 @@ export const supabase={from:query,
     }};
     const run=async()=>{
     window.__qa.calls.push({rpc:name,args});
+    if(['tercis_commercial_operations','tercis_commercial_alert_feed'].includes(name)){
+      const qa=window.__qa;if(qa.failOperations)return {data:null,error:{code:'42501'}};
+      if(qa.operationsUnavailable)return {data:null,error:{code:'PGRST202'}};
+      const actorProfile=qa.operationsProfile??profile;
+      const rows=filterBudgets((qa.workspaceBudgets??[]).filter(b=>!b.is_example).map(b=>({...b,items:b.items??b.budget_items??[]})),{...DEFAULT_BUDGET_FILTERS,query:args.p_query??'',status:args.p_status||'todos',archived:args.p_archived??false,companyId:args.p_company??'',assigneeId:args.p_assignee??'',dateFrom:args.p_date_from??'',dateTo:args.p_date_to??'',validity:args.p_validity??'all'});
+      const value=demoCommercialOperations(rows,args.p_today??new Date().toISOString().slice(0,10),hasPermission(actorProfile,'view_reports'));
+      if(name==='tercis_commercial_alert_feed'){value.alerts.items=value.alerts.items.slice(0,args.p_limit??10);value.alerts.has_more=value.alerts.total>value.alerts.items.length;return ok(value.alerts);}
+      value.rows=Object.fromEntries(Object.entries(value.rows).filter(([id])=>args.p_ids?.includes(id)));
+      const result=ok(qa.operationsOverride??value);
+      return qa.holdOperations?new Promise(resolve=>(qa.operationsResolvers??=[]).push(()=>resolve(result))):result;
+    }
     if(name==='tercis_studio_capabilities')return window.__qa.studioUnavailable?{data:null,error:{code:'PGRST202'}}:ok({available:true,panel_workspace:true});
     if(name==='tercis_quote_studio'){
       if(window.__qa.studioUnavailable)return {data:null,error:{code:'PGRST202'}};

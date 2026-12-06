@@ -15,7 +15,7 @@ await build({stdin:{contents:"import React from 'react';import {createRoot} from
       const Context=createContext(null);
       export function AuthProvider({children}){
         const [profile,setProfile]=useState(initial);
-        window.__qa.changeProfile=patch=>setProfile(p=>({...p,...patch}));
+        window.__qa.changeProfile=patch=>setProfile(p=>{const next={...p,...patch};window.__qa.operationsProfile=next;return next;});
         return <Context.Provider value={{profile,session:{user:{id:profile.id}},loading:false,demoMode:false,refreshProfile:async()=>{},signOut:async()=>{}}}>{children}</Context.Provider>;
       }
       export const useAuth=()=>useContext(Context);`,resolveDir:process.cwd(),loader:'tsx'}));
