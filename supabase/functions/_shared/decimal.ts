@@ -70,7 +70,7 @@ function toNumber(amount: bigint, places: number): number {
   const formatted = places === 0 ? digits
     : digits.slice(0, -places) + '.' + digits.slice(-places);
   const result = Number((negative ? '-' : '') + formatted);
-  return Number.isFinite(result) ? result : NaN;
+  return Number.isFinite(result)&&scaledInt(fraction(result),places)===amount ? result : NaN;
 }
 
 export function roundDecimal(value: number, places = 2): number {
@@ -87,6 +87,17 @@ export function percentageRatio(numerator:number,denominator:number,places=4):nu
   return toNumber(scaledInt({n:a.n*b.d*100n*sign,d:a.d*b.n*sign},places),places);
 }
 
+/** Lowest cent price reaching a margin on sales; ceil, rather than round,
+ * prevents a proposal one cent below the requested profitability. */
+export function saleForMargin(cost:number,margin:number):number {
+  if(!Number.isFinite(cost)||cost<0||!Number.isFinite(margin)||margin<0||margin>=100)
+    throw new RangeError('Indique um custo positivo e uma margem entre 0 e menos de 100%.');
+  if(cost===0)return 0.01; // A zero sale has an undefined margin (0 / 0).
+  const c=fraction(cost),m=subtract(ONE,percent(margin));
+  const n=c.n*m.d*100n,d=c.d*m.n;
+  return toNumber((n+d-1n)/d,2);
+}
+
 /**
  * Mirrors PostgreSQL:
  * round(cost * (1+margin/100),4)
@@ -98,14 +109,18 @@ export function priceLine(
   margin: number,
   discount: number,
   quantity: number,
+  globalMarkup=0,
+  globalDiscount=0,
 ): { pvp: number; finalPrice: number; subtotal: number } {
-  if (![cost, margin, discount, quantity].every(Number.isFinite)) {
+  if (![cost, margin, discount, quantity,globalMarkup,globalDiscount].every(Number.isFinite)) {
     return { pvp: NaN, finalPrice: NaN, subtotal: NaN };
   }
   const marked = multiply(fraction(cost), add(ONE, percent(margin)));
   const pvp4 = scaledInt(marked, 4);
   const discounted = multiply(fromScaled(pvp4, 4), subtract(ONE, percent(discount)));
-  const final4 = scaledInt(discounted, 4);
+  const discounted4 = scaledInt(discounted, 4);
+  const globalMarked4=scaledInt(multiply(fromScaled(discounted4,4),add(ONE,percent(globalMarkup))),4);
+  const final4=scaledInt(multiply(fromScaled(globalMarked4,4),subtract(ONE,percent(globalDiscount))),4);
   const line2 = scaledInt(multiply(fromScaled(final4, 4), fraction(quantity)), 2);
   return { pvp: toNumber(pvp4, 4), finalPrice: toNumber(final4, 4), subtotal: toNumber(line2, 2) };
 }

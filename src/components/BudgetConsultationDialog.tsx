@@ -47,17 +47,18 @@ function ConsultationSession({budgetId,demoBudget,onClose,clientPortal,demoMode,
     if(responseInFlight.current)return;
     void load();
   }
-  async function respond(target:BudgetStatus,reason=''){
+  async function respond(target:BudgetStatus,reason='',selections?:Record<string,string>){
     if(!budget||!clientPortal||demoMode)throw new Error('A proposta não está disponível para resposta. Aguarde a consulta do documento.');
     if(responseInFlight.current)throw new Error('Aguarde a confirmação da resposta em curso.');
     responseInFlight.current=true;setResponding(true);setNotice('');setDownloadError('');
     reads.current.invalidate(); // An older background read cannot undo the confirmed response.
     try{
-      await transitionQuote(supabase,budget,target,reason);
+      await transitionQuote(supabase,budget,target,reason,selections);
       // Keep the document's published version; only its workflow lock advanced.
       if(mounted.current){
         setBudget({...budget,status:target,can_respond:false});
         setNotice('Resposta confirmada e registada no servidor.');
+        if(selections)void load(true);
       }
       window.dispatchEvent(new Event('tercis:quotes-changed'));
     }finally{

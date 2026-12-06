@@ -3,6 +3,9 @@ import {useBudgetFeed} from './hooks/useBudgetFeed';
 import {validateBudget} from './lib/budgetValidation';
 import {transitionQuote} from './lib/quoteWorkflow';
 import {BudgetConflictDialog} from './components/BudgetConflictDialog';
+import {QuoteReuseDialog} from './quotation/QuoteReuseDialog';
+import {applyDocumentTemplate} from './quotation/templateContent';
+import type {TemplateReuse} from './quotation/templateContent';
 import {WorkspaceDialog} from './components/WorkspaceDialog';
 import {DEFAULT_BUDGET_FILTERS,budgetFilterArgs} from './lib/budgetFilters';
 import type {BudgetFilters} from './lib/budgetFilters';
@@ -117,6 +120,7 @@ function AppInner() {
   const [team, setTeam] = useState<Profile[]>([]);
   const [companyState,setCompanyState]=useState<WorkspaceResourceState>({loading:false,error:''});
   const [teamState,setTeamState]=useState<WorkspaceResourceState>({loading:false,error:''});
+  const [duplicateSource,setDuplicateSource]=useState<Budget|null>(null);
   const [activeBudget, setActiveBudget] = useState<Budget | null>(null);
   const [conflictId,setConflictId]=useState<string|null>(null);
   const [conflictRemote,setConflictRemote]=useState<Budget|null>(null);
@@ -360,7 +364,7 @@ function AppInner() {
           unit: item.unit ?? 'un', quantity: item.quantity,
           unit_cost: item.unit_cost ?? item.unit_price ?? 0,
           margin: item.margin ?? 0, discount: item.discount ?? 0,
-          notes: item.notes ?? '', sort_order: index,
+          notes: item.notes ?? '', cost_source:item.cost_source?{id:item.cost_source.id,kind:item.cost_source.kind}:null, unit_sale:item.unit_sale??null, sort_order: index,
         }));
         const { data, error } = await saveBudgetCompatible(supabase,p_budget,p_items,commercial_document===undefined);
         if(error?.code==='40001'){void compareConflict(activeBudget.id);throw Object.assign(new Error('Existe uma versão mais recente. Compare as alterações antes de guardar.'),{code:'40001'});}
@@ -432,7 +436,7 @@ function AppInner() {
     return()=>window.clearTimeout(timer);
   },[activeBudget,autosaveError,online,unsaved,saving,pendingAction,view,profile]);
 
-  async function handleTransition(target: BudgetStatus,reason=''): Promise<void> {
+  async function handleTransition(target: BudgetStatus,reason='',selections?:Record<string,string>): Promise<void> {
     if(!activeBudget || !profile) throw new Error('O orçamento não está disponível.');
     if(saveInFlight.current)throw new Error('Aguarde a confirmação da operação em curso.');
     if(activeBudget.is_example)throw new Error('Os orçamentos de demonstração não podem ser enviados ou submetidos.');
@@ -471,10 +475,11 @@ function AppInner() {
         all[index]={...all[index],status:target,version};
         saveDemoBudgets(all);
       } else {
-        version=(await transitionQuote(supabase,activeBudget,target,reason)).version;
+        version=(await transitionQuote(supabase,activeBudget,target,reason,selections)).version;
       }
       serverVersions.current.set(activeBudget.id,version);
-      const transitioned:Budget={...activeBudget,status:target,version:isClientUser(profile)?activeBudget.version:version,
+      const confirmedConfiguration=selections&&!demoMode?await readBudgetForOpen(supabase,activeBudget.id,true).catch(()=>null):null;
+      const transitioned:Budget={...(confirmedConfiguration??activeBudget),status:target,version:isClientUser(profile)?activeBudget.version:version,
         ...(isClientUser(profile)?{can_respond:false}:{}),
         ...(target==='enviado'?{sent_at:new Date().toISOString()}:{}),
       };
@@ -549,13 +554,15 @@ function AppInner() {
 
   function duplicateBudget(b: Budget) {
     if (!profile || !canDuplicateBudget(profile,b)) { notify('Sem permissão para duplicar.', 'error'); return; }
+    setDuplicateSource(b);
+  }
+  function confirmDuplicate(reuse:TemplateReuse){
+    if(!profile||!duplicateSource||!canDuplicateBudget(profile,duplicateSource))return;
     openRequest.current.invalidate();setOpeningBudget(false);
-    const copy = duplicateBudgetDraft(b, profile, newId(), buildRef(budgets), newId);
-    preserveDraft(copy);
-    setActiveBudget(copy);
-    setUnsaved(true);
-    setView('editor');
-    notify('Orçamento duplicado. Guarde para confirmar.', 'info');
+    const target=createBudgetDraft(profile,newId(),buildRef(budgets));
+    const copy=applyDocumentTemplate({budget:duplicateSource,items:duplicateSource.items,studio:duplicateSource.studio},{...target,name:duplicateSource.name+' (cópia)'},profile,newId,reuse);
+    setDuplicateSource(null);preserveDraft(copy);setActiveBudget(copy);setUnsaved(true);setView('editor');
+    notify('Rascunho duplicado. Confirme custos e condições antes de guardar.','info');
   }
 
   async function deleteBudget(id: string): Promise<boolean> {
@@ -907,6 +914,7 @@ function AppInner() {
           setConflictId(null);setConflictRemote(null);setConflictOpen(false);setAutosaveError('Comparação concluída. Reveja e guarde manualmente a versão preparada.');
         }}/>:<WorkspaceDialog open onClose={()=>setConflictOpen(false)} title="Comparar alterações" size="lg"><p role={conflictError?'alert':'status'}>{conflictError||'A consultar a versão atual do servidor…'}</p>{conflictError&&<button type="button" className="tercis-button tercis-button-neutral mt-3" onClick={()=>{void compareConflict(activeBudget.id);}}>Tentar consultar novamente</button>}</WorkspaceDialog>
       )}
+      {duplicateSource&&<QuoteReuseDialog key={duplicateSource.id} name={duplicateSource.name} onClose={()=>setDuplicateSource(null)} onConfirm={confirmDuplicate}/>}
       <ConfirmActionDialog open={pendingAction!==null}
         title={confirmationTitle} description={confirmationDescription}
         danger={pendingAction?.kind==='delete'||pendingAction?.kind==='leave'}

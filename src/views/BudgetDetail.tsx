@@ -1,3 +1,4 @@
+import {CustomerConfiguration} from '../quotation/CustomerConfiguration';
 import {PageHeader} from '../components/Layout';
 import {Textarea} from '../components/Input';
 import { useEffect,useRef,useState } from 'react';
@@ -24,10 +25,13 @@ function InternalHistory({budget}:{budget:Budget}){
 }
 
 type Props={
-  budget:Budget;onBack:()=>void;onTransition?:(status:BudgetStatus,reason?:string)=>Promise<void>;transitionBusy?:boolean;readOnly?:boolean;embedded?:boolean;
+  budget:Budget;onBack:()=>void;onTransition?:(status:BudgetStatus,reason?:string,selections?:Record<string,string>)=>Promise<void>;transitionBusy?:boolean;readOnly?:boolean;embedded?:boolean;
 };
 
-export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,readOnly=false,embedded=false}:Props) {
+export function BudgetDetail({budget:originalBudget,onBack,onTransition,transitionBusy=false,readOnly=false,embedded=false}:Props) {
+  const [configuration,setConfiguration]=useState<{quote:Budget|null;choices:Record<string,string>|undefined;pending:boolean}>({quote:null,choices:undefined,pending:false});
+  useEffect(()=>setConfiguration({quote:null,choices:undefined,pending:false}),[originalBudget.id,originalBudget.version,originalBudget.status]);
+  const budget=configuration.quote??originalBudget;
   const {profile,demoMode} = useAuth();
   const showAttachments = !demoMode && Boolean(profile?.active && budget.organization_id &&
     (profile.role==='admin'||profile.role==='company_admin'||
@@ -36,6 +40,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
     (profile.role==='admin'||profile.role==='company_admin'));
   const [error,setError]=useState('');
   const [pendingStatus,setPendingStatus]=useState<BudgetStatus|null>(null);
+  const [pendingDocument,setPendingDocument]=useState<{id:string;version:number|undefined}|null>(null);
   const [changing,setChanging]=useState(false);
   const [reason,setReason]=useState('');
   const changingRef=useRef(false),mounted=useRef(true);
@@ -56,8 +61,10 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
     if(!allowed.includes(pendingStatus)){setError('Esta resposta já não está disponível. Atualize a proposta antes de continuar.');return;}
     changingRef.current=true;setChanging(true);setError('');
     try {
+      if(pendingDocument?.id!==budget.id||pendingDocument.version!==budget.version)
+        throw new Error('A versão da proposta mudou. Feche a confirmação e reveja o documento antes de responder.');
       if(['rejeitado','pedido_alteracoes'].includes(pendingStatus)&&!reason.trim())throw new Error('Indique o motivo da resposta.');
-      await onTransition(pendingStatus,reason);
+      await onTransition(pendingStatus,reason,pendingStatus==='aceite'?configuration.choices:undefined);
       if(mounted.current){setPendingStatus(null);setReason('');}
     } catch(reason){
       if(mounted.current)setError(reason instanceof Error?reason.message:'Não foi possível mudar o estado.');
@@ -77,8 +84,9 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
 
     {budget.can_respond === false && budget.status==='enviado' && <p role="status" className="rounded-xl border border-warning-border bg-warning-soft p-3 text-xs text-warning-ink">Esta versão já não está disponível para resposta. Consulte a proposta mais recente e confirme a validade.</p>}
     {error && <p role="alert" className="bg-danger-soft border border-danger-border text-danger-ink text-xs p-3 rounded-xl">{error}</p>}
-    {portal&&!readOnly&&onTransition&&<section className="tercis-card p-4 space-y-3 quote-detail-response" aria-label="Responder à proposta"><h2 className="tercis-card-title">Responder à proposta</h2>{allowed.length?<><p className="text-sm text-muted">Reveja a proposta ou exporte o PDF antes de responder. A resposta fica registada no histórico.</p><div className="flex flex-wrap gap-2">{allowed.map(to=><button key={to} type="button" disabled={changing||transitionBusy} className={'tercis-button '+(to==='aceite'?'tercis-button-primary':'tercis-button-neutral')} onClick={()=>{setReason('');setError('');setPendingStatus(to);}}>{to==='aceite'?'Aceitar proposta':to==='rejeitado'?'Rejeitar proposta':'Pedir alterações'}</button>)}</div></>:<p className="text-sm text-muted">{budget.status==='enviado'?'Esta versão está disponível apenas para consulta.':'Estado atual: '+STATUS_LABELS[budget.status]+'. Não existem respostas pendentes.'}</p>}</section>}
+    {portal&&!readOnly&&onTransition&&<section className="tercis-card p-4 space-y-3 quote-detail-response" aria-label="Responder à proposta"><h2 className="tercis-card-title">Responder à proposta</h2>{allowed.length?<><p className="text-sm text-muted">Reveja a proposta ou exporte o PDF antes de responder. A resposta fica registada no histórico.</p><div className="flex flex-wrap gap-2">{allowed.map(to=><button key={to} type="button" disabled={changing||transitionBusy||to==='aceite'&&configuration.pending} className={'tercis-button '+(to==='aceite'?'tercis-button-primary':'tercis-button-neutral')} onClick={()=>{setReason('');setError('');setPendingDocument({id:budget.id,version:budget.version});setPendingStatus(to);}}>{to==='aceite'?'Aceitar proposta':to==='rejeitado'?'Rejeitar proposta':'Pedir alterações'}</button>)}</div></>:<p className="text-sm text-muted">{budget.status==='enviado'?'Esta versão está disponível apenas para consulta.':'Estado atual: '+STATUS_LABELS[budget.status]+'. Não existem respostas pendentes.'}</p>}</section>}
 
+    {portal&&!readOnly&&!demoMode&&originalBudget.status==='enviado'&&originalBudget.can_respond!==false&&<CustomerConfiguration budget={originalBudget} onPreview={(quote,choices,pending=false)=>setConfiguration({quote,choices,pending})}/>}
     <QuotePanelsDetails panels={budget.panels}/>
     <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,.6fr)] gap-4 items-start quote-detail-grid">
       <section id="budget-items" className="tercis-card overflow-hidden quote-detail-items">
@@ -142,7 +150,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
           <h2 className="tercis-card-title">Fluxo de aprovação</h2>
           {allowed.length===0 ? <p className="text-xs text-muted">Não há transições disponíveis para o teu papel neste estado.</p> :
             <div className="flex flex-wrap gap-2">{allowed.map(to=>
-              <button type="button" key={to} disabled={changing||transitionBusy} onClick={()=>{setError('');setReason('');setPendingStatus(to);}}
+              <button type="button" key={to} disabled={changing||transitionBusy||to==='aceite'&&configuration.pending} onClick={()=>{setError('');setReason('');setPendingDocument({id:budget.id,version:budget.version});setPendingStatus(to);}}
                 className="tercis-button tercis-button-neutral">{STATUS_LABELS[to]}</button>)}
             </div>}
           <p className="text-[11px] text-muted flex items-start gap-2">
@@ -168,7 +176,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
     <ConfirmActionDialog open={pendingStatus!==null}
       onClose={()=>setPendingStatus(null)} busy={changing||transitionBusy}
       title="Confirmar alteração de estado"
-      description="Esta ação será registada na proposta e poderá afetar o acesso do cliente."
+      description={portal?'A resposta e a configuração apresentada ficam registadas na proposta.':'Esta ação será registada na proposta e poderá afetar o acesso do cliente.'}
       confirmLabel="Alterar estado"
       onConfirm={()=>{void applyStatus();}}>
       <p className="text-muted">
@@ -177,6 +185,7 @@ export function BudgetDetail({budget,onBack,onTransition,transitionBusy=false,re
       <p className="mt-2 text-muted">
         Novo estado: <strong>{pendingStatus?STATUS_LABELS[pendingStatus]:''}</strong>
       </p>
+      {portal&&pendingStatus==='aceite'&&<p className="mt-2">Total a aceitar: <strong>{formatCurrency(gross)}</strong> · {configuration.choices?'Configuração pré-visualizada':'Configuração publicada'}</p>}
       {pendingStatus&&['rejeitado','pedido_alteracoes'].includes(pendingStatus)&&<label className="block mt-3 text-sm font-semibold">Motivo da resposta<Textarea aria-label="Motivo da resposta" aria-required="true" maxLength={2000} rows={4} className="tercis-input mt-2" value={reason} onChange={event=>setReason(event.target.value)}/><span className="text-xs font-normal">Obrigatório · até 2000 caracteres</span></label>}
       {error&&<p role="alert" className="text-xs text-danger-ink mt-2">{error}</p>}
     </ConfirmActionDialog>

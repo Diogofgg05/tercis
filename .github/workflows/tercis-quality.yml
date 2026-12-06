@@ -636,6 +636,14 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_workspace.sql
       - name: Verify current platform authority and tenant organization reads for all roles
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/organization_read_authority_regression.sql
+      - name: Verify industrial suppliers, hourly prices, reviews and tenant isolation
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/advanced_industrial_engine.sql
+      - name: Verify authorized customer alternatives and immutable accepted versions
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/industrial_customer_configuration.sql
+      - name: Verify five thousand hourly lines with private immutable source snapshots
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/industrial_source_scale.sql
+      - name: Verify exact category/product limits and independent approval rounds
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/industrial_rules_regression.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

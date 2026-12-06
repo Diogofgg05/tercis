@@ -4,6 +4,7 @@ import {emptyStudio,MAX_QUOTE_ITEMS,pruneStudio} from './studio';
 
 /** A line copy inherits every commercial exclusion and its physical placement. */
 export function duplicateQuoteLines(budget:EditorBudget,selected:ReadonlySet<string>,newId:()=>string=()=>crypto.randomUUID()):EditorBudget {
+  if(budget.items.some(item=>selected.has(item.id)&&item.cost_source?.kind==='freight'))throw Error('O transporte de uma oferta só pode ser contabilizado uma vez.');
   const count=budget.items.filter(item=>selected.has(item.id)).length;
   if(budget.items.length+count>MAX_QUOTE_ITEMS)throw Error('A proposta admite no máximo '+MAX_QUOTE_ITEMS+' linhas.');
   const studio=budget.studio??emptyStudio();

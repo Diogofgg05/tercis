@@ -1,0 +1,230 @@
+{
+  "recordedAt": "2026-12-06T13:50:46.330Z",
+  "branch": "feat/advanced-industrial-engine-20261205",
+  "baseline": "031a84d",
+  "scope": "Local source, PostgreSQL/Auth stand-ins and real Edge with synthetic API; no hosted environment or real email delivery validated",
+  "frontend": {
+    "tests": 184,
+    "passed": 184
+  },
+  "postgres": {
+    "migrations": 87,
+    "suites": 80
+  },
+  "edgeFunctions": {
+    "files": 6,
+    "deno": "2.9.6",
+    "exitCode": 0
+  },
+  "browser": {
+    "checks": 19,
+    "accessibilityAudits": 68,
+    "violations": 0
+  },
+  "concurrency": {
+    "save": "first commit retained; stale 40001",
+    "customerAcceptance": "first commit retained; stale 40001"
+  },
+  "code": [
+    {
+      "path": ".github/workflows/tercis-quality.yml",
+      "sha256": "99bf205463f02a61e6db4f6da1f1de06f91d4e4d0d69b743627944438387bd84"
+    },
+    {
+      "path": "scripts/benchmark-industrial-engine.mjs",
+      "sha256": "cc4340922b02fa5ff3956aecbcd97bab7d393a785d59ce515ea6e474daee3a13"
+    },
+    {
+      "path": "scripts/record-industrial-evidence.mjs",
+      "sha256": "499750e296030e20b24ee9eb7d0b449602410ae44e17665a4abb1af840aa4f6e"
+    },
+    {
+      "path": "scripts/test-quote-concurrent-save.mjs",
+      "sha256": "9efba42a3bf5970db5fe8c281aca5d516a7f2b8b244f321e369e5929c3d4e0d9"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "27c9656ec72bc7feb5b36ac0688b5c0988a2141c3358c247482bc712a43ca147"
+    },
+    {
+      "path": "src/components/BudgetConsultationDialog.tsx",
+      "sha256": "0d54caa172ef9967bbe0376a0e0c2da3be093a8674a31e7c2bb393d8e334ae38"
+    },
+    {
+      "path": "src/components/CommercialDocumentFields.tsx",
+      "sha256": "7c1f0b53817afdfbd15b838855c9fca6b78c3e352093058df4cff8555c911ca8"
+    },
+    {
+      "path": "src/domain/budget-drafts.ts",
+      "sha256": "84ecde408474039d3ca24a763c27f29cf825e82a17561bc3cd8792c28baed377"
+    },
+    {
+      "path": "src/lib/budgetRead.ts",
+      "sha256": "f35ce002e73297b87ed889f55d4fb98582d0d1f9cdc13d80696515bc681f0a92"
+    },
+    {
+      "path": "src/lib/budgetSave.ts",
+      "sha256": "26eaee9d02bc4c3149aa88a624867c02c8687744fdd76d36734ae63259d2baa9"
+    },
+    {
+      "path": "src/lib/budgetValidation.ts",
+      "sha256": "d5b09c3ee4a2c18228ea627dd96eebec0e6003a21d0fd16624a1aa04ecd54335"
+    },
+    {
+      "path": "src/lib/draftRecovery.ts",
+      "sha256": "5295031271959f27ca653e6f7dc4c023b9e1e167123482658b1ff1b21d6fc181"
+    },
+    {
+      "path": "src/lib/industrialReceipts.ts",
+      "sha256": "14f89c138ae2210fe6079ec8e3aa86e03eb4cc9e9aa6e77850e2fb67513e68d4"
+    },
+    {
+      "path": "src/lib/quoteDocument.ts",
+      "sha256": "494735c86b6b76d54a32f53d4b464164e1c90e7775663f0e64462d18a1538956"
+    },
+    {
+      "path": "src/lib/quoteWorkflow.ts",
+      "sha256": "8b0a79ae9e34aa3636b7f5eacec8462e774e70635227e63f227ee215bd54edfb"
+    },
+    {
+      "path": "src/quotation/CommercialComposition.tsx",
+      "sha256": "459a7448a929377b619ac612ca7e5c083b7bfcdd29d945eeb200a5cbe23ed272"
+    },
+    {
+      "path": "src/quotation/CustomerConfiguration.tsx",
+      "sha256": "a620c7b4bbf175f4000cd57bc4f339af2a0216a214521d2573fbfb7069417203"
+    },
+    {
+      "path": "src/quotation/DocumentTemplates.tsx",
+      "sha256": "c2e92bf76051c58050d349666bd912bba09ff7e657ce864cc3a1849a812622d7"
+    },
+    {
+      "path": "src/quotation/IndustrialCosts.tsx",
+      "sha256": "9a90da7f575af3df5c43892cdc0603b6097a9b521ec1471243e8a679f0a4329a"
+    },
+    {
+      "path": "src/quotation/IndustrialGovernance.tsx",
+      "sha256": "f1eb3a1a948bdeac30118cea059d121ddca84db47e42008df9f5199da9a73c31"
+    },
+    {
+      "path": "src/quotation/MaterialSets.tsx",
+      "sha256": "fd29456daed84232b154c66d1fb9c43db1adf3e59006a7b497da2ad2b3086890"
+    },
+    {
+      "path": "src/quotation/Profitability.tsx",
+      "sha256": "cd4eff8e8401afd78772c9622f6fb026861a87f30cc4664c6e4fe25731f57319"
+    },
+    {
+      "path": "src/quotation/QuoteReuseDialog.tsx",
+      "sha256": "5322a043a86a918e6fe6822053bc4bfd3c322a8863745a5ba93783a0903aba81"
+    },
+    {
+      "path": "src/quotation/StudioItems.tsx",
+      "sha256": "847ca9b76e638ebae8d27290ea717ae17cebbed707ed47b2c33f2c96db24fca2"
+    },
+    {
+      "path": "src/quotation/industrial.css",
+      "sha256": "c668ac9ffe920f2dce07e259c66ce4318e434d4865f95f7a475cab280552c409"
+    },
+    {
+      "path": "src/quotation/industrial.ts",
+      "sha256": "31bb56553e8ca3eee0208aa1023bec28be5efd6c68716faa3acd1c5ca06401b8"
+    },
+    {
+      "path": "src/quotation/lineOperations.ts",
+      "sha256": "ac3806b8e53e3fcb24f965417ec9da150f7da75cb9ce573d095ac2502b4e4b02"
+    },
+    {
+      "path": "src/quotation/panelWorkspace.ts",
+      "sha256": "c5d3f7ecf9a5c23833411312aad1056ff08d251a27881df71624356cfb99e698"
+    },
+    {
+      "path": "src/quotation/studio.ts",
+      "sha256": "08fb5075ca29567065726e2fe4b85c239723979fd79158fbb094d6680469ebc8"
+    },
+    {
+      "path": "src/quotation/templateContent.ts",
+      "sha256": "4e012ad4b20ba6c4462fcf1885c7b4e423135bd90f57734b2ea41fae8f09ad07"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "f4f387fc88d3199cba9d128eb8f2589e30fc9e4f902242e9a6f0295ca6e8734d"
+    },
+    {
+      "path": "src/views/BudgetDetail.tsx",
+      "sha256": "612931367fe7b5458fa7b3037d289016b5638e3f408d31d39996e89caf4a288b"
+    },
+    {
+      "path": "src/views/BudgetEditor.tsx",
+      "sha256": "12e220c55d1a4506b4d6c16a5c6cc27528c4303cbd23ff983fdd666a5f2d7a13"
+    },
+    {
+      "path": "supabase/functions/_shared/commercial.ts",
+      "sha256": "134cb6aef871813589661b8391c9f982b9ac7fa3d3fda31af57f8a48dc5fae23"
+    },
+    {
+      "path": "supabase/functions/_shared/decimal.ts",
+      "sha256": "95a21a2ccc157595e5f7cb2ee7e511bd908222b20db592c009358802638738f8"
+    },
+    {
+      "path": "supabase/functions/quote-email-worker/index.ts",
+      "sha256": "68006c5d5180a698426830f4296bded2d5caa03391c5badb54310c79ade58e7d"
+    },
+    {
+      "path": "supabase/migrations/20261205210101_advanced_industrial_engine.sql",
+      "sha256": "56e2a273bbce50c837fba1f6b6fa583e93c2e329896b8e37fdfce5fecc395199"
+    },
+    {
+      "path": "tests/e2e/fixtures/notification-backend.mjs",
+      "sha256": "5dc8ff451b20044383d00967fc65809c39ed0f696103d0676c7bac2174960aa1"
+    },
+    {
+      "path": "tests/e2e/industrial_engine.py",
+      "sha256": "be4455f2d6da70bd7de890ef4f6466aae1538e19ca2ded8f47b9fbe0a9daf82e"
+    },
+    {
+      "path": "tests/e2e/quotation_studio3.py",
+      "sha256": "06f344c3dd0539c18f7e905464befe015784aea56dc792e437462d2c74c1a646"
+    },
+    {
+      "path": "tests/frontend/budget-drafts.test.mjs",
+      "sha256": "38558d787144ad839329621489339b22a950dc2c210a5379652226a358bba3be"
+    },
+    {
+      "path": "tests/frontend/commercial-composition.test.mjs",
+      "sha256": "bc253425efa07c3ae9262b8859896ffb70b1085efce33729a0a0730ee9d634d4"
+    },
+    {
+      "path": "tests/frontend/industrial-engine.test.mjs",
+      "sha256": "df2ecea5bdcd3a6d7d77a7ae39efc6a116f6cb6954fb3f0e31e4b1214d22d2dc"
+    },
+    {
+      "path": "tests/frontend/integrations.test.mjs",
+      "sha256": "e8d0a1ce7700ab576bbfe99c34d312f66bf674c0bc74a3703b3b33b701b9d764"
+    },
+    {
+      "path": "tests/frontend/panel-workspace.test.mjs",
+      "sha256": "ec5c5edbe7480171b0c92446f79bf2ec12105a5a3f176ccf133045270cdefb3f"
+    },
+    {
+      "path": "tests/frontend/quotation-studio.test.mjs",
+      "sha256": "de99d6b83956bb5564321d5108202f8850739e91e0337985d1da47ab4703996d"
+    },
+    {
+      "path": "tests/sql/advanced_industrial_engine.sql",
+      "sha256": "73c14b7ee15dc2d3bf0d3af863164e1b97b2c373cf0d41d5e74c2fd13e23319f"
+    },
+    {
+      "path": "tests/sql/industrial_customer_configuration.sql",
+      "sha256": "5c30890365c6556467872c933f9f0e15e40784ca84f0825ec93061b40d41f322"
+    },
+    {
+      "path": "tests/sql/industrial_rules_regression.sql",
+      "sha256": "c5903025134662dfa1bb06ad52539f2715a4337f1317637e8c9f972d3de9fc4a"
+    },
+    {
+      "path": "tests/sql/industrial_source_scale.sql",
+      "sha256": "32ab750a5b3c88b4d617f2f0851ed0cc0c33f0e7e48872c5f332920caec3cbc1"
+    }
+  ]
+}

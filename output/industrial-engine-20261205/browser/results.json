@@ -1,0 +1,39 @@
+{
+  "scope": "Production UI, real Edge, synthetic API transport; RLS verified separately in PostgreSQL",
+  "checks": [
+    "Real input comparison, supplier tiers, unknown lead time and explicit unique freight",
+    "Hourly cost and sale rates saved independently with source identifier",
+    "Inline quantity changes recalculate supplier tier before atomic save",
+    "Direct/indirect cost split and target margin minimum sale with decimal rounding",
+    "Company/project template captures saved content and defaults to no stale commercial terms",
+    "A background version change invalidates an already open acceptance confirmation",
+    "Customer choice requires server preview, confirms the exact total and persists the accepted configuration"
+  ],
+  "audits": [
+    {
+      "state": "industrial-desktop",
+      "violations": []
+    },
+    {
+      "state": "profitability-desktop",
+      "violations": []
+    },
+    {
+      "state": "industrial-mobile",
+      "violations": []
+    },
+    {
+      "state": "template-reuse",
+      "violations": []
+    },
+    {
+      "state": "customer-preview",
+      "violations": []
+    },
+    {
+      "state": "customer-accepted",
+      "violations": []
+    }
+  ],
+  "pageErrors": []
+}

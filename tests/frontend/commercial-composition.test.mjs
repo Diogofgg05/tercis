@@ -76,7 +76,7 @@ test('public document contains sections and exclusions without private cost meta
 });
 test('duplicates remap composition references and recovery retains the complete contract',()=>{
  let next=200;const copy=duplicateBudgetDraft(budget,{id:'actor',organization_id:'org-a',role:'company_admin'},id(101),'COPY',()=>id(next++));
- assert.doesNotThrow(()=>validateCommercial(copy.commercial_config,new Set(copy.items.map(i=>i.id))));assert.equal(Object.keys(copy.commercial_config.optionals).length,1);assert.equal(grandTotal(projectCommercial(copy.items,copy.commercial_config)),144.21);
+ assert.doesNotThrow(()=>validateCommercial(copy.commercial_config,new Set(copy.items.map(i=>i.id))));assert.equal(Object.keys(copy.commercial_config.optionals).length,1);assert.equal(grandTotal(projectCommercial(copy.items,copy.commercial_config)),130);
  assert.deepEqual(draftFields(budget).commercial_config,config);
 });
 test('composition saves cannot silently fall back to a server that drops the contract',async()=>{

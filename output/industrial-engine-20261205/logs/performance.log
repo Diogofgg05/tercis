@@ -1,0 +1,1 @@
+[{"lines":100,"medianAnalysisMs":1.623,"maxAnalysisMs":3.844,"jsonBytes":39188,"net":4375,"costs":2500,"gross":5381.25},{"lines":1000,"medianAnalysisMs":13.072,"maxAnalysisMs":13.939,"jsonBytes":391088,"net":43750,"costs":25000,"gross":53812.5},{"lines":5000,"medianAnalysisMs":57.116,"maxAnalysisMs":59.193,"jsonBytes":1959088,"net":218750,"costs":125000,"gross":269062.5}]

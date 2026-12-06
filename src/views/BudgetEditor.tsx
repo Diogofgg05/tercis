@@ -27,6 +27,8 @@ import {QuotePanels} from '../components/QuotePanels';
 import {QuoteActionsMenu} from '../components/QuoteActionsMenu';
 import {hasPermission} from '../domain/workflow';
 import {StudioItems} from '../quotation/StudioItems';
+import {IndustrialCosts} from '../quotation/IndustrialCosts';
+import {IndustrialGovernance} from '../quotation/IndustrialGovernance';
 import {Profitability} from '../quotation/Profitability';
 import {StudioHistory} from '../quotation/StudioHistory';
 import {PanelSpecifications} from '../quotation/PanelSpecifications';
@@ -40,6 +42,7 @@ import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis} from '../quotation
 import {useStudio} from '../quotation/useStudio';
 import {insertPanelItems,panelItems} from '../quotation/panelWorkspace';
 import '../quotation/panels.css';
+import '../quotation/industrial.css';
 
 
 export type {BudgetStatus} from '../types';
@@ -153,7 +156,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));
   },[issuer.source,budget,initialBudget.sent_at,onChange,studio.available]);
 
-  const [activeSection, setActiveSection] = useState<'info' | 'items' | 'composition' | 'panels' | 'costs' | 'files' | 'history'>('info');
+  const [activeSection, setActiveSection] = useState<'info' | 'items' | 'composition' | 'panels' | 'industrial' | 'costs' | 'files' | 'history'>('info');
   useEffect(()=>{if(activeSection==='items'&&window.matchMedia('(max-width:1599px)').matches)setRailOpen(false);},[activeSection]);
   const [selectedComponent, setSelectedComponent] = useState<CatalogItem | null>(null);
   const [pendingCost,setPendingCost]=useState('');
@@ -274,7 +277,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
     onChange(updated);
   }, [budget, onChange,readOnly,studio.available]);
   function replaceBudget(value:SharedBudget){if(readOnly)return;const next=normaliseEditorBudget({...value,...(studio.available&&!value.studio?{studio:emptyStudio()}: {})});setBudget(next);onChange(next);}
-  function appendItems(items:BudgetItem[]){if(readOnly||budget.items.length+items.length>5000)return;try{replaceBudget(panelTarget?insertPanelItems(budget,panelTarget.id,items,panelTarget.kind):{...budget,items:[...budget.items,...items]});setActiveSection(panelTarget?'panels':'items');}catch(cause){setItemError((cause as Error).message);}}
+  function appendItems(items:BudgetItem[],group?:{name:string;kind:QuoteGroupKind}){if(readOnly||budget.items.length+items.length>5000)return;try{let next={...budget,items:[...budget.items,...items]};if(panelTarget)next=insertPanelItems(budget,panelTarget.id,items,group?.kind??panelTarget.kind);else if(group){const data=budget.studio??emptyStudio();if(data.groups.length>=100)throw Error('Limite de 100 grupos atingido.');const id=crypto.randomUUID();next={...next,studio:{...data,groups:[...data.groups,{id,name:group.name,kind:group.kind}],assignments:{...data.assignments,...Object.fromEntries(items.map(i=>[i.id,id]))}}};}replaceBudget(next);setActiveSection(panelTarget?'panels':'items');}catch(cause){setItemError((cause as Error).message);}}
   async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):completeCatalogCandidates(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true}));}
 
   function selectCustomer(id:string){
@@ -353,14 +356,14 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
         {readOnly&&<p className="qs-notice" role="status">A proposta está em consulta. Os dados comerciais estão bloqueados neste estado.</p>}
         {studio.error&&<p className="qs-notice" role="status">{studio.error}</p>}
         <nav className="quote-editor-tabs" aria-label="Secções do orçamento">
-          {([['info','Visão geral'],['items','Artigos e serviços'],['composition','Composição comercial'],['panels','Quadros elétricos'],...(canSeeProfit?[['costs','Rentabilidade'] as const]:[]),['files','Documentos'],['history','Histórico']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
+          {([['info','Visão geral'],['items','Artigos e serviços'],['composition','Composição comercial'],['panels','Quadros elétricos'],['industrial','Motor industrial'],...(canSeeProfit?[['costs','Rentabilidade'] as const]:[]),['files','Documentos'],['history','Histórico']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
             {activeSection===section&&<motion.span className="quote-tab-highlight" aria-hidden="true" layoutId="quote-editor-active-tab" transition={reducedMotion?{duration:0}:{type:'spring',stiffness:450,damping:36}}/>}
             <span className="quote-tab-step" aria-hidden="true">{index+1}</span>{label}{section==='items'&&hasItems&&<small>{itemCount}</small>}
           </button>)}
         </nav>
       </header>
 
-      <fieldset disabled={transitioning||readOnly&&!['history','files','panels'].includes(activeSection)} className="contents">
+      <fieldset disabled={transitioning||readOnly&&!['history','files','panels','industrial'].includes(activeSection)} className="contents">
       <div key={activeSection} className="quote-composer" data-section={activeSection}>
         <div className="quote-composer-fields">
           {activeSection==='info'&&<div className="quote-data-stack" aria-label="Dados do orçamento">
@@ -402,6 +405,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
           {activeSection==='panels'&&studio.available&&!studio.panels&&<p className="qs-notice" role="status">A configuração industrial de quadros exige a migração industrial_panel_workspace no ambiente ligado. A identificação dos quadros continua disponível.</p>}
           {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
+          {activeSection==='industrial'&&<div className="quote-data-stack"><IndustrialCosts budget={budget} onChange={replaceBudget} readOnly={readOnly}/><IndustrialGovernance budget={budget} persisted={persisted&&!unsaved&&!saving}/></div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
           {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}
 

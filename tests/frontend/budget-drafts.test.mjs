@@ -59,13 +59,13 @@ test('new document belongs to the tenant before saving', () => {
   assert.equal(canEditBudget(otherTenant, draft), false);
 });
 
-test('company admin duplication preserves the customer but resets publication state', () => {
+test('company admin duplication clears the customer, old conditions and publication state', () => {
   const original = sampleQuote();
   const duplicate = duplicateBudgetDraft(original, manager, 'copy-id', 'ORC-2026-new', () => 'new-line', today);
   assert.equal(duplicate.organization_id, manager.organization_id);
-  assert.equal(duplicate.company_id, original.company_id);
-  assert.equal(duplicate.assigned_to, original.assigned_to);
-  assert.equal(duplicate.client_profile_id, original.client_profile_id);
+  assert.equal(duplicate.company_id, null);
+  assert.equal(duplicate.assigned_to, manager.id);
+  assert.equal(duplicate.client_profile_id, null);
   assert.equal(duplicate.status, 'rascunho');
   assert.equal(duplicate.sent_at, null);
   assert.equal(duplicate.archived_at, null);

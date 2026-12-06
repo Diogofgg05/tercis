@@ -7,7 +7,7 @@ import {panelGroupIds,validatePanelSpecs} from './panelContracts';
 
 export const emptyStudio=():QuoteStudio=>({schema:1,groups:[],assignments:{},panel_specs:{}});
 export const MAX_QUOTE_ITEMS=5000;
-export const groupKinds={materials:'Materiais',labour:'Mão de obra',programming:'Programação',assembly:'Montagem',transport:'Transporte',travel:'Deslocações',consumables:'Consumíveis',overheads:'Custos indiretos',services:'Serviços',unclassified:'Por classificar'} as const;
+export const groupKinds={engineering:'Engenharia',installation:'Instalação',testing:'Ensaios',materials:'Materiais',labour:'Mão de obra',programming:'Programação',assembly:'Montagem',transport:'Transporte',travel:'Deslocações',consumables:'Consumíveis',overheads:'Custos indiretos',services:'Serviços',unclassified:'Por classificar'} as const;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function validateStudio(value:unknown,items:BudgetItem[],panels:Budget['panels']=[]):QuoteStudio{
  if(!value||typeof value!=='object')throw Error('Estrutura do workspace inválida.');
@@ -30,15 +30,16 @@ export function pruneStudio(studio:QuoteStudio,items:BudgetItem[],panels:Budget[
 }
 export function quotationAnalysis(budget:Pick<Budget,'items'|'include_tax'|'tax_rate'|'studio'|'commercial_config'>){
  const items=projectCommercial(budget.items??[],budget.commercial_config).filter(i=>i.commercial_included!==false),net=grandTotal(items),gross=totalAfterTax(net,budget.tax_rate,budget.include_tax);
- const costs=addCents(items.map(i=>calcItem({...i,margin:0,discount:0,global_markup:0,global_discount:0}).subtotal));
+ const costLines=items.map(item=>({item,cost:calcItem({...item,unit_sale:null,margin:0,discount:0,global_markup:0,global_discount:0}).subtotal}));
+ const costs=addCents(costLines.map(line=>line.cost));
  const beforeDiscount=addCents(items.map(i=>calcItem({...i,discount:0,global_discount:0}).subtotal));
  const profit=addCents([net,-costs]);
  const ratio=percentageRatio;
  const kinds=new Map(budget.studio?.groups.map(g=>[g.id,g.kind]));
- const distribution=Object.fromEntries(Object.keys(groupKinds).map(kind=>[kind,addCents(items.filter(i=>{
+ const distribution=Object.fromEntries(Object.keys(groupKinds).map(kind=>[kind,addCents(costLines.filter(({item:i})=>{
   return (kinds.get(budget.studio?.assignments[i.id??'']??'')??'unclassified')===kind;
- }).map(i=>calcItem({...i,margin:0,discount:0,global_markup:0,global_discount:0}).subtotal))])) as Record<keyof typeof groupKinds,number>;
- return {net,gross,costs,beforeDiscount,discount:addCents([beforeDiscount,-net]),profit,vat:addCents([gross,-net]),margin:ratio(profit,net),markup:ratio(profit,costs),distribution,pending:items.filter(i=>i.price_pending).length};
+ }).map(line=>line.cost))])) as Record<keyof typeof groupKinds,number>;
+ return {net,gross,costs,directCosts:addCents([costs,-distribution.overheads]),indirectCosts:distribution.overheads,beforeDiscount,discount:addCents([beforeDiscount,-net]),profit,vat:addCents([gross,-net]),margin:ratio(profit,net),markup:ratio(profit,costs),distribution,pending:items.filter(i=>i.price_pending).length};
 }
 export function simulateQuotation(budget:Budget,markup:number,discount:number):Budget{
  if(!Number.isFinite(markup)||markup<0||!Number.isFinite(discount)||discount<0||discount>100)throw Error('Verifique os valores da simulação.');

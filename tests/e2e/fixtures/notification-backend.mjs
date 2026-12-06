@@ -22,6 +22,12 @@ function query(table){
   const filters={};const qa=window.__qa;let selection='',offset=0,limit=Infinity,insertion=null,deleting=false;
   const execute=async(single=false)=>{
     qa.calls.push({table,filters:{...filters},single});
+    if(['industrial_cost_records','industrial_commercial_rules','industrial_quote_reviews'].includes(table)){
+      const key=table==='industrial_cost_records'?'industrialCosts':table==='industrial_commercial_rules'?'industrialRules':'industrialReviews';
+      const all=qa[key]??=[];
+      if(insertion){const row={...insertion,id:insertion.id??crypto.randomUUID(),revision:all.length+1,created_at:new Date().toISOString()};all.unshift(row);return ok(single?row:null);}
+      const rows=all.filter(row=>Object.entries(filters).every(([k,v])=>row[k]===v));return ok(single?rows[0]:rows.slice(offset,offset+limit));
+    }
     if(table==='quote_panel_templates'){
       const all=qa.panelTemplates??=[];
       if(deleting){qa.panelTemplates=all.filter(row=>row.id!==filters.id);return ok(null);}
@@ -135,10 +141,20 @@ export const supabase={from:query,
       if(window.__qa.holdExport)return new Promise(resolve=>{window.__qa.finishExport=()=>resolve(finish());});
       return Promise.resolve(finish());
     }
-    if(name==='tercis_transition_budget'||name==='tercis_transition_quote')return {single:async()=>{
+    if(name==='tercis_review_industrial_quote')return Promise.resolve().then(()=>{const q=window.__qa;if(q.versions[args.p_budget_id]!==args.p_expected_version)return {data:null,error:{code:'40001'}};const row={id:crypto.randomUUID(),budget_id:args.p_budget_id,budget_version:args.p_expected_version,stage:args.p_stage,decision:args.p_decision,reason:args.p_reason,created_at:new Date().toISOString()};(q.industrialReviews??=[]).unshift(row);return ok(row.id);});
+    if(name==='tercis_client_configuration_options')return Promise.resolve(ok(window.__qa.configurationOptions??{version:args.p_expected_version,options:[]}));
+    if(name==='tercis_client_configuration_preview')return Promise.resolve().then(()=>{
+      const qa=window.__qa,quote=qa.clientFeed?.find(b=>b.id===args.p_budget_id);if(!quote)return {data:null,error:{code:'42501'}};
+      const c=structuredClone(qa.customerConfiguration);c.alternatives=c.alternatives.map(a=>({...a,selected:args.p_selections[a.id]??a.selected}));return ok({...quote,items:projectCommercial(quote.items,c)});
+    });
+    if(name==='tercis_transition_budget'||name==='tercis_transition_quote'||name==='tercis_accept_client_configuration')return {single:async()=>{
       const qa=window.__qa,id=args.p_budget_id,current=qa.versions[id]??9;
       qa.calls.push({rpc:name,args});
       if(current!==args.p_expected_version)return {data:null,error:{code:'40001',message:'Version conflict'}};
+      if(name==='tercis_accept_client_configuration'){
+        args={...args,p_to:'aceite'};
+        const c=structuredClone(qa.customerConfiguration);c.alternatives=c.alternatives.map(a=>({...a,selected:args.p_selections[a.id]??a.selected}));qa.clientFeed?.filter(b=>b.id===id).forEach(b=>Object.assign(b,{items:projectCommercial(b.items,c),version:current+1}));
+      }
       if(name==='tercis_transition_quote'&&['rejeitado','pedido_alteracoes'].includes(args.p_to)&&!args.p_reason?.trim())return {data:null,error:{code:'22023',message:'Indique o motivo da resposta.'}};
       qa.versions[id]=current+1;
       if(qa.saved[id])Object.assign(qa.saved[id],{status:args.p_to,version:current+1});
@@ -147,15 +163,15 @@ export const supabase={from:query,
       ((qa.histories??={})[id]??=[]).unshift({key:'response-'+(current+1),kind:'transition',version:current+1,created_at:new Date().toISOString(),from_status:'enviado',to_status:args.p_to,reason:args.p_reason??''});
       return ok({id,status:args.p_to,version:current+1});
     }};
-    if(['save_quotation_composition','save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
-    if(['save_quotation_composition','save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
+    if(['save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_commercial','save_budget_with_panels'].includes(name)&&window.__qa.noCommercialRpc)return {single:async()=>({data:null,error:{code:'PGRST202',message:'Endpoint unavailable'}})};
+    if(['save_quotation_industrial','save_quotation_composition','save_quotation_studio','save_budget_with_panels','save_budget_commercial','save_budget_atomic_with_ref'].includes(name))return {single:async()=>{
       window.__qa.saves.push(args);
       const finish=()=>{
       const id=args.p_budget.id,previous=window.__qa.versions[id]??(id.startsWith('quote-')?9:0);
       if(previous&&previous!==args.p_budget.version)return {data:null,error:{code:'40001',message:'Version conflict'}};
       const version=previous+1;window.__qa.versions[id]=version;
-      window.__qa.saved[id]={...args.p_budget,version,ref:'ORC-CONFIRMED',created_by:actor,organization_id:'org-a',created_at:'2026-11-20T12:00:00Z',budget_items:projectCommercial(args.p_items,args.p_budget.commercial_config)};
-      if((name==='save_quotation_studio'||name==='save_quotation_composition')){const revisions=window.__qa.revisions??={};(revisions[id]??=[]).unshift({version,actor_id:actor,actor_name:profile.full_name,created_at:new Date().toISOString(),snapshot:{budget:{...args.p_budget,version},items:args.p_items,studio:args.p_budget.studio}});}
+      window.__qa.saved[id]={...args.p_budget,version,ref:'ORC-CONFIRMED',created_by:actor,organization_id:'org-a',created_at:'2026-11-20T12:00:00Z',budget_items:projectCommercial(args.p_items.map(i=>{const record=window.__qa.industrialCosts?.find(r=>r.id===i.cost_source?.id);return record?{...i,cost_source:{...i.cost_source,snapshot:record}}:i;}),args.p_budget.commercial_config)};
+      if((name==='save_quotation_industrial'||name==='save_quotation_studio'||name==='save_quotation_composition')){const revisions=window.__qa.revisions??={};(revisions[id]??=[]).unshift({version,actor_id:actor,actor_name:profile.full_name,created_at:new Date().toISOString(),snapshot:{budget:{...args.p_budget,version},items:args.p_items,studio:args.p_budget.studio}});}
       return window.__qa.invalidReceipt?ok(null):ok({id,version,ref:'ORC-CONFIRMED'});
       };
       if(window.__qa.holdSave)return new Promise(resolve=>window.__qa.saveResolvers.push(()=>resolve(finish())));
@@ -193,7 +209,7 @@ export const supabase={from:query,
       return ok({current:summary(args.p_from,args.p_to,qa.reportSummary),...(args.p_compare?{previous:summary(previousFrom,previousTo,qa.reportPrevious)}:{})});
     }
     if(name==='tercis_client_quote_feed')return ok(window.__qa.invalidClientFeed?{unexpected:true}:window.__qa.clientFeed??[]);
-    if(name==='tercis_client_quote')return ok((window.__qa.clientFeed??[]).find(row=>row.id===args.p_budget_id)??null);
+    if(name==='tercis_client_quote')return ok(structuredClone((window.__qa.clientFeed??[]).find(row=>row.id===args.p_budget_id)??null));
     if(name==='tercis_client_quote_page'){
       const qa=window.__qa;if(qa.invalidClientFeed)return ok({unexpected:true});
       const rows=[...(qa.clientFeed??[])].sort((a,b)=>String(b.created_at??'').localeCompare(String(a.created_at??''))||b.id.localeCompare(a.id));

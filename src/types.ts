@@ -135,6 +135,8 @@ export type BudgetStatus =
   | 'concluido';
 
 export interface BudgetItem {
+  unit_sale?:number|null;
+  cost_source?:{kind:'supplier'|'service'|'freight';id:string;snapshot?:Record<string,unknown>}|null;
   commercial_included?:boolean;
   commercial_section?:string;
   commercial_path?:{id:string;name:string;kind:string}[];
@@ -168,6 +170,7 @@ export interface CalculatedItem extends BudgetItem {
 }
 
 export interface CommercialDocument {
+  title?:string;scope?:string;exclusions?:string;delivery_terms?:string;warranty?:string;
   issuer_name?:string;
   issuer_tax_id?:string;
   issuer_address?:string;
@@ -176,7 +179,7 @@ export interface CommercialDocument {
   public_notes?:string;
 }
 export interface BudgetPanel {id:string;name:string;serial_number:string}
-export type QuoteGroupKind='materials'|'labour'|'programming'|'assembly'|'transport'|'travel'|'consumables'|'overheads'|'services'|'unclassified';
+export type QuoteGroupKind='materials'|'labour'|'engineering'|'installation'|'testing'|'programming'|'assembly'|'transport'|'travel'|'consumables'|'overheads'|'services'|'unclassified';
 export interface QuoteGroup {id:string;name:string;kind:QuoteGroupKind}
 export interface PanelSpecification {
   reference?:string;type?:string;quantity?:number;

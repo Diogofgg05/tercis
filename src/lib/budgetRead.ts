@@ -19,6 +19,7 @@ export function validateBudgetRecord(value:unknown,id:string):Budget{
   for(const item of row.items){
     if(!item||typeof item!=='object'||typeof item.quantity!=='number'||!Number.isFinite(item.quantity)||item.quantity<=0)
       throw new Error('O servidor devolveu itens inválidos no orçamento.');
+    if(item.unit_sale!=null&&(typeof item.unit_sale!=='number'||!Number.isFinite(item.unit_sale)||item.unit_sale<0))throw Error('Preço base inválido.');
     for(const field of ['unit_cost','unit_price','margin','discount'])if(item[field]!==undefined&&(typeof item[field]!=='number'||!Number.isFinite(item[field])))
       throw new Error('O servidor devolveu valores comerciais inválidos.');
   }

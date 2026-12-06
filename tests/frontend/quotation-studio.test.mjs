@@ -75,7 +75,7 @@ test('group assignments and panel specifications must belong to the same documen
 test('duplicates rekey every item and panel, clear serials and preserve valid group links',()=>{
  const original={...quote,studio:{...emptyStudio(),groups:[{id:group,name:'BOM',kind:'materials'}],assignments:{one:group},panel_specs:{[panel]:{width:600}}}};
  let n=200;const uuid=()=>`00000000-0000-4000-8000-${String(n++).padStart(12,'0')}`;
- const copy=duplicateBudgetDraft(original,{id:'actor',organization_id:'org-a',role:'company_admin'},'copy','Q2',uuid);assert.notEqual(copy.items[0].id,'one');assert.equal(copy.studio.assignments[copy.items[0].id],group);assert.equal(copy.panels[0].serial_number,'');assert.equal(copy.studio.panel_specs[copy.panels[0].id].width,600);
+ const copy=duplicateBudgetDraft(original,{id:'actor',organization_id:'org-a',role:'company_admin'},'copy','Q2',uuid);assert.notEqual(copy.items[0].id,'one');assert.notEqual(copy.studio.groups[0].id,group);assert.equal(copy.studio.assignments[copy.items[0].id],copy.studio.groups[0].id);assert.equal(copy.panels[0].serial_number,'');assert.equal(copy.studio.panel_specs[copy.panels[0].id].width,600);
  const legacy=duplicateBudgetDraft({...quote,items:[{quantity:1},{quantity:2}]},{id:'actor',role:'company_admin'},'copy','Q2',uuid);assert.notEqual(legacy.items[0].id,legacy.items[1].id);
  assert.deepEqual(draftFields(original).studio,original.studio);
 });

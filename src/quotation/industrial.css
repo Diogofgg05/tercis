@@ -1,0 +1,25 @@
+.qs-industrial-engine{min-width:0}
+.qs-industrial-engine .quote-card-heading h2{font-size:var(--tc-font-size-lg);font-weight:var(--tc-font-weight-semibold);line-height:1.35}
+.qs-industrial-engine .quote-card-heading p{max-width:90ch;line-height:1.6}
+.qs-industrial-engine .qs-industrial-filters{display:flex;flex-wrap:wrap;gap:var(--tc-space-3);margin-bottom:var(--tc-space-3)}
+.qs-industrial-engine .qs-industrial-filters>.tercis-form-field{flex:1 1 180px;max-width:280px;min-width:0}
+.qs-industrial-engine .qs-industrial-filters>.tercis-form-field:last-child{flex:0 1 160px}
+.qs-industrial-engine .qs-industrial-filters input{width:100%;max-width:none}
+.qs-industrial-engine .qs-table-scroll{margin-top:var(--tc-space-3);margin-bottom:var(--tc-space-3)}
+.qs-industrial-engine .qs-items-table td{vertical-align:top;padding:var(--tc-space-3);line-height:1.5}
+.qs-industrial-engine .qs-items-table td small,.qs-industrial-engine .qs-items-table td strong{display:block}
+.qs-industrial-engine .qs-items-table td small{margin-top:var(--tc-space-1);font-size:var(--tc-font-size-2xs);color:var(--tc-color-muted);white-space:normal}
+.qs-industrial-engine .qs-items-table td:first-child{min-width:180px;max-width:260px;overflow-wrap:anywhere}
+.qs-industrial-engine .qs-items-table td:last-child>.tercis-button+.tercis-button{margin-top:var(--tc-space-2)}
+.qs-industrial-engine>.qs-toolbar{display:flex;align-items:center;gap:var(--tc-space-2);font-size:var(--tc-font-size-xs)}
+.qs-industrial-engine>details{border-top:var(--tc-border-width-default) solid var(--tc-color-border);padding-top:var(--tc-space-3);margin-top:var(--tc-space-3)}
+.qs-industrial-engine>details>summary{cursor:pointer;font-size:var(--tc-font-size-sm);font-weight:var(--tc-font-weight-semibold);padding:var(--tc-space-2) 0}
+.qs-industrial-engine>details>label,.qs-industrial-form fieldset>label{display:flex;align-items:center;gap:var(--tc-space-2);margin:var(--tc-space-3) 0;font-size:var(--tc-font-size-sm)}
+.qs-industrial-engine>h3{font-size:var(--tc-font-size-sm);font-weight:var(--tc-font-weight-semibold);margin:var(--tc-space-4) 0 var(--tc-space-2)}
+.qs-industrial-engine>article{background:var(--tc-color-canvas);border-radius:var(--tc-radius-sm);padding:var(--tc-space-3);margin-top:var(--tc-space-2)}
+.qs-industrial-engine>article p{margin:var(--tc-space-2) 0;white-space:pre-wrap}
+.qs-industrial-form fieldset{border:0;padding:0;min-width:0}
+.qs-cost-actions{display:flex;flex-wrap:wrap;gap:var(--tc-space-2)}
+.qs-industrial-cost-cards{display:none}
+@media(max-width:640px){.qs-industrial-cost-table{display:none}.qs-industrial-cost-cards{display:grid;gap:var(--tc-space-3);margin:var(--tc-space-3) 0}.qs-industrial-cost-cards article{padding:var(--tc-space-3);border:var(--tc-border-width-default) solid var(--tc-color-border);border-radius:var(--tc-radius-sm);background:var(--tc-color-surface)}.qs-industrial-cost-cards header{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--tc-space-2)}.qs-industrial-cost-cards h3,.qs-industrial-cost-cards header strong{font-size:var(--tc-font-size-sm);font-weight:var(--tc-font-weight-semibold)}.qs-industrial-cost-cards p{font-size:var(--tc-font-size-xs);color:var(--tc-color-muted);margin:var(--tc-space-2) 0;overflow-wrap:anywhere}.qs-industrial-cost-cards header small{display:block;text-align:right;font-size:var(--tc-font-size-2xs);font-weight:var(--tc-font-weight-medium);color:var(--tc-color-muted)}.qs-industrial-cost-cards dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tc-space-2);margin:var(--tc-space-3) 0;font-size:var(--tc-font-size-xs)}.qs-industrial-cost-cards dt{color:var(--tc-color-muted)}.qs-industrial-cost-cards dd{font-weight:var(--tc-font-weight-semibold);font-variant-numeric:tabular-nums;margin:var(--tc-space-1) 0 0}}
+@media(max-width:640px){.qs-industrial-engine .qs-industrial-filters>.tercis-form-field{flex:1 1 140px;max-width:none}.qs-industrial-engine .qs-industrial-filters>.tercis-form-field:last-child{flex:1 1 140px}.qs-industrial-engine .qs-items-table{min-width:780px}.qs-industrial-engine>.quote-card-heading{flex-wrap:wrap;gap:var(--tc-space-3)}}

@@ -1,3 +1,5 @@
+import {commercialPrice} from '../../supabase/functions/_shared/commercial';
+import {grandTotal,totalWithTax} from '../calc';
 import {projectCommercial,validateCommercial} from '../../supabase/functions/_shared/commercial';
 import type {Budget,EditorBudget} from '../types';
 import {panelIssues} from './budgetPanels';
@@ -32,11 +34,14 @@ export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))add('commercial_document.issuer_email','Indique um email válido para o emitente.');
  (b.items||[]).forEach((item,index)=>{
   const title=`Artigo ${index+1}`;
+  const priced=commercialPrice({...item,global_markup:b.commercial_config?.markup??item.global_markup,global_discount:b.commercial_config?.discount??item.global_discount});
+  if(![priced.pvp,priced.finalPrice,priced.subtotal].every(Number.isFinite))add('unit_cost',`${title}: valor calculado não representável sem perda de precisão.`,'items',item.id);
   if(!item.description?.trim())add('description',`${title}: indique a descrição.`,'items',item.id);
   if(!Number.isFinite(item.quantity)||item.quantity<=0)add('quantity',`${title}: a quantidade deve ser maior que zero.`,'items',item.id);
   else if(!validBudgetNumber('quantity',item.quantity))add('quantity',`${title}: use até três casas decimais e uma quantidade até 9 999 999,999.`,'items',item.id);
   if(item.price_pending||!Number.isFinite(item.unit_cost??item.unit_price)||Number(item.unit_cost??item.unit_price)<0)add('unit_cost',`${title}: confirme um custo de compra válido.`,'items',item.id);
   else if(!validBudgetNumber('unit_cost',Number(item.unit_cost??item.unit_price)))add('unit_cost',`${title}: use até quatro casas decimais e um custo até 9 999 999 999,9999 €.`,'items',item.id);
+  if(item.unit_sale!=null&&!validBudgetNumber('unit_cost',item.unit_sale))add('unit_sale',`${title}: preço de venda base inválido.`,'items',item.id);
   if(!Number.isFinite(item.margin??0)||Number(item.margin??0)<0)add('margin',`${title}: o acréscimo não pode ser negativo.`,'items',item.id);
   else if(Number(item.margin??0)>999999.9999)add('margin',`${title}: o acréscimo excede o limite permitido.`,'items',item.id);
   if(!Number.isFinite(item.discount??0)||Number(item.discount??0)<0||Number(item.discount??0)>100)add('discount',`${title}: o desconto deve estar entre 0 e 100%.`,'items',item.id);
@@ -45,6 +50,7 @@ export function validateBudget(b:Budget,submission=false):BudgetIssue[]{
    if(Number.isFinite(value)&&roundDecimal(value,4)!==value)add(field,`${title}: use até quatro casas decimais na percentagem.`,'items',item.id);
   }
  });
+ try{if(!Number.isFinite(grandTotal(projectCommercial(b.items??[],b.commercial_config)))||!Number.isFinite(totalWithTax({...b,include_tax:!!b.include_tax,tax_rate:b.tax_rate??23},projectCommercial(b.items??[],b.commercial_config))))add('total','O total excede a precisão monetária suportada.','items');}catch{/* Composition errors are already reported above. */}
  return issues;
 }
 export function normaliseEditorBudget(source:Budget):EditorBudget{

@@ -1,6 +1,6 @@
 import {priceLine} from './decimal.ts';
 export type CommercialSection={id:string;name:string;parent_id?:string;kind:'section'|'subquote';optional?:boolean;selected?:boolean};
-export type CommercialConfig={schema:1;markup:number;discount:number;sections:CommercialSection[];assignments:Record<string,string>;optionals:Record<string,boolean>;alternatives:{id:string;name:string;choices:string[];selected:string}[]};
+export type CommercialConfig={schema:1;markup:number;discount:number;sections:CommercialSection[];assignments:Record<string,string>;optionals:Record<string,boolean>;alternatives:{id:string;name:string;choices:string[];selected:string;client_selectable?:boolean}[]};
 export const emptyCommercial=():CommercialConfig=>({schema:1,markup:0,discount:0,sections:[],assignments:{},optionals:{},alternatives:[]});
 const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 export function validateCommercial(c:CommercialConfig,ids?:Set<string>):CommercialConfig{
@@ -12,7 +12,7 @@ export function validateCommercial(c:CommercialConfig,ids?:Set<string>):Commerci
  for(const s of c.sections){let current:CommercialSection|undefined=s;const seen=new Set<string>();while(current){if(seen.has(current.id)||seen.size>=8)throw Error('Hierarquia de suborçamentos inválida.');seen.add(current.id);if(current.parent_id&&!sections.has(current.parent_id))throw Error('Secção principal inexistente.');current=current.parent_id?sections.get(current.parent_id):undefined;}}
  for(const [map,values] of [[c.assignments,'section'],[c.optionals,'boolean']] as const){if(!map||typeof map!=='object'||Array.isArray(map)||Object.keys(map).length>5000)throw Error('Atribuições comerciais inválidas.');for(const [id,value] of Object.entries(map))if(!uuid.test(id)||ids&&!ids.has(id)||values==='section'&&!sections.has(value as string)||values==='boolean'&&typeof value!=='boolean')throw Error('Artigo ou seleção comercial inválidos.');}
  const used=new Set<string>(),alternatives=new Set<string>();
- for(const a of c.alternatives){if(!a||Object.keys(a).some(k=>!['id','name','choices','selected'].includes(k))||!uuid.test(a.id)||alternatives.has(a.id)||typeof a.name!=='string'||!a.name.trim()||a.name.length>120||!Array.isArray(a.choices)||a.choices.length<2||a.choices.length>20||!a.choices.includes(a.selected))throw Error('Alternativa comercial inválida.');alternatives.add(a.id);for(const id of a.choices){if(!sections.has(id)||used.has(id))throw Error('Opção comercial duplicada.');used.add(id);}for(const id of a.choices){let parent=sections.get(id)?.parent_id;while(parent){if(a.choices.includes(parent))throw Error('Alternativas não podem conter os próprios descendentes.');parent=sections.get(parent)?.parent_id;}}}
+ for(const a of c.alternatives){if(!a||Object.keys(a).some(k=>!['id','name','choices','selected','client_selectable'].includes(k))||a.client_selectable!==undefined&&typeof a.client_selectable!=='boolean'||!uuid.test(a.id)||alternatives.has(a.id)||typeof a.name!=='string'||!a.name.trim()||a.name.length>120||!Array.isArray(a.choices)||a.choices.length<2||a.choices.length>20||!a.choices.includes(a.selected))throw Error('Alternativa comercial inválida.');alternatives.add(a.id);for(const id of a.choices){if(!sections.has(id)||used.has(id))throw Error('Opção comercial duplicada.');used.add(id);}for(const id of a.choices){let parent=sections.get(id)?.parent_id;while(parent){if(a.choices.includes(parent))throw Error('Alternativas não podem conter os próprios descendentes.');parent=sections.get(parent)?.parent_id;}}}
  return c;
 }
 export function commercialLine(c:CommercialConfig,id:string){
@@ -21,11 +21,8 @@ export function commercialLine(c:CommercialConfig,id:string){
  if(Object.prototype.hasOwnProperty.call(c.optionals,id))kind='optional';
  return {commercial_included:included,commercial_section:path.join(' / '),commercial_path:nodes,commercial_kind:kind,global_markup:c.markup,global_discount:c.discount};
 }
-export function commercialPrice(item:{unit_cost?:number;unit_price?:number;margin?:number;discount?:number;quantity:number;global_markup?:number;global_discount?:number}){
- const original=priceLine(item.unit_cost??item.unit_price??0,item.margin??0,item.discount??0,item.quantity);
- if(!(item.global_markup??0)&&!(item.global_discount??0))return original;
- const adjusted=priceLine(original.finalPrice,item.global_markup??0,item.global_discount??0,item.quantity);
- return {...original,finalPrice:adjusted.finalPrice,subtotal:adjusted.subtotal};
+export function commercialPrice(item:{unit_sale?:number|null;unit_cost?:number;unit_price?:number;margin?:number;discount?:number;quantity:number;global_markup?:number;global_discount?:number}){
+ return priceLine(item.unit_sale??item.unit_cost??item.unit_price??0,item.margin??0,item.discount??0,item.quantity,item.global_markup??0,item.global_discount??0);
 }
 export function projectCommercial<T extends {id?:string}>(items:T[],config?:CommercialConfig){if(!config)return items;validateCommercial(config,new Set(items.flatMap(i=>i.id?[i.id]:[])));return items.map(item=>({...item,...commercialLine(config,item.id??'')}));}
 export function remapCommercial(c:CommercialConfig|undefined,ids:Map<string,string>){return c?{...c,assignments:Object.fromEntries(Object.entries(c.assignments).flatMap(([id,section])=>ids.has(id)?[[ids.get(id)!,section]]:[])),optionals:Object.fromEntries(Object.entries(c.optionals).flatMap(([id,selected])=>ids.has(id)?[[ids.get(id)!,selected]]:[]))}:undefined;}

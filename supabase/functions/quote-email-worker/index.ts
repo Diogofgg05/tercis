@@ -27,11 +27,13 @@ function describeQuote(snapshot: Record<string, unknown>): { subject: string; ht
     const markup = Math.max(0, Number(item.margin) || 0);
     const discount = Math.max(0, Math.min(100, Number(item.discount) || 0));
     const qty = Math.max(0, Number(item.quantity) || 0);
-    const {subtotal} = commercialPrice({unit_cost:cost,margin:markup,discount,quantity:qty,global_markup:Number(item.global_markup)||0,global_discount:Number(item.global_discount)||0});
+    const {subtotal} = commercialPrice({unit_sale:typeof item.unit_sale==='number'?item.unit_sale:null,unit_cost:cost,margin:markup,discount,quantity:qty,global_markup:Number(item.global_markup)||0,global_discount:Number(item.global_discount)||0});
     return { description: htmlEscape(item.description), section:htmlEscape(item.commercial_section), included:item.commercial_included!==false, qty, subtotal };
   });
   const total = addCents(rows.filter(row=>row.included).map(row=>row.subtotal));
   const gross = totalAfterTax(total,taxRate,includeTax);
+  if(!Number.isFinite(total)||!Number.isFinite(gross)||rows.some(row=>!Number.isFinite(row.subtotal)))
+    throw new Error('Published quotation cannot be rendered without monetary precision loss');
   const money = (value: number) => new Intl.NumberFormat('pt-PT', {
     style: 'currency', currency: 'EUR',
   }).format(value);

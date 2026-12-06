@@ -18,6 +18,12 @@ test('email commercial composition matches the contracted total and labels exclu
  const html=r.renderQuote({budget:{ref:'C-1',include_tax:true,tax_rate:23,notes:'PRIVATE-HEADER'},items}).html;
  assert.match(html,/177,38/);assert.match(html,/Não incluído no total/);assert.match(html,/Industrial section/);assert.ok(!html.includes('PRIVATE'));assert.ok(!html.includes('unit_cost'));
 });
+test('hourly email price uses the independent sale rate and refuses monetary precision loss',async()=>{
+ const worker=await runtime('quote-email-worker');
+ const html=worker.renderQuote({budget:{ref:'H-1',include_tax:true,tax_rate:23},items:[{description:'Engineering',quantity:8,unit_cost:30,unit_sale:55,margin:0,discount:0,cost_source:{snapshot:{supplier:'PRIVATE-SUPPLIER'}}}]}).html;
+ assert.match(html,/541,20/);assert.ok(!html.includes('PRIVATE-SUPPLIER')&&!html.includes('cost_source'));
+ assert.throws(()=>worker.renderQuote({budget:{include_tax:false,tax_rate:23},items:[{quantity:8888888.888,unit_cost:9999999999.9999,margin:30,discount:0}]}),/precision loss/);
+});
 
 async function runtime(file,values=env,{session=true,owner=true,aal2=true}={}){
   const source=(await readFile(new URL(`../../supabase/functions/${file}/index.ts`,import.meta.url),'utf8'))
