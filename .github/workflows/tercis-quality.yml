@@ -457,6 +457,14 @@ jobs:
           path: screenshots/*.png
           if-no-files-found: ignore
           retention-days: 7
+      - name: Retain industrial editor browser evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tercis-readiness-browser-${{ github.sha }}
+          path: output/ci-readiness/
+          if-no-files-found: ignore
+          retention-days: 7
 
   database-security:
     runs-on: ubuntu-latest
