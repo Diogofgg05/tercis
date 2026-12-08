@@ -81,5 +81,10 @@ def main():
    assert not errors,errors
    assert not failures,failures
    print('PASS premium supplementary review:',len(audits),'screens;',len(checks),'interaction checks')
+  except Exception:
+   print('Captured browser errors:',json.dumps(errors,ensure_ascii=True))
+   page.screenshot(path=str(out/'failure.png'),full_page=True)
+   (out/'failure.txt').write_text(page.locator('body').inner_text(),encoding='utf8')
+   raise
   finally:browser.close();server.shutdown();server.server_close()
 if __name__=='__main__':main()

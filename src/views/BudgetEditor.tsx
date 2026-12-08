@@ -37,7 +37,7 @@ import {MaterialSets} from '../quotation/MaterialSets';
 import {DocumentTemplates} from '../quotation/DocumentTemplates';
 import {CommercialComposition} from '../quotation/CommercialComposition';
 import {ItemTechnicalDetails} from '../quotation/ItemTechnicalDetails';
-import {completeCatalogCandidates} from '../quotation/catalogLookup';
+import {loadExactCatalog} from '../lib/commercialCatalog';
 import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis} from '../quotation/studio';
 import {useStudio} from '../quotation/useStudio';
 import {insertPanelItems,panelItems} from '../quotation/panelWorkspace';
@@ -281,7 +281,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   }, [budget, onChange,readOnly,studio.available]);
   function replaceBudget(value:SharedBudget){if(readOnly)return;const next=normaliseEditorBudget({...value,...(studio.available&&!value.studio?{studio:emptyStudio()}: {})});setBudget(next);onChange(next);}
   function appendItems(items:BudgetItem[],group?:{name:string;kind:QuoteGroupKind}){if(readOnly||budget.items.length+items.length>5000)return;try{let next={...budget,items:[...budget.items,...items]};if(panelTarget)next=insertPanelItems(budget,panelTarget.id,items,group?.kind??panelTarget.kind);else if(group){const data=budget.studio??emptyStudio();if(data.groups.length>=100)throw Error('Limite de 100 grupos atingido.');const id=crypto.randomUUID();next={...next,studio:{...data,groups:[...data.groups,{id,name:group.name,kind:group.kind}],assignments:{...data.assignments,...Object.fromEntries(items.map(i=>[i.id,id]))}}};}replaceBudget(next);setActiveSection(panelTarget?'panels':'items');}catch(cause){setItemError((cause as Error).message);}}
-  async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):completeCatalogCandidates(await loadOrganizationCatalogPage({search:query,page:0,pageSize:50,extended:true}));}
+  async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):loadExactCatalog(query);}
 
   function selectCustomer(id:string){
     if(!canChangeAssignment||id===budget.company_id)return;

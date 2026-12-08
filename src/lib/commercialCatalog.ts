@@ -2,6 +2,18 @@ import { CATALOG } from '../catalog';
 import type { CatalogItem } from '../types';
 import { supabase } from './supabase';
 import { catalogSector } from '../domain/catalog-sector';
+import {collectExactCatalog} from '../quotation/catalogLookup';
+import type {ExactCatalogPage} from '../quotation/catalogLookup';
+
+export async function loadExactCatalog(identifier:string){
+ const value=identifier.trim();if(!value||value.length>120)throw Error('Indique uma referência de até 120 caracteres.');
+ return collectExactCatalog(async after=>{
+  const {data,error}=await supabase.rpc('tercis_catalog_exact_page',{p_identifier:value,p_after:after,p_page_size:100});
+  if(error)throw error;
+  if(!data||!Array.isArray(data.items))throw Error('Não foi possível identificar a referência exata.');
+  return {...data,items:data.items.map((row:CatalogItem)=>({...row,unit_cost:Number(row.unit_cost??0),is_custom:true}))} as ExactCatalogPage;
+ });
+}
 
 // The hardcoded catalog is for the OFFLINE DEMO ONLY. These figures are
 // illustrative and must never be used as the organization's actual costs.

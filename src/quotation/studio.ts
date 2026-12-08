@@ -1,3 +1,4 @@
+import {pruneVisualSettings} from './panelCommands';
 import {projectCommercial} from '../../supabase/functions/_shared/commercial';
 import type {Budget,BudgetItem,QuoteStudio} from '../types';
 import {calcItem,grandTotal} from '../calc';
@@ -25,7 +26,7 @@ export function pruneStudio(studio:QuoteStudio,items:BudgetItem[],panels:Budget[
   const copy={...spec};if(copy.group_id&&!groups.has(copy.group_id))delete copy.group_id;
   if(copy.group_ids)copy.group_ids=copy.group_ids.filter(g=>groups.has(g));
   if(copy.item_zones)copy.item_zones=Object.fromEntries(Object.entries(copy.item_zones).filter(([line])=>ids.has(line)&&panelGroupIds(copy).includes(studio.assignments[line])));
-  if(copy.layout)copy.layout={...copy.layout,placements:Object.fromEntries(Object.entries(copy.layout.placements).filter(([line])=>ids.has(line)&&panelGroupIds(copy).includes(studio.assignments[line])))};
+  if(copy.layout)copy.layout=pruneVisualSettings({...copy.layout,placements:Object.fromEntries(Object.entries(copy.layout.placements).filter(([line])=>ids.has(line)&&panelGroupIds(copy).includes(studio.assignments[line]))),...(copy.layout.copies?{copies:Object.fromEntries(Object.entries(copy.layout.copies).filter(([,p])=>ids.has(p.line_id)&&panelGroupIds(copy).includes(studio.assignments[p.line_id])))}:{})});
   if(copy.document_kinds)copy.document_kinds=Object.fromEntries(Object.entries(copy.document_kinds).filter(([id])=>copy.attachment_ids?.includes(id)));
   return [id,copy];
  }))};

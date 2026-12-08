@@ -87,7 +87,7 @@ function ConsultationSession({budgetId,demoBudget,onClose,onOpenEditor,responsib
     {loading&&<div role="status" className="quote-consultation-loading"><RefreshCw size={21} className="animate-spin"/><p>A consultar o orçamento completo…</p></div>}
     {error&&<div role="alert" className="quote-consultation-feedback is-error"><WifiOff size={20}/><div><p>{error}</p><button type="button" className="tercis-button tercis-button-neutral mt-3" onClick={refresh}>Tentar novamente</button></div></div>}
     {!loading&&budget&&<Suspense fallback={<p role="status">A preparar a apresentação…</p>}>
-      <BudgetDetail budget={budget} responsibleName={responsible?.id===budget.assigned_to?responsible.name:undefined} onBack={close} readOnly={!clientPortal||demoMode} workflow={!clientPortal&&!demoMode&&canWorkOnBudget(profile,budget)} onTransition={!demoMode&&(clientPortal||canWorkOnBudget(profile,budget))?respond:undefined} transitionBusy={responding} embedded/>
+      <BudgetDetail budget={budget} responsibleName={responsible&&responsible.id===budget.assigned_to?responsible.name:undefined} onBack={close} readOnly={!clientPortal||demoMode} workflow={!clientPortal&&!demoMode&&canWorkOnBudget(profile,budget)} onTransition={!demoMode&&(clientPortal||canWorkOnBudget(profile,budget))?respond:undefined} transitionBusy={responding} embedded/>
     </Suspense>}
   </WorkspaceDialog>;
 }

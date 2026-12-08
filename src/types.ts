@@ -195,11 +195,15 @@ export interface PanelSpecification {
   attachment_ids?:string[];
 }
 export type PanelRectangle={x:number;y:number;width:number;height:number};
+export type PanelPlacement={x:number;y:number;width?:number;height?:number;source?:string;verified?:boolean};
+export type PanelEditorSettings={grid:number;snap:boolean;groups:Record<string,string[]>;locked:string[];rotations:Record<string,0|90|180|270>};
 export interface PanelLayout {
  schema:1;
  plate?:PanelRectangle&{source:string;verified:boolean};
  structures:(PanelRectangle&{id:string;kind:'rail'|'duct';label:string;source:string;verified:boolean})[];
- placements:Record<string,{x:number;y:number;width?:number;height?:number;source?:string;verified?:boolean}>;
+ placements:Record<string,PanelPlacement>;
+ copies?:Record<string,PanelPlacement&{line_id:string}>;
+ editor?:PanelEditorSettings;
 }
 export interface QuoteStudio {
   schema:1;

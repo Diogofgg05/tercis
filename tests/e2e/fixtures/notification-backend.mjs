@@ -290,6 +290,11 @@ export const supabase={from:query,
       return window.__qa.holdHistory?new Promise(resolve=>window.__qa.historyResolvers.push({id:args.p_item_id,finish:()=>resolve(value)})):value;
     }
     if(name==='tercis_platform_data_page'){window.__qa.platformReads++;return ok(window.__qa.platformData);}
+    if(name==='tercis_catalog_exact_page'){
+      const value=args.p_identifier.trim().toLowerCase(),all=window.__qa.catalogItems.filter(row=>[row.code,row.reference].some(v=>v?.trim().toLowerCase()===value)).sort((a,b)=>a.id.localeCompare(b.id));
+      const after=args.p_after,rows=all.filter(row=>!after||row.id>after),items=rows.slice(0,args.p_page_size??100);
+      return ok({items,total:all.length,snapshot:JSON.stringify(all),next:rows.length>items.length?items[items.length-1].id:null});
+    }
     if(name==='tercis_catalog_page_v2'||name==='tercis_catalog_page_v3'||name==='tercis_catalog_page_v4'){
       let rows=window.__qa.catalogItems.filter(item=>(!args.p_brand||item.brand===args.p_brand)&&(!args.p_sector||item.sector===args.p_sector)&&(!args.p_category||item.category===args.p_category)&&(!args.p_supplier||(item.supplier??'').toLowerCase().includes(args.p_supplier.toLowerCase()))&&(!args.p_price_status||args.p_price_status==='all'||(args.p_price_status==='stale'?!item.price_pending&&(!item.price_updated_at||Date.parse(item.price_updated_at)<Date.now()-180*86400000):(args.p_price_status==='pending')===Boolean(item.price_pending)))&&(!args.p_updated_from||item.price_updated_at?.slice(0,10)>=args.p_updated_from)&&(!args.p_updated_to||item.price_updated_at?.slice(0,10)<=args.p_updated_to)&&(!args.p_query||[item.code,item.description,item.brand].join(' ').toLowerCase().includes(args.p_query.toLowerCase())));
       const compare=(a,b)=>a.code.localeCompare(b.code)||a.id.localeCompare(b.id);

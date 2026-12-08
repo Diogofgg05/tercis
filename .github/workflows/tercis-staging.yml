@@ -39,6 +39,10 @@ jobs:
         env:
           CONFIRM: ${{ inputs.confirm_staging_ref }}
         run: |
+          test "$TERCIS_STAGING_PROJECT_REF" = "bhmbiyshdhkzqhgbtqkd" || {
+            echo "Only the independent TERCIS staging project is allowed"
+            exit 1
+          }
           test -n "$TERCIS_STAGING_PROJECT_REF" || exit 1
           test "$CONFIRM" = "$TERCIS_STAGING_PROJECT_REF" || {
             echo "Project ref mismatch; refusing to touch target"
