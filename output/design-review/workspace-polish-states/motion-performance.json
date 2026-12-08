@@ -1,0 +1,7 @@
+{
+  "browser": "Headless Edge on this workstation; synthetic local API",
+  "frames": 90,
+  "mean_ms": 9.567777777777772,
+  "p95_ms": 27.599999999999454,
+  "over_50_ms": 1
+}

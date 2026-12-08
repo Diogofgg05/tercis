@@ -1,0 +1,353 @@
+{
+  "errors": [],
+  "audits": [
+    {
+      "state": "list-1440",
+      "violations": []
+    },
+    {
+      "state": "overview-1440",
+      "violations": []
+    },
+    {
+      "state": "catalog-picker-1440",
+      "violations": []
+    },
+    {
+      "state": "bom-review-1440",
+      "violations": []
+    },
+    {
+      "state": "xlsx-review-1440",
+      "violations": []
+    },
+    {
+      "state": "items-1440",
+      "violations": []
+    },
+    {
+      "state": "profitability-1440",
+      "violations": []
+    },
+    {
+      "state": "panels-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:r8a\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "history-1440",
+      "violations": []
+    },
+    {
+      "state": "documents-1440",
+      "violations": []
+    },
+    {
+      "state": "preview-125",
+      "violations": []
+    },
+    {
+      "state": "overview-1920",
+      "violations": []
+    },
+    {
+      "state": "items-1920",
+      "violations": []
+    },
+    {
+      "state": "panels-1920",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:rbe\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-1920",
+      "violations": []
+    },
+    {
+      "state": "documents-1920",
+      "violations": []
+    },
+    {
+      "state": "history-1920",
+      "violations": []
+    },
+    {
+      "state": "overview-1440",
+      "violations": []
+    },
+    {
+      "state": "items-1440",
+      "violations": []
+    },
+    {
+      "state": "panels-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:reo\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-1440",
+      "violations": []
+    },
+    {
+      "state": "documents-1440",
+      "violations": []
+    },
+    {
+      "state": "history-1440",
+      "violations": []
+    },
+    {
+      "state": "overview-1366",
+      "violations": []
+    },
+    {
+      "state": "items-1366",
+      "violations": []
+    },
+    {
+      "state": "panels-1366",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:ri2\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-1366",
+      "violations": []
+    },
+    {
+      "state": "documents-1366",
+      "violations": []
+    },
+    {
+      "state": "history-1366",
+      "violations": []
+    },
+    {
+      "state": "overview-1280",
+      "violations": []
+    },
+    {
+      "state": "items-1280",
+      "violations": []
+    },
+    {
+      "state": "panels-1280",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:rlc\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-1280",
+      "violations": []
+    },
+    {
+      "state": "documents-1280",
+      "violations": []
+    },
+    {
+      "state": "history-1280",
+      "violations": []
+    },
+    {
+      "state": "overview-1024",
+      "violations": []
+    },
+    {
+      "state": "items-1024",
+      "violations": []
+    },
+    {
+      "state": "panels-1024",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:rom\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-1024",
+      "violations": []
+    },
+    {
+      "state": "documents-1024",
+      "violations": []
+    },
+    {
+      "state": "history-1024",
+      "violations": []
+    },
+    {
+      "state": "overview-768",
+      "violations": []
+    },
+    {
+      "state": "items-768",
+      "violations": []
+    },
+    {
+      "state": "panels-768",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#\\:rs0\\:"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "profitability-768",
+      "violations": []
+    },
+    {
+      "state": "documents-768",
+      "violations": []
+    },
+    {
+      "state": "history-768",
+      "violations": []
+    },
+    {
+      "state": "overview-390",
+      "violations": []
+    },
+    {
+      "state": "items-390",
+      "violations": []
+    },
+    {
+      "state": "panels-390",
+      "violations": []
+    },
+    {
+      "state": "profitability-390",
+      "violations": []
+    },
+    {
+      "state": "documents-390",
+      "violations": []
+    },
+    {
+      "state": "history-390",
+      "violations": []
+    },
+    {
+      "state": "overview-360",
+      "violations": []
+    },
+    {
+      "state": "items-360",
+      "violations": []
+    },
+    {
+      "state": "panels-360",
+      "violations": []
+    },
+    {
+      "state": "profitability-360",
+      "violations": []
+    },
+    {
+      "state": "documents-360",
+      "violations": []
+    },
+    {
+      "state": "history-360",
+      "violations": []
+    },
+    {
+      "state": "submitted-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".quote-card-heading > div > p"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "email-composer-1440",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".quote-card-heading > div > p"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "state": "email-composer-390",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".quote-card-heading > div > p"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

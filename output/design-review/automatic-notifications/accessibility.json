@@ -1,0 +1,30 @@
+[
+  {
+    "state": "draft-notifications-desktop",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 3
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 12
+      }
+    ]
+  },
+  {
+    "state": "draft-notifications-editor-mobile",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 20
+      }
+    ]
+  }
+]

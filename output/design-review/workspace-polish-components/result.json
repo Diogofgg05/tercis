@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "captures": 16,
+  "browserErrors": [],
+  "violations": 0,
+  "checks": [
+    "shared badge tones and metrics",
+    "manual keyboard activation",
+    "disabled choice",
+    "tooltip focus and viewport",
+    "native action menu focus",
+    "report drill-down",
+    "authorized notification presentation"
+  ]
+}

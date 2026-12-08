@@ -1,0 +1,265 @@
+{
+  "screens": [
+    {
+      "state": "login",
+      "width": 1920,
+      "height": 1080,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ]
+    },
+    {
+      "state": "login",
+      "width": 1440,
+      "height": 900,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ]
+    },
+    {
+      "state": "login",
+      "width": 1366,
+      "height": 768,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ]
+    },
+    {
+      "state": "login",
+      "width": 1024,
+      "height": 768,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 17
+        }
+      ]
+    },
+    {
+      "state": "login",
+      "width": 768,
+      "height": 1024,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "login",
+      "width": 430,
+      "height": 932,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "login",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "login",
+      "width": 360,
+      "height": 800,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 1920,
+      "height": 1080,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 1440,
+      "height": 900,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 1366,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 1024,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 768,
+      "height": 1024,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 430,
+      "height": 932,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "recovery",
+      "width": 360,
+      "height": 800,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 1920,
+      "height": 1080,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 1440,
+      "height": 900,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 1366,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 1024,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 768,
+      "height": 1024,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 430,
+      "height": 932,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "pending",
+      "width": 360,
+      "height": 800,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 1920,
+      "height": 1080,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 1440,
+      "height": 900,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 1366,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 1024,
+      "height": 768,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 768,
+      "height": 1024,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 430,
+      "height": 932,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 390,
+      "height": 844,
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "state": "mfa",
+      "width": 360,
+      "height": 800,
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "browserErrors": []
+}

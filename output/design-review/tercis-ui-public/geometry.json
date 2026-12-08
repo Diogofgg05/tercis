@@ -1,0 +1,47 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 1280,
+    "height": 800,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "unintendedCollisions": []
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "unintendedCollisions": []
+  }
+]

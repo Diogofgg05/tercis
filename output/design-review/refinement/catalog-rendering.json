@@ -1,0 +1,74 @@
+[
+  {
+    "html": "<div class=\"product-photo\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"540\" height=\"540\" src=\"/catalog/verified/2cds251001r0064.jpg\" alt=\"Fotografia verificada: ABB S201-C6 · 2CDS251001R0064.\"></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/verified/2cds251001r0064.jpg",
+    "width": 540
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"600\" height=\"600\" src=\"/catalog/eaton-276690.jpg\" alt=\"Imagem de família: Eaton Contactor DILM9-10. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/eaton-276690.jpg",
+    "width": 600
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"305\" height=\"258\" src=\"/catalog/family/finder-relay-0.jpeg\" alt=\"Imagem de família: Finder 40.31 / 40.51. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/family/finder-relay-0.jpeg",
+    "width": 305
+  },
+  {
+    "html": "<div class=\"product-photo\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"2160\" height=\"2160\" src=\"/catalog/verified/mbn106.webp\" alt=\"Fotografia verificada: Hager MBN106 · MBN106.\"></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/verified/mbn106.webp",
+    "width": 2160
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"512\" height=\"448\" src=\"/catalog/meanwell-hdr15-family.jpg\" alt=\"Imagem de família: Mean Well Fonte DIN HDR-15-24. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/meanwell-hdr15-family.jpg",
+    "width": 512
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"605\" height=\"363\" src=\"/catalog/family/nord-base.webp\" alt=\"Imagem de família: NORD NORDAC BASE SK 180E. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/family/nord-base.webp",
+    "width": 605
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"480\" height=\"480\" src=\"/catalog/family/omron-my.jpg\" alt=\"Imagem de família: Omron MY. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/family/omron-my.jpg",
+    "width": 480
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"1500\" height=\"1500\" src=\"/catalog/family/phoenix-trio.jpg\" alt=\"Imagem de família: Phoenix Contact TRIO POWER 2G. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/family/phoenix-trio.jpg",
+    "width": 1500
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"369\" height=\"369\" src=\"/catalog/verified/lc1d12bd.jpg\" alt=\"Imagem de família: Schneider Electric TeSys D. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/verified/lc1d12bd.jpg",
+    "width": 369
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"325\" src=\"/catalog/family/siemens-plc-2.jpeg\" alt=\"Imagem de família: Siemens SIMATIC S7-1200 CPU 1214C. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/family/siemens-plc-2.jpeg",
+    "width": 300
+  },
+  {
+    "html": "<div class=\"product-photo\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"768\" height=\"768\" src=\"/catalog/verified/221-412.jpg\" alt=\"Fotografia verificada: WAGO 221-412 · 221-412.\"></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/verified/221-412.jpg",
+    "width": 768
+  },
+  {
+    "html": "<div class=\"product-photo product-photo-family\" style=\"opacity: 1;\"><img loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"800\" src=\"/catalog/weidmuller-1020000000.jpg\" alt=\"Imagem de família: Weidmüller Borne de passagem WDU 2.5. Ilustração representativa; configuração, dimensões e marcações podem variar. Confirme a referência na ficha oficial.\"><span class=\"product-photo-family-label\">Imagem de família</span></div>",
+    "visible": 1,
+    "source": "http://127.0.0.1:54616/catalog/weidmuller-1020000000.jpg",
+    "width": 800
+  }
+]

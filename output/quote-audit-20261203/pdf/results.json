@@ -1,0 +1,29 @@
+{
+  "scope": "real Edge print of production popup, synthetic quote data",
+  "results": [
+    {
+      "lines": 1,
+      "pages": 1,
+      "renderedPages": [
+        "quote-1-page-1.png"
+      ],
+      "allReferencesPresent": true,
+      "fourDecimalUnitPrices": true,
+      "privateFieldsAbsent": true,
+      "textWithinPageBounds": true
+    },
+    {
+      "lines": 60,
+      "pages": 3,
+      "renderedPages": [
+        "quote-60-page-1.png",
+        "quote-60-page-2.png",
+        "quote-60-page-3.png"
+      ],
+      "allReferencesPresent": true,
+      "fourDecimalUnitPrices": true,
+      "privateFieldsAbsent": true,
+      "textWithinPageBounds": true
+    }
+  ]
+}

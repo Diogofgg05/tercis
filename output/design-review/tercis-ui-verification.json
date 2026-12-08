@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01T13:09:52.841589+00:00",
+  "frontendTests": 131,
+  "releaseTests": 6,
+  "scans": 298,
+  "violations": 0,
+  "captures": 302,
+  "limits": [
+    "Dados sintéticos e transporte isolado; API alojada por validar.",
+    "Axe não substitui leitor de ecrã, dispositivos físicos ou aprovação estética."
+  ]
+}

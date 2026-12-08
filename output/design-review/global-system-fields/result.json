@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "captures": 16,
+  "browserErrors": [],
+  "violations": 0,
+  "checks": [
+    "native ISO and change events",
+    "keyboard and leap years",
+    "month and year selection",
+    "date limits and clearing",
+    "read-only and disabled",
+    "file input and descriptions",
+    "nested modal focus and data preservation",
+    "real server filter"
+  ]
+}

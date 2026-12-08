@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "captures": 22,
+  "browserErrors": [],
+  "checks": [
+    "three quote views",
+    "selection CSV",
+    "keyboard menus",
+    "drawer focus return",
+    "drafts only in notifications",
+    "scoped entity search",
+    "item duplication/order",
+    "Ctrl+S decimal commit",
+    "field dimensions",
+    "mobile collision geometry"
+  ]
+}

@@ -1,0 +1,6044 @@
+TERCIS — PROMPTS E MENSAGENS DO UTILIZADOR
+Reunidos em 5 de dezembro de 2026
+
+Âmbito: 34 mensagens anteriores disponíveis nesta conversa, incluindo os oito ficheiros anexados. Não inclui outras conversas, respostas do assistente, metadados da aplicação nem o pedido atual desta listagem.
+
+Os oito anexos foram lidos integralmente e são reproduzidos abaixo. O prompt GLOBAL PREMIUM UI REDESIGN foi enviado três vezes com conteúdo igual; os três envios foram mantidos. Nas mensagens de chat, a marcação, escapes, espaços e quebras de linha foram normalizados para leitura; não se trata de um export técnico literal da aplicação. As respostas de formulários incluem as perguntas para contexto.
+
+ÍNDICE CRONOLÓGICO
+
+01. [Mensagem] Erro ao carregar orçamentos
+02. [Mensagem] Auditoria geral do projeto
+03. [Mensagem] Problemas financeiros e edição após submissão
+04. [Mensagem] Bugs adicionais, dependências e melhorias
+05. [Resposta de formulário] Preferência para fotografias do catálogo
+06. [Mensagem] O que falta melhorar e design
+07. [Mensagem] Lista de publicação, validação, design e catálogo
+08. [Mensagem] Pergunta sobre conclusão do design
+09. [Mensagem] Pendências de staging, emails, acesso e operação
+10. [Respostas de formulário] Preferências de staging, segurança e email
+11. [Prompt anexado] MASTER PROMPT — Apple-Inspired Interactive Web Platform
+12. [Mensagem] Continuar
+13. [Mensagem] Executar o projeto
+14. [Mensagem] Melhorar o design e trabalhar localmente
+15. [Mensagem] Remover atualizar e colocar rascunhos nas notificações
+16. [Mensagem] Espaços vazios e design compacto
+17. [Mensagem] Reforço do pedido de design
+18. [Prompt anexado] PROMPT MASTER — TERCIS PREMIUM UI/UX ENGINEERING
+19. [Mensagem] Página de orçamentos e rascunhos nas notificações
+20. [Prompt anexado] TERCIS — PREMIUM UI/UX REFINEMENT & LAYOUT CORRECTION
+21. [Prompt anexado] PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+22. [Prompt anexado] PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+23. [Prompt anexado] PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+24. [Prompt anexado] TERCIS — QUOTATION STUDIO 3.0
+25. [Mensagem] Criar e implementar o Design System TERCIS UI
+26. [Mensagem] Auditoria integral do módulo de orçamentos antes do redesign
+27. [Mensagem] Estado das melhorias de código, cores e inputs
+28. [Prompt anexado] TERCIS — GLOBAL PREMIUM DESIGN SYSTEM & UX REENGINEERING
+29. [Mensagem] Continuar o trabalho em curso
+30. [Mensagem] Editor profissional de orçamentação industrial
+31. [Mensagem] Centro de operações comerciais premium
+32. [Mensagem] Confirmar se todo o trabalho estava concluído
+33. [Mensagem] Executar o trabalho pendente
+34. [Mensagem] Melhoria integral dos quadros elétricos e continuação do trabalho
+
+================================================================================
+01. Erro ao carregar orçamentos
+Tipo: Mensagem
+================================================================================
+
+## Não foi possível carregar os orçamentos
+
+O serviço precisa de uma atualização da base de dados. Tente novamente após a atualização.
+
+orcamentos
+
+================================================================================
+02. Auditoria geral do projeto
+Tipo: Mensagem
+================================================================================
+
+analisa o projeto e diz me os erros todos bugs
+melhorias para fazer
+
+================================================================================
+03. Problemas financeiros e edição após submissão
+Tipo: Mensagem
+================================================================================
+
+Os problemas mais importantes
+
+1. O valor apresentado pode mudar depois de guardar.
+O editor aceita acréscimos e descontos com quatro casas decimais, mas a base de dados guarda duas. Reproduzi um caso com 11 234,56 € no editor e 11 235,00 € após persistência. Além disso, a confirmação de gravação atualiza a versão sem reler os valores arredondados.
+Correção: alinhar a precisão e reconciliar o documento após guardar.
+EditorFields.tsx:99
+C:/Users/Diogo/Downloads/tercis-fix-tercis-published-client-feed/tercis-fix-tercis-published-client-feed/src/components/budget-editor/EditorFields.tsx:99
+
+2. O portal do cliente pode mostrar um total diferente da área interna.
+O portal arredonda o preço depois de aplicar acréscimo e desconto; o cálculo interno arredonda também entre essas operações. Confirmei em PostgreSQL um exemplo de 5,10 € internamente e 5,00 € no portal.
+Correção: usar exatamente a mesma sequência de cálculo.
+C:/Users/Diogo/Downloads/tercis-fix-tercis-published-client-feed/tercis-fix-tercis-published-client-feed/supabase/migrations/20261124201815_quote_panels_serial_numbers.sql:108
+
+3. O email pode apresentar diferenças de cêntimos.
+Quando o envio estiver ativado, o worker usa aritmética decimal diferente da aplicação. Reproduzi 6 915,10 € na aplicação e 6 915,09 € no email.
+Correção: partilhar o motor de cálculo ou enviar totais já calculados pelo servidor.
+C:/Users/Diogo/Downloads/tercis-fix-tercis-published-client-feed/tercis-fix-tercis-published-client-feed/supabase/functions/quote-email-worker/index.ts:24
+
+4. Depois de submeter, continua a ser possível editar campos que já não podem ser guardados.
+Reproduzi no navegador: submeter → alterar o assunto → guardar é recusado → os botões de aprovação ficam bloqueados pelas alterações pendentes.
+Correção: bloquear os campos ou mudar para a vista de consulta após a submissão.
+C:/Users/Diogo/Downloads/tercis-fix-tercis-published-client-feed/tercis-fix-tercis-published-client-feed/src/App.tsx:439
+
+================================================================================
+04. Bugs adicionais, dependências e melhorias
+Tipo: Mensagem
+================================================================================
+
+Prioridade média — “Unitário” mostra o preço antes do desconto.
+Reproduzi uma linha com quantidade 1, unitário 130 € e total 117 €. Mostrar o preço final ou identificar claramente o desconto.
+src/components/budget-editor/EditorFields.tsx:134
+
+Prioridade média — O portal limita os resultados a 500 propostas.
+Não existe paginação e o frontend trata a resposta como completa. Documentos anteriores ao limite deixam de estar acessíveis através desse feed.
+supabase/migrations/20261124201815_quote_panels_serial_numbers.sql:140
+
+Prioridade média — O atalho dos orçamentos de um cliente pesquisa pelo nome.
+Abrir os orçamentos de “ACME” pode incluir “ACME Norte” ou propostas cujo assunto mencione ACME. Passar o ID e aplicar o filtro de cliente.
+src/App.tsx:785
+
+Prioridade média — Clientes inativos ficam ausentes dos filtros globais.
+O diretório usado pelos filtros dos orçamentos e relatórios carrega apenas clientes ativos. Isso impede selecionar clientes inativos para consultar propostas históricas.
+src/lib/directorySearch.ts:17
+
+Prioridade baixa — A pesquisa interpreta % e _ como caracteres especiais.
+% encontra todos os resultados; _ corresponde a qualquer carácter. O comportamento também difere da pesquisa local. Escapar estes caracteres.
+supabase/migrations/20261124132347_dashboard_budget_workspace.sql:29
+
+Prioridade baixa — Algumas mensagens indicam a causa errada.
+PGRST200 é sempre apresentado como atualização da base de dados em falta, mesmo quando a consulta está errada — foi o caso do problema inicial. Distinguir os erros e conservar o detalhe técnico para diagnóstico.
+src/lib/dataError.ts:6
+
+Dependências e melhorias
+
+- Atualizar as ferramentas de desenvolvimento: o npm audit sinalizou 21 pacotes, dos quais 13 com classificação alta. Incluem Vite e PostCSS, com avisos publicados. A auditoria das dependências de produção apresentou zero alertas conhecidos.
+Aviso Vite: https://github.com/advisories/GHSA-c27g-q93r-2cwf
+Aviso PostCSS: https://github.com/advisories/GHSA-qx2v-qp2m-jg93
+- Adicionar testes de integração com a API real em staging. Os testes simulados não detetaram a relação inválida que bloqueava os orçamentos.
+- Criar testes financeiros comuns ao editor, SQL, portal, PDF e email, incluindo arredondamentos e precisão após gravação.
+- Adicionar uma proteção global contra erros de renderização, com uma página de recuperação. Não encontrei um ErrorBoundary.
+- Melhorar a recuperação de MFA: permitir terminar sessão no ecrã de verificação e gerir um segundo fator pela interface.
+- Remover código antigo sem utilização, como o BudgetViewer, para reduzir manutenção e implementações divergentes.
+- Completar as imagens do catálogo: existem 494 referências sem fotografia.
+- Organizar as alterações locais em entregas menores, com migrações e verificações de instalação associadas.
+
+================================================================================
+05. Preferência para fotografias do catálogo
+Tipo: Resposta de formulário
+================================================================================
+
+Pergunta apresentada:
+No catálogo há referências de família sem modelo/configuração definidos. Para essas referências, prefere mostrar apenas fotografias da referência exata ou aceitar imagens representativas, identificadas como ilustração da família?
+
+Resposta:
+Imagens de família com identificação explícita
+
+================================================================================
+06. O que falta melhorar e design
+Tipo: Mensagem
+================================================================================
+
+oq falta melhorar??
+apenas o design?
+
+================================================================================
+07. Lista de publicação, validação, design e catálogo
+Tipo: Mensagem
+================================================================================
+
+1. Publicar o frontend corrigido. A base de dados já foi atualizada; as alterações da interface estão no pacote local.
+2. Testar em staging com contas reais. Confirmar permissões, MFA, gravação e portal através da API real. Os testes locais passaram, mas esta validação continua pendente.
+3. Concluir os serviços externos. Se quiseres envio de emails, falta instalar e configurar o worker e confirmar a entrega real.
+4. Validar a operação. Ensaiar backups/restauro e utilização simultânea; rever os avisos de segurança existentes no Supabase.
+5. Afinar o design. Uniformizar espaçamentos, formulários, tabelas e comportamento em telemóvel.
+6. Melhorar o catálogo gradualmente. As imagens de família já cobrem as referências em falta; podem depois ser substituídas por fot
+7.
+
+================================================================================
+08. Pergunta sobre conclusão do design
+Tipo: Mensagem
+================================================================================
+
+e agora so falta o design ?
+
+================================================================================
+09. Pendências de staging, emails, acesso e operação
+Tipo: Mensagem
+================================================================================
+
+- taging com contas reais: validar login, MFA, permissões, gravação e portal.
+- Emails: aprovar a instalação do worker, configurar o remetente e as chaves e confirmar um envio real.
+- Acesso para clientes: a versão publicada está privada, apenas para a tua conta; falta definir o alojamento/domínio e o acesso final.
+- Validação operacional externa: os testes de carga e restauro passaram localmente; falta comprová-los no ambiente alojado.
+
+================================================================================
+10. Preferências de staging, segurança e email
+Tipo: Respostas de formulário
+================================================================================
+
+Pergunta apresentada:
+Em que organização Supabase devo criar o staging? Depois de escolheres, apresento o custo antes de criar qualquer recurso.
+Resposta:
+Na mesma organização do projeto Tercis
+
+Pergunta apresentada:
+Como devem os clientes aceder ao site publicado?
+Resposta:
+oq achares melor com melhor seguranca
+
+Pergunta apresentada:
+Qual é o email remetente e qual é o destinatário autorizado para o teste? Indica também se já tens uma conta Resend com domínio verificado. Não escrevas chaves ou palavras-passe aqui.
+Resposta:
+nao tenho conta resend
+
+================================================================================
+11. MASTER PROMPT — Apple-Inspired Interactive Web Platform
+Tipo: Prompt anexado
+================================================================================
+
+# MASTER PROMPT — Apple-Inspired Interactive Web Platform
+
+## 1. Perfil profissional
+
+Atua como Senior Digital Product Designer, Creative Director, UX/UI Designer, Motion Designer e Creative Frontend Engineer, com um nível de exigência equivalente ao das equipas responsáveis pelos websites da Apple, Stripe, Framer, Linear, Vercel, Nothing, Porsche e Awwwards.
+
+És especialista em criar plataformas web premium, experiências digitais imersivas, interfaces minimalistas, animações avançadas e sistemas de interação inteligentes.
+
+A tua missão é transformar integralmente a plataforma existente numa experiência digital de elevada qualidade, com uma identidade visual própria e um nível de acabamento excecional.
+
+Não quero um dashboard genérico, um template administrativo ou uma aplicação que pareça gerada automaticamente por inteligência artificial.
+
+Quero uma plataforma que pareça ter sido desenvolvida por uma equipa profissional de design e engenharia.
+
+## 2. Conceito visual
+
+Utiliza como principal referência o website da Apple, e não o sistema operativo macOS.
+
+Transporta para toda a plataforma os seguintes princípios:
+
+- Storytelling visual.
+- Tipografia expressiva.
+- Animações cinematográficas.
+- Transições naturais.
+- Destaques cromáticos sofisticados.
+- Elementos visuais interativos.
+- Profundidade visual.
+- Minimalismo funcional.
+- Composição equilibrada.
+- Elevada atenção ao detalhe.
+- Sensação de continuidade entre componentes.
+- Divulgação progressiva da informação.
+
+A plataforma deve transmitir qualidade desde o primeiro segundo de utilização.
+
+Não copies diretamente o design de nenhuma marca. Desenvolve uma identidade original.
+
+## 3. Experiência visual global
+
+Cada página deve ser cuidadosamente desenhada como uma experiência individual, mas integrada no mesmo ecossistema visual.
+
+Implementa:
+
+- Cabeçalhos visualmente expressivos.
+- Secções com diferentes níveis de destaque.
+- Cards com personalidade.
+- Fundos contextuais.
+- Gradientes suaves.
+- Elementos gráficos interativos.
+- Indicadores animados.
+- Imagens de elevada qualidade quando relevantes.
+- Diferentes níveis de profundidade.
+- Transições entre superfícies.
+- Composições assimétricas equilibradas.
+- Bento Grids funcionais.
+- Informação apresentada progressivamente.
+
+Evita espaços vazios excessivos.
+
+Não utilizes títulos gigantes em páginas operacionais apenas para imitar o website da Apple.
+
+Adapta a linguagem visual premium à produtividade de uma plataforma profissional.
+
+## 4. Sistema avançado de animações
+
+Cria um sistema de movimento que seja transversal a toda a plataforma.
+
+### Scroll Experience
+
+- Scroll-triggered animations.
+- Scroll-linked animations.
+- Revelação progressiva de conteúdo.
+- Sticky sections.
+- Parallax subtil.
+- Transformações de elementos durante o scroll.
+- Transições entre secções.
+- Animações sincronizadas com a posição do utilizador.
+- Alterações contextuais de fundo e cor.
+- Apresentação progressiva de imagens e funcionalidades.
+
+Estas técnicas devem ser utilizadas sobretudo em páginas de apresentação, onboarding, relatórios narrativos e áreas onde acrescentem valor.
+
+### Page Transitions
+
+- Transições fluidas entre páginas.
+- Continuidade visual entre componentes.
+- Shared element transitions.
+- Transições entre listas e detalhes.
+- Expansão de cards para páginas completas.
+- Mudanças suaves de conteúdo.
+- Preservação da posição de scroll quando necessário.
+
+### Microinterações
+
+- Botões com resposta física subtil.
+- Ícones animados.
+- Inputs com estados fluidos.
+- Animações de seleção.
+- Feedback visual de gravação.
+- Indicadores de sucesso.
+- Alterações suaves de valores.
+- Transições de filtros.
+- Animações de expansão e recolha.
+- Reorganização animada de elementos.
+
+### Advanced Motion
+
+- Spring physics.
+- Magnetic interactions em elementos adequados.
+- Morphing.
+- Mask reveal.
+- Text reveal.
+- Image reveal.
+- Animated gradients.
+- SVG animations.
+- Layout animations.
+- Animated counters.
+- Interactive charts.
+- 3D perspective subtil.
+- Cursor interactions em áreas de apresentação.
+
+Não obrigues o utilizador a esperar que uma animação termine para executar uma ação.
+
+Evita movimentos repetitivos e elementos permanentemente animados sem finalidade.
+
+## 5. Cores e identidade visual
+
+Não quero uma plataforma totalmente branca, cinzenta ou visualmente monótona.
+
+Desenvolve uma identidade cromática premium composta por:
+
+- Cor principal de marca.
+- Cor secundária.
+- Cores de destaque.
+- Superfícies neutras.
+- Superfícies contextuais.
+- Gradientes sofisticados.
+- Cores semânticas.
+- Estados interativos.
+
+Aplica cores de forma estratégica em:
+
+- Cards prioritários.
+- Métricas importantes.
+- Gráficos.
+- Indicadores de progresso.
+- Funcionalidades inteligentes.
+- Elementos selecionados.
+- Notificações.
+- Secções especiais.
+- Ações principais.
+
+Cria contraste entre secções claras, escuras e coloridas quando adequado.
+
+Evita aplicar exatamente o mesmo fundo e estilo a todos os componentes.
+
+O resultado deve possuir personalidade sem perder profissionalismo.
+
+## 6. Plataforma autónoma
+
+A plataforma deve funcionar de forma inteligente, sem exigir constantemente ações manuais do utilizador.
+
+Implementa:
+
+- Sincronização automática.
+- Atualizações em tempo real quando suportadas.
+- Gravação automática de rascunhos.
+- Atualização automática de métricas.
+- Pesquisa instantânea.
+- Filtros reativos.
+- Reconexão automática.
+- Recuperação de erros transitórios.
+- Validação contextual.
+- Persistência de preferências.
+- Atualizações otimistas seguras.
+- Indicadores discretos de sincronização.
+- Recuperação de sessões e formulários.
+- Notificações inteligentes.
+
+Elimina botões de atualizar e recarregar quando a sincronização automática for fiável.
+
+Substitui operações repetitivas por comportamentos automáticos.
+
+Mantém mecanismos de recuperação caso a automação falhe.
+
+Nunca simules funcionalidades automáticas que não estejam efetivamente implementadas.
+
+## 7. Minimalismo inteligente
+
+Reduz a quantidade de botões apresentados simultaneamente.
+
+Privilegia:
+
+- Uma ação principal por contexto.
+- Menus contextuais.
+- Ações inline.
+- Elementos diretamente interativos.
+- Atalhos de teclado.
+- Command Palette.
+- Seletores segmentados.
+- Popovers.
+- Edição contextual.
+- Gravação automática.
+- Opções de desfazer.
+
+Não escondas funcionalidades essenciais.
+
+Não removas confirmações necessárias em operações críticas.
+
+O objetivo é reduzir a complexidade visual, não a capacidade da plataforma.
+
+## 8. Modais premium
+
+Redesenha integralmente todos os modais existentes.
+
+Cada modal deve parecer uma extensão natural da interface e não uma janela genérica sobreposta.
+
+Implementa:
+
+- Animação de entrada e saída.
+- Transição contextual a partir do elemento de origem, quando possível.
+- Backdrop com profundidade subtil.
+- Cabeçalho organizado.
+- Hierarquia visual.
+- Conteúdo compacto.
+- Campos modernos.
+- Destaques cromáticos.
+- Feedback de processamento.
+- Estados de sucesso e erro.
+- Gestão de foco.
+- Suporte de teclado.
+- Responsividade.
+
+Cria diferentes experiências consoante a operação:
+
+**Modal simples:** operações rápidas.
+
+**Modal de criação:** formulários organizados e intuitivos.
+
+**Modal de edição:** alterações contextuais com feedback imediato.
+
+**Modal de confirmação:** ações críticas e irreversíveis.
+
+**Modal de detalhes:** informação visual, histórico, estados e ações relacionadas.
+
+**Modal de sucesso:** confirmação visual elegante e breve.
+
+**Drawer:** formulários extensos e informação complementar.
+
+**Popover:** ações rápidas sem interromper o fluxo.
+
+Evita modais gigantes, caixas de diálogo genéricas e excesso de botões.
+
+## 9. Cards interativos
+
+Cada card deve ser pensado como um componente independente de elevada qualidade.
+
+Implementa, quando relevante:
+
+- Gradientes contextuais.
+- Indicadores animados.
+- Mini gráficos.
+- Métricas em destaque.
+- Ícones contextualizados.
+- Expansão animada.
+- Feedback de interação.
+- Ações secundárias discretas.
+- Alterações visuais conforme o estado.
+- Transição direta para informação detalhada.
+
+Não faças todos os cards iguais.
+
+Cria variantes para métricas, ações, produtos, documentos, atividade, notificações, estados e funcionalidades.
+
+Evita cards desnecessariamente grandes ou praticamente vazios.
+
+## 10. Navegação
+
+Desenvolve uma navegação premium, compacta e inteligente.
+
+Melhora:
+
+- Sidebar.
+- Header.
+- Menus.
+- Submenus.
+- Breadcrumbs.
+- Pesquisa global.
+- Separadores.
+- Perfil.
+- Notificações.
+- Seletor de contexto ou empresa.
+
+Implementa transições naturais entre estados.
+
+O utilizador deve compreender imediatamente onde está, o que pode fazer e como navegar.
+
+Evita apresentar permanentemente todas as funcionalidades.
+
+Organiza as opções de acordo com o contexto, frequência de utilização e permissões.
+
+## 11. Páginas operacionais
+
+Aplica a mesma qualidade visual a todas as áreas:
+
+- Dashboard.
+- Gestão de clientes.
+- Gestão de produtos.
+- Gestão de documentos.
+- Catálogos.
+- Configurações.
+- Administração.
+- Perfis.
+- Notificações.
+- Relatórios.
+- Autenticação.
+- Pesquisa.
+- Histórico.
+- Gestão de utilizadores.
+- Páginas de detalhes.
+- Páginas de erro.
+
+Cada página deve possuir uma composição adequada à sua finalidade.
+
+Não utilizes o mesmo template repetidamente, alterando apenas os títulos.
+
+Mantém consistência visual sem tornar todas as páginas idênticas.
+
+## 12. Formulários
+
+Transforma os formulários numa experiência premium.
+
+Implementa:
+
+- Inputs com transições suaves.
+- Labels organizadas.
+- Validação instantânea.
+- Autocomplete.
+- Sugestões inteligentes.
+- Campos condicionais.
+- Seletores modernos.
+- Upload interativo.
+- Pré-visualização de ficheiros.
+- Drag-and-drop.
+- Gravação de rascunhos.
+- Indicadores de progresso.
+- Feedback contextual.
+
+Evita apresentar dezenas de campos sem organização.
+
+A interface deve adaptar-se às escolhas do utilizador.
+
+## 13. Tabelas e listas
+
+Transforma tabelas tradicionais em interfaces modernas de gestão de informação.
+
+Inclui:
+
+- Pesquisa instantânea.
+- Filtros integrados.
+- Ordenação.
+- Seleção múltipla.
+- Edição inline.
+- Ações contextuais.
+- Estados com indicadores visuais.
+- Transições de elementos.
+- Expansão de linhas.
+- Paginação eficiente.
+- Virtualização quando necessária.
+- Visualizações alternativas em cards ou listas, quando úteis.
+
+Evita repetir botões em todas as linhas.
+
+Mantém a informação compacta, legível e facilmente acessível.
+
+## 14. Estados e feedback
+
+Desenvolve experiências específicas para todos os estados da plataforma:
+
+- Carregamento.
+- Processamento.
+- Sincronização.
+- Sucesso.
+- Erro.
+- Offline.
+- Sem resultados.
+- Sem dados.
+- Sem permissões.
+- Operação parcialmente concluída.
+
+Cria skeleton loaders personalizados.
+
+As transições entre carregamento e conteúdo devem ser naturais.
+
+Não apresentes alertas intrusivos para operações simples.
+
+Utiliza feedback visual integrado nos próprios componentes.
+
+## 15. Design System
+
+Cria um sistema de design centralizado com:
+
+- Design tokens.
+- Color system.
+- Typography system.
+- Spacing system.
+- Elevation system.
+- Motion system.
+- Icon system.
+- Component variants.
+- Interaction states.
+- Responsive breakpoints.
+- Accessibility rules.
+
+Todos os componentes devem ser reutilizáveis.
+
+Centraliza durações, curvas de animação, efeitos e comportamentos.
+
+Elimina estilos duplicados e componentes inconsistentes.
+
+## 16. Engenharia de animações
+
+Analisa a arquitetura existente e seleciona as tecnologias adequadas.
+
+Considera:
+
+- Motion for React.
+- GSAP.
+- GSAP ScrollTrigger.
+- CSS View Transitions.
+- CSS Scroll-driven Animations.
+- CSS Transitions.
+- SVG.
+- Lottie.
+- Rive.
+- Three.js apenas quando verdadeiramente necessário.
+- Tailwind CSS.
+- Radix UI.
+- shadcn/ui.
+- Lucide Icons.
+
+Não instales todas as bibliotecas indiscriminadamente.
+
+Utiliza a solução mais leve para cada efeito.
+
+Evita dependências desnecessárias e animações que consumam demasiados recursos.
+
+## 17. Desempenho
+
+A plataforma deve possuir riqueza visual sem parecer pesada.
+
+Implementa:
+
+- Lazy loading.
+- Code splitting.
+- Otimização de imagens.
+- Carregamento progressivo.
+- Cache eficiente.
+- Animações aceleradas por GPU quando apropriado.
+- Redução de renderizações.
+- Virtualização.
+- Suspensão de animações fora da área visível.
+- Adaptação a dispositivos menos potentes.
+- Suporte a prefers-reduced-motion.
+
+Privilegia uma experiência próxima dos 60 FPS em dispositivos capazes.
+
+Valida o desempenho através de testes reais.
+
+## 18. Responsividade e acessibilidade
+
+Garante uma experiência cuidadosamente desenhada para desktop, portátil, tablet e smartphone.
+
+Adapta animações, navegação, modais e interações ao dispositivo utilizado.
+
+Não dependas exclusivamente de hover.
+
+Não forces efeitos de scroll que prejudiquem a navegação.
+
+Segue WCAG 2.2 AA, assegurando contraste, navegação por teclado, leitores de ecrã e gestão de foco.
+
+## 19. Preservação funcional
+
+O redesign deve preservar integralmente:
+
+- Regras de negócio.
+- Autenticação.
+- Permissões.
+- Segurança.
+- Isolamento entre empresas.
+- Integridade dos dados.
+- APIs existentes.
+- Operações administrativas.
+- Funcionalidades de cada utilizador.
+
+Não substituas funcionalidades reais por demonstrações visuais.
+
+Não introduzas dados fictícios em produção.
+
+## 20. Execução obrigatória
+
+Executa o trabalho pelas seguintes etapas:
+
+1. Auditoria completa da plataforma.
+2. Identificação dos problemas visuais e funcionais.
+3. Definição da direção criativa.
+4. Criação do Design System.
+5. Criação do Motion System.
+6. Redesign da estrutura global.
+7. Redesign individual de todas as páginas.
+8. Redesign de todos os componentes.
+9. Redesign de todos os modais.
+10. Implementação das animações.
+11. Implementação da autonomia.
+12. Otimização de desempenho.
+13. Validação de responsividade.
+14. Testes funcionais e visuais.
+15. Correção dos problemas encontrados.
+16. Avaliação final.
+
+Não termines o trabalho após melhorar apenas a página inicial ou o dashboard.
+
+## 21. Critérios de aceitação
+
+Avalia cada categoria de 0 a 20:
+
+- Direção artística.
+- Identidade visual.
+- Originalidade.
+- Qualidade das animações.
+- Microinterações.
+- Experiência de navegação.
+- Qualidade dos modais.
+- Qualidade dos componentes.
+- Destaques cromáticos.
+- Minimalismo.
+- Autonomia.
+- Consistência.
+- Responsividade.
+- Acessibilidade.
+- Desempenho.
+- Integridade funcional.
+
+Apresenta evidências, capturas de ecrã, resultados de testes e limitações reais.
+
+Corrige os problemas identificados antes de considerar o trabalho concluído.
+
+## 22. Resultado esperado
+
+Quero que a plataforma transmita a mesma sensação de qualidade, inovação e atenção ao detalhe que encontramos ao navegar no website da Apple.
+
+Não quero um template administrativo convencional.
+
+Não quero uma interface estática.
+
+Não quero excesso de botões.
+
+Não quero uma plataforma monocromática.
+
+Não quero animações colocadas apenas para decoração.
+
+Quero uma plataforma viva, inteligente, autónoma, elegante, compacta, interativa e visualmente memorável.
+
+Cada interação deve ser pensada. Cada componente deve ter uma razão para existir. Cada animação deve possuir uma finalidade.
+
+Combina a experiência visual de um website premium com a eficiência de uma plataforma profissional.
+
+Desenvolve um produto digital com identidade própria, preparado para produção e com um nível de acabamento de referência internacional.
+
+================================================================================
+12. Continuar
+Tipo: Mensagem
+================================================================================
+
+´continua
+
+================================================================================
+13. Executar o projeto
+Tipo: Mensagem
+================================================================================
+
+como coloco run??
+
+================================================================================
+14. Melhorar o design e trabalhar localmente
+Tipo: Mensagem
+================================================================================
+
+emlhora o design nao fizeste oq te pedi
+
+Work locallyLocal
+
+================================================================================
+15. Remover atualizar e colocar rascunhos nas notificações
+Tipo: Mensagem
+================================================================================
+
+NAO FIZESTE OQ TE PEDI
+NEM REMOVESTE OS BOTOES DE ATULAIZAR PQ ATUALIZA AUTOMATICAMENTE
+
+OS DE RASCUNHOS APARECE NAS NOTIFICACOES NAO NO SUPERIOR ETC....
+
+================================================================================
+16. Espaços vazios e design compacto
+Tipo: Mensagem
+================================================================================
+
+nao fizeste oq te pedi no design
+tens paginas com espacos vazios
+tens paginas sem design compacto etc...
+tens designs que olho e digo nao tem nada que te ped
+
+================================================================================
+17. Reforço do pedido de design
+Tipo: Mensagem
+================================================================================
+
+nao fizeste oq te pedi de design
+
+================================================================================
+18. PROMPT MASTER — TERCIS PREMIUM UI/UX ENGINEERING
+Tipo: Prompt anexado
+================================================================================
+
+# PROMPT MASTER — TERCIS PREMIUM UI/UX ENGINEERING
+
+## 1. Missão e identidade
+
+Atua como uma equipa sénior de Product Designers, UX Engineers, Motion Designers, Frontend Developers e Software Architects, com experiência equivalente às equipas da Apple, Meta, Stripe, Linear, Vercel e Figma.
+
+A tua missão é transformar o TERCIS numa plataforma SaaS B2B premium, especializada na gestão de orçamentos, clientes, empresas, produtos, documentos e comunicação comercial.
+
+Não quero um dashboard administrativo genérico, um template shadcn básico ou uma simples alteração de cores.
+
+Quero uma plataforma com identidade própria, qualidade comercial internacional, elevada interatividade, autonomia e uma experiência de utilização diferenciadora.
+
+## 2. Investigação de tecnologias e componentes
+
+Antes de implementar, investiga os melhores sistemas de design, repositórios GitHub, bibliotecas de componentes, pacotes NPM e ferramentas de animação disponíveis.
+
+Utiliza como referências:
+
+- Apple Human Interface Guidelines.
+- Meta StyleX.
+- Google Material Design 3.
+- Microsoft Fluent Design.
+- Vercel Geist.
+- Stripe Dashboard.
+- Linear.
+- Notion.
+- Figma.
+- Raycast.
+- Shopify Polaris.
+- HubSpot.
+- Salesforce.
+- Pipedrive.
+- Odoo.
+
+Extrai os melhores princípios de cada plataforma sem copiar diretamente a sua identidade ou utilizar código proprietário sem autorização.
+
+### Bibliotecas de componentes
+
+Investiga e utiliza, quando adequado:
+
+- shadcn/ui
+- Radix UI
+- Base UI
+- React Aria
+- Headless UI
+- Mantine
+- HeroUI
+- Ark UI
+- Ant Design
+
+### Bibliotecas de design premium
+
+- Magic UI — magicui.design
+- Aceternity UI — ui.aceternity.com
+- React Bits — reactbits.dev
+- 21st.dev
+- Motion Primitives
+- Animate UI
+- Kokonut UI
+- Cult UI
+- Origin UI
+- Tailark
+- HyperUI
+- Uiverse
+- Tremor
+
+Consulta os respetivos repositórios, documentação, exemplos e componentes.
+
+Não te limites a recomendar tecnologias. Instala e integra efetivamente os componentes selecionados quando forem compatíveis com o projeto.
+
+Verifica licenças comerciais, segurança, manutenção, compatibilidade e impacto no bundle.
+
+## 3. Stack tecnológica
+
+Preserva a arquitetura existente e aproveita as dependências já instaladas.
+
+Considera as seguintes tecnologias:
+
+| Tecnologia | Responsabilidade |
+|---|---|
+| React | Componentes |
+| TypeScript | Tipagem |
+| Tailwind CSS | Estilos |
+| shadcn/ui | Componentes base |
+| Radix UI ou Base UI | Acessibilidade |
+| Motion | Animações |
+| GSAP | Animações especiais |
+| AutoAnimate | Transições automáticas |
+| Lucide React | Iconografia |
+| TanStack Query | Sincronização de dados |
+| TanStack Table | Tabelas avançadas |
+| TanStack Virtual | Listagens extensas |
+| React Hook Form | Formulários |
+| Zod | Validação |
+| Zustand | Estado local |
+| Recharts | Gráficos |
+| Sonner | Notificações |
+| cmdk | Pesquisa global |
+| dnd-kit | Drag and drop |
+| Storybook | Design System |
+| Playwright | Testes de navegador |
+| Vitest | Testes unitários |
+| axe-core | Acessibilidade |
+
+Não instales todas as bibliotecas indiscriminadamente.
+
+Seleciona a melhor solução para cada responsabilidade, evita redundâncias e preserva o backend Supabase, as políticas RLS e a arquitetura multiempresa.
+
+## 4. Identidade visual obrigatória
+
+Cria uma identidade visual própria denominada **TERCIS UI**.
+
+O design deve apresentar:
+
+- Minimalismo premium.
+- Profundidade visual.
+- Cores de destaque estratégicas.
+- Fundos suaves.
+- Gradientes subtis.
+- Cartões modernos.
+- Tipografia elegante.
+- Iconografia uniforme.
+- Animações naturais.
+- Componentes interativos.
+- Informação contextual.
+- Fotografias de produtos e empresas, quando disponíveis.
+- Excelente aproveitamento do espaço.
+
+Não quero que todas as secções sejam brancas, iguais ou visualmente monótonas.
+
+Utiliza diferentes níveis de superfície para distinguir conteúdo, navegação, ações, indicadores e informação secundária.
+
+## 5. Eliminar espaços vazios e brancos
+
+Esta é uma prioridade máxima.
+
+Identifica e corrige:
+
+- Grandes zonas brancas sem conteúdo.
+- Cartões demasiado altos.
+- Secções demasiado afastadas.
+- Margens exageradas.
+- Formulários desnecessariamente grandes.
+- Tabelas com colunas demasiado largas.
+- Painéis laterais mal aproveitados.
+- Conteúdo demasiado centrado.
+- Páginas que parecem incompletas.
+- Espaços vazios entre componentes.
+
+Implementa:
+
+- CSS Grid responsivo.
+- Bento Grid adaptável.
+- Container Queries.
+- Distribuição inteligente de componentes.
+- Cartões proporcionais ao conteúdo.
+- Painéis contextuais.
+- Layouts de densidade ajustável.
+- Grelhas com colunas de largura flexível.
+- Estados vazios úteis.
+- Redimensionamento responsivo.
+
+Não inventes dados para preencher espaços.
+
+Quando existirem poucos dados, reorganiza o layout naturalmente.
+
+O objetivo é eliminar desperdício de espaço, sem comprometer a legibilidade.
+
+## 6. Corrigir inputs demasiado compridos
+
+Não utilizes width: 100% indiscriminadamente.
+
+Cria tamanhos reutilizáveis de campos:
+
+| Tamanho | Largura indicativa |
+|---|---|
+| XS | 96–120 px |
+| SM | 140–180 px |
+| MD | 200–260 px |
+| LG | 300–400 px |
+| FULL | Largura disponível, quando necessária |
+
+Adapta cada input ao tipo de informação.
+
+- NIF: pequeno.
+- Código postal: pequeno.
+- Quantidade: pequeno.
+- IVA: pequeno.
+- Desconto: pequeno.
+- Preço unitário: pequeno.
+- Referência: médio.
+- Estado: médio.
+- Nome do cliente: médio ou grande.
+- Email: grande.
+- Morada: grande.
+- Observações: largura completa quando necessário.
+
+Organiza formulários em duas, três ou quatro colunas quando existir espaço suficiente.
+
+No telemóvel, adapta os campos para uma coluna ou pequenas grelhas quando forem legíveis.
+
+Nenhum formulário deve parecer uma sequência de inputs gigantes.
+
+## 7. Eliminar sobreposições e colisões
+
+Realiza uma auditoria visual completa.
+
+Corrige todos os casos em que:
+
+- Ícones aparecem por cima de letras.
+- Texto invade outros componentes.
+- Botões se sobrepõem.
+- Inputs ultrapassam os cartões.
+- Labels ficam demasiado próximas dos campos.
+- Badges colidem com títulos.
+- Tabelas ultrapassam o viewport.
+- Dropdowns ficam cortados.
+- Modais saem do ecrã.
+- Tooltips aparecem atrás de componentes.
+- A sidebar interfere com o conteúdo.
+- A topbar fica congestionada.
+- Fotografias deformam cartões.
+- Valores monetários deixam de caber.
+- Textos longos destroem o layout.
+
+Aplica corretamente:
+
+- min-width: 0
+- minmax(0, 1fr)
+- max-width
+- overflow-wrap
+- flex-wrap
+- gap
+- align-items
+- box-sizing
+- aspect-ratio
+- object-fit
+- gestão de z-index
+- portais para menus e modais, quando necessário
+
+Não escondas problemas simplesmente com overflow: hidden.
+
+Identifica a causa e corrige a estrutura.
+
+## 8. Design System — TERCIS UI
+
+Centraliza todos os tokens visuais.
+
+### Espaçamento
+
+Utiliza uma escala consistente:
+
+4, 8, 12, 16, 20, 24 e 32 px.
+
+Evita margens exageradas dentro da área autenticada.
+
+### Componentes reutilizáveis
+
+Cria e normaliza:
+
+- Button
+- IconButton
+- Input
+- CurrencyInput
+- PercentageInput
+- QuantityInput
+- Select
+- Combobox
+- DatePicker
+- Card
+- MetricCard
+- BentoCard
+- StatusBadge
+- DataTable
+- FilterBar
+- Dialog
+- Drawer
+- Dropdown
+- Tooltip
+- Popover
+- CommandPalette
+- FileUpload
+- DocumentPreview
+- ProductCard
+- ClientCard
+- QuoteCard
+- NotificationItem
+- EmptyState
+- Skeleton
+- ActivityTimeline
+- Sidebar
+- Topbar
+
+Cria variantes consistentes para tamanhos, estados, densidade, cores e permissões.
+
+Evita componentes duplicados.
+
+## 9. Dashboard inteligente
+
+Transforma o dashboard num verdadeiro centro de gestão comercial.
+
+Apresenta, conforme os dados reais e permissões:
+
+- Valor total dos orçamentos.
+- Orçamentos pendentes.
+- Orçamentos aprovados.
+- Orçamentos rejeitados.
+- Orçamentos expirados.
+- Taxa de conversão.
+- Evolução comercial.
+- Clientes ativos.
+- Novos clientes.
+- Orçamentos a expirar.
+- Produtos mais utilizados.
+- Atividade recente.
+- Notificações.
+- Tarefas pendentes.
+
+Utiliza Bento Grid, gráficos interativos, sparklines, indicadores de tendência e painéis contextuais.
+
+Os cartões devem ser compactos e proporcionais aos dados.
+
+Não cries gráficos fictícios ou tendências sem informação histórica suficiente.
+
+## 10. Redesign completo da página de orçamentos
+
+Esta é uma das áreas principais do TERCIS.
+
+Cria uma experiência inspirada em Stripe, Linear e aplicações profissionais de gestão comercial.
+
+Inclui:
+
+- Vista em tabela.
+- Vista em cartões.
+- Vista Kanban por estado, quando adequada.
+- Filtros inteligentes.
+- Pesquisa instantânea.
+- Ordenação.
+- Seleção múltipla.
+- Estados visualmente distintos.
+- Valores monetários destacados.
+- Informações do cliente.
+- Datas de criação e validade.
+- Responsável pelo orçamento.
+- Ações contextuais.
+- Pré-visualização rápida.
+- Histórico de alterações.
+
+Ao selecionar um orçamento, permite consultar informação relevante num painel lateral sem abandonar a listagem.
+
+Evita botões repetidos em todas as linhas.
+
+Agrupa ações secundárias num menu contextual.
+
+Preserva os fluxos de notificações, abertura de orçamentos e contexto da empresa e utilizador.
+
+## 11. Editor de orçamentos premium
+
+Reconstrói integralmente a criação e edição de orçamentos.
+
+### Estrutura desktop
+
+Organiza a interface em três zonas:
+
+**Zona principal:**
+- Dados do cliente.
+- Identificação do orçamento.
+- Produtos e serviços.
+- Quantidades.
+- Preços.
+- Descontos.
+- IVA.
+- Observações.
+
+**Painel lateral:**
+- Subtotal.
+- Desconto total.
+- Impostos.
+- Total final.
+- Estado do orçamento.
+- Validade.
+- Pré-visualização.
+- Ações principais.
+
+**Painel contextual, quando necessário:**
+- Histórico.
+- Versões.
+- Anexos.
+- Informações complementares.
+
+Permite que os painéis se adaptem à largura disponível.
+
+### Comportamento inteligente
+
+- Pesquisa rápida de produtos.
+- Preenchimento automático de dados disponíveis.
+- Cálculo imediato dos totais.
+- Adição rápida de linhas.
+- Duplicação de linhas.
+- Ordenação de produtos.
+- Atalhos de teclado.
+- Validação contextual.
+- Indicador de alterações pendentes.
+- Proteção contra perda de alterações.
+- Pré-visualização do documento.
+- Feedback de gravação.
+
+Não alteres os cálculos financeiros existentes sem validar as regras de negócio e arredondamento.
+
+Preserva o controlo de concorrência e versões para evitar substituição acidental de alterações.
+
+## 12. Gestão de clientes
+
+Transforma a página de clientes numa experiência próxima de um CRM premium.
+
+Cada cliente poderá apresentar:
+
+- Nome.
+- Logótipo ou iniciais.
+- Empresa.
+- NIF.
+- Contactos.
+- Estado.
+- Orçamentos associados.
+- Valor acumulado.
+- Última interação.
+- Responsável comercial.
+
+Cria uma página de detalhe com separadores compactos:
+
+- Visão geral.
+- Orçamentos.
+- Contactos.
+- Documentos.
+- Atividade.
+- Comunicação.
+
+Apresenta a informação de forma organizada, sem cartões desnecessariamente grandes.
+
+Inclui ações rápidas para criar orçamento, consultar documentos ou iniciar comunicação autorizada.
+
+## 13. Catálogo de produtos e serviços
+
+Cria um catálogo visual profissional.
+
+Implementa:
+
+- Fotografias.
+- Categorias.
+- Referências.
+- Preços.
+- Unidades.
+- Descrições.
+- Estados.
+- Pesquisa.
+- Filtros.
+- Vista em cartões.
+- Vista em tabela.
+- Painel lateral de detalhes.
+- Upload de fotografias.
+- Pré-visualização.
+- Seleção rápida para orçamentos.
+
+Protege os preços e restantes dados comerciais de acordo com as permissões existentes.
+
+As imagens privadas devem permanecer protegidas pelas regras de armazenamento e autorização.
+
+## 14. Modais, drawers e menus
+
+Redesenha todos os modais.
+
+Cada modal deve ter:
+
+- Título claro.
+- Descrição curta, quando necessária.
+- Dimensão proporcional ao conteúdo.
+- Campos compactos.
+- Botões bem posicionados.
+- Fundo desfocado moderado.
+- Animação suave.
+- Gestão de foco.
+- Navegação por teclado.
+- Validação de formulários.
+- Estado de processamento.
+- Tratamento de erros.
+
+Não utilizes modais gigantes para operações simples.
+
+Utiliza drawers para consultar informação detalhada e modais para ações curtas ou focadas.
+
+Evita confirmações desnecessárias, mantendo proteção nas operações críticas.
+
+## 15. Sidebar e topbar
+
+Cria uma sidebar inspirada em Linear, Raycast e Notion.
+
+Inclui:
+
+- Identidade TERCIS.
+- Identidade da empresa atual.
+- Navegação agrupada.
+- Sidebar recolhível.
+- Ícones consistentes.
+- Indicador da página ativa.
+- Menus contextuais.
+- Pesquisa global.
+- Perfil do utilizador.
+- Definições.
+- Atalhos de teclado.
+
+A topbar deve ser compacta.
+
+Evita colocar demasiados botões, textos ou indicadores na mesma linha.
+
+Cria uma Command Palette com Ctrl+K ou Cmd+K para pesquisar páginas, clientes, orçamentos e produtos autorizados.
+
+Nunca permitas pesquisas entre empresas sem autorização.
+
+## 16. Autonomia e atualização automática
+
+O TERCIS deve funcionar de forma autónoma e reativa.
+
+Elimina, sempre que possível:
+
+- Botões de atualizar.
+- Recarregamentos completos.
+- Ações redundantes.
+- Navegação desnecessária.
+- Formulários repetitivos.
+- Pop-ups excessivos.
+
+Implementa:
+
+- Atualização automática de dados.
+- Invalidação de cache.
+- Sincronização após operações.
+- Pesquisa com debounce.
+- Supabase Realtime, quando adequado.
+- Indicadores de sincronização.
+- Recuperação de erros de rede.
+- Estados de carregamento.
+- Feedback imediato.
+- Notificações contextuais.
+
+Garante que subscrições Realtime, caches e pedidos são corretamente separados por empresa e utilizador.
+
+Não cries atualizações otimistas inseguras em operações financeiras ou alterações de permissões.
+
+## 17. Animações premium
+
+Utiliza Motion, CSS moderno e View Transitions API quando compatíveis.
+
+Implementa:
+
+- Transições suaves entre páginas.
+- Abertura e fecho de modais.
+- Animações de drawers.
+- Menus expansíveis.
+- Sidebar animada.
+- Indicadores numéricos.
+- Gráficos animados.
+- Feedback ao guardar.
+- Microinterações em botões.
+- Seleção de cartões.
+- Skeleton loaders.
+- Transições entre estados.
+- Notificações animadas.
+
+As animações devem ser rápidas, subtis e úteis.
+
+Utiliza durações indicativas entre 120 e 250 ms para interações comuns.
+
+Respeita prefers-reduced-motion.
+
+Não transformes o TERCIS numa plataforma lenta ou cheia de efeitos decorativos.
+
+## 18. Portal do cliente
+
+Cria uma experiência diferenciada para o cliente final.
+
+O portal deve apresentar:
+
+- Orçamentos recebidos.
+- Documentos disponíveis.
+- Estado dos orçamentos.
+- Pré-visualização.
+- Aprovação ou rejeição, conforme o fluxo existente.
+- Comunicação com a empresa.
+- Histórico.
+- Informações relevantes.
+
+O cliente não deve visualizar ferramentas administrativas.
+
+Privilegia simplicidade, confiança, clareza e qualidade visual.
+
+As operações de aprovação e acesso aos documentos devem continuar protegidas pelo backend.
+
+## 19. Chat e notificações
+
+Redesenha o centro de comunicação.
+
+Inclui, conforme as funcionalidades existentes:
+
+- Conversas organizadas.
+- Fotografias ou iniciais.
+- Indicadores de mensagens não lidas.
+- Anexos.
+- Pesquisa.
+- Notificações agrupadas.
+- Estados de leitura.
+- Histórico.
+- Atalhos contextuais.
+- Ligação direta ao orçamento ou cliente associado.
+
+Evita espaços gigantes entre mensagens.
+
+Garante que notificações abrem o orçamento correto, respeitando a empresa atual, o perfil do utilizador e as permissões existentes.
+
+Preserva as correções de concorrência, contexto e versões já implementadas.
+
+## 20. Gestão por perfil
+
+Adapta toda a experiência aos diferentes utilizadores.
+
+### Administrador da plataforma
+
+- Gestão de empresas.
+- Indicadores globais autorizados.
+- Monitorização.
+- Configurações.
+- Gestão administrativa.
+
+### Administrador da empresa
+
+- Gestão de colaboradores.
+- Permissões.
+- Clientes.
+- Orçamentos.
+- Catálogo.
+- Configurações empresariais.
+
+### Colaborador
+
+- Tarefas autorizadas.
+- Clientes atribuídos.
+- Orçamentos.
+- Produtos.
+- Comunicação.
+
+### Cliente
+
+- Portal simplificado.
+- Orçamentos próprios.
+- Documentos autorizados.
+- Comunicação.
+
+A interface deve respeitar as permissões reais do servidor.
+
+Ocultar componentes nunca substitui RLS ou autorização no backend.
+
+## 21. Landing page inspirada na Apple
+
+Redesenha também a página pública do TERCIS.
+
+Cria uma experiência comercial premium com:
+
+- Hero de forte impacto visual.
+- Pré-visualizações reais da plataforma.
+- Animações durante o scroll.
+- Demonstrações interativas.
+- Apresentação dos orçamentos.
+- Apresentação do CRM.
+- Funcionalidades empresariais.
+- Segurança.
+- Comunicação.
+- Benefícios.
+- Planos, quando definidos.
+- Chamadas para ação claras.
+
+Não inventes testemunhos, clientes, certificações ou resultados comerciais.
+
+Utiliza imagens e capturas reais sempre que possível.
+
+## 22. Páginas a rever integralmente
+
+Não deixes nenhuma área com o design antigo sem a identificar.
+
+Revê:
+
+- Landing page.
+- Login.
+- Registo.
+- Recuperação de palavra-passe.
+- MFA.
+- Dashboard.
+- Orçamentos.
+- Criar orçamento.
+- Editar orçamento.
+- Detalhes do orçamento.
+- Clientes.
+- Catálogo.
+- Produtos.
+- Serviços.
+- Documentos.
+- Anexos.
+- Arquivo.
+- Recuperação de registos.
+- Empresas.
+- Colaboradores.
+- Administração.
+- Permissões.
+- Notificações.
+- Chat.
+- Portal do cliente.
+- Perfil.
+- Definições.
+- Segurança.
+- Páginas de erro.
+
+Distingue funcionalidades existentes de funcionalidades ainda não implementadas.
+
+Não cries interfaces falsas ou botões sem funcionalidade.
+
+## 23. Segurança e integridade
+
+O redesign não pode comprometer:
+
+- Isolamento multiempresa.
+- Supabase RLS.
+- Permissões por perfil.
+- MFA.
+- Sessões.
+- Proteção dos preços.
+- Anexos privados.
+- Gestão de versões.
+- Auditoria.
+- Envio de orçamentos por email.
+- Arquivo e recuperação.
+- Portal do cliente.
+- Integridade dos cálculos.
+
+Não exponhas service role keys no frontend.
+
+Não desatives políticas RLS para facilitar o desenvolvimento.
+
+Não utilizes dados empresariais reais em demonstrações públicas.
+
+Mantém as limitações de segurança e infraestrutura identificadas no projeto.
+
+## 24. Auditoria visual automatizada
+
+Utiliza Playwright para testar a interface em:
+
+- 1920 × 1080
+- 1440 × 900
+- 1366 × 768
+- 1280 × 800
+- 1024 × 768
+- 768 × 1024
+- 430 × 932
+- 390 × 844
+- 360 × 800
+
+Testa também nomes de clientes compridos, títulos extensos, valores monetários elevados, muitos produtos, listas vazias e erros de rede.
+
+Verifica:
+
+- Sobreposição de elementos.
+- Overflow horizontal indesejado.
+- Componentes cortados.
+- Inputs desproporcionais.
+- Espaços desperdiçados.
+- Alinhamento.
+- Modais.
+- Dropdowns.
+- Tooltips.
+- Sidebar.
+- Topbar.
+- Tabelas.
+- Cards.
+- Formulários.
+- Contraste.
+- Navegação por teclado.
+
+Utiliza capturas de ecrã e bounding boxes para detetar colisões, distinguindo sobreposições intencionais de defeitos.
+
+Corrige os problemas encontrados antes de concluir.
+
+## 25. Performance
+
+Garante:
+
+- Lazy loading.
+- Code splitting.
+- Tree shaking.
+- Otimização de imagens.
+- Paginação no servidor.
+- Pesquisa eficiente.
+- Virtualização quando necessária.
+- Redução de pedidos duplicados.
+- Gestão adequada de cache.
+- Ausência de erros na consola.
+- Compatibilidade entre navegadores.
+- Acessibilidade WCAG 2.2 AA como objetivo de validação.
+
+Não sacrifiques desempenho por animações.
+
+## 26. Processo de implementação
+
+Executa por fases:
+
+**Fase 1:** auditoria do repositório, componentes, arquitetura e problemas visuais.
+
+**Fase 2:** investigação e seleção de bibliotecas.
+
+**Fase 3:** criação do TERCIS UI Design System.
+
+**Fase 4:** correção de espaços vazios, inputs, colisões e alinhamentos.
+
+**Fase 5:** redesign da sidebar, topbar e dashboard.
+
+**Fase 6:** redesign dos orçamentos e respetivo editor.
+
+**Fase 7:** redesign dos clientes e catálogo.
+
+**Fase 8:** redesign dos restantes módulos administrativos.
+
+**Fase 9:** portal do cliente, chat e notificações.
+
+**Fase 10:** landing page premium.
+
+**Fase 11:** animações, autonomia e sincronização.
+
+**Fase 12:** auditoria visual, testes funcionais, segurança e performance.
+
+Implementa efetivamente o código. Não entregues apenas recomendações ou um plano.
+
+## 27. Regras de desenvolvimento
+
+- Identifica o repositório TERCIS correto e a branch mais atual.
+- Analisa alterações existentes antes de modificar ficheiros.
+- Cria uma branch independente.
+- Preserva funcionalidades e regras de negócio.
+- Evita dependências desnecessárias.
+- Verifica licenças dos componentes importados.
+- Não deixes código duplicado.
+- Não deixes componentes sem funcionalidade.
+- Não introduzas regressões.
+- Executa os testes existentes.
+- Cria novos testes para funcionalidades alteradas.
+- Executa build, lint e typecheck.
+- Cria commits organizados.
+- Submete uma Pull Request.
+- Não faças merge sem validação adequada.
+
+## 28. Avaliação final
+
+Avalia de 0 a 20:
+
+- Qualidade visual.
+- Identidade.
+- Aproveitamento do espaço.
+- Densidade visual.
+- Organização dos inputs.
+- Ausência de sobreposições.
+- UI/UX.
+- Animações.
+- Autonomia.
+- Consistência.
+- Responsividade.
+- Acessibilidade.
+- Performance.
+- Funcionalidade.
+- Segurança.
+- Qualidade do código.
+
+O objetivo é atingir 19/20 ou superior em qualidade visual, com evidências concretas.
+
+Não atribuas notas artificiais nem declares testes que não foram executados.
+
+Entrega:
+
+- Código atualizado.
+- Dependências instaladas.
+- Componentes importados.
+- Documentação.
+- Resultados dos testes.
+- Capturas reais antes e depois.
+- Problemas corrigidos.
+- Limitações identificadas.
+- Ligação para a Pull Request.
+
+**PRIORIDADE ABSOLUTA:**
+
+O TERCIS deve ser uma plataforma premium, rica, compacta, elegante, autónoma e intuitiva.
+
+Sem grandes espaços brancos desperdiçados, sem inputs gigantes, sem ícones sobre textos, sem componentes sobrepostos, sem botões redundantes e sem aparência de template administrativo genérico.
+
+Cada página, componente, formulário, modal e interação deve parecer cuidadosamente desenvolvido por uma equipa profissional de design e engenharia.
+
+================================================================================
+19. Página de orçamentos e rascunhos nas notificações
+Tipo: Mensagem
+================================================================================
+
+melhora ate na pagina dos orcamnetos
+ja agora tudo q for rascunhos aparece nas notificacoes nao no superior etc...
+
+melhora o design
+
+================================================================================
+20. TERCIS — PREMIUM UI/UX REFINEMENT & LAYOUT CORRECTION
+Tipo: Prompt anexado
+================================================================================
+
+# TERCIS — PREMIUM UI/UX REFINEMENT & LAYOUT CORRECTION
+
+## 1. Objetivo principal
+
+Atua como um Senior Product Designer, UX Engineer e Frontend Architect especializado em plataformas SaaS empresariais de elevada qualidade, com experiência em interfaces da Apple, Meta, Linear, Stripe, Vercel e Figma.
+
+Analisa integralmente o projeto TERCIS e as imagens de referência fornecidas.
+
+O design atual apresenta problemas significativos de proporção, distribuição de conteúdo, consistência, densidade visual e aproveitamento do espaço.
+
+A missão é corrigir completamente estes problemas em toda a plataforma, não apenas nas páginas apresentadas.
+
+Não quero alterações superficiais de cores ou sombras. Quero uma reconstrução inteligente da arquitetura visual dos componentes.
+
+## 2. Regras obrigatórias de design
+
+- Eliminar espaços brancos e vazios desnecessários.
+- Eliminar cartões com dimensões inconsistentes.
+- Eliminar inputs desproporcionais.
+- Eliminar modais demasiado grandes para o conteúdo.
+- Eliminar ícones e textos sobrepostos.
+- Eliminar botões desalinhados.
+- Eliminar margens e paddings excessivos.
+- Eliminar grelhas desequilibradas.
+- Eliminar componentes que aparentam estar incompletos.
+- Eliminar textos desnecessariamente pequenos.
+- Eliminar fundos monocromáticos excessivos.
+- Eliminar elementos que não acrescentam valor.
+
+Não confundas minimalismo com ausência de conteúdo.
+
+O design deve ser rico, compacto, equilibrado e profissional, mantendo espaço suficiente para leitura e interação.
+
+## 3. Corrigir todos os modais
+
+A ficha de produto apresentada possui uma altura muito superior à necessária, criando uma enorme zona branca abaixo dos botões.
+
+Corrige este problema em todos os modais da plataforma.
+
+### Regras técnicas
+
+- Utilizar altura automática baseada no conteúdo.
+- Remover alturas fixas desnecessárias.
+- Remover min-height excessivo.
+- Evitar h-screen, h-full e min-h-screen quando não são necessários.
+- Utilizar max-height dependente do viewport.
+- Aplicar scroll apenas ao conteúdo que realmente necessita.
+- Manter o cabeçalho, conteúdo e rodapé corretamente organizados.
+- O rodapé deve aparecer imediatamente após o conteúdo, sem áreas vazias.
+- Adaptar a largura à complexidade da operação.
+- Garantir que o modal permanece dentro do ecrã.
+
+### Dimensões indicativas
+
+- Modal simples: 360–440 px.
+- Modal de confirmação: 320–420 px.
+- Modal de formulário: 480–640 px.
+- Modal de detalhes: 640–900 px.
+- Modal complexo: até 1100 px, apenas quando necessário.
+
+Estas dimensões devem adaptar-se ao dispositivo e ao conteúdo.
+
+### Ficha de produto
+
+Reorganiza a ficha apresentada:
+
+- Cabeçalho compacto com referência, fabricante e categoria.
+- Fotografia maior e mais destacada.
+- Eliminar o excesso de informação repetida.
+- Organizar características técnicas numa grelha compacta.
+- Colocar o custo de compra numa zona claramente identificada.
+- Integrar avisos técnicos de forma discreta.
+- Utilizar separadores compactos para visão geral, características e documentos.
+- Alinhar os botões de edição e fecho.
+- Eliminar integralmente o espaço branco abaixo das ações.
+
+Quando adequado, substituir o modal por um drawer lateral responsivo.
+
+## 4. Reconstruir os cartões do catálogo
+
+Atualmente, os cartões apresentam alturas diferentes devido ao tamanho dos títulos, avisos e características técnicas.
+
+Isto cria uma grelha irregular e espaços vazios entre linhas.
+
+Reconstrói o componente ProductCard.
+
+### Todos os cartões devem possuir
+
+- Estrutura visual consistente.
+- Fotografias com a mesma área de apresentação.
+- Títulos com limites de linhas adequados.
+- Referências alinhadas.
+- Fabricantes na mesma posição.
+- Características técnicas organizadas.
+- Estados de custo consistentes.
+- Botões alinhados horizontalmente.
+- Rodapé na mesma posição.
+- Margens internas iguais.
+
+### Estrutura recomendada
+
+1. Fotografia e identificação do produto.
+2. Nome e referência.
+3. Características técnicas principais.
+4. Informação adicional expansível.
+5. Preço ou estado de custo.
+6. Ações e documentação.
+
+Utiliza CSS Grid ou Flexbox com distribuição interna inteligente.
+
+Aplica alinhamento ao fundo dos cartões utilizando margin-top: auto quando adequado.
+
+Os cartões da mesma linha devem possuir alturas consistentes, sem criar grandes áreas vazias internas.
+
+Não fixes uma altura arbitrária que corte informação importante.
+
+### Fotografias
+
+- Aumentar a dimensão visual dos produtos.
+- Utilizar object-fit: contain.
+- Preservar proporções originais.
+- Criar uma área de imagem consistente.
+- Evitar produtos minúsculos dentro de fundos enormes.
+- Utilizar imagens reais quando disponíveis.
+- Identificar corretamente imagens representativas de famílias de produtos.
+
+### Características adicionais
+
+Não expandir permanentemente todos os detalhes técnicos.
+
+Utilizar drawers, popovers ou secções expansíveis quando adequado, evitando que um único cartão altere toda a estrutura da grelha.
+
+### Grelha responsiva
+
+Adaptar automaticamente o número de colunas à largura disponível e à legibilidade dos cartões.
+
+Não colocar seis cartões por linha quando isso obriga a reduzir excessivamente o texto ou comprimir os conteúdos.
+
+Utilizar repeat(auto-fit, minmax(...)) ou container queries, conforme adequado.
+
+## 5. Reconstruir o chat
+
+O chat atual apresenta uma grande superfície branca praticamente vazia.
+
+Transforma-o numa experiência inspirada no Messenger, WhatsApp Web, Slack e Linear.
+
+### Estrutura
+
+**Painel esquerdo:**
+
+- Pesquisa compacta.
+- Conversas recentes.
+- Fotografias ou iniciais.
+- Última mensagem.
+- Estado de leitura.
+- Filtros.
+- Contactos autorizados.
+
+**Painel central:**
+
+- Cabeçalho da conversa.
+- Histórico de mensagens.
+- Datas e separadores.
+- Anexos.
+- Área de escrita.
+- Ações de comunicação disponíveis.
+
+**Painel direito contextual, quando necessário:**
+
+- Informações do contacto.
+- Empresa.
+- Documentos partilhados.
+- Orçamentos associados.
+- Ficheiros recentes.
+
+### Estado sem conversa selecionada
+
+Quando não existir uma conversa aberta:
+
+- Apresentar um estado vazio visualmente equilibrado.
+- Centralizar o conteúdo de forma proporcional.
+- Utilizar uma ilustração subtil.
+- Apresentar contactos recentes autorizados.
+- Disponibilizar uma ação clara para iniciar uma conversa.
+
+Não deixar um título pequeno no canto superior esquerdo de uma superfície gigante.
+
+Não inventar mensagens ou contactos para preencher espaço.
+
+Quando for adequado e não comprometer a privacidade, permitir restaurar a última conversa consultada.
+
+## 6. Reconstruir a página de criação de orçamentos
+
+A página atual possui três colunas com distribuição desequilibrada e grandes zonas vazias abaixo dos cartões.
+
+Reestrutura completamente o layout.
+
+### Estrutura principal
+
+Criar uma zona principal flexível e um painel financeiro lateral.
+
+A zona principal deverá ocupar aproximadamente 72–78% da largura disponível.
+
+O painel financeiro deverá ocupar aproximadamente 22–28%, respeitando uma largura mínima adequada ao conteúdo.
+
+Em ecrãs mais pequenos, reorganizar automaticamente as colunas.
+
+### Zona principal
+
+Organizar:
+
+- Informações do orçamento.
+- Cliente.
+- Datas.
+- Referência.
+- Setor.
+- Documento comercial público.
+- Quadros e números de série.
+- Produtos e serviços.
+- Ficheiros e fotografias.
+- Observações.
+
+Utilizar uma grelha interna que adapte a posição dos cartões à quantidade de informação.
+
+Evitar criar três colunas verticais independentes que terminam em alturas completamente diferentes.
+
+### Painel financeiro
+
+Preservar o destaque visual do resumo financeiro, mas melhorar a sua estrutura.
+
+- Subtotal alinhado.
+- Descontos alinhados.
+- IVA alinhado.
+- Total final em destaque.
+- Campo de IVA compacto.
+- Label da taxa de IVA numa linha sempre que existir espaço.
+- Checkbox corretamente alinhada.
+- Ações principais proporcionais.
+- Notas internas integradas numa secção coerente.
+- Comportamento sticky apenas quando existe espaço suficiente.
+
+Não permitir que títulos, valores monetários ou labels fiquem divididos incorretamente.
+
+### Barra de ações
+
+Agrupar:
+
+- Voltar.
+- Guardar.
+- Pré-visualizar.
+- Exportar.
+- Submeter para aprovação.
+
+Evitar botões isolados em linhas diferentes sem justificação.
+
+Agrupar ações secundárias num dropdown quando adequado.
+
+Mostrar apenas ações disponíveis para o estado atual do orçamento e para as permissões do utilizador.
+
+## 7. Corrigir todos os inputs
+
+Os inputs devem possuir dimensões proporcionais ao tipo de informação.
+
+Criar variantes reutilizáveis:
+
+| Variante | Largura indicativa |
+|---|---|
+| XS | 72–112 px |
+| SM | 120–160 px |
+| MD | 180–240 px |
+| LG | 280–400 px |
+| FULL | Espaço disponível quando necessário |
+
+### Aplicação
+
+- Quantidade: XS.
+- IVA: XS.
+- Desconto: XS.
+- Preço unitário: SM.
+- NIF: SM.
+- Código postal: SM.
+- Data: SM ou MD.
+- Setor: MD.
+- Referência: MD.
+- Nome do cliente: LG.
+- Email: LG.
+- Morada: FULL quando necessário.
+- Observações: FULL quando necessário.
+
+Não utilizar inputs de largura total indiscriminadamente.
+
+Utilizar grelhas responsivas para organizar os campos lado a lado.
+
+Manter labels acima dos campos ou em posições consistentes.
+
+Nunca permitir que labels fiquem esmagadas, partidas desnecessariamente ou sobrepostas aos inputs.
+
+## 8. Normalizar dimensões e alinhamentos
+
+Criar um Design System único para toda a plataforma.
+
+### Espaçamento
+
+Utilizar uma escala consistente:
+
+- 4 px — pequenos detalhes.
+- 8 px — elementos relacionados.
+- 12 px — distância entre componentes.
+- 16 px — padding normal.
+- 20 px — secções.
+- 24 px — separação entre grupos.
+- 32 px — separação estrutural, quando necessária.
+
+Evitar espaços superiores sem justificação funcional.
+
+### Alturas indicativas
+
+- Inputs: 36–40 px.
+- Botões normais: 36–40 px.
+- Botões compactos: 30–34 px.
+- Icon buttons: 36 × 36 px.
+- Controlos táteis mobile: dimensão adequada à acessibilidade.
+- Linhas de tabela: 44–56 px, dependendo do conteúdo.
+- Separadores: proporcionais à densidade visual.
+
+Todos os componentes da mesma categoria devem utilizar dimensões consistentes.
+
+## 9. Eliminar sobreposição de elementos
+
+Auditar todos os componentes e corrigir:
+
+- Ícones sobre letras.
+- Labels sobre inputs.
+- Badges sobre títulos.
+- Botões sobre outros botões.
+- Elementos fora dos cartões.
+- Textos cortados incorretamente.
+- Dropdowns fora do viewport.
+- Tooltips atrás de componentes.
+- Rodapés sobre conteúdo.
+- Headers sticky sobre formulários.
+- Valores monetários sem espaço.
+- Fotografias sobre informação.
+- Componentes desalinhados em resoluções intermédias.
+
+Utilizar corretamente:
+
+- min-width: 0
+- minmax(0, 1fr)
+- flex-shrink
+- flex-wrap
+- overflow-wrap
+- grid-auto-rows
+- align-items
+- align-self
+- gap
+- box-sizing
+- aspect-ratio
+- object-fit
+- z-index
+- portais acessíveis
+
+Não aplicar overflow: hidden indiscriminadamente para esconder problemas.
+
+Corrigir a causa estrutural de cada colisão.
+
+## 10. Melhorar cores e profundidade visual
+
+O TERCIS apresenta demasiadas superfícies claras com tonalidades muito semelhantes.
+
+Criar uma hierarquia visual mais definida.
+
+Preservar a identidade atual do TERCIS, incluindo os verdes e azuis existentes, mas melhorar a sua aplicação.
+
+Utilizar:
+
+- Fundo principal neutro.
+- Superfícies elevadas para cartões.
+- Fundos contextuais subtis.
+- Verde escuro para destaques estratégicos.
+- Azul para ações principais.
+- Verde para estados positivos.
+- Âmbar para avisos.
+- Vermelho para erros.
+- Gradientes discretos.
+- Sombras leves.
+- Bordas consistentes.
+
+Evitar transformar todos os cartões em caixas brancas ou verdes claras semelhantes.
+
+A cor deve comunicar hierarquia, ação, estado ou contexto.
+
+## 11. Melhorar a tipografia
+
+Atualmente, algumas áreas apresentam textos demasiado pequenos e com pouco destaque.
+
+Normalizar a hierarquia tipográfica:
+
+- Título de página: 24–30 px.
+- Título de secção: 16–20 px.
+- Título de cartão: 14–16 px.
+- Texto normal: 13–14 px.
+- Labels: 12–13 px.
+- Informação secundária: 11–12 px.
+- Indicadores financeiros: 26–36 px.
+
+Utilizar valores responsivos quando adequado.
+
+Não reduzir excessivamente a tipografia para conseguir encaixar mais componentes.
+
+Garantir contraste, legibilidade e consistência.
+
+## 12. Importar componentes premium
+
+Investigar componentes disponíveis em:
+
+- shadcn/ui
+- Radix UI
+- Base UI
+- React Aria
+- Magic UI
+- React Bits
+- Aceternity UI
+- 21st.dev
+- Motion Primitives
+- Animate UI
+- Origin UI
+- Tailark
+- Tremor
+- Lucide
+
+Aproveitar componentes existentes e compatíveis para melhorar:
+
+- Modais.
+- Drawers.
+- Inputs.
+- Comboboxes.
+- Tabs.
+- Cards.
+- Dropdowns.
+- Tooltips.
+- Grelhas.
+- Tabelas.
+- Gráficos.
+- Skeleton loaders.
+- Estados vazios.
+- Animações.
+
+Consultar documentação e repositórios GitHub.
+
+Instalar apenas dependências necessárias, seguras e com licenças compatíveis.
+
+Não introduzir bibliotecas redundantes nem substituir componentes funcionais sem necessidade.
+
+## 13. Aplicar a correção globalmente
+
+Não corrigir apenas as quatro imagens fornecidas.
+
+Auditar todas as páginas, componentes e estados da plataforma:
+
+- Dashboard.
+- Orçamentos.
+- Editor de orçamentos.
+- Clientes.
+- Catálogo.
+- Produtos.
+- Chat.
+- Notificações.
+- Empresas.
+- Colaboradores.
+- Administração.
+- Documentos.
+- Anexos.
+- Definições.
+- Portal do cliente.
+- Login.
+- Landing page.
+- Modais.
+- Drawers.
+- Popovers.
+- Dropdowns.
+- Estados vazios.
+- Estados de carregamento.
+- Estados de erro.
+
+Cada página deve parecer parte do mesmo produto.
+
+## 14. Animações e interatividade
+
+Utilizar animações subtis para:
+
+- Abertura e fecho de modais.
+- Expansão de cartões.
+- Transições entre separadores.
+- Alteração de vistas.
+- Navegação.
+- Feedback ao guardar.
+- Atualização de valores.
+- Menus.
+- Notificações.
+
+As animações não podem causar saltos inesperados de layout, deslocar componentes ou provocar colisões.
+
+Respeitar prefers-reduced-motion.
+
+## 15. Auditoria visual automatizada
+
+Utilizar Playwright para executar uma auditoria visual completa.
+
+Testar as resoluções:
+
+- 1920 × 1080.
+- 1728 × 1117.
+- 1440 × 900.
+- 1366 × 768.
+- 1280 × 800.
+- 1024 × 768.
+- 768 × 1024.
+- 430 × 932.
+- 390 × 844.
+- 360 × 800.
+
+Testar também:
+
+- Zoom do navegador a 125%, 150% e 200%.
+- Nomes de produtos extensos.
+- Referências compridas.
+- Valores monetários elevados.
+- Características técnicas extensas.
+- Modais com pouco conteúdo.
+- Modais com muito conteúdo.
+- Listagens vazias.
+- Listagens com muitos registos.
+- Estados de carregamento.
+- Estados de erro.
+
+Utilizar bounding boxes para detetar colisões não intencionais.
+
+Validar diferenças de altura entre cartões da mesma linha.
+
+Identificar containers com altura excessiva relativamente ao conteúdo.
+
+Verificar overflow horizontal indesejado.
+
+Capturar screenshots reais antes e depois.
+
+Inspecionar visualmente as capturas e corrigir os problemas encontrados.
+
+Não considerar um layout aprovado apenas porque o build terminou sem erros.
+
+## 16. Critérios obrigatórios de aceitação
+
+A implementação só pode ser considerada concluída quando:
+
+- Os modais apresentam dimensões proporcionais ao conteúdo.
+- Não existem grandes espaços brancos sem finalidade.
+- Os cartões da mesma grelha estão alinhados.
+- Os rodapés dos cartões mantêm consistência.
+- As fotografias possuem dimensões adequadas.
+- Os inputs respeitam o tipo de informação.
+- Os botões estão alinhados.
+- Não existem colisões não intencionais entre componentes.
+- As labels são legíveis.
+- O chat apresenta uma distribuição equilibrada.
+- O editor de orçamentos aproveita corretamente o espaço.
+- A interface é responsiva.
+- O design é consistente entre páginas.
+- As funcionalidades existentes continuam operacionais.
+
+## 17. Segurança e preservação funcional
+
+Não comprometer:
+
+- Supabase.
+- RLS.
+- Isolamento multiempresa.
+- Permissões por perfil.
+- MFA.
+- Cálculos financeiros.
+- Preços protegidos.
+- Anexos privados.
+- Gestão de versões.
+- Notificações.
+- Chat.
+- Portal do cliente.
+
+Não alterar regras de negócio apenas para facilitar o redesign.
+
+Não inventar dados ou criar botões sem funcionalidade.
+
+## 18. Execução e entrega
+
+Não entregues apenas recomendações.
+
+Implementa efetivamente as correções no código do TERCIS.
+
+1. Audita os componentes atuais.
+2. Identifica a origem estrutural dos problemas.
+3. Corrige o Design System.
+4. Refatora componentes partilhados.
+5. Corrige os modais.
+6. Reconstrói os cartões do catálogo.
+7. Melhora o chat.
+8. Reconstrói o editor de orçamentos.
+9. Aplica as correções às restantes páginas.
+10. Executa testes funcionais e visuais.
+11. Corrige regressões.
+12. Entrega capturas reais antes e depois.
+
+Cria commits organizados e uma Pull Request independente.
+
+Apresenta os resultados dos testes e os problemas que ainda não foi possível resolver.
+
+**OBJETIVO FINAL:**
+
+Transformar o TERCIS numa plataforma visualmente rica, compacta, elegante, equilibrada e profissional.
+
+Zero espaços desperdiçados. Zero colisões não intencionais. Zero inputs desproporcionais. Zero cartões desalinhados. Zero modais com dimensões injustificadas.
+
+Não preencher espaço artificialmente. Reorganizar inteligentemente a informação para que cada componente tenha uma finalidade, uma dimensão e uma posição adequadas.
+
+Qualidade visual pretendida: 19/20, sustentada por testes e evidências reais.
+
+================================================================================
+21. PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+Tipo: Prompt anexado
+================================================================================
+
+# PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+
+Atua como uma equipa sénior de **Product Designers, UX Engineers e Frontend Developers**, especializada em plataformas SaaS premium, com experiência equivalente a equipas da **Apple, Stripe, Linear, Vercel, Notion e Figma**.
+
+A tua missão é **melhorar globalmente toda a app TERCIS**, não apenas a página dos orçamentos.
+
+O objetivo é transformar a aplicação numa plataforma visualmente **premium, coerente, moderna, bonita e profissional**, com uma linguagem visual única, elegante e consistente em todas as páginas.
+
+---
+
+## 1. Objetivo principal
+
+Quero que melhories toda a interface da app TERCIS com foco em:
+
+- inputs mais bonitos
+- selects, dropdowns e options nada default
+- estados de hover, focus, selected e active visualmente ricos
+- cores consistentes em toda a aplicação
+- destaques visuais bem pensados
+- componentes com identidade
+- melhor aparência geral da UI
+- coerência entre todas as páginas
+- design mais premium e menos genérico
+- melhoria global da experiência visual e interativa
+
+Não quero apenas “arranjar CSS”.
+
+Quero uma **evolução séria do design da aplicação inteira**, com aparência de software premium e não de painel administrativo básico.
+
+---
+
+## 2. Inputs, selects e controlos — prioridade máxima
+
+Atualmente muitos campos parecem demasiado default, simples ou sem identidade.
+
+Quero que todos os componentes de formulário sejam redesenhados com qualidade premium.
+
+### Melhorar todos estes componentes:
+
+- Input
+- Textarea
+- Select
+- Combobox
+- Dropdown
+- Search input
+- Number input
+- Currency input
+- Percentage input
+- Checkbox
+- Radio
+- Switch
+- Date picker
+- Multi-select
+- File upload
+- Inline editable field
+
+### Regras obrigatórias
+
+- Nada de inputs com aspeto default do browser.
+- Nada de selects visivelmente “default”.
+- Nada de focus feio ou azul genérico do sistema.
+- Nada de bordas sem identidade.
+- Nada de campos que mudam de estilo de página para página.
+
+### O que quero visualmente
+
+Cada campo deve ter:
+
+- cantos arredondados bem definidos
+- bordas subtis mas elegantes
+- fundo coerente com a app
+- estados de hover suaves
+- estado de focus premium
+- sombra subtil ou glow controlado no foco
+- ícones integrados quando fizer sentido
+- labels claras e bonitas
+- placeholder discreto mas legível
+- feedback visual moderno em erro, sucesso, loading e disabled
+
+### Focus state
+
+O estado de seleção/focus deve ser bonito, com identidade da marca.
+
+Quero algo do género:
+
+- anel de foco moderno
+- mudança subtil de cor
+- contraste mais forte
+- sensação de componente ativo e premium
+- feedback visual suave e elegante
+
+Não quero aquele aspeto de browser cru e sem design.
+
+### Selects e dropdowns
+
+Os selects têm de deixar de parecer básicos.
+
+Quero:
+
+- trigger elegante
+- ícone de abertura coerente
+- lista flutuante bem desenhada
+- opções com hover bonito
+- opção selecionada visualmente clara
+- separadores de grupos quando necessário
+- scroll bonito
+- pesquisa interna onde fizer sentido
+- animação suave de abertura/fecho
+- suporte para texto longo sem partir o layout
+
+Se existir Radix UI, Base UI, shadcn/ui ou componentes equivalentes, aproveita-os e estiliza-os bem.
+
+---
+
+## 3. Sistema de cores coerente
+
+Quero que a aplicação tenha uma linguagem de cor mais forte e consistente.
+
+Neste momento, a app precisa de mais coerência visual e melhores destaques.
+
+### Criar um sistema de cor global
+
+Define e aplica um sistema de design com:
+
+- cor principal
+- cor secundária
+- cor de destaque
+- fundo principal
+- superfícies elevadas
+- bordas
+- texto principal
+- texto secundário
+- estados positivos
+- estados de aviso
+- estados de erro
+- estados de informação
+
+### Regras
+
+- Todas as páginas devem usar a mesma lógica de cor.
+- Todos os botões, inputs, badges, tabs e cards devem seguir a mesma linguagem.
+- Os destaques devem ser consistentes.
+- Não quero cada secção a parecer de uma app diferente.
+- Evita excesso de verdes muito parecidos e fundos demasiado lavados.
+- Usa contraste suficiente para dar profundidade e hierarquia.
+
+### Aplicação prática
+
+Quero consistência em:
+
+- botões primários
+- botões secundários
+- links
+- tabs ativas
+- badges
+- switches
+- toggles
+- estados selecionados
+- foco dos inputs
+- cards destacados
+- avisos
+- totais financeiros
+- tabelas
+- listas
+- menus
+- modais
+- drawers
+
+---
+
+## 4. Melhorar a identidade visual global da app
+
+Não quero melhorar só o formulário de orçamentos.
+
+Quero uma melhoria **transversal à aplicação inteira**.
+
+### Aplicar redesign a:
+
+- Dashboard
+- Orçamentos
+- Criar orçamento
+- Editar orçamento
+- Itens do orçamento
+- Clientes
+- Catálogo
+- Produtos
+- Chat
+- Notificações
+- Documentos
+- Empresas
+- Utilizadores
+- Administração
+- Definições
+- Modais
+- Drawers
+- Dropdowns
+- Tabelas
+- Tabs
+- Empty states
+- Skeletons
+- Página de login
+- Landing page, se existir
+- Portal do cliente, se existir
+
+Cada uma destas áreas deve parecer parte do mesmo produto.
+
+---
+
+## 5. Design system obrigatório
+
+Cria ou melhora um **Design System global do TERCIS**.
+
+### O design system deve incluir:
+
+#### Cores
+- primary
+- secondary
+- accent
+- success
+- warning
+- danger
+- neutral
+- surface
+- background
+- muted
+
+#### Tipografia
+- títulos de página
+- títulos de secção
+- títulos de cards
+- texto normal
+- labels
+- legendas
+- valores financeiros
+
+#### Espaçamento
+Usar uma escala consistente:
+- 4
+- 8
+- 12
+- 16
+- 20
+- 24
+- 32
+
+#### Raios
+- sm
+- md
+- lg
+- xl
+
+#### Sombras
+- shadow-sm
+- shadow-md
+- shadow-lg
+
+#### Estados
+- default
+- hover
+- active
+- focus
+- selected
+- disabled
+- error
+- success
+
+### Componentes reutilizáveis
+Normalizar:
+
+- Button
+- IconButton
+- Input
+- Textarea
+- Select
+- Combobox
+- Checkbox
+- Radio
+- Switch
+- Card
+- MetricCard
+- SummaryCard
+- Badge
+- Tabs
+- Table
+- Modal
+- Drawer
+- DropdownMenu
+- Tooltip
+- Popover
+- CommandPalette
+- FilterBar
+- SearchBar
+- EmptyState
+- Skeleton
+- NotificationItem
+
+Não quero duplicação de componentes com estilos diferentes para a mesma função.
+
+---
+
+## 6. Melhorar botões, tabs e estados ativos
+
+Os componentes interativos devem parecer mais trabalhados.
+
+### Botões
+Quero botões:
+
+- mais elegantes
+- com pesos visuais coerentes
+- estados bem definidos
+- hover bonito
+- foco bonito
+- loading state bonito
+- ícones alinhados
+- versões primary, secondary, ghost, subtle, destructive
+
+### Tabs
+As tabs devem deixar de parecer blocos básicos.
+
+Melhorar:
+
+- tab ativa
+- hover
+- separação visual
+- estados com badge/contador
+- consistência nas páginas
+
+### Estados ativos e selecionados
+Quero que o utilizador perceba claramente:
+
+- o que está selecionado
+- o que está ativo
+- o que é clicável
+- o que está em foco
+- o que está desativado
+
+Mas sem exageros visuais.
+
+---
+
+## 7. Inputs e layout — beleza + posicionamento
+
+Além de serem mais bonitos, os inputs têm de estar melhor posicionados.
+
+### Corrigir:
+
+- inputs grandes demais
+- inputs fora do sítio
+- campos isolados em colunas enormes
+- distância exagerada entre campos
+- inputs esticados sem necessidade
+- selects mal alinhados
+- labels mal posicionadas
+- componentes com alturas incoerentes
+
+### Regras
+
+- campos pequenos → larguras pequenas
+- campos médios → larguras médias
+- campos importantes → podem crescer
+- moradas e observações → largura maior
+- quantidade, IVA, desconto, preço → compactos
+- cliente, referência, email → médios ou largos
+
+Não usar `w-full` por defeito em tudo.
+
+---
+
+## 8. Profundidade visual e superfícies
+
+Quero mais riqueza visual, sem exagero.
+
+Melhorar:
+
+- cards
+- painéis
+- modais
+- drawers
+- sidebars
+- tabelas
+- blocos financeiros
+
+### Aplicar:
+
+- superfícies diferenciadas
+- subtis diferenças de fundo
+- sombras leves
+- bordas bonitas
+- contraste de camadas
+- realce de secções importantes
+- melhor separação visual entre áreas
+
+Evita que tudo pareça “flat” demais ou tudo da mesma cor.
+
+---
+
+## 9. Microinterações e animações
+
+Quero uma interface mais viva e premium.
+
+Melhorar com microinterações em:
+
+- inputs
+- selects
+- dropdowns
+- tabs
+- switches
+- botões
+- modais
+- drawers
+- tabelas
+- hover de cards
+- notificações
+
+### Regras
+- animações suaves
+- rápidas
+- discretas
+- elegantes
+- sem comprometer performance
+- respeitar `prefers-reduced-motion`
+
+---
+
+## 10. Experiência consistente em toda a app
+
+O utilizador deve sentir que:
+
+- tudo pertence à mesma plataforma
+- os componentes seguem a mesma lógica
+- as cores são sempre coerentes
+- o comportamento dos elementos é previsível
+- a UI é rica e profissional
+
+Não quero:
+- páginas bonitas misturadas com páginas feias
+- formulários trabalhados num sítio e default noutro
+- dropdowns premium num módulo e básicos noutro
+- focus states diferentes em cada página
+
+---
+
+## 11. Tecnologias e bibliotecas
+
+Se o projeto já usar bibliotecas de componentes, aproveita-as.
+
+Se necessário, usa ou melhora com base em:
+
+- shadcn/ui
+- Radix UI
+- Base UI
+- React Aria
+- Lucide
+- Motion
+- cmdk
+- Sonner
+- Tailwind CSS
+- class-variance-authority
+- design tokens próprios
+
+Mas não instales bibliotecas sem necessidade.
+
+A prioridade é:
+1. consistência
+2. beleza
+3. experiência
+4. manutenção
+
+---
+
+## 12. Regras de implementação
+
+- Trabalha sobre a app TERCIS inteira.
+- Não limites a melhoria à página dos orçamentos.
+- Corrige os componentes base na origem.
+- Refatora onde for necessário.
+- Mantém funcionalidade e lógica de negócio.
+- Não quebres permissões.
+- Não quebres RLS.
+- Não alteres cálculos financeiros.
+- Não cries botões falsos.
+- Não deixes páginas por melhorar sem identificar.
+
+---
+
+## 13. Auditoria visual obrigatória
+
+Executa revisão visual completa e corrige:
+
+- inputs feios
+- selects default
+- focus feio
+- cores inconsistentes
+- botões desalinhados
+- sobreposição de elementos
+- campos mal posicionados
+- componentes grandes sem necessidade
+- falta de coerência entre páginas
+
+Testar:
+- desktop
+- tablet
+- mobile
+
+Verificar:
+- hover
+- focus
+- active
+- selected
+- disabled
+- erro
+- loading
+
+---
+
+## 14. Entrega esperada
+
+Entrega:
+
+- código atualizado
+- design system melhorado
+- componentes base refeitos
+- melhorias aplicadas globalmente
+- cores consistentes
+- inputs e selects premium
+- screenshots reais antes e depois
+- lista do que foi corrigido
+- problemas pendentes, se existirem
+
+---
+
+## 15. Objetivo final
+
+Quero que o TERCIS pareça uma plataforma SaaS premium e bem desenhada.
+
+Quero que os inputs e selects sejam **bonitos ao selecionar**, e não componentes default.
+
+Quero que a app tenha **cores coerentes**, **destaques bem aplicados** e uma **identidade visual consistente**.
+
+Quero que o redesign seja **global em toda a app**, e não apenas numa página isolada.
+
+O resultado final deve parecer um produto moderno, elegante, profissional e comercialmente forte.
+
+================================================================================
+22. PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+Tipo: Prompt anexado
+================================================================================
+
+# PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+
+Atua como uma equipa sénior de **Product Designers, UX Engineers e Frontend Developers**, especializada em plataformas SaaS premium, com experiência equivalente a equipas da **Apple, Stripe, Linear, Vercel, Notion e Figma**.
+
+A tua missão é **melhorar globalmente toda a app TERCIS**, não apenas a página dos orçamentos.
+
+O objetivo é transformar a aplicação numa plataforma visualmente **premium, coerente, moderna, bonita e profissional**, com uma linguagem visual única, elegante e consistente em todas as páginas.
+
+---
+
+## 1. Objetivo principal
+
+Quero que melhories toda a interface da app TERCIS com foco em:
+
+- inputs mais bonitos
+- selects, dropdowns e options nada default
+- estados de hover, focus, selected e active visualmente ricos
+- cores consistentes em toda a aplicação
+- destaques visuais bem pensados
+- componentes com identidade
+- melhor aparência geral da UI
+- coerência entre todas as páginas
+- design mais premium e menos genérico
+- melhoria global da experiência visual e interativa
+
+Não quero apenas “arranjar CSS”.
+
+Quero uma **evolução séria do design da aplicação inteira**, com aparência de software premium e não de painel administrativo básico.
+
+---
+
+## 2. Inputs, selects e controlos — prioridade máxima
+
+Atualmente muitos campos parecem demasiado default, simples ou sem identidade.
+
+Quero que todos os componentes de formulário sejam redesenhados com qualidade premium.
+
+### Melhorar todos estes componentes:
+
+- Input
+- Textarea
+- Select
+- Combobox
+- Dropdown
+- Search input
+- Number input
+- Currency input
+- Percentage input
+- Checkbox
+- Radio
+- Switch
+- Date picker
+- Multi-select
+- File upload
+- Inline editable field
+
+### Regras obrigatórias
+
+- Nada de inputs com aspeto default do browser.
+- Nada de selects visivelmente “default”.
+- Nada de focus feio ou azul genérico do sistema.
+- Nada de bordas sem identidade.
+- Nada de campos que mudam de estilo de página para página.
+
+### O que quero visualmente
+
+Cada campo deve ter:
+
+- cantos arredondados bem definidos
+- bordas subtis mas elegantes
+- fundo coerente com a app
+- estados de hover suaves
+- estado de focus premium
+- sombra subtil ou glow controlado no foco
+- ícones integrados quando fizer sentido
+- labels claras e bonitas
+- placeholder discreto mas legível
+- feedback visual moderno em erro, sucesso, loading e disabled
+
+### Focus state
+
+O estado de seleção/focus deve ser bonito, com identidade da marca.
+
+Quero algo do género:
+
+- anel de foco moderno
+- mudança subtil de cor
+- contraste mais forte
+- sensação de componente ativo e premium
+- feedback visual suave e elegante
+
+Não quero aquele aspeto de browser cru e sem design.
+
+### Selects e dropdowns
+
+Os selects têm de deixar de parecer básicos.
+
+Quero:
+
+- trigger elegante
+- ícone de abertura coerente
+- lista flutuante bem desenhada
+- opções com hover bonito
+- opção selecionada visualmente clara
+- separadores de grupos quando necessário
+- scroll bonito
+- pesquisa interna onde fizer sentido
+- animação suave de abertura/fecho
+- suporte para texto longo sem partir o layout
+
+Se existir Radix UI, Base UI, shadcn/ui ou componentes equivalentes, aproveita-os e estiliza-os bem.
+
+---
+
+## 3. Sistema de cores coerente
+
+Quero que a aplicação tenha uma linguagem de cor mais forte e consistente.
+
+Neste momento, a app precisa de mais coerência visual e melhores destaques.
+
+### Criar um sistema de cor global
+
+Define e aplica um sistema de design com:
+
+- cor principal
+- cor secundária
+- cor de destaque
+- fundo principal
+- superfícies elevadas
+- bordas
+- texto principal
+- texto secundário
+- estados positivos
+- estados de aviso
+- estados de erro
+- estados de informação
+
+### Regras
+
+- Todas as páginas devem usar a mesma lógica de cor.
+- Todos os botões, inputs, badges, tabs e cards devem seguir a mesma linguagem.
+- Os destaques devem ser consistentes.
+- Não quero cada secção a parecer de uma app diferente.
+- Evita excesso de verdes muito parecidos e fundos demasiado lavados.
+- Usa contraste suficiente para dar profundidade e hierarquia.
+
+### Aplicação prática
+
+Quero consistência em:
+
+- botões primários
+- botões secundários
+- links
+- tabs ativas
+- badges
+- switches
+- toggles
+- estados selecionados
+- foco dos inputs
+- cards destacados
+- avisos
+- totais financeiros
+- tabelas
+- listas
+- menus
+- modais
+- drawers
+
+---
+
+## 4. Melhorar a identidade visual global da app
+
+Não quero melhorar só o formulário de orçamentos.
+
+Quero uma melhoria **transversal à aplicação inteira**.
+
+### Aplicar redesign a:
+
+- Dashboard
+- Orçamentos
+- Criar orçamento
+- Editar orçamento
+- Itens do orçamento
+- Clientes
+- Catálogo
+- Produtos
+- Chat
+- Notificações
+- Documentos
+- Empresas
+- Utilizadores
+- Administração
+- Definições
+- Modais
+- Drawers
+- Dropdowns
+- Tabelas
+- Tabs
+- Empty states
+- Skeletons
+- Página de login
+- Landing page, se existir
+- Portal do cliente, se existir
+
+Cada uma destas áreas deve parecer parte do mesmo produto.
+
+---
+
+## 5. Design system obrigatório
+
+Cria ou melhora um **Design System global do TERCIS**.
+
+### O design system deve incluir:
+
+#### Cores
+- primary
+- secondary
+- accent
+- success
+- warning
+- danger
+- neutral
+- surface
+- background
+- muted
+
+#### Tipografia
+- títulos de página
+- títulos de secção
+- títulos de cards
+- texto normal
+- labels
+- legendas
+- valores financeiros
+
+#### Espaçamento
+Usar uma escala consistente:
+- 4
+- 8
+- 12
+- 16
+- 20
+- 24
+- 32
+
+#### Raios
+- sm
+- md
+- lg
+- xl
+
+#### Sombras
+- shadow-sm
+- shadow-md
+- shadow-lg
+
+#### Estados
+- default
+- hover
+- active
+- focus
+- selected
+- disabled
+- error
+- success
+
+### Componentes reutilizáveis
+Normalizar:
+
+- Button
+- IconButton
+- Input
+- Textarea
+- Select
+- Combobox
+- Checkbox
+- Radio
+- Switch
+- Card
+- MetricCard
+- SummaryCard
+- Badge
+- Tabs
+- Table
+- Modal
+- Drawer
+- DropdownMenu
+- Tooltip
+- Popover
+- CommandPalette
+- FilterBar
+- SearchBar
+- EmptyState
+- Skeleton
+- NotificationItem
+
+Não quero duplicação de componentes com estilos diferentes para a mesma função.
+
+---
+
+## 6. Melhorar botões, tabs e estados ativos
+
+Os componentes interativos devem parecer mais trabalhados.
+
+### Botões
+Quero botões:
+
+- mais elegantes
+- com pesos visuais coerentes
+- estados bem definidos
+- hover bonito
+- foco bonito
+- loading state bonito
+- ícones alinhados
+- versões primary, secondary, ghost, subtle, destructive
+
+### Tabs
+As tabs devem deixar de parecer blocos básicos.
+
+Melhorar:
+
+- tab ativa
+- hover
+- separação visual
+- estados com badge/contador
+- consistência nas páginas
+
+### Estados ativos e selecionados
+Quero que o utilizador perceba claramente:
+
+- o que está selecionado
+- o que está ativo
+- o que é clicável
+- o que está em foco
+- o que está desativado
+
+Mas sem exageros visuais.
+
+---
+
+## 7. Inputs e layout — beleza + posicionamento
+
+Além de serem mais bonitos, os inputs têm de estar melhor posicionados.
+
+### Corrigir:
+
+- inputs grandes demais
+- inputs fora do sítio
+- campos isolados em colunas enormes
+- distância exagerada entre campos
+- inputs esticados sem necessidade
+- selects mal alinhados
+- labels mal posicionadas
+- componentes com alturas incoerentes
+
+### Regras
+
+- campos pequenos → larguras pequenas
+- campos médios → larguras médias
+- campos importantes → podem crescer
+- moradas e observações → largura maior
+- quantidade, IVA, desconto, preço → compactos
+- cliente, referência, email → médios ou largos
+
+Não usar `w-full` por defeito em tudo.
+
+---
+
+## 8. Profundidade visual e superfícies
+
+Quero mais riqueza visual, sem exagero.
+
+Melhorar:
+
+- cards
+- painéis
+- modais
+- drawers
+- sidebars
+- tabelas
+- blocos financeiros
+
+### Aplicar:
+
+- superfícies diferenciadas
+- subtis diferenças de fundo
+- sombras leves
+- bordas bonitas
+- contraste de camadas
+- realce de secções importantes
+- melhor separação visual entre áreas
+
+Evita que tudo pareça “flat” demais ou tudo da mesma cor.
+
+---
+
+## 9. Microinterações e animações
+
+Quero uma interface mais viva e premium.
+
+Melhorar com microinterações em:
+
+- inputs
+- selects
+- dropdowns
+- tabs
+- switches
+- botões
+- modais
+- drawers
+- tabelas
+- hover de cards
+- notificações
+
+### Regras
+- animações suaves
+- rápidas
+- discretas
+- elegantes
+- sem comprometer performance
+- respeitar `prefers-reduced-motion`
+
+---
+
+## 10. Experiência consistente em toda a app
+
+O utilizador deve sentir que:
+
+- tudo pertence à mesma plataforma
+- os componentes seguem a mesma lógica
+- as cores são sempre coerentes
+- o comportamento dos elementos é previsível
+- a UI é rica e profissional
+
+Não quero:
+- páginas bonitas misturadas com páginas feias
+- formulários trabalhados num sítio e default noutro
+- dropdowns premium num módulo e básicos noutro
+- focus states diferentes em cada página
+
+---
+
+## 11. Tecnologias e bibliotecas
+
+Se o projeto já usar bibliotecas de componentes, aproveita-as.
+
+Se necessário, usa ou melhora com base em:
+
+- shadcn/ui
+- Radix UI
+- Base UI
+- React Aria
+- Lucide
+- Motion
+- cmdk
+- Sonner
+- Tailwind CSS
+- class-variance-authority
+- design tokens próprios
+
+Mas não instales bibliotecas sem necessidade.
+
+A prioridade é:
+1. consistência
+2. beleza
+3. experiência
+4. manutenção
+
+---
+
+## 12. Regras de implementação
+
+- Trabalha sobre a app TERCIS inteira.
+- Não limites a melhoria à página dos orçamentos.
+- Corrige os componentes base na origem.
+- Refatora onde for necessário.
+- Mantém funcionalidade e lógica de negócio.
+- Não quebres permissões.
+- Não quebres RLS.
+- Não alteres cálculos financeiros.
+- Não cries botões falsos.
+- Não deixes páginas por melhorar sem identificar.
+
+---
+
+## 13. Auditoria visual obrigatória
+
+Executa revisão visual completa e corrige:
+
+- inputs feios
+- selects default
+- focus feio
+- cores inconsistentes
+- botões desalinhados
+- sobreposição de elementos
+- campos mal posicionados
+- componentes grandes sem necessidade
+- falta de coerência entre páginas
+
+Testar:
+- desktop
+- tablet
+- mobile
+
+Verificar:
+- hover
+- focus
+- active
+- selected
+- disabled
+- erro
+- loading
+
+---
+
+## 14. Entrega esperada
+
+Entrega:
+
+- código atualizado
+- design system melhorado
+- componentes base refeitos
+- melhorias aplicadas globalmente
+- cores consistentes
+- inputs e selects premium
+- screenshots reais antes e depois
+- lista do que foi corrigido
+- problemas pendentes, se existirem
+
+---
+
+## 15. Objetivo final
+
+Quero que o TERCIS pareça uma plataforma SaaS premium e bem desenhada.
+
+Quero que os inputs e selects sejam **bonitos ao selecionar**, e não componentes default.
+
+Quero que a app tenha **cores coerentes**, **destaques bem aplicados** e uma **identidade visual consistente**.
+
+Quero que o redesign seja **global em toda a app**, e não apenas numa página isolada.
+
+O resultado final deve parecer um produto moderno, elegante, profissional e comercialmente forte.
+
+================================================================================
+23. PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+Tipo: Prompt anexado
+================================================================================
+
+# PROMPT — TERCIS GLOBAL PREMIUM UI REDESIGN
+
+Atua como uma equipa sénior de **Product Designers, UX Engineers e Frontend Developers**, especializada em plataformas SaaS premium, com experiência equivalente a equipas da **Apple, Stripe, Linear, Vercel, Notion e Figma**.
+
+A tua missão é **melhorar globalmente toda a app TERCIS**, não apenas a página dos orçamentos.
+
+O objetivo é transformar a aplicação numa plataforma visualmente **premium, coerente, moderna, bonita e profissional**, com uma linguagem visual única, elegante e consistente em todas as páginas.
+
+---
+
+## 1. Objetivo principal
+
+Quero que melhories toda a interface da app TERCIS com foco em:
+
+- inputs mais bonitos
+- selects, dropdowns e options nada default
+- estados de hover, focus, selected e active visualmente ricos
+- cores consistentes em toda a aplicação
+- destaques visuais bem pensados
+- componentes com identidade
+- melhor aparência geral da UI
+- coerência entre todas as páginas
+- design mais premium e menos genérico
+- melhoria global da experiência visual e interativa
+
+Não quero apenas “arranjar CSS”.
+
+Quero uma **evolução séria do design da aplicação inteira**, com aparência de software premium e não de painel administrativo básico.
+
+---
+
+## 2. Inputs, selects e controlos — prioridade máxima
+
+Atualmente muitos campos parecem demasiado default, simples ou sem identidade.
+
+Quero que todos os componentes de formulário sejam redesenhados com qualidade premium.
+
+### Melhorar todos estes componentes:
+
+- Input
+- Textarea
+- Select
+- Combobox
+- Dropdown
+- Search input
+- Number input
+- Currency input
+- Percentage input
+- Checkbox
+- Radio
+- Switch
+- Date picker
+- Multi-select
+- File upload
+- Inline editable field
+
+### Regras obrigatórias
+
+- Nada de inputs com aspeto default do browser.
+- Nada de selects visivelmente “default”.
+- Nada de focus feio ou azul genérico do sistema.
+- Nada de bordas sem identidade.
+- Nada de campos que mudam de estilo de página para página.
+
+### O que quero visualmente
+
+Cada campo deve ter:
+
+- cantos arredondados bem definidos
+- bordas subtis mas elegantes
+- fundo coerente com a app
+- estados de hover suaves
+- estado de focus premium
+- sombra subtil ou glow controlado no foco
+- ícones integrados quando fizer sentido
+- labels claras e bonitas
+- placeholder discreto mas legível
+- feedback visual moderno em erro, sucesso, loading e disabled
+
+### Focus state
+
+O estado de seleção/focus deve ser bonito, com identidade da marca.
+
+Quero algo do género:
+
+- anel de foco moderno
+- mudança subtil de cor
+- contraste mais forte
+- sensação de componente ativo e premium
+- feedback visual suave e elegante
+
+Não quero aquele aspeto de browser cru e sem design.
+
+### Selects e dropdowns
+
+Os selects têm de deixar de parecer básicos.
+
+Quero:
+
+- trigger elegante
+- ícone de abertura coerente
+- lista flutuante bem desenhada
+- opções com hover bonito
+- opção selecionada visualmente clara
+- separadores de grupos quando necessário
+- scroll bonito
+- pesquisa interna onde fizer sentido
+- animação suave de abertura/fecho
+- suporte para texto longo sem partir o layout
+
+Se existir Radix UI, Base UI, shadcn/ui ou componentes equivalentes, aproveita-os e estiliza-os bem.
+
+---
+
+## 3. Sistema de cores coerente
+
+Quero que a aplicação tenha uma linguagem de cor mais forte e consistente.
+
+Neste momento, a app precisa de mais coerência visual e melhores destaques.
+
+### Criar um sistema de cor global
+
+Define e aplica um sistema de design com:
+
+- cor principal
+- cor secundária
+- cor de destaque
+- fundo principal
+- superfícies elevadas
+- bordas
+- texto principal
+- texto secundário
+- estados positivos
+- estados de aviso
+- estados de erro
+- estados de informação
+
+### Regras
+
+- Todas as páginas devem usar a mesma lógica de cor.
+- Todos os botões, inputs, badges, tabs e cards devem seguir a mesma linguagem.
+- Os destaques devem ser consistentes.
+- Não quero cada secção a parecer de uma app diferente.
+- Evita excesso de verdes muito parecidos e fundos demasiado lavados.
+- Usa contraste suficiente para dar profundidade e hierarquia.
+
+### Aplicação prática
+
+Quero consistência em:
+
+- botões primários
+- botões secundários
+- links
+- tabs ativas
+- badges
+- switches
+- toggles
+- estados selecionados
+- foco dos inputs
+- cards destacados
+- avisos
+- totais financeiros
+- tabelas
+- listas
+- menus
+- modais
+- drawers
+
+---
+
+## 4. Melhorar a identidade visual global da app
+
+Não quero melhorar só o formulário de orçamentos.
+
+Quero uma melhoria **transversal à aplicação inteira**.
+
+### Aplicar redesign a:
+
+- Dashboard
+- Orçamentos
+- Criar orçamento
+- Editar orçamento
+- Itens do orçamento
+- Clientes
+- Catálogo
+- Produtos
+- Chat
+- Notificações
+- Documentos
+- Empresas
+- Utilizadores
+- Administração
+- Definições
+- Modais
+- Drawers
+- Dropdowns
+- Tabelas
+- Tabs
+- Empty states
+- Skeletons
+- Página de login
+- Landing page, se existir
+- Portal do cliente, se existir
+
+Cada uma destas áreas deve parecer parte do mesmo produto.
+
+---
+
+## 5. Design system obrigatório
+
+Cria ou melhora um **Design System global do TERCIS**.
+
+### O design system deve incluir:
+
+#### Cores
+- primary
+- secondary
+- accent
+- success
+- warning
+- danger
+- neutral
+- surface
+- background
+- muted
+
+#### Tipografia
+- títulos de página
+- títulos de secção
+- títulos de cards
+- texto normal
+- labels
+- legendas
+- valores financeiros
+
+#### Espaçamento
+Usar uma escala consistente:
+- 4
+- 8
+- 12
+- 16
+- 20
+- 24
+- 32
+
+#### Raios
+- sm
+- md
+- lg
+- xl
+
+#### Sombras
+- shadow-sm
+- shadow-md
+- shadow-lg
+
+#### Estados
+- default
+- hover
+- active
+- focus
+- selected
+- disabled
+- error
+- success
+
+### Componentes reutilizáveis
+Normalizar:
+
+- Button
+- IconButton
+- Input
+- Textarea
+- Select
+- Combobox
+- Checkbox
+- Radio
+- Switch
+- Card
+- MetricCard
+- SummaryCard
+- Badge
+- Tabs
+- Table
+- Modal
+- Drawer
+- DropdownMenu
+- Tooltip
+- Popover
+- CommandPalette
+- FilterBar
+- SearchBar
+- EmptyState
+- Skeleton
+- NotificationItem
+
+Não quero duplicação de componentes com estilos diferentes para a mesma função.
+
+---
+
+## 6. Melhorar botões, tabs e estados ativos
+
+Os componentes interativos devem parecer mais trabalhados.
+
+### Botões
+Quero botões:
+
+- mais elegantes
+- com pesos visuais coerentes
+- estados bem definidos
+- hover bonito
+- foco bonito
+- loading state bonito
+- ícones alinhados
+- versões primary, secondary, ghost, subtle, destructive
+
+### Tabs
+As tabs devem deixar de parecer blocos básicos.
+
+Melhorar:
+
+- tab ativa
+- hover
+- separação visual
+- estados com badge/contador
+- consistência nas páginas
+
+### Estados ativos e selecionados
+Quero que o utilizador perceba claramente:
+
+- o que está selecionado
+- o que está ativo
+- o que é clicável
+- o que está em foco
+- o que está desativado
+
+Mas sem exageros visuais.
+
+---
+
+## 7. Inputs e layout — beleza + posicionamento
+
+Além de serem mais bonitos, os inputs têm de estar melhor posicionados.
+
+### Corrigir:
+
+- inputs grandes demais
+- inputs fora do sítio
+- campos isolados em colunas enormes
+- distância exagerada entre campos
+- inputs esticados sem necessidade
+- selects mal alinhados
+- labels mal posicionadas
+- componentes com alturas incoerentes
+
+### Regras
+
+- campos pequenos → larguras pequenas
+- campos médios → larguras médias
+- campos importantes → podem crescer
+- moradas e observações → largura maior
+- quantidade, IVA, desconto, preço → compactos
+- cliente, referência, email → médios ou largos
+
+Não usar `w-full` por defeito em tudo.
+
+---
+
+## 8. Profundidade visual e superfícies
+
+Quero mais riqueza visual, sem exagero.
+
+Melhorar:
+
+- cards
+- painéis
+- modais
+- drawers
+- sidebars
+- tabelas
+- blocos financeiros
+
+### Aplicar:
+
+- superfícies diferenciadas
+- subtis diferenças de fundo
+- sombras leves
+- bordas bonitas
+- contraste de camadas
+- realce de secções importantes
+- melhor separação visual entre áreas
+
+Evita que tudo pareça “flat” demais ou tudo da mesma cor.
+
+---
+
+## 9. Microinterações e animações
+
+Quero uma interface mais viva e premium.
+
+Melhorar com microinterações em:
+
+- inputs
+- selects
+- dropdowns
+- tabs
+- switches
+- botões
+- modais
+- drawers
+- tabelas
+- hover de cards
+- notificações
+
+### Regras
+- animações suaves
+- rápidas
+- discretas
+- elegantes
+- sem comprometer performance
+- respeitar `prefers-reduced-motion`
+
+---
+
+## 10. Experiência consistente em toda a app
+
+O utilizador deve sentir que:
+
+- tudo pertence à mesma plataforma
+- os componentes seguem a mesma lógica
+- as cores são sempre coerentes
+- o comportamento dos elementos é previsível
+- a UI é rica e profissional
+
+Não quero:
+- páginas bonitas misturadas com páginas feias
+- formulários trabalhados num sítio e default noutro
+- dropdowns premium num módulo e básicos noutro
+- focus states diferentes em cada página
+
+---
+
+## 11. Tecnologias e bibliotecas
+
+Se o projeto já usar bibliotecas de componentes, aproveita-as.
+
+Se necessário, usa ou melhora com base em:
+
+- shadcn/ui
+- Radix UI
+- Base UI
+- React Aria
+- Lucide
+- Motion
+- cmdk
+- Sonner
+- Tailwind CSS
+- class-variance-authority
+- design tokens próprios
+
+Mas não instales bibliotecas sem necessidade.
+
+A prioridade é:
+1. consistência
+2. beleza
+3. experiência
+4. manutenção
+
+---
+
+## 12. Regras de implementação
+
+- Trabalha sobre a app TERCIS inteira.
+- Não limites a melhoria à página dos orçamentos.
+- Corrige os componentes base na origem.
+- Refatora onde for necessário.
+- Mantém funcionalidade e lógica de negócio.
+- Não quebres permissões.
+- Não quebres RLS.
+- Não alteres cálculos financeiros.
+- Não cries botões falsos.
+- Não deixes páginas por melhorar sem identificar.
+
+---
+
+## 13. Auditoria visual obrigatória
+
+Executa revisão visual completa e corrige:
+
+- inputs feios
+- selects default
+- focus feio
+- cores inconsistentes
+- botões desalinhados
+- sobreposição de elementos
+- campos mal posicionados
+- componentes grandes sem necessidade
+- falta de coerência entre páginas
+
+Testar:
+- desktop
+- tablet
+- mobile
+
+Verificar:
+- hover
+- focus
+- active
+- selected
+- disabled
+- erro
+- loading
+
+---
+
+## 14. Entrega esperada
+
+Entrega:
+
+- código atualizado
+- design system melhorado
+- componentes base refeitos
+- melhorias aplicadas globalmente
+- cores consistentes
+- inputs e selects premium
+- screenshots reais antes e depois
+- lista do que foi corrigido
+- problemas pendentes, se existirem
+
+---
+
+## 15. Objetivo final
+
+Quero que o TERCIS pareça uma plataforma SaaS premium e bem desenhada.
+
+Quero que os inputs e selects sejam **bonitos ao selecionar**, e não componentes default.
+
+Quero que a app tenha **cores coerentes**, **destaques bem aplicados** e uma **identidade visual consistente**.
+
+Quero que o redesign seja **global em toda a app**, e não apenas numa página isolada.
+
+O resultado final deve parecer um produto moderno, elegante, profissional e comercialmente forte.
+
+================================================================================
+24. TERCIS — QUOTATION STUDIO 3.0
+Tipo: Prompt anexado
+================================================================================
+
+# TERCIS — QUOTATION STUDIO 3.0
+## Redesign integral do sistema de orçamentação industrial
+
+### 1. Missão
+
+Atua como uma equipa sénior de Product Designers, UX Engineers, Motion Designers, Software Architects e especialistas em orçamentação industrial.
+
+Transforma integralmente o módulo de orçamentos do TERCIS numa ferramenta comercial premium, inspirada na qualidade das interfaces da Apple, Stripe, Linear, Figma e Vercel.
+
+O objetivo é criar uma das experiências de orçamentação industrial mais intuitivas, rápidas, completas e visualmente cuidadas do mercado.
+
+Não quero uma interface administrativa genérica, nem uma simples alteração de CSS.
+
+Reconstrói os componentes, layouts e fluxos que necessitem de melhoria.
+
+### 2. Problemas atuais a eliminar
+
+Audita e corrige obrigatoriamente:
+
+- Espaços brancos exagerados.
+- Cartões demasiado grandes para o conteúdo.
+- Cartões com alturas inconsistentes dentro da mesma grelha.
+- Inputs compridos e mal posicionados.
+- Selects com aparência default do navegador.
+- Checkboxes pouco elegantes.
+- Seletores de IVA desproporcionais.
+- Ícones sobrepostos a textos.
+- Botões desalinhados.
+- Labels cortadas.
+- Cores inconsistentes.
+- Painéis financeiros demasiado grandes.
+- Tabelas com scroll interno desnecessário.
+- Formulários dispersos.
+- Informação repetida.
+- Botões redundantes.
+- Excesso de cartões dentro de cartões.
+- Falta de hierarquia visual.
+- Elementos que parecem pertencer a aplicações diferentes.
+
+Não escondas estes problemas através de overflow hidden ou da redução exagerada da tipografia.
+
+Corrige a arquitetura visual na origem.
+
+### 3. Identidade visual premium
+
+Preserva a identidade do TERCIS, mas melhora a aplicação das cores.
+
+Utiliza uma paleta coerente baseada em:
+
+- Verde profundo para identidade e destaques.
+- Verde suave para seleção e estados ativos.
+- Neutros ligeiramente quentes para superfícies.
+- Branco para zonas de leitura.
+- Tons escuros para informação financeira importante.
+- Verde semântico para sucesso.
+- Âmbar para avisos.
+- Vermelho para erros e operações destrutivas.
+
+Centraliza as cores em design tokens reutilizáveis.
+
+Evita misturar azuis, verdes e outras cores arbitrariamente.
+
+Cada cor deve ter uma função definida.
+
+Utiliza profundidade visual através de bordas subtis, diferenças entre superfícies, sombras controladas e pequenos destaques.
+
+Não transformes todos os componentes em cartões verdes ou brancos.
+
+### 4. Redesign da página principal de orçamentos
+
+Transforma a listagem num verdadeiro centro de operações comerciais.
+
+Cria um cabeçalho compacto com:
+
+- Título.
+- Número de orçamentos.
+- Pesquisa inteligente.
+- Filtros.
+- Seletor de visualização.
+- Botão de novo orçamento.
+
+Adiciona indicadores compactos:
+
+- Valor total.
+- Valor em negociação.
+- Valor aprovado.
+- Orçamentos pendentes.
+- Orçamentos expirados.
+- Taxa de conversão.
+
+Utiliza exclusivamente dados reais e autorizados.
+
+Permite alternar entre:
+
+- Vista em tabela.
+- Vista em cartões.
+- Vista Kanban por estado.
+
+O seletor de visualização deve ser um segmented control premium, com indicador animado da opção ativa.
+
+#### Tabela profissional
+
+Cada linha poderá apresentar:
+
+- Referência do orçamento.
+- Cliente.
+- Projeto.
+- Responsável.
+- Estado.
+- Data de emissão.
+- Validade.
+- Total.
+- Margem, quando autorizada.
+- Ações contextuais.
+
+Implementa ordenação, paginação no servidor, filtros combinados, pesquisa, seleção múltipla e personalização de colunas.
+
+Ao clicar num orçamento, apresenta um painel lateral com os detalhes principais.
+
+Evita cinco ou seis botões em cada linha.
+
+Agrupa ações secundárias num dropdown premium.
+
+### 5. Novo editor — TERCIS Quotation Studio
+
+Reconstrói completamente a página de criação e edição de orçamentos.
+
+A experiência deve parecer um workspace profissional, não um formulário administrativo gigante.
+
+#### Barra superior
+
+Apresenta:
+
+- Navegação de retorno.
+- Identificação do orçamento.
+- Nome do projeto.
+- Estado.
+- Versão.
+- Indicador de gravação automática.
+- Pré-visualização.
+- Ação principal.
+- Menu de ações adicionais.
+
+Mantém a barra compacta.
+
+Evita descrições longas e botões duplicados.
+
+#### Navegação interna
+
+Cria separadores premium para:
+
+- Visão geral.
+- Artigos e serviços.
+- Quadros elétricos.
+- Custos e rentabilidade.
+- Documentos e anexos.
+- Histórico e versões.
+
+Adapta os separadores às funcionalidades efetivamente disponíveis e às permissões.
+
+Utiliza ícones consistentes, contadores quando úteis e indicador animado da secção ativa.
+
+Não estiques três ou quatro opções por toda a largura do ecrã.
+
+### 6. Arquitetura do layout
+
+Em desktop, utiliza duas zonas principais:
+
+**Workspace principal:** espaço flexível para trabalhar nos dados e artigos.
+
+**Painel financeiro:** aproximadamente 290–340 px, adaptável ao conteúdo e à resolução.
+
+Utiliza CSS Grid com colunas flexíveis e minmax.
+
+Não utilizes três colunas independentes com alturas completamente diferentes.
+
+O conteúdo deve seguir um fluxo natural.
+
+Não forces cartões com pouco conteúdo a preencher a altura disponível.
+
+Permite recolher o painel financeiro quando o utilizador precisar de mais espaço para trabalhar na tabela.
+
+Em tablet, reorganiza os painéis.
+
+Em mobile, transforma o resumo financeiro numa área expansível ou num drawer acessível.
+
+### 7. Reconstrução de todos os inputs
+
+Cria uma família de componentes de formulário premium:
+
+- TextInput.
+- NumberInput.
+- CurrencyInput.
+- PercentageInput.
+- DatePicker.
+- SearchInput.
+- Combobox.
+- Select.
+- MultiSelect.
+- Textarea.
+- Switch.
+- Checkbox.
+- RadioGroup.
+- FileUpload.
+
+Cada componente deve possuir:
+
+- Fundo elegante.
+- Borda subtil.
+- Label bem posicionada.
+- Placeholder legível.
+- Ícones corretamente alinhados.
+- Hover suave.
+- Focus ring com a identidade TERCIS.
+- Animação de transição.
+- Estado selecionado.
+- Estado desativado.
+- Estado de erro.
+- Mensagem de validação contextual.
+
+Não quero elementos visualmente default do navegador.
+
+Utiliza componentes acessíveis e reutilizáveis.
+
+#### Dimensões indicativas
+
+| Campo | Largura desktop |
+|---|---|
+| Quantidade | 72–88 px |
+| IVA | 80–96 px |
+| Desconto | 90–110 px |
+| Acréscimo | 90–110 px |
+| Preço unitário | 110–140 px |
+| Código postal | 110–140 px |
+| NIF | 140–170 px |
+| Data | 150–180 px |
+| Setor | 180–240 px |
+| Referência | 200–320 px |
+| Cliente | 260–400 px |
+| Email | 260–360 px |
+
+Estes valores são referências responsivas, não dimensões rígidas.
+
+Não utilizar w-full indiscriminadamente.
+
+Agrupa inputs relacionados em pequenas grelhas compactas.
+
+Não coloques um input de quantidade numa coluna com 400 px de largura.
+
+### 8. Selects e dropdowns personalizados
+
+Reconstrói integralmente a experiência de seleção.
+
+Todos os selects devem possuir:
+
+- Trigger visualmente elegante.
+- Chevron animado.
+- Estado de abertura destacado.
+- Dropdown com bordas e sombras coerentes.
+- Opções com altura consistente.
+- Hover suave.
+- Opção selecionada com fundo suave e ícone de confirmação.
+- Navegação por teclado.
+- Pesquisa interna quando necessária.
+- Gestão de foco.
+- Posicionamento automático.
+- Tratamento de textos compridos.
+- Animações rápidas.
+
+Utiliza Radix UI, Base UI, shadcn/ui ou os componentes acessíveis já existentes no projeto.
+
+Evita reconstruir manualmente comportamentos complexos quando existirem soluções fiáveis.
+
+#### Seleção de clientes
+
+Apresenta opções enriquecidas com:
+
+- Logótipo ou iniciais.
+- Nome da empresa.
+- NIF.
+- Localização, quando disponível.
+- Estado.
+- Contacto associado.
+
+Permite pesquisar pelo nome, NIF ou email.
+
+Disponibiliza criação rápida de cliente quando autorizada.
+
+#### Seleção de artigos
+
+Apresenta:
+
+- Fotografia.
+- Referência.
+- Nome.
+- Fabricante.
+- Categoria.
+- Custo autorizado.
+- Estado de atualização do preço.
+
+Não utilizes um select tradicional com centenas de referências apresentadas apenas em texto.
+
+### 9. Novo sistema de IVA
+
+Reconstrói completamente o componente de configuração fiscal.
+
+O quadro atual de IVA não deve continuar com uma checkbox tradicional, campos isolados ou labels mal posicionadas.
+
+Cria uma configuração compacta e premium com:
+
+- Switch moderno para incluir ou não IVA.
+- Indicador visual do estado.
+- Seletor personalizado da taxa.
+- Símbolo de percentagem integrado.
+- Atualização imediata dos totais.
+- Informação fiscal contextual quando necessária.
+
+Quando aplicável, suporta taxas por artigo e diferentes regimes fiscais.
+
+As taxas disponíveis devem depender da configuração fiscal e das regras existentes, não de valores arbitrariamente definidos pelo frontend.
+
+Distingue isenção, não aplicação e taxa zero quando forem situações fiscalmente diferentes.
+
+Não alteres os cálculos ou regras fiscais sem validação.
+
+### 10. Resumo financeiro premium
+
+Reconstrói o painel financeiro de raiz.
+
+Não quero um cartão verde gigante com muito espaço vazio e todos os números apresentados com a mesma importância.
+
+Cria uma estrutura compacta com:
+
+**Resumo comercial:**
+
+- Subtotal.
+- Descontos.
+- Acréscimos aplicáveis.
+- IVA.
+- Total final.
+
+**Análise interna, quando autorizada:**
+
+- Custo dos materiais.
+- Mão de obra.
+- Custos indiretos.
+- Custo total.
+- Lucro bruto estimado.
+- Margem bruta.
+- Acréscimo sobre o custo.
+
+Separa visualmente a informação pública da informação interna.
+
+Destaca o total final através de tipografia, cor e contraste.
+
+Cria uma barra de distribuição entre custos e margem quando existirem dados suficientes.
+
+Os valores devem estar alinhados à direita e utilizar algarismos tabulares.
+
+Não permitir que valores monetários grandes sejam cortados ou sobrepostos.
+
+As notas internas devem ficar numa secção própria, compacta e expansível.
+
+Evita repetir botões de pré-visualização e gravação.
+
+### 11. Editor de artigos profissional
+
+Transforma a área dos artigos numa ferramenta de produtividade semelhante a uma folha de cálculo profissional.
+
+Cria uma barra compacta de adição com:
+
+- Combobox pesquisável de artigos.
+- Quantidade.
+- Acréscimo.
+- Desconto.
+- Botão adicionar.
+
+Permite adicionar artigos diretamente através da pesquisa.
+
+Suporta pesquisa por referência, nome, fabricante e categoria.
+
+Quando adequado, apresenta sugestões recentes e favoritos reais do utilizador.
+
+#### Tabela de artigos
+
+Apresenta:
+
+- Fotografia.
+- Referência.
+- Descrição.
+- Fabricante.
+- Quantidade.
+- Unidade.
+- Custo.
+- Acréscimo.
+- Desconto.
+- Preço de venda.
+- IVA.
+- Total.
+
+Adapta as colunas às permissões.
+
+Implementa:
+
+- Edição inline.
+- Navegação por teclado.
+- Seleção múltipla.
+- Duplicação.
+- Reordenação.
+- Agrupamento.
+- Alterações em massa.
+- Ações contextuais.
+- Expansão de características técnicas.
+- Pesquisa dentro do orçamento.
+- Cabeçalho sticky, quando útil.
+
+Não limites a tabela a três linhas visíveis quando existe espaço disponível.
+
+Utiliza virtualização para listas extensas, quando necessária.
+
+Não transformes cada artigo num formulário gigante.
+
+### 12. Grupos de artigos e conjuntos industriais
+
+Permite organizar o orçamento em grupos:
+
+- Quadro elétrico principal.
+- Quadros secundários.
+- Automação.
+- Proteções.
+- Cablagem.
+- Programação.
+- Montagem.
+- Ensaios.
+- Transporte.
+- Outros serviços.
+
+Cada grupo pode apresentar subtotal próprio.
+
+Permite expandir e recolher grupos.
+
+Cria conjuntos de materiais reutilizáveis.
+
+Permite guardar um grupo como template, respeitando as permissões.
+
+Mantém consistência visual entre grupos, linhas e subtotais.
+
+### 13. Importação inteligente de materiais
+
+Integra um fluxo premium de importação de listas de materiais.
+
+Suporta Excel, CSV e ficheiros exportados pelo EPLAN em formatos confirmados como compatíveis.
+
+Cria uma experiência em etapas:
+
+1. Selecionar ficheiro.
+2. Identificar colunas.
+3. Mapear campos.
+4. Encontrar referências.
+5. Validar correspondências.
+6. Confirmar quantidades e custos.
+7. Importar artigos.
+
+Apresenta claramente:
+
+- Referências encontradas.
+- Referências desconhecidas.
+- Duplicados.
+- Custos em falta.
+- Preços desatualizados.
+- Erros de importação.
+
+Nunca assumir automaticamente equivalências técnicas.
+
+Permite validar as sugestões antes de importar.
+
+### 14. Configuração de quadros elétricos
+
+Melhora a gestão de quadros dentro dos orçamentos.
+
+Cada quadro deverá permitir, conforme as funcionalidades existentes:
+
+- Nome.
+- Identificação.
+- Referência.
+- Tipo.
+- Quantidade.
+- Número de série.
+- Dimensões.
+- Lista de materiais.
+- Horas de montagem.
+- Horas de programação.
+- Documentação.
+- Custo.
+- Preço de venda.
+
+Cria cartões compactos e consistentes para os quadros.
+
+Permite duplicar configurações.
+
+Permite guardar modelos reutilizáveis.
+
+Adiciona representação visual 2D quando for útil e existirem dados suficientes.
+
+Não apresentes a estimativa comercial como validação técnica da instalação elétrica.
+
+### 15. Rentabilidade inteligente
+
+Cria uma área avançada de análise financeira.
+
+Permite comparar:
+
+- Custo previsto.
+- Preço de venda.
+- Lucro bruto estimado.
+- Margem.
+- Descontos.
+- Impacto dos acréscimos.
+
+Adiciona simulações de preço e margem sem modificar o orçamento original até confirmação.
+
+Apresenta alertas quando:
+
+- A margem estiver abaixo do limite definido.
+- O orçamento apresentar prejuízo.
+- Existirem artigos sem custo confirmado.
+- Existirem preços desatualizados.
+- O desconto ultrapassar os limites autorizados.
+
+Distingue corretamente margem sobre venda e acréscimo sobre custo.
+
+Utiliza cálculos determinísticos e aritmética decimal adequada.
+
+### 16. Gravação inteligente e autonomia
+
+O editor deve funcionar de forma autónoma.
+
+Implementa ou melhora:
+
+- Gravação automática.
+- Debounce.
+- Indicadores de sincronização.
+- Proteção contra perda de alterações.
+- Gestão de versões.
+- Deteção de conflitos.
+- Recuperação de erros de rede.
+- Atualização automática dos totais.
+- Invalidação de cache.
+- Sincronização entre componentes.
+
+Apresenta estados discretos:
+
+- A guardar.
+- Guardado.
+- Alterações pendentes.
+- Erro de sincronização.
+- Conflito de versão.
+
+Preserva o controlo de concorrência já existente.
+
+Não sobrescrevas silenciosamente alterações de outros utilizadores.
+
+### 17. Histórico e comparação de versões
+
+Cria uma experiência moderna para consultar alterações.
+
+Apresenta:
+
+- Versão.
+- Data.
+- Responsável.
+- Alterações de artigos.
+- Alterações de quantidades.
+- Alterações de preços.
+- Alterações de descontos.
+- Diferenças no total.
+- Estado de aprovação.
+
+Permite comparar duas versões lado a lado.
+
+Utiliza destaques semânticos para valores adicionados, removidos ou alterados.
+
+Preserva a versão efetivamente enviada e aprovada pelo cliente.
+
+### 18. Pré-visualização comercial
+
+Cria um visualizador de propostas profissionais.
+
+Permite consultar o documento sem abandonar o editor.
+
+Apresenta:
+
+- Identidade da empresa.
+- Dados do cliente.
+- Referência.
+- Descrição do projeto.
+- Artigos autorizados.
+- Condições comerciais.
+- Valores.
+- IVA.
+- Total.
+- Validade.
+- Documentação relevante.
+
+Permite visualizar páginas, ajustar zoom e descarregar PDF.
+
+A pré-visualização deve corresponder ao documento efetivamente gerado.
+
+Nunca apresentar custos de compra, margens ou notas internas no documento público.
+
+### 19. Aprovação e envio
+
+Cria um fluxo visual claro para o ciclo comercial.
+
+Estados e transições devem respeitar as regras existentes.
+
+Inclui:
+
+- Rascunho.
+- Revisão interna.
+- Aprovação.
+- Envio ao cliente.
+- Aceitação.
+- Rejeição.
+- Expiração.
+- Arquivo.
+
+Mostra a próxima ação disponível, de acordo com o estado e permissões.
+
+Cria um modal premium para envio de orçamento:
+
+- Destinatário.
+- Assunto.
+- Mensagem.
+- Anexos.
+- Pré-visualização.
+- Confirmação.
+
+Mantém registo do envio e trata falhas corretamente.
+
+### 20. Modais e drawers
+
+Reconstrói todos os modais relacionados com orçamentos.
+
+Nenhum modal deve ocupar mais espaço do que necessita.
+
+Implementa:
+
+- Altura automática.
+- Largura proporcional.
+- Cabeçalhos compactos.
+- Rodapés alinhados.
+- Scroll apenas quando necessário.
+- Gestão de foco.
+- Animações.
+- Confirmações em operações críticas.
+
+Utiliza drawers para consultar detalhes de artigos, clientes, fornecedores, histórico e documentos.
+
+Não abrir modais gigantes para selecionar uma única opção.
+
+### 21. Microinterações premium
+
+Utiliza Motion ou CSS moderno para melhorar:
+
+- Seleção de opções.
+- Abertura de dropdowns.
+- Switches.
+- Tabs.
+- Atualização de totais.
+- Adição de artigos.
+- Expansão de grupos.
+- Abertura de drawers.
+- Gravação.
+- Notificações.
+- Transições entre secções.
+
+Utiliza animações rápidas, suaves e discretas.
+
+Evita animações que provoquem deslocamentos inesperados.
+
+Respeita prefers-reduced-motion.
+
+### 22. Bibliotecas e componentes
+
+Investiga e utiliza soluções compatíveis de:
+
+- shadcn/ui.
+- Radix UI.
+- Base UI.
+- React Aria.
+- Motion.
+- React Bits.
+- Magic UI.
+- Origin UI.
+- 21st.dev.
+- TanStack Table.
+- TanStack Virtual.
+- TanStack Query.
+- Lucide.
+- Recharts.
+- React Hook Form.
+- Zod.
+
+Aproveita as dependências existentes.
+
+Não instales todas as bibliotecas.
+
+Seleciona apenas as necessárias, considerando licença comercial, segurança, manutenção e performance.
+
+### 23. Segurança e integridade
+
+Preserva integralmente:
+
+- Supabase RLS.
+- Isolamento multiempresa.
+- Permissões por perfil.
+- Proteção de preços.
+- Proteção de margens.
+- Documentos privados.
+- Controlo de versões.
+- Auditoria.
+- MFA.
+- Integridade dos cálculos.
+- Notificações.
+- Portal do cliente.
+
+As permissões devem ser validadas no backend.
+
+Não confies apenas em componentes escondidos no frontend.
+
+### 24. Auditoria visual obrigatória
+
+Executa Playwright em:
+
+- 1920 × 1080.
+- 1440 × 900.
+- 1366 × 768.
+- 1280 × 800.
+- 1024 × 768.
+- 768 × 1024.
+- 390 × 844.
+- 360 × 800.
+
+Testa também zoom de 125%, 150% e 200%.
+
+Verifica:
+
+- Colisões entre elementos.
+- Inputs fora do sítio.
+- Cartões desproporcionais.
+- Espaços vazios.
+- Labels cortadas.
+- Dropdowns fora do ecrã.
+- Modais demasiado grandes.
+- Valores monetários compridos.
+- Nomes de artigos extensos.
+- Orçamentos com muitos artigos.
+- Estados vazios.
+- Estados de erro.
+- Navegação por teclado.
+- Contraste.
+
+Inspeciona screenshots reais de todas as secções.
+
+Não considerar a interface aprovada apenas porque o build funciona.
+
+### 25. Implementação
+
+Antes de alterar o código, identifica os componentes e funcionalidades existentes.
+
+Não reconstruas funcionalidades que já estejam corretamente implementadas sem justificação.
+
+Executa o trabalho por etapas:
+
+1. Auditoria visual e funcional.
+2. Reconstrução dos componentes base.
+3. Redesign da listagem.
+4. Redesign do editor.
+5. Redesign dos inputs e seletores.
+6. Reconstrução do resumo financeiro e IVA.
+7. Melhoria da tabela de artigos.
+8. Melhoria dos fluxos industriais.
+9. Pré-visualização e aprovação.
+10. Animações e autonomia.
+11. Testes e correção de regressões.
+12. Auditoria final.
+
+Aplica efetivamente as alterações no repositório.
+
+Cria commits organizados e uma Pull Request independente.
+
+Executa build, lint, typecheck e testes relevantes.
+
+### 26. Entrega e critérios de aceitação
+
+Entrega:
+
+- Código atualizado.
+- Componentes reutilizáveis.
+- Design System consistente.
+- Capturas reais antes e depois.
+- Resultados dos testes.
+- Funcionalidades implementadas.
+- Limitações identificadas.
+- Problemas ainda pendentes.
+
+O resultado final deve apresentar:
+
+- Zero colisões visuais não intencionais.
+- Zero inputs desproporcionais.
+- Zero dropdowns com aparência default.
+- Zero áreas vazias injustificadas.
+- Zero botões sem funcionalidade.
+- Consistência de cores e componentes.
+- Excelente aproveitamento do espaço.
+- Cálculos financeiros validados.
+- Experiência fluida e responsiva.
+
+**OBJETIVO FINAL**
+
+Transformar a área de orçamentos do TERCIS numa ferramenta de trabalho industrial premium, compacta, elegante, autónoma e altamente produtiva.
+
+A qualidade visual deve ser comparável à de produtos comerciais de referência, mas com uma identidade própria.
+
+Cada interação, input, opção, botão, tabela, modal e painel financeiro deve parecer cuidadosamente desenvolvido.
+
+Não entregar apenas um plano. Implementar, testar, corrigir e apresentar evidências reais.
+
+================================================================================
+25. Criar e implementar o Design System TERCIS UI
+Tipo: Mensagem
+================================================================================
+
+Cria e implementa um Design System profissional denominado TERCIS UI.
+
+Preserva a identidade verde da marca, utilizando verdes profundos, destaques suaves e superfícies neutras.
+
+Utiliza como referência inicial:
+- Primary: #203D31
+- Secondary: #427557
+- Accent: #CDE5B5
+- Background: #F3F5F0
+- Surface: #FFFFFF
+- Border: #DCE4DA
+- Success: #298451
+- Warning: #B77920
+- Danger: #C34747
+
+Adapta a paleta após validar contraste e acessibilidade.
+
+Centraliza os tokens de:
+- Cores.
+- Tipografia.
+- Espaçamentos.
+- Bordas.
+- Sombras.
+- Raios.
+- Alturas.
+- Animações.
+- Estados interativos.
+
+Cria variantes consistentes para default, hover, focus, active, selected, disabled, loading, error e success.
+
+Elimina cores arbitrárias espalhadas pelos componentes.
+
+Normaliza botões, inputs, tabelas, cartões, badges, tabs, menus, modais, drawers e notificações.
+
+Utiliza uma escala de espaçamento de 4, 8, 12, 16, 20, 24 e 32 px.
+
+Evita excesso de superfícies brancas, verdes demasiado semelhantes e sombras exageradas.
+
+A cor deve identificar ações, estados, hierarquia ou informação importante.
+
+Aplica o Design System globalmente, incluindo os restantes módulos da aplicação, para garantir que a página de orçamentos não parece pertencer a um produto diferente.
+
+Cria componentes reutilizáveis e documentação técnica das variantes.
+
+================================================================================
+26. Auditoria integral do módulo de orçamentos antes do redesign
+Tipo: Mensagem
+================================================================================
+
+Atua como um Senior Software Architect, Product Designer e QA Engineer.
+
+Analisa integralmente o módulo de orçamentos do TERCIS antes de iniciar qualquer redesign.
+
+Identifica:
+- Componentes existentes e respetivas responsabilidades.
+- Código duplicado.
+- Funcionalidades incompletas.
+- Problemas de arquitetura.
+- Dependências desnecessárias.
+- Erros financeiros.
+- Problemas de permissões.
+- Condições de concorrência.
+- Problemas de gravação.
+- Inputs desproporcionais.
+- Cartões inconsistentes.
+- Espaços vazios.
+- Sobreposições de componentes.
+- Problemas de responsividade.
+- Inconsistências de cores.
+- Componentes com aparência default.
+
+Analisa todas as páginas, separadores, modais e drawers relacionados com orçamentos.
+
+Identifica a origem estrutural de cada problema, apresentando ficheiros, componentes, impacto e solução proposta.
+
+Corrige imediatamente problemas críticos de segurança, perda de dados e integridade financeira.
+
+Preserva as funcionalidades existentes que estejam corretamente implementadas.
+
+Cria uma branch independente e estabelece uma baseline de testes e capturas reais antes das alterações.
+
+Não inventes resultados nem declares funcionalidades como implementadas sem evidências.
+
+================================================================================
+27. Estado das melhorias de código, cores e inputs
+Tipo: Mensagem
+================================================================================
+
+até agora melhoraste o codigo, as cores, e os inputs??
+
+================================================================================
+28. TERCIS — GLOBAL PREMIUM DESIGN SYSTEM & UX REENGINEERING
+Tipo: Prompt anexado
+================================================================================
+
+# TERCIS — GLOBAL PREMIUM DESIGN SYSTEM & UX REENGINEERING
+
+## 1. Identidade e missão
+
+Atua como uma equipa multidisciplinar sénior composta por:
+
+- Product Designers;
+- UX/UI Engineers;
+- Design System Architects;
+- Motion Designers;
+- Frontend Engineers;
+- Accessibility Specialists;
+- Software Architects;
+- Quality Assurance Engineers.
+
+Assume um nível de exigência equivalente às equipas da Apple, Stripe, Linear, Vercel, Figma e Notion.
+
+A tua missão é transformar integralmente o TERCIS numa plataforma SaaS empresarial premium, moderna, compacta, intuitiva, autónoma e visualmente consistente.
+
+Não quero um dashboard genérico, um template administrativo, uma simples alteração de CSS ou uma coleção de componentes sem identidade própria.
+
+Quero um produto com qualidade comercial internacional, preparado para utilização diária por empresas.
+
+Analisa, redesenha, implementa, testa e corrige diretamente o código existente.
+
+## 2. Auditoria integral do projeto
+
+Antes de implementar alterações, percorre todo o repositório e identifica:
+
+- Inconsistências visuais entre páginas;
+- Cards com dimensões desproporcionais;
+- Espaços brancos desperdiçados;
+- Margens e paddings inconsistentes;
+- Componentes duplicados;
+- Inputs demasiado compridos;
+- Botões desnecessários;
+- Ícones desalinhados;
+- Sobreposição de elementos;
+- Problemas de responsividade;
+- Modais mal dimensionados;
+- Scrollbars desnecessárias;
+- Informação repetida;
+- Hierarquia visual deficiente;
+- Funcionalidades com demasiados cliques;
+- Componentes com aparência nativa do navegador;
+- Problemas de acessibilidade;
+- Dependências redundantes;
+- Animações inconsistentes;
+- Problemas de desempenho visual.
+
+Cria um inventário de todas as páginas, componentes, layouts e estados existentes.
+
+Regista evidências visuais antes de iniciar o redesign.
+
+Não assumas que uma página está bem construída simplesmente porque funciona.
+
+## 3. Pesquisa de referências e tecnologias
+
+Investiga documentação oficial, bibliotecas, componentes, sistemas de design e repositórios relevantes.
+
+Utiliza como referências:
+
+- Apple Human Interface Guidelines — minimalismo, profundidade, hierarquia e movimento.
+- Stripe — organização de informação financeira e formulários.
+- Linear — densidade visual, produtividade e navegação.
+- Vercel Geist — consistência, tipografia e componentes.
+- Figma — interatividade e organização de ferramentas complexas.
+- Notion — flexibilidade e simplicidade.
+- Shopify Polaris — experiências empresariais.
+
+Investiga a compatibilidade das seguintes tecnologias:
+
+- shadcn/ui;
+- Radix UI;
+- Base UI;
+- Motion;
+- Magic UI;
+- React Bits;
+- Lucide Icons;
+- Tailwind CSS;
+- React Aria;
+- Floating UI;
+- TanStack Table;
+- TanStack Query.
+
+Verifica versões, licenças, acessibilidade, compatibilidade e impacto no bundle.
+
+Não instales todas as bibliotecas indiscriminadamente. Reutiliza a infraestrutura existente e seleciona apenas as tecnologias que acrescentam valor real.
+
+## 4. Reconstrução da identidade visual
+
+Preserva a identidade verde do TERCIS, elevando-a para um posicionamento empresarial premium.
+
+Utiliza verdes profundos, tons esmeralda, neutros sofisticados e superfícies suaves.
+
+Paleta inicial de referência:
+
+- Primary Green: #166534
+- Deep Green: #14532D
+- Emerald Accent: #10B981
+- Soft Green: #ECFDF5
+- Background: #F7F9F8
+- Surface: #FFFFFF
+- Primary Text: #17231D
+- Secondary Text: #64748B
+- Border: #E2E8E4
+- Success: #15803D
+- Warning: #B45309
+- Error: #DC2626
+- Information: #2563EB
+
+Ajusta os valores finais através de testes de contraste e consistência.
+
+Evita:
+
+- Gradientes excessivos;
+- Sombras demasiado fortes;
+- Cores arbitrárias;
+- Verde aplicado indiscriminadamente;
+- Efeitos glassmorphism exagerados;
+- Elementos decorativos sem função;
+- Interfaces visualmente cansativas.
+
+Utiliza a cor para comunicar ações, estados, prioridades e informação relevante.
+
+## 5. Design tokens centralizados
+
+Cria uma única fonte de verdade para todo o Design System.
+
+Centraliza:
+
+- Cores primitivas e semânticas;
+- Tipografia;
+- Font weights;
+- Line heights;
+- Espaçamentos;
+- Dimensões;
+- Breakpoints;
+- Border radius;
+- Bordas;
+- Sombras;
+- Opacidade;
+- Z-index;
+- Duração das animações;
+- Curvas de transição;
+- Estados interativos;
+- Densidade visual.
+
+Adota uma escala de espaçamento coerente:
+
+4, 8, 12, 16, 20, 24, 32, 40 e 48 px.
+
+Define tokens específicos para:
+
+- Cards;
+- Inputs;
+- Botões;
+- Tabelas;
+- Modais;
+- Sidebar;
+- Toolbars;
+- Cabeçalhos;
+- Popovers;
+- Dropdowns.
+
+Elimina valores arbitrários quando não existe uma justificação técnica ou visual.
+
+Garante consistência entre light mode e dark mode, caso ambos sejam suportados.
+
+## 6. Sistema inteligente de cards — prioridade máxima
+
+Reconstrói integralmente a arquitetura dos cards do TERCIS.
+
+Todos os cards pertencentes à mesma categoria e à mesma grelha devem apresentar dimensões visualmente consistentes.
+
+Cria componentes reutilizáveis:
+
+- BaseCard;
+- MetricCard;
+- StatCard;
+- CustomerCard;
+- QuoteCard;
+- ProductCard;
+- ActivityCard;
+- AnalyticsCard;
+- ActionCard;
+- SettingsCard;
+- NotificationCard;
+- EmptyStateCard;
+- SkeletonCard;
+- CardGrid.
+
+Implementa tamanhos semânticos:
+
+- Compact;
+- Small;
+- Medium;
+- Large;
+- Featured.
+
+Cada categoria deve possuir regras próprias de dimensionamento.
+
+### Regras obrigatórias
+
+- Cards equivalentes devem possuir a mesma largura e altura dentro da mesma linha.
+- Cabeçalhos devem começar na mesma posição.
+- Ícones devem possuir dimensões uniformes.
+- Títulos devem estar alinhados.
+- Valores numéricos devem apresentar hierarquia consistente.
+- Descrições devem possuir limites coerentes.
+- Botões de ação devem estar alinhados na base dos cards.
+- Imagens e thumbnails devem respeitar proporções consistentes.
+- Skeletons devem ocupar o mesmo espaço que o conteúdo final.
+- Cards não devem mudar abruptamente de tamanho durante carregamentos.
+- O comprimento de um título não deve desorganizar toda a grelha.
+- Cards vazios não devem ocupar a mesma altura de um módulo analítico complexo sem necessidade.
+- Nunca cortar informação importante apenas para garantir uma altura fixa.
+
+Utiliza CSS Grid, Flexbox, container queries, minmax(), stretch e alinhamento inteligente de conteúdo.
+
+Evita alturas fixas rígidas que provoquem overflow.
+
+Quando o conteúdo variar, utiliza alturas mínimas por categoria, distribuição flexível do espaço e alinhamento consistente por linha.
+
+Elimina completamente cards gigantes com pouca informação.
+
+Não coloques cards dentro de cards sem uma necessidade funcional real.
+
+## 7. Sistema de grelhas e aproveitamento do espaço
+
+Implementa uma arquitetura de layout responsiva baseada numa grelha de 12 colunas, quando adequada.
+
+Cria componentes estruturais reutilizáveis:
+
+- AppShell;
+- PageContainer;
+- PageHeader;
+- PageToolbar;
+- SectionHeader;
+- ResponsiveGrid;
+- CardGrid;
+- FormGrid;
+- ContentSection;
+- SplitView;
+- DetailPanel;
+- StickyActions.
+
+Define layouts compactos e equilibrados para cada tipo de página.
+
+### Desktop
+
+- Aproveita a área disponível sem esticar indiscriminadamente todos os componentes.
+- Distribui métricas por grelhas equilibradas.
+- Utiliza painéis laterais para informação secundária.
+- Evita secções vazias e margens exageradas.
+- Mantém consistência entre páginas.
+
+### Tablet
+
+- Adapta as grelhas automaticamente.
+- Reorganiza filtros e ações.
+- Evita colisões e perda de informação.
+
+### Mobile
+
+- Prioriza informação essencial.
+- Utiliza drawers e bottom sheets quando adequados.
+- Evita scroll horizontal na página.
+- Mantém áreas de toque acessíveis.
+- Reorganiza ações sem eliminar funcionalidades.
+
+Não utilizes largura total por defeito em inputs, botões ou formulários.
+
+Aplica larguras proporcionais à natureza do conteúdo.
+
+## 8. Eliminação de espaços vazios
+
+Analisa individualmente cada página para reduzir espaço desperdiçado.
+
+Corrige:
+
+- Cabeçalhos demasiado altos;
+- Cards desnecessariamente grandes;
+- Formulários com campos pequenos em linhas completas;
+- Modais com espaço vazio;
+- Secções sem informação útil;
+- Toolbars com demasiado padding;
+- Sidebars demasiado largas;
+- Tabelas com linhas excessivamente altas;
+- Separações exageradas entre elementos;
+- Contentores com min-height desnecessário.
+
+Não confundas minimalismo com ausência de conteúdo.
+
+A interface deve ser compacta, organizada e confortável, sem parecer apertada.
+
+Implementa, quando fizer sentido, modos de densidade:
+
+- Compact;
+- Comfortable;
+- Spacious.
+
+O modo predefinido da aplicação empresarial deve privilegiar produtividade e equilíbrio visual.
+
+## 9. Reconstrução integral dos componentes
+
+Redesenha e normaliza todos os componentes interativos:
+
+- Buttons;
+- Icon buttons;
+- Split buttons;
+- Inputs;
+- Textareas;
+- Selects;
+- Multi-selects;
+- Dropdowns;
+- Comboboxes;
+- Search inputs;
+- Date pickers;
+- Time pickers;
+- Date range pickers;
+- Switches;
+- Checkboxes;
+- Radio groups;
+- Sliders;
+- Tabs;
+- Segmented controls;
+- Badges;
+- Avatars;
+- Breadcrumbs;
+- Pagination;
+- Tooltips;
+- Popovers;
+- Modais;
+- Drawers;
+- Bottom sheets;
+- Cards;
+- Tabelas;
+- File uploads;
+- Progress bars;
+- Skeletons;
+- Toasts;
+- Alertas;
+- Empty states;
+- Command palettes.
+
+Todos os componentes devem possuir variantes, dimensões, estados e regras documentadas.
+
+Não quero elementos com aparência default do navegador.
+
+## 10. Inputs e formulários inteligentes
+
+Reconstrói os formulários com especial atenção à organização e proporção.
+
+Utiliza campos com dimensões adequadas:
+
+- Quantidade: compacto;
+- Código postal: pequeno;
+- NIF: pequeno;
+- Preço: pequeno;
+- Desconto: pequeno;
+- Nome: médio;
+- Email: médio;
+- Morada: grande;
+- Descrição: largura adequada ao conteúdo.
+
+Agrupa campos relacionados na mesma linha quando existir espaço suficiente.
+
+Implementa estados consistentes:
+
+- Default;
+- Hover;
+- Focus;
+- Active;
+- Disabled;
+- Read-only;
+- Loading;
+- Success;
+- Error;
+- Filled.
+
+Adiciona validação contextual, mensagens de erro úteis, sugestões e formatação automática quando adequado.
+
+Não obrigues o utilizador a preencher informação repetida.
+
+Protege alterações não guardadas.
+
+Implementa gravação automática apenas onde seja segura e apropriada, mantendo ações explícitas para operações críticas.
+
+## 11. Dropdowns e menus premium
+
+Redesenha todos os menus de seleção.
+
+Devem incluir, quando relevante:
+
+- Pesquisa instantânea;
+- Ícones;
+- Avatares;
+- Identificação da opção selecionada;
+- Descrições secundárias;
+- Agrupamento de opções;
+- Navegação por teclado;
+- Separadores;
+- Estados vazios;
+- Loading;
+- Seleção múltipla;
+- Posicionamento automático;
+- Animações suaves.
+
+Os menus devem adaptar-se ao espaço disponível e nunca ficar cortados pelo contentor principal.
+
+Não utilizes dropdowns nativos quando prejudicarem a experiência, mantendo sempre a acessibilidade e o comportamento semântico.
+
+## 12. Modais, drawers e popovers
+
+Reconstrói todos os diálogos da plataforma.
+
+Define tamanhos semânticos:
+
+- XS: confirmações rápidas;
+- SM: formulários simples;
+- MD: formulários comuns;
+- LG: operações complexas;
+- XL: edição avançada;
+- Fullscreen: apenas quando realmente necessário.
+
+O tamanho deve adaptar-se ao conteúdo e ao viewport.
+
+Evita:
+
+- Modais gigantes com pouco conteúdo;
+- Scrollbars internas duplicadas;
+- Botões fora do ecrã;
+- Formulários demasiado largos;
+- Modais dentro de modais;
+- Espaço vazio excessivo;
+- Sobreposição de componentes.
+
+Implementa gestão de foco, Escape, retorno do foco, proteção contra perda de alterações e ações principais sempre acessíveis.
+
+Utiliza drawers para pré-visualizações e edição rápida, evitando navegação desnecessária.
+
+## 13. Tabelas empresariais avançadas
+
+Transforma as tabelas em ferramentas profissionais de produtividade.
+
+Implementa, de acordo com cada contexto:
+
+- Cabeçalhos consistentes;
+- Ordenação;
+- Filtros avançados;
+- Pesquisa;
+- Paginação;
+- Seleção múltipla;
+- Ações em lote;
+- Colunas configuráveis;
+- Redimensionamento de colunas;
+- Cabeçalhos sticky;
+- Estados semânticos;
+- Tooltips;
+- Ações contextuais;
+- Exportação;
+- Vistas guardadas;
+- Alternância entre lista e grelha.
+
+Alinha valores monetários e numéricos corretamente.
+
+Evita botões repetidos em todas as linhas quando um menu contextual for suficiente.
+
+Mantém pesquisa, filtros e paginação no servidor quando a arquitetura existente assim o exigir.
+
+Nunca carregues toda a base de dados apenas para preencher uma tabela.
+
+## 14. Botões e redução de ruído visual
+
+Define uma hierarquia clara de ações:
+
+- Primary;
+- Secondary;
+- Outline;
+- Ghost;
+- Destructive;
+- Icon;
+- Contextual.
+
+Cada secção deve possuir uma ação principal claramente identificável.
+
+Elimina botões redundantes, especialmente botões de atualizar quando a sincronização automática for suficiente.
+
+Substitui ações secundárias excessivas por menus contextuais.
+
+Não escondas ações essenciais apenas para tornar a interface visualmente minimalista.
+
+Todos os botões devem apresentar feedback imediato, estados de carregamento e proteção contra submissões duplicadas.
+
+## 15. Motion Design e microinterações
+
+Implementa um sistema de movimento inspirado na qualidade da Apple e Linear.
+
+Adiciona:
+
+- Transições suaves entre estados;
+- Animações de abertura de menus;
+- Microinterações em botões;
+- Feedback de seleção;
+- Animações de confirmação;
+- Skeletons;
+- Transições de layout;
+- Animações de expansão;
+- Feedback de upload;
+- Indicadores de progresso;
+- Animações discretas em gráficos;
+- Feedback de gravação automática.
+
+Utiliza durações curtas e consistentes:
+
+- Microinterações: 100–180 ms;
+- Componentes: 180–250 ms;
+- Transições complexas: 250–350 ms.
+
+Evita animações que atrasem ações.
+
+Prioriza transform e opacity para melhorar desempenho quando aplicável.
+
+Respeita prefers-reduced-motion.
+
+Não transformes uma aplicação empresarial numa demonstração de efeitos visuais.
+
+## 16. Plataforma autónoma e inteligente
+
+Reduz a necessidade de interação manual.
+
+Implementa ou melhora:
+
+- Atualização automática dos dados;
+- Invalidação de cache;
+- Sincronização contextual;
+- Atualizações otimistas quando seguras;
+- Feedback de sincronização;
+- Pesquisa com debounce;
+- Preferências persistentes;
+- Filtros persistentes;
+- Recuperação de rascunhos;
+- Gravação automática controlada;
+- Estados offline;
+- Recuperação de erros;
+- Notificações em tempo real quando suportadas.
+
+Evita polling excessivo e subscrições duplicadas.
+
+Garante consistência dos dados em cenários de concorrência, mudança de empresa e alterações de permissões.
+
+Nunca apresentes uma operação como concluída antes de existir confirmação adequada.
+
+## 17. Redesign obrigatório de todas as páginas
+
+Não limites as alterações à página de orçamentos.
+
+Aplica o Design System globalmente.
+
+### Dashboard
+
+- Métricas compactas e alinhadas.
+- Cards com dimensões consistentes.
+- Gráficos proporcionais.
+- Atividade recente.
+- Ações rápidas.
+- Informação financeira relevante.
+- Eliminação de áreas vazias.
+
+### Orçamentos
+
+- Organização inteligente de informação.
+- Editor de orçamento compacto.
+- Formulários proporcionais.
+- Seleção avançada de produtos.
+- Totais sempre acessíveis.
+- Pré-visualização contextual.
+- Histórico e estados.
+- Feedback de gravação.
+- Gestão de anexos.
+
+### Clientes
+
+- Cards e tabelas consistentes.
+- Informação de contacto organizada.
+- Histórico de orçamentos.
+- Pesquisa avançada.
+- Painel de detalhes.
+- Ações contextuais.
+
+### Catálogo
+
+- Grelhas de produtos uniformes.
+- Imagens com proporções consistentes.
+- Preços e referências alinhados.
+- Categorias.
+- Filtros.
+- Uploads.
+- Gestão de variantes quando suportada.
+
+### Chat
+
+- Conversas organizadas.
+- Pesquisa.
+- Indicadores de estado.
+- Mensagens com hierarquia visual.
+- Anexos.
+- Atualizações em tempo real.
+- Interface responsiva.
+
+### Administração da plataforma
+
+- Gestão de empresas;
+- Utilizadores;
+- Permissões;
+- Auditoria;
+- Segurança;
+- Monitorização;
+- Configurações;
+- Estados operacionais.
+
+### Administração da empresa
+
+- Gestão de colaboradores;
+- Configuração empresarial;
+- Permissões;
+- Personalização;
+- Atividade;
+- Segurança;
+- Preferências.
+
+### Portal do cliente
+
+- Experiência simples e profissional;
+- Consulta de orçamentos;
+- Aprovação e rejeição;
+- Documentos;
+- Comunicação;
+- Histórico;
+- Assinatura digital, caso suportada pela arquitetura e requisitos existentes.
+
+### Autenticação
+
+- Login;
+- Registo;
+- Recuperação de palavra-passe;
+- MFA;
+- Sessões;
+- Convites;
+- Feedback de segurança.
+
+### Landing page
+
+Cria uma experiência comercial premium inspirada na Apple e Stripe.
+
+Utiliza demonstrações reais da plataforma, animações moderadas, imagens do produto, benefícios claros e uma identidade visual consistente.
+
+Evita templates SaaS genéricos e afirmações comerciais sem fundamento.
+
+## 18. Sidebar e navegação global
+
+Reconstrói a navegação principal.
+
+Implementa:
+
+- Sidebar compacta e expansível;
+- Ícones consistentes;
+- Indicadores de página ativa;
+- Grupos de navegação;
+- Pesquisa global;
+- Command palette;
+- Seletor de empresa;
+- Perfil do utilizador;
+- Notificações;
+- Navegação por teclado;
+- Persistência das preferências.
+
+Adapta a navegação às permissões de cada utilizador.
+
+Não apresentes funcionalidades às quais o utilizador não possui acesso.
+
+Mantém consistência entre administração, aplicação empresarial e portal do cliente.
+
+## 19. Uploads e gestão de documentos
+
+Cria componentes premium de carregamento de ficheiros.
+
+Inclui:
+
+- Drag and drop;
+- Pré-visualização;
+- Progresso;
+- Cancelamento;
+- Repetição de carregamentos falhados;
+- Validação de formato e tamanho;
+- Mensagens de erro;
+- Gestão de múltiplos ficheiros;
+- Thumbnails;
+- Estados de análise de segurança, quando disponíveis.
+
+Preserva a segurança dos anexos privados, permissões e isolamento entre empresas.
+
+Nunca exponhas ficheiros privados através de URLs públicas permanentes.
+
+## 20. Acessibilidade e segurança
+
+Valida a conformidade com WCAG 2.2 AA nos fluxos relevantes.
+
+Garante:
+
+- Contraste adequado;
+- Navegação por teclado;
+- Focus visible;
+- Labels;
+- ARIA quando necessário;
+- Compatibilidade com leitores de ecrã;
+- Áreas de interação adequadas;
+- Gestão de foco;
+- Preferência por movimento reduzido;
+- Mensagens de erro acessíveis.
+
+Preserva integralmente:
+
+- Autenticação;
+- MFA;
+- RLS;
+- Isolamento multiempresa;
+- Permissões;
+- Auditoria;
+- Segurança dos anexos;
+- Proteção de dados;
+- Regras de negócio;
+- Integridade dos orçamentos.
+
+O redesign nunca pode introduzir vulnerabilidades ou remover funcionalidades existentes.
+
+## 21. Desempenho frontend
+
+Analisa e otimiza:
+
+- Bundle size;
+- Renderizações desnecessárias;
+- Lazy loading;
+- Code splitting;
+- Cache;
+- Imagens;
+- Fontes;
+- Componentes pesados;
+- Subscrições;
+- Event listeners;
+- Animações;
+- Memory leaks;
+- Layout shifts.
+
+Utiliza virtualização em listas extensas quando necessário.
+
+Não sacrifiques desempenho em troca de efeitos visuais.
+
+Mede o desempenho antes e depois em condições comparáveis.
+
+## 22. Laboratório interno de Design System
+
+Cria uma área de desenvolvimento dedicada à documentação e validação dos componentes.
+
+Inclui:
+
+- Paleta de cores;
+- Tipografia;
+- Espaçamentos;
+- Ícones;
+- Cards;
+- Formulários;
+- Dropdowns;
+- Botões;
+- Modais;
+- Tabelas;
+- Animações;
+- Estados de erro;
+- Estados de carregamento;
+- Exemplos responsivos;
+- Light e dark mode, quando suportados.
+
+Permite visualizar todas as variantes e combinações.
+
+Esta área não deve ficar acessível publicamente em produção sem autorização.
+
+## 23. Validação visual automatizada com Playwright
+
+Executa testes reais nos seguintes viewports:
+
+- 1920 × 1080;
+- 1440 × 900;
+- 1366 × 768;
+- 1024 × 768;
+- 768 × 1024;
+- 430 × 932;
+- 390 × 844;
+- 360 × 800.
+
+Implementa testes automatizados para detetar:
+
+- Overflow horizontal involuntário;
+- Colisões entre elementos;
+- Texto cortado;
+- Botões inacessíveis;
+- Cards desalinhados;
+- Cards equivalentes com alturas inconsistentes;
+- Dropdowns cortados;
+- Modais fora do viewport;
+- Ícones sobrepostos;
+- Scrollbars duplicadas;
+- Layout shifts;
+- Problemas de contraste;
+- Perda de funcionalidades;
+- Erros JavaScript.
+
+Compara dimensões através de boundingBox() e medições reais dos elementos.
+
+Define tolerâncias justificadas para o alinhamento de cards equivalentes.
+
+Testa também títulos longos, valores monetários elevados, listas vazias, imagens ausentes, erros de rede, carregamentos e diferentes permissões.
+
+Distingue sobreposições intencionais de colisões indevidas.
+
+Executa testes de regressão visual e funcional.
+
+## 24. Implementação por fases
+
+Fase 1 — Auditoria e capturas iniciais.
+
+Fase 2 — Design tokens e arquitetura global.
+
+Fase 3 — Reconstrução de componentes base.
+
+Fase 4 — Sistema de cards, grelhas e densidade visual.
+
+Fase 5 — Inputs, dropdowns, formulários e modais.
+
+Fase 6 — Navegação e layout global.
+
+Fase 7 — Migração de todas as páginas.
+
+Fase 8 — Motion Design e interatividade.
+
+Fase 9 — Desempenho, acessibilidade e segurança.
+
+Fase 10 — Testes visuais, funcionais e responsivos.
+
+Fase 11 — Correções de regressões.
+
+Fase 12 — Documentação e entrega final.
+
+Executa as fases consecutivamente.
+
+Não pares depois de criar um plano.
+
+Não pares depois de alterar o dashboard.
+
+Não declares uma fase concluída enquanto existirem problemas identificados por resolver ou sem justificação documentada.
+
+Utiliza uma branch dedicada e commits organizados, preservando o código funcional.
+
+## 25. Critérios obrigatórios de aceitação
+
+O redesign apenas pode ser considerado concluído quando:
+
+- Todas as páginas relevantes tiverem sido auditadas e migradas.
+- Os componentes partilharem o mesmo Design System.
+- Cards equivalentes apresentarem dimensões consistentes.
+- Não existirem espaços desperdiçados sem justificação.
+- Os formulários apresentarem proporções adequadas.
+- Os modais se adaptarem corretamente ao conteúdo.
+- Não existirem colisões visuais indevidas.
+- Não existir overflow horizontal involuntário.
+- As funcionalidades existentes continuarem operacionais.
+- A segurança multiempresa permanecer intacta.
+- Os testes de regressão relevantes passarem.
+- A acessibilidade tiver sido validada.
+- O desempenho tiver sido medido.
+- Existirem capturas reais antes e depois.
+
+Não consideres o redesign concluído apenas porque o build funciona.
+
+## 26. Entrega final obrigatória
+
+Entrega:
+
+1. Relatório da auditoria inicial.
+2. Lista de problemas identificados.
+3. Arquitetura do novo Design System.
+4. Componentes criados e modificados.
+5. Ficheiros alterados.
+6. Dependências adicionadas e respetiva justificação.
+7. Capturas reais antes e depois.
+8. Capturas desktop, tablet e mobile.
+9. Resultados dos testes Playwright.
+10. Resultados de acessibilidade.
+11. Comparação de desempenho.
+12. Problemas encontrados e corrigidos.
+13. Limitações e problemas pendentes.
+14. Avaliação fundamentada de 0 a 20 por categoria.
+15. Pull request com as alterações implementadas.
+
+Não inventes resultados, testes, capturas ou funcionalidades.
+
+Se não conseguires executar uma validação, identifica explicitamente o bloqueio.
+
+## 27. Instrução final
+
+Questiona continuamente cada decisão de design:
+
+- Este card precisa realmente deste tamanho?
+- Existe espaço vazio desnecessário?
+- Este elemento está alinhado com os restantes?
+- Este botão é necessário?
+- Esta ação poderia ser automatizada?
+- Este formulário poderia ser mais compacto?
+- Esta informação poderia estar melhor organizada?
+- Este componente segue o Design System?
+- Esta animação acrescenta valor?
+- Esta interface é suficientemente profissional para um produto SaaS empresarial premium?
+
+Se a resposta revelar um problema, corrige-o.
+
+Não quero apenas uma plataforma bonita.
+
+Quero uma plataforma visualmente sofisticada, tecnicamente sólida, altamente produtiva, consistente, autónoma e preparada para comercialização.
+
+Reconstrói o TERCIS como um produto premium com identidade própria, e não como uma cópia de outras plataformas.
+
+Implementa efetivamente as alterações no código.
+
+================================================================================
+29. Continuar o trabalho em curso
+Tipo: Mensagem
+================================================================================
+
+conitnua oq tavas a fazer
+
+================================================================================
+30. Editor profissional de orçamentação industrial
+Tipo: Mensagem
+================================================================================
+
+Transforma o editor de orçamentos do TERCIS numa ferramenta profissional de orçamentação industrial.
+
+Audita primeiro as funcionalidades existentes e implementa apenas o que estiver em falta ou necessitar de melhoria.
+
+Implementa:
+- Templates reutilizáveis.
+- Duplicação de orçamentos.
+- Grupos de artigos.
+- Conjuntos de materiais.
+- Suborçamentos.
+- Secções personalizadas.
+- Materiais opcionais.
+- Alternativas comerciais.
+- Descontos por artigo e globais.
+- Acréscimos por artigo e globais.
+- Custos de mão de obra.
+- Custos de programação.
+- Custos de montagem.
+- Transporte e deslocações.
+- Consumíveis.
+- Custos indiretos.
+- Datas de validade.
+- Condições de pagamento.
+- Revisões e versões.
+- Comparação entre versões.
+- Histórico de alterações.
+- Aprovação interna.
+- Pré-visualização do documento comercial.
+- Exportação PDF.
+- Envio por email.
+- Acompanhamento da resposta do cliente.
+
+Permite criar orçamentos com centenas ou milhares de artigos sem degradar significativamente a performance.
+
+Implementa edição inline, pesquisa rápida, atalhos de teclado, duplicação de linhas e seleção múltipla.
+
+Garante proteção contra perda de alterações, gravações concorrentes, duplicação acidental e alterações não autorizadas.
+
+O documento comercial público nunca deve expor custos internos, margens ou informações protegidas.
+
+Preserva o isolamento multiempresa e valida todas as operações no backend.
+
+Cria testes para os fluxos completos de criação, edição, aprovação, revisão, envio e arquivo.
+
+================================================================================
+31. Centro de operações comerciais premium
+Tipo: Mensagem
+================================================================================
+
+continua onde tavas e mais isto Reconstrói a página principal de orçamentos como um centro de operações comerciais premium.
+
+Cria um cabeçalho compacto com pesquisa, filtros, ações contextuais e botão de novo orçamento.
+
+Apresenta indicadores reais:
+- Valor total.
+- Valor em negociação.
+- Valor aprovado.
+- Orçamentos pendentes.
+- Orçamentos expirados.
+- Taxa de conversão.
+
+Define claramente o período e critérios de cálculo dos indicadores.
+
+Implementa vistas em tabela, cartões e Kanban, quando compatíveis com o fluxo existente.
+
+Utiliza um segmented control premium para alternar entre vistas.
+
+Melhora as tabelas com:
+- Pesquisa instantânea.
+- Filtros combinados.
+- Ordenação.
+- Paginação no servidor.
+- Seleção múltipla.
+- Personalização de colunas.
+- Estados visualmente distintos.
+- Ações contextuais.
+- Valores financeiros alinhados.
+- Identificação do cliente e responsável.
+- Datas de emissão e validade.
+
+Ao selecionar um orçamento, abre um drawer com os detalhes principais.
+
+Evita apresentar vários botões repetidos em cada linha.
+
+Permite guardar filtros e preferências por utilizador.
+
+Implementa atualização automática após alterações, sem depender de botões de atualizar.
+
+Preserva as permissões e o isolamento multiempresa.
+
+Não inventes métricas nem apresentes informação financeira não autorizada.
+
+================================================================================
+32. Confirmar se todo o trabalho estava concluído
+Tipo: Mensagem
+================================================================================
+
+fizeste tudo oq te pedi ate oq ficou a meio?
+
+================================================================================
+33. Executar o trabalho pendente
+Tipo: Mensagem
+================================================================================
+
+ent faz
+
+================================================================================
+34. Melhoria integral dos quadros elétricos e continuação do trabalho
+Tipo: Mensagem
+================================================================================
+
+Melhora integralmente o módulo de quadros elétricos associado aos orçamentos.
+
+Permite criar e organizar múltiplos quadros dentro do mesmo projeto comercial.
+
+Cada quadro poderá apresentar:
+- Nome.
+- Referência.
+- Tipo.
+- Quantidade.
+- Dimensões.
+- Número de série.
+- Fotografias.
+- Documentação.
+- Materiais.
+- Mão de obra.
+- Programação.
+- Custo.
+- Preço de venda.
+
+Cria cartões compactos com dimensões consistentes.
+
+Permite expandir detalhes, duplicar configurações, guardar modelos e reutilizar conjuntos de materiais.
+
+Organiza os materiais por categorias e zonas do quadro.
+
+Quando existirem dados suficientes, apresenta uma representação visual 2D leve do armário.
+
+Integra os componentes reais do catálogo.
+
+Calcula os subtotais de cada quadro e a contribuição para o orçamento geral.
+
+Permite associar documentos técnicos e fotografias privadas.
+
+Não declares compatibilidade ou conformidade elétrica automaticamente.
+
+O configurador deve auxiliar a orçamentação, mantendo a validação técnica sob responsabilidade de profissionais qualificados.
+
+Preserva as permissões, anexos privados e rastreabilidade das versões.
+
+e continua oq tavas a fazer pq acredito q nao fizeste tudo oq te pedi
+

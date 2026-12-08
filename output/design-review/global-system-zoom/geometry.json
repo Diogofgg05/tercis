@@ -1,0 +1,26 @@
+[
+  {
+    "zoom": 1.25,
+    "width": 1131,
+    "height": 646,
+    "dpr": 1.25,
+    "outerWidth": 1440,
+    "outerHeight": 900
+  },
+  {
+    "zoom": 1.5,
+    "width": 943,
+    "height": 538,
+    "dpr": 1.5,
+    "outerWidth": 1440,
+    "outerHeight": 900
+  },
+  {
+    "zoom": 2,
+    "width": 707,
+    "height": 403,
+    "dpr": 2,
+    "outerWidth": 1440,
+    "outerHeight": 900
+  }
+]
