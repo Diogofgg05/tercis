@@ -1,0 +1,92 @@
+{
+  "version": "0.30.0-rc.4",
+  "date": "2026-11-23",
+  "scope": "local-only",
+  "recovery": {
+    "scope": "two-local-postgres-clusters",
+    "generatedAt": "2026-11-23T18:50:29.474Z",
+    "image": "public.ecr.aws/supabase/postgres:17.12.0.000",
+    "migrations": 69,
+    "sqlRegressions": 59,
+    "tables": 27,
+    "budgetRows": 9,
+    "backupSha256": "f6d6556fe106280280c2b016a924560fd4325a7a87f6437766f40aebc822a7dd",
+    "policiesFunctionsOwnersAndAclsMatch": true,
+    "rlsDenialAfterRestore": true,
+    "archiveFiles": 2,
+    "corruptFileDetected": true,
+    "durationMs": 35463,
+    "independentClusters": true,
+    "independentHost": false,
+    "realAuthService": false,
+    "realStorageApi": false,
+    "productionValidated": false
+  },
+  "catalog": {
+    "records": 894,
+    "illustrated": 400,
+    "withoutPhoto": 494,
+    "withoutVerifiedPhoto": 501,
+    "legacyIllustrated": 7,
+    "exactPhotosVerified": 393,
+    "blockedFamilyPaths": 27,
+    "issues": [],
+    "limits": [
+      "Remaining unique legacy images are not automatically certified by this audit.",
+      "No OCR verification of all photographs or production data is performed."
+    ]
+  },
+  "catalogLookup": {
+    "environment": "local Node.js CPU, editorial catalog; not production latency",
+    "generatedAt": "2026-11-23T18:48:29.087Z",
+    "records": 894,
+    "verifiedPhotos": 393,
+    "samples": 9,
+    "before": {
+      "medianMs": 155.728,
+      "lookupsPerSample": 26820,
+      "resolved": 108000
+    },
+    "after": {
+      "medianMs": 5.285,
+      "lookupsPerSample": 26820,
+      "resolved": 108000
+    },
+    "speedup": 29.47,
+    "allOutputsEquivalent": true
+  },
+  "conversationPreviews": {
+    "scope": "local PostgreSQL with synthetic data and real RLS",
+    "contacts": 200,
+    "messages": 10000,
+    "httpRequestsBefore": 200,
+    "httpRequestsAfter": 1,
+    "executionMs": 300.289
+  },
+  "checks": {
+    "typecheck": "passed",
+    "lint": "passed without warnings",
+    "frontend": {
+      "passed": 84
+    },
+    "releaseVerifier": {
+      "passed": 5
+    },
+    "browserSuites": [
+      "module_integration_phase30",
+      "recovery_pagination_phase30",
+      "messages_batch_phase30",
+      "quote_catalog_design_phase30",
+      "consultation_modal_phase30",
+      "product_photos_phase30",
+      "recovery_operations_phase31"
+    ]
+  },
+  "remaining": [
+    "No independent recovery host has been provided.",
+    "Full hosted Supabase Auth/Storage recovery and MFA-loss drill not performed.",
+    "No production performance measurements or real alert delivery.",
+    "494 references have no photo; seven illustrated references still lack exact-photo verification.",
+    "Batch preview migration exists locally only; legacy fallback remains active without deployment."
+  ]
+}

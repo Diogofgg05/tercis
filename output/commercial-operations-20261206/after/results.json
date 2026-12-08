@@ -1,0 +1,69 @@
+{
+  "scope": "Production components in real Edge with synthetic API; PostgreSQL/RLS tested separately",
+  "checks": [
+    "Optional columns retain readable financial widths and restore without positional layout assumptions",
+    "Three production views, separate approved/accepted/rejected indicators and full-scope criteria",
+    "Evolution table and actionable grouped alerts with explicit reference thresholds",
+    "Drawer current version, items, permitted workflow and edit action; private files remain protected",
+    "275 quotes: 17-row cursor page does not truncate global metrics; bounded multiselection and billion-euro values",
+    "Server pagination expands loaded rows without changing the full cohort",
+    "A delayed high-value response cannot overwrite a newer filtered aggregate",
+    "Instant search and saved filter restore apply to rows and metrics together",
+    "Status filter recalculates conversion using decisions, not a loaded partial page",
+    "Failed server aggregation clears figures and offers manual recovery, no partial fallback",
+    "Profile change clears private financial aggregates, columns and user-specific view preferences",
+    "View preference restores for the original account and role",
+    "Customer route has no internal operations metrics or private margins"
+  ],
+  "audits": [
+    {
+      "state": "configured-columns",
+      "violations": []
+    },
+    {
+      "state": "table-1440",
+      "violations": []
+    },
+    {
+      "state": "cards-1440",
+      "violations": []
+    },
+    {
+      "state": "board-1440",
+      "violations": []
+    },
+    {
+      "state": "board-390",
+      "violations": []
+    },
+    {
+      "state": "table-390",
+      "violations": []
+    },
+    {
+      "state": "cards-390",
+      "violations": []
+    },
+    {
+      "state": "insights-expanded",
+      "violations": []
+    },
+    {
+      "state": "drawer-draft",
+      "violations": []
+    },
+    {
+      "state": "large-values-long-names",
+      "violations": []
+    },
+    {
+      "state": "collaborator",
+      "violations": []
+    },
+    {
+      "state": "client",
+      "violations": []
+    }
+  ],
+  "pageErrors": []
+}

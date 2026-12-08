@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {webcrypto} from 'node:crypto';
+import vm from 'node:vm';
+import ts from 'typescript';
+const source=(await readFile(new URL('../../supabase/functions/quote-email-webhook/index.ts',import.meta.url),'utf8')).replace(/import\s*\{\s*createClient\s*\}[^;]+;/,'');
+const context={crypto:webcrypto,atob,TextEncoder,Request,Response,Date,Deno:{serve(fn){this.handler=fn;}}};
+vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText+'\nglobalThis.verifySignature=verify;',context);
+test('webhook uses real HMAC-SHA256 verification and rejects altered or expired payloads',async()=>{
+ const bytes=new TextEncoder().encode('test-only-signing-secret');
+ const key=await webcrypto.subtle.importKey('raw',bytes,{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const payload='{"type":"email.delivered"}',id='test-delivery',timestamp=String(Math.floor(Date.now()/1000));
+ const signature=Buffer.from(await webcrypto.subtle.sign('HMAC',key,new TextEncoder().encode(`${id}.${timestamp}.${payload}`))).toString('base64');
+ const request=time=>new Request('https://example.test/webhook',{method:'POST',headers:{'svix-id':id,'svix-timestamp':time,'svix-signature':'v1,invalid v1,'+signature}});
+ const secret='whsec_'+Buffer.from(bytes).toString('base64');
+ assert.equal(await context.verifySignature(request(timestamp),payload,secret),true);
+ assert.equal(await context.verifySignature(request(timestamp),payload+'changed',secret),false);
+ assert.equal(await context.verifySignature(request(String(Number(timestamp)-301)),payload,secret),false);
+});

@@ -1,194 +1,113 @@
-import React, { useState } from 'react';
-import { Zap, Mail, Lock, User, Eye, EyeOff, AlertCircle } from 'lucide-react';
-import { useAuth } from './AuthContext';
+import {Input} from '../components/Input';
+import { useState } from 'react';
+import { ArrowLeft,ArrowRight, Eye, EyeOff, ShieldCheck,FileText,Building2,CheckCheck } from 'lucide-react';
+import {BrandMark} from '../design/BrandMark';
+import { useAuth } from './context';
+import { supabase } from '../lib/supabase';
 
-type Mode = 'login' | 'register';
+export function LoginView({initialMode='login',onBack}:{initialMode?:'login'|'register'|'reset';onBack?:()=>void}={}) {
+  const {signIn,signUp,demoMode}=useAuth();
+  const [mode,setMode]=useState<'login'|'register'|'reset'>(initialMode);
+  const [email,setEmail]=useState('');
+  const [password,setPassword]=useState('');
+  const [showPassword,setShowPassword]=useState(false);
+  const [name,setName]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState('');
+  const [message,setMessage]=useState('');
 
-export function LoginView() {
-  const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<Mode>('login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [fullName, setFullName] = useState('');
-  const [showPw, setShowPw] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-
-  async function handleSubmit(e: React.FormEvent) {
+  async function submit(e:React.FormEvent) {
     e.preventDefault();
-    setError('');
-    setSuccess('');
-    if (!email || !password) { setError('Preencha email e senha.'); return; }
-    if (mode === 'register' && !fullName) { setError('Indique o seu nome.'); return; }
-    setLoading(true);
-    const err = mode === 'login'
-      ? await signIn(email, password)
-      : await signUp(email, password, fullName);
-    setLoading(false);
-    if (err) { setError(err); return; }
-    if (mode === 'register') setSuccess('Conta criada! Pode agora iniciar sessão.');
+    if(!email.trim()){setError('Introduza o seu email.');return;}
+    if(mode!=='reset' && !password){setError('Introduza a palavra-passe.');return;}
+    if(mode==='register' && (!name.trim()||password.length<12)){setError('Indique o nome e uma palavra-passe com pelo menos 12 caracteres.');return;}
+    setBusy(true);setError('');setMessage('');
+    try {
+      if(mode==='reset') {
+        if(demoMode){setError('Recuperação indisponível na demonstração.');return;}
+        const {error:failure}=await supabase.auth.resetPasswordForEmail(email.trim(),{
+          redirectTo:window.location.origin,
+        });
+        if(failure)throw failure;
+        setMessage('Se existir uma conta com este email, receberá uma ligação de recuperação. Abra a ligação para definir a nova palavra-passe no ecrã de recuperação.');
+        return;
+      }
+      const result=mode==='login'
+        ? await signIn(email.trim(),password)
+        : await signUp(email.trim(),password,name.trim());
+      if(result)setError(result);
+      else if(mode==='register')setMessage('Registo recebido. Após confirmar o email, a conta ficará pendente da aprovação por um administrador autorizado.');
+    } catch(reason) {
+      setError(reason instanceof Error?reason.message:'Não foi possível contactar o serviço de autenticação.');
+    } finally {setBusy(false);}
   }
 
-  return (
-    <div className="min-h-screen flex bg-slate-950">
-      {/* Left panel */}
-      <div className="hidden lg:flex lg:w-[55%] flex-col justify-between p-14 bg-gradient-to-br from-blue-900 via-slate-900 to-slate-950">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
-            <Zap size={20} className="text-white" />
-          </div>
-          <div>
-            <p className="text-white font-bold text-lg">QuadroElétrico</p>
-            <p className="text-blue-400 text-xs">Plataforma de Orçamentos</p>
-          </div>
+  return <main className="tercis-auth tercis-login-page min-h-dvh bg-canvas flex items-center justify-center px-4 py-8 sm:p-8">
+    <div className="w-full max-w-[1040px] grid lg:grid-cols-[minmax(0,1.05fr)_minmax(340px,.95fr)] overflow-hidden bg-surface border border-border rounded-[24px] shadow-[0_14px_50px_rgba(30,41,59,.07)]">
+      <section className="px-6 py-8 sm:p-10 lg:p-12 flex flex-col">
+        {onBack&&<button type="button" className="auth-public-back" onClick={onBack}><ArrowLeft size={14}/> Conhecer o Tercis</button>}
+        <div className="flex items-center gap-3 mb-10">
+          <BrandMark className="tercis-login-mark"/>
+          <span className="font-bold tracking-tight text-xl text-ink">Tercis</span>
+          <span className="ml-auto text-[10px] uppercase tracking-[.14em] font-bold text-subtle">Workspace</span>
         </div>
-
-        <div className="space-y-6">
-          <h1 className="text-5xl font-black text-white leading-tight tracking-tight">
-            Orçamentos<br />profissionais<br /><span className="text-blue-400">sem limites</span>
-          </h1>
-          <p className="text-slate-400 text-lg leading-relaxed max-w-md">
-            Gestão completa de orçamentos para eletricidade, automação, HVAC,
-            telecomunicações e muito mais. Com catálogo de 200+ componentes de
-            40 fornecedores líderes.
-          </p>
-          <div className="grid grid-cols-2 gap-4 max-w-sm">
-            {[
-              { label: 'Setores', value: '10+' },
-              { label: 'Componentes', value: '200+' },
-              { label: 'Fornecedores', value: '40+' },
-              { label: 'Funções', value: '∞' },
-            ].map((s) => (
-              <div key={s.label} className="bg-white/5 rounded-xl p-4 border border-white/10">
-                <p className="text-2xl font-black text-white">{s.value}</p>
-                <p className="text-slate-400 text-sm">{s.label}</p>
-              </div>
-            ))}
-          </div>
+        <div className="mb-7">
+          <p className="tercis-eyebrow mb-2">Acesso à plataforma</p>
+          <h1 className="text-3xl sm:text-[34px] leading-tight tracking-[-.04em] font-bold text-ink">{mode==='login'?'Bem-vindo de volta':mode==='reset'?'Recuperar acesso':'Criar conta'}</h1>
+          <p className="text-sm text-muted mt-2 leading-6">{mode==='login'?'Aceda aos seus orçamentos, clientes e documentos.':mode==='reset'?'Enviaremos instruções para o seu email, caso exista uma conta.':'O acesso a dados empresariais depende de aprovação após o registo.'}</p>
         </div>
-
-        <p className="text-slate-600 text-xs">© 2026 QuadroElétrico. Todos os direitos reservados.</p>
-      </div>
-
-      {/* Right panel: form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-slate-950">
-        <div className="w-full max-w-md">
-          {/* Mobile logo */}
-          <div className="flex items-center gap-2.5 mb-10 lg:hidden">
-            <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center">
-              <Zap size={18} className="text-white" />
-            </div>
-            <p className="text-white font-bold">QuadroElétrico</p>
-          </div>
-
-          <div className="mb-8">
-            <h2 className="text-2xl font-black text-white tracking-tight">
-              {mode === 'login' ? 'Bem-vindo de volta' : 'Criar conta'}
-            </h2>
-            <p className="text-slate-500 text-sm mt-1">
-              {mode === 'login'
-                ? 'Introduza as suas credenciais para continuar'
-                : 'Preencha os dados para criar a sua conta'}
-            </p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {mode === 'register' && (
-              <Field
-                icon={<User size={15} />}
-                type="text"
-                placeholder="Nome completo"
-                value={fullName}
-                onChange={setFullName}
-              />
-            )}
-            <Field
-              icon={<Mail size={15} />}
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={setEmail}
-            />
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
-                <Lock size={15} />
-              </span>
-              <input
-                type={showPw ? 'text' : 'password'}
-                placeholder="Senha"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-slate-800 border border-slate-700 text-white placeholder:text-slate-500 rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPw(!showPw)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
-              >
-                {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
+        <form onSubmit={e=>{void submit(e)}} className="space-y-4">
+          {mode==='register' && <label className="block text-xs font-semibold text-ink">Nome completo
+            <Input type="text" autoComplete="name" value={name} onChange={e=>setName(e.target.value)}
+              placeholder="Nome completo" required className="tercis-input mt-2"/>
+          </label>}
+          <label className="block text-xs font-semibold text-ink">Email
+            <Input type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}
+              placeholder="Email" required className="tercis-input mt-2"/>
+          </label>
+          {mode!=='reset' && <label className="block text-xs font-semibold text-ink">Palavra-passe
+            <span className="relative block mt-2">
+              <Input type={showPassword?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'}
+                value={password} onChange={e=>setPassword(e.target.value)} placeholder="Senha" required
+                className="tercis-input pr-12"/>
+              <button type="button" onClick={()=>setShowPassword(value=>!value)}
+                aria-label={showPassword?'Ocultar palavra-passe':'Mostrar palavra-passe'}
+                aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-muted hover:bg-surface-subtle hover:text-ink">
+                {showPassword?<EyeOff size={17}/>:<Eye size={17}/>}
               </button>
-            </div>
-
-            {error && (
-              <div className="flex items-center gap-2 bg-red-950 border border-red-800 text-red-400 text-sm px-4 py-2.5 rounded-xl">
-                <AlertCircle size={14} />
-                {error}
-              </div>
-            )}
-            {success && (
-              <div className="bg-emerald-950 border border-emerald-800 text-emerald-400 text-sm px-4 py-2.5 rounded-xl">
-                {success}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-3 rounded-xl transition-colors text-sm shadow-lg shadow-blue-900/30"
-            >
-              {loading ? 'A processar...' : mode === 'login' ? 'Iniciar Sessão' : 'Criar Conta'}
-            </button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <span className="text-slate-500 text-sm">
-              {mode === 'login' ? 'Não tem conta? ' : 'Já tem conta? '}
             </span>
-            <button
-              onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); setSuccess(''); }}
-              className="text-blue-400 hover:text-blue-300 text-sm font-semibold transition-colors"
-            >
-              {mode === 'login' ? 'Registar' : 'Iniciar sessão'}
+          </label>}
+          {error && <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft text-danger-ink text-xs p-3">{error}</p>}
+          {message && <p role="status" className="rounded-xl border border-border bg-selected-soft text-primary text-xs p-3">{message}</p>}
+          <button type="submit" disabled={busy}
+            className="tercis-button tercis-button-primary w-full min-h-[45px] text-[13px] disabled:opacity-50">
+            {busy?'A validar…':mode==='login'?'Iniciar Sessão':mode==='reset'?'Enviar ligação de recuperação':'Registar e aguardar aprovação'}<ArrowRight size={17}/>
+          </button>
+          {!demoMode && mode==='login' && <p className="text-right text-xs">
+            <button type="button" className="font-semibold text-primary hover:underline"
+              onClick={()=>{setMode('reset');setError('');setMessage('');}}>Esqueceu-se da palavra-passe?</button>
+          </p>}
+          {!demoMode && mode==='reset' && <button type="button"
+            className="w-full text-center text-xs font-semibold text-primary hover:underline"
+            onClick={()=>{setMode('login');setError('');setMessage('');}}>Voltar ao início de sessão</button>}
+          {!demoMode && mode!=='reset' && <p className="text-center text-xs text-muted">
+            {mode==='login'?'Ainda não tem conta?':'Já tem conta?'}
+            {' '}<button type="button" className="font-semibold text-primary hover:underline" onClick={()=>{setMode(mode==='login'?'register':'login');setError('');setMessage('');}}>
+              {mode==='login'?'Registar':'Iniciar sessão'}
             </button>
-          </div>
-
-          <div className="mt-8 p-4 bg-slate-900 border border-slate-800 rounded-xl">
-            <p className="text-slate-500 text-xs text-center">
-              O primeiro utilizador a registar-se torna-se automaticamente <strong className="text-slate-400">Administrador</strong>
-            </p>
-          </div>
+          </p>}
+        </form>
+        <div className="mt-auto pt-8 text-[11px] text-subtle">Tercis · Plataforma de gestão de propostas</div>
+      </section>
+      <aside className="auth-context hidden lg:flex flex-col bg-canvas border-l border-border p-9">
+        <div className="auth-context-label"><ShieldCheck size={16}/> O seu espaço comercial</div>
+        <h2>O trabalho ligado.<br/>Os detalhes no lugar.</h2>
+        <p>Da primeira referência à resposta do cliente, mantenha o contexto de cada proposta.</p>
+        <div className="auth-context-features">
+          {[{icon:FileText,title:'Propostas com contexto',detail:'Artigos, versões e documentos no mesmo fluxo.'},{icon:Building2,title:'Uma visão da relação',detail:'Clientes e catálogo ligados ao trabalho comercial.'},{icon:CheckCheck,title:'Cada pessoa no seu lugar',detail:'Acesso de acordo com o perfil e as permissões.'}].map(({icon:Icon,title,detail})=><article key={title}><span><Icon size={18}/></span><div><h3>{title}</h3><p>{detail}</p></div></article>)}
         </div>
-      </div>
+        <div className="auth-context-footer">TERCIS · Plataforma de propostas comerciais</div>
+      </aside>
     </div>
-  );
-}
-
-function Field({
-  icon, type, placeholder, value, onChange,
-}: {
-  icon: React.ReactNode; type: string; placeholder: string; value: string; onChange: (v: string) => void;
-}) {
-  return (
-    <div className="relative">
-      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">{icon}</span>
-      <input
-        type={type}
-        placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-slate-800 border border-slate-700 text-white placeholder:text-slate-500 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
-      />
-    </div>
-  );
+  </main>;
 }

@@ -1,0 +1,42 @@
+{
+  "subquoteConsolidation": true,
+  "optionalSelection": true,
+  "alternativeSelection": true,
+  "globalTermsPreservedLineTerms": true,
+  "publicPdfMatches": true,
+  "audits": [
+    {
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "violations": []
+    },
+    {
+      "width": 430,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 360,
+      "violations": []
+    }
+  ],
+  "browserErrors": []
+}

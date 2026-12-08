@@ -1,0 +1,41 @@
+{
+  "preferenceRestore": true,
+  "namedFilterApply": true,
+  "identityIsolation": true,
+  "drawer": true,
+  "audits": [
+    {
+      "width": 1920,
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "width": 1366,
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "violations": []
+    },
+    {
+      "width": 768,
+      "violations": []
+    },
+    {
+      "width": 430,
+      "violations": []
+    },
+    {
+      "width": 390,
+      "violations": []
+    },
+    {
+      "width": 360,
+      "violations": []
+    }
+  ],
+  "browserErrors": []
+}

@@ -1,0 +1,82 @@
+{
+  "measuredAt": "2026-12-03T22:56:31.686Z",
+  "method": "Filesystem byte lengths and Node gzip; sums of all emitted chunks are not initial page transfer, browser performance or hosted Lighthouse scores.",
+  "before": {
+    "directory": ".tools.local\\worktrees\\global-ui-before-20261203\\dist\\assets",
+    "css": {
+      "bytes": 596260,
+      "gzipBytes": 78458
+    },
+    "javascriptAllChunks": {
+      "bytes": 1875097,
+      "gzipBytes": 449951
+    },
+    "largest": [
+      {
+        "file": "index-CBKMuvPu.css",
+        "bytes": 596260,
+        "gzipBytes": 78458
+      },
+      {
+        "file": "ManufacturerLibrary-CPd7VoTE.js",
+        "bytes": 506868,
+        "gzipBytes": 30783
+      },
+      {
+        "file": "index-DoJsXhvr.js",
+        "bytes": 481920,
+        "gzipBytes": 146694
+      },
+      {
+        "file": "vendor-5vPtt3C2.js",
+        "bytes": 141444,
+        "gzipBytes": 45449
+      },
+      {
+        "file": "ProductDetails-gX795UTL.js",
+        "bytes": 111942,
+        "gzipBytes": 16487
+      }
+    ],
+    "developmentLabAbsent": true
+  },
+  "after": {
+    "directory": "dist/assets",
+    "css": {
+      "bytes": 600233,
+      "gzipBytes": 79530
+    },
+    "javascriptAllChunks": {
+      "bytes": 1879278,
+      "gzipBytes": 451375
+    },
+    "largest": [
+      {
+        "file": "index-DkqES0hZ.css",
+        "bytes": 600233,
+        "gzipBytes": 79530
+      },
+      {
+        "file": "ManufacturerLibrary-CysBUTuw.js",
+        "bytes": 506868,
+        "gzipBytes": 30780
+      },
+      {
+        "file": "index-BXc4OleN.js",
+        "bytes": 483616,
+        "gzipBytes": 147283
+      },
+      {
+        "file": "vendor-5vPtt3C2.js",
+        "bytes": 141444,
+        "gzipBytes": 45449
+      },
+      {
+        "file": "ProductDetails-DZlOcB16.js",
+        "bytes": 111942,
+        "gzipBytes": 16488
+      }
+    ],
+    "developmentLabAbsent": true
+  }
+}

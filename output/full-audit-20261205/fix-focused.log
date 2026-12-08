@@ -1,0 +1,21 @@
+✔ inline copies preserve optional and alternative exclusions, section, group and panel zone (6.3515ms)
+✔ inline copies preserve explicitly accepted options and enforce the real 5000-row limit (9.1567ms)
+✔ independent global conditions preserve per-line terms and reconcile exact totals (0.7324ms)
+✔ optional acceptance and alternative switches change only contracted content (0.7415ms)
+✔ invalid hierarchy, duplicate choices, foreign assignments and lossy rates fail closed (0.8248ms)
+✔ public document contains sections and exclusions without private cost metadata (82.6354ms)
+✔ duplicates remap composition references and recovery retains the complete contract (1.9122ms)
+✔ composition saves cannot silently fall back to a server that drops the contract (0.3265ms)
+✔ financial export refuses missing, coerced, negative and non-finite amounts (4.4262ms)
+✔ operation scopes invalidate all pending deliveries without cancelling parallel legitimate reads (0.2693ms)
+✔ navigation rejects every page without an active profile and gates all main modules by role (0.3607ms)
+✔ client collaborators never inherit internal navigation even when permission claims include management (0.1504ms)
+✔ shared CSV exporter escapes commercial data, blocks spreadsheet formula prefixes and preserves filenames (3.3316ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1159.4108

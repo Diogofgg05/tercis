@@ -1,0 +1,297 @@
+{
+  "name": "TERCIS UI",
+  "version": "1.1.1",
+  "color": {
+    "primary": "#203D31",
+    "primary-hover": "#162E24",
+    "primary-active": "#102319",
+    "secondary": "#365F46",
+    "secondary-hover": "#2B5039",
+    "accent": "#CDE5B5",
+    "canvas": "#E1E6E0",
+    "surface": "#F7F9F5",
+    "surface-subtle": "#D9E1D8",
+    "surface-muted": "#CCD7CD",
+    "border": "#B7C4B8",
+    "border-hover": "#A7B89D",
+    "border-control": "#728174",
+    "border-strong": "#64795B",
+    "ink": "#202823",
+    "muted": "#4C5B50",
+    "subtle": "#526355",
+    "on-primary": "#FFFFFF",
+    "on-primary-muted": "#F1F6EC",
+    "inverse": "#172D23",
+    "navigation": "#172D23",
+    "navigation-ink": "#F1F6EC",
+    "navigation-muted": "#BECDC2",
+    "navigation-hover": "#244033",
+    "navigation-selected": "#31533E",
+    "navigation-border": "#45634F",
+    "selected": "#CDE5B5",
+    "selected-soft": "#E8F0E4",
+    "selected-border": "#6E8D59",
+    "success": "#298451",
+    "success-ink": "#21643C",
+    "success-soft": "#EDF6EC",
+    "success-border": "#98BA93",
+    "warning": "#B45309",
+    "warning-ink": "#7C5012",
+    "warning-soft": "#FFF3DC",
+    "warning-border": "#CBAD70",
+    "danger": "#C34747",
+    "danger-ink": "#9F3030",
+    "danger-soft": "#FFF0EE",
+    "danger-border": "#DCA39C",
+    "info": "#2563EB",
+    "info-ink": "#1D4ED8",
+    "info-soft": "#EFF6FF",
+    "info-border": "#93B4EB",
+    "disabled": "#E9EDE5",
+    "disabled-ink": "#6B7863",
+    "overlay": "#17251B",
+    "transparent": "transparent"
+  },
+  "font": {
+    "sans": "\"Manrope\",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif",
+    "mono": "ui-monospace,\"SFMono-Regular\",Consolas,\"Liberation Mono\",monospace"
+  },
+  "fontSize": {
+    "2xs": 10,
+    "xs": 12,
+    "sm": 13,
+    "base": 14,
+    "md": 14,
+    "lg": 16,
+    "xl": 18,
+    "2xl": 20,
+    "3xl": 24,
+    "page": 26,
+    "4xl": 28,
+    "5xl": 32,
+    "6xl": 40,
+    "7xl": 52
+  },
+  "fontWeight": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600,
+    "bold": 700
+  },
+  "lineHeight": {
+    "heading": 1.2,
+    "compact": 1.4,
+    "body": 1.6
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48
+  },
+  "radius": {
+    "xs": 4,
+    "sm": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "full": 999
+  },
+  "height": {
+    "control-sm": 32,
+    "control-md": 36,
+    "control-lg": 40,
+    "touch": 44,
+    "table-row": 44,
+    "topbar": 56
+  },
+  "width": {
+    "field-xs": 104,
+    "field-sm": 160,
+    "field-md": 240,
+    "field-lg": 380,
+    "sidebar": 224,
+    "auth": 920,
+    "popover": 320,
+    "financial-rail": 310,
+    "dialog-sm": 360,
+    "dialog-md": 480,
+    "dialog-lg": 672,
+    "dialog-xl": 896,
+    "dialog-wide": 1152,
+    "drawer": 560
+  },
+  "borderWidth": {
+    "default": 1,
+    "focus": 2
+  },
+  "shadow": {
+    "none": "none",
+    "sm": "0 1px 2px rgb(var(--tc-color-primary-rgb) / 0.04)",
+    "md": "0 6px 20px rgb(var(--tc-color-primary-rgb) / 0.08)",
+    "lg": "0 16px 40px rgb(var(--tc-color-primary-rgb) / 0.14)",
+    "inset": "inset 0 1px 2px rgb(var(--tc-color-primary-rgb) / 0.02)"
+  },
+  "duration": {
+    "fast": 120,
+    "normal": 180,
+    "slow": 240,
+    "skeleton": 1400
+  },
+  "easing": {
+    "standard": "cubic-bezier(.2,0,0,1)",
+    "enter": "cubic-bezier(.16,1,.3,1)"
+  },
+  "motion": {
+    "ease": [
+      0.2,
+      0,
+      0,
+      1
+    ],
+    "stiffness": 430,
+    "damping": 38,
+    "mass": 0.8
+  },
+  "contrast": [
+    {
+      "foreground": "on-primary",
+      "background": "primary",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "on-primary",
+      "background": "secondary",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "canvas",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "subtle",
+      "background": "surface-subtle",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "primary",
+      "background": "selected",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "success-ink",
+      "background": "success-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "warning-ink",
+      "background": "warning-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "danger-ink",
+      "background": "danger-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "border-control",
+      "background": "surface",
+      "minimum": 3
+    },
+    {
+      "foreground": "primary",
+      "background": "surface",
+      "minimum": 3
+    },
+    {
+      "foreground": "on-primary-muted",
+      "background": "primary",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "on-primary-muted",
+      "background": "secondary",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "info-ink",
+      "background": "info-soft",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-muted",
+      "background": "navigation",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation-hover",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-muted",
+      "background": "navigation-hover",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "navigation-ink",
+      "background": "navigation-selected",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent",
+      "background": "navigation-selected",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "secondary",
+      "background": "canvas",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "secondary",
+      "background": "surface-subtle",
+      "minimum": 4.5
+    }
+  ],
+  "breakpoint": {
+    "mobile": 640,
+    "tablet": 768,
+    "desktop": 1024,
+    "wide": 1440
+  },
+  "zIndex": {
+    "base": 0,
+    "sticky": 20,
+    "dropdown": 50,
+    "drawer": 70,
+    "modal": 80,
+    "notification": 100
+  },
+  "opacity": {
+    "disabled": 0.45,
+    "overlay": 0.45,
+    "muted": 0.72
+  },
+  "density": {
+    "compact": 32,
+    "comfortable": 36,
+    "spacious": 44
+  }
+}

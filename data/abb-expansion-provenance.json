@@ -1,0 +1,39 @@
+{
+  "source_url": "https://library.e.abb.com/public/e1feaf53e4b99c8ac1257e36003719a4/Modular%20DIN%20Comps%20MCB%20RCB%20Meters%20Surge%209AKK106354A1400.pdf",
+  "checked_on": "2026-11-20",
+  "existing": 64,
+  "added": 830,
+  "total": 894,
+  "rejected_inconsistent_pairs": [
+    {
+      "model": "S201-B16",
+      "order": "2CDS251001R1165",
+      "page": 16
+    },
+    {
+      "model": "S202P-B8",
+      "order": "2CDS282001R0105",
+      "page": 20
+    },
+    {
+      "model": "S203P-B8",
+      "order": "2CDS283001R0105",
+      "page": 20
+    },
+    {
+      "model": "S204P-B8",
+      "order": "2CDS284001R0105",
+      "page": 20
+    },
+    {
+      "model": "S201P-C6",
+      "order": "2CDS281001R0044",
+      "page": 20
+    },
+    {
+      "model": "S201P-D6",
+      "order": "2CDS281001R0041",
+      "page": 20
+    }
+  ]
+}

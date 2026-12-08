@@ -1,0 +1,1 @@
+PASS: full template creation, unsaved protection, explicit replacement and preserved destination

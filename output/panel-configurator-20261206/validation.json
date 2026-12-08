@@ -1,0 +1,118 @@
+{
+  "recordedAt": "2026-12-06T22:53:32.680Z",
+  "branch": "feat/electrical-panel-configurator-20261206",
+  "baseline": "b9097e5e9582d3d4f68777daf9b1151e4d30d78a",
+  "scope": "Local source, disposable PostgreSQL with real migration grants/RLS and synthetic Auth; real Edge with synthetic API. No hosted database, real antivirus, EPLAN application or StockControl integration validated.",
+  "frontend": {
+    "tests": 198,
+    "passed": 198
+  },
+  "postgres": {
+    "migrations": 89,
+    "suites": 82
+  },
+  "browser": {
+    "checks": 29,
+    "accessibilityAudits": 72,
+    "violations": 0,
+    "bomLines": 5000,
+    "visualPositions": 5000,
+    "mountedRows": 100,
+    "renderedSvgPositions": 200
+  },
+  "advisors": {
+    "status": "unavailable",
+    "target": "local CLI stack 127.0.0.1:54322",
+    "reason": "ECONNREFUSED; no remote target used"
+  },
+  "baselineEvidence": {
+    "frontendTests": 190,
+    "captures": 2
+  },
+  "code": [
+    {
+      "path": ".github/workflows/tercis-quality.yml",
+      "sha256": "c772c39a32e05356d5e368cded16a0cdb534947dc6ae99b95bb8a53bf16584a7"
+    },
+    {
+      "path": "docs/TERCIS-PANEL-CONFIGURATOR-20261206.md",
+      "sha256": "903523282d5042c828addb21353f76fc9c285945587c00582b3ffbbccb21e52c"
+    },
+    {
+      "path": "src/components/BudgetAttachments.tsx",
+      "sha256": "d0bb6e4306d558f6c30c01a973c170e27073b01040df87e327d971d103526c6e"
+    },
+    {
+      "path": "src/components/QuotePanels.tsx",
+      "sha256": "a3c07c514b494d8a6248978e08d923b1e930fb272467b9991764caf99f67338e"
+    },
+    {
+      "path": "src/domain/budget-drafts.ts",
+      "sha256": "29acce7c0cd3d743508942a4d865c35a0547217907308680ba01e65c8ef56090"
+    },
+    {
+      "path": "src/quotation/PanelLayoutEditor.tsx",
+      "sha256": "6bb7f6f7324ed87b3ef86ea96f178e5b58fe8a838f59a285af2fd0b2875d64a6"
+    },
+    {
+      "path": "src/quotation/PanelOperations.tsx",
+      "sha256": "0314d92a1ca2103ccd997e4e4b9f821491f07e24d36617e4ffe055be1cbd3130"
+    },
+    {
+      "path": "src/quotation/PanelSpecifications.tsx",
+      "sha256": "269b30918e1281b10150c29a9a7c5a2726acc364429909f1d730ec2056082ab2"
+    },
+    {
+      "path": "src/quotation/PanelTemplates.tsx",
+      "sha256": "bd28eec118bb1dd71eb5b86450f4948082730f709230ac0cc598ef68ce54b063"
+    },
+    {
+      "path": "src/quotation/panel-configurator.css",
+      "sha256": "8b223efb19fe199dd35ee838087b42b822dd492b3b6e4c309e5557b7eccec641"
+    },
+    {
+      "path": "src/quotation/panelContracts.ts",
+      "sha256": "7916856ae68501cb737d77f51694fa64b60119592b3741665d4676cbfe28a9ea"
+    },
+    {
+      "path": "src/quotation/panelExchange.ts",
+      "sha256": "81ad1842297952e096e4b22e17b5cb782f299be5d82b15253bb435cad8f47919"
+    },
+    {
+      "path": "src/quotation/panelLayout.ts",
+      "sha256": "c0023c758702c1018ab496a2d556b52bb95ad35cd7aada67212fefcb10ce9895"
+    },
+    {
+      "path": "src/quotation/panelWorkspace.ts",
+      "sha256": "ba9456a8dd74cbbdc026a2b33d573f4a65ac8f50b7e0f32cf03c7a3f4eba1630"
+    },
+    {
+      "path": "src/quotation/studio.ts",
+      "sha256": "648c251e514963972fafb25e75d266a9098f5c303c1ccaf76a3fcd5d26fc217b"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "58e977127e6739653354a9225d9913ff88d21cf10773d4fb86533f5174433529"
+    },
+    {
+      "path": "src/views/BudgetEditor.tsx",
+      "sha256": "1ffd677c32e1eaafe6b64ad1b2c60ad9af1c0a6a9ca523fb65e292ac71044b3f"
+    },
+    {
+      "path": "supabase/migrations/20261206202356_industrial_panel_configurator.sql",
+      "sha256": "3aedc30ba948c280d82b350c203291c67f328ed5971228f6e2564cf99c66d560"
+    },
+    {
+      "path": "tests/e2e/panel_configurator.py",
+      "sha256": "cd66850a4eba85b1ec3be9f0cd12237f43dd623525319cea69ef4ff254e55f62"
+    },
+    {
+      "path": "tests/frontend/panel-configurator.test.mjs",
+      "sha256": "8058ff64a47e67d876825cc97b795ddc072311e22221ef8ce6bb67e602e30a02"
+    },
+    {
+      "path": "tests/sql/panel_configurator.sql",
+      "sha256": "b613852221da00420b622b357eb2d69df0223b2041586c542f990f27b27e2a4b"
+    }
+  ]
+}

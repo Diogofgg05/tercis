@@ -1,0 +1,10 @@
+{
+  "items": 5000,
+  "mountedRows": 100,
+  "openItemsMs": 3165.71710000062,
+  "searchMs": 225.94170000047598,
+  "crossPageSelection": true,
+  "savedItems": 5000,
+  "browserErrors": [],
+  "scope": "Real UI; synthetic transport. Local timing, not a production SLA."
+}

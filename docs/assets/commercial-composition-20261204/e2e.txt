@@ -1,0 +1,1 @@
+PASS: subquotes, commercial sections, optionals, alternatives, independent global terms and public PDF at eight viewports

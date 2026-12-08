@@ -21,3 +21,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+supabase/.temp/
+public/release.json
+__pycache__/
+*.pyc

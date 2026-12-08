@@ -1,0 +1,57 @@
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+DO $$
+DECLARE h jsonb; lines jsonb; result record; q uuid='00000000-0000-4000-8000-000000003300'; item uuid='00000000-0000-4000-8000-000000003301'; g uuid='00000000-0000-4000-8000-000000003302'; denied boolean=false; v integer; job uuid; metrics jsonb;
+BEGIN
+ h:=jsonb_build_object('id',q,'ref','STUDIO-QA','name','Studio SQL QA','status','rascunho','company_id','00000000-0000-4000-8000-000000000100','assigned_to',auth.uid(),'date',current_date,'valid_until',current_date+30,'version',1,'panels','[]'::jsonb,'studio',jsonb_build_object('schema',1,'groups',jsonb_build_array(jsonb_build_object('id',g,'name','Materiais','kind','materials')),'assignments',jsonb_build_object(item::text,g),'panel_specs','{}'::jsonb));
+ lines:=jsonb_build_array(jsonb_build_object('id',item,'code','QA','description','SQL component','quantity',2,'unit_cost',12.3456,'margin',30,'discount',10));
+ SELECT * INTO result FROM public.save_quotation_studio(h,lines);
+ IF (public.tercis_quote_studio(q)->'studio'->'assignments'->>item::text) IS DISTINCT FROM g::text THEN RAISE EXCEPTION 'Metadata not persisted'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.quote_studio_revisions WHERE budget_id=q AND version=result.version AND snapshot->'items'->0->>'description'='SQL component') THEN RAISE EXCEPTION 'Immutable revision not captured'; END IF;
+ h:=jsonb_set(h,'{version}',to_jsonb(result.version));
+ SELECT * INTO result FROM public.save_quotation_studio(h,lines);
+ BEGIN PERFORM public.save_quotation_studio(h,lines); EXCEPTION WHEN serialization_failure THEN denied=true; END;
+ IF NOT denied THEN RAISE EXCEPTION 'Stale save accepted'; END IF;
+ denied:=false;
+ BEGIN PERFORM public.save_quotation_studio(jsonb_set(jsonb_set(h,'{version}',to_jsonb(result.version)),'{studio,assignments}',jsonb_build_object('00000000-0000-4000-8000-000000009999',g)),lines); EXCEPTION WHEN OTHERS THEN denied=true; END;
+ IF NOT denied OR (SELECT version FROM public.budgets WHERE id=q)<>result.version THEN RAISE EXCEPTION 'Invalid metadata failed atomic rollback'; END IF;
+ BEGIN INSERT INTO public.quote_studio_revisions(budget_id,version,actor_id,snapshot) VALUES(q,999,auth.uid(),'{}'); RAISE EXCEPTION 'Direct revision forged'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ INSERT INTO public.quote_material_templates(organization_id,name,items) SELECT organization_id,'Studio private set',lines FROM public.budgets WHERE id=q;
+ BEGIN INSERT INTO public.quote_material_templates(organization_id,name,items) SELECT organization_id,'Invalid precision','[{"description":"Invalid","quantity":1,"unit_cost":1.12345,"margin":0,"discount":0}]' FROM public.budgets WHERE id=q;RAISE EXCEPTION 'Invalid template accepted';EXCEPTION WHEN raise_exception THEN IF SQLERRM='Invalid template accepted' THEN RAISE;END IF;END;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000007',true);
+ IF EXISTS(SELECT 1 FROM public.quote_studio_documents WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_studio_revisions WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_material_templates WHERE name='Studio private set') OR public.tercis_quote_studio(q) IS NOT NULL THEN RAISE EXCEPTION 'Cross organization workspace disclosure';END IF;
+ BEGIN PERFORM public.save_quotation_studio(h,lines);RAISE EXCEPTION 'Cross organization mutation accepted';EXCEPTION WHEN insufficient_privilege THEN NULL;END;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ IF EXISTS(SELECT 1 FROM public.quote_studio_documents WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_studio_revisions WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_material_templates WHERE name='Studio private set') OR (public.tercis_studio_capabilities()->>'available')::boolean THEN RAISE EXCEPTION 'Client can read internal studio costs';END IF;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
+ PERFORM set_config('request.jwt.claims','{"aal":"aal1"}',true);
+ IF EXISTS(SELECT 1 FROM public.quote_studio_documents WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_studio_revisions WHERE budget_id=q) OR EXISTS(SELECT 1 FROM public.quote_material_templates WHERE name='Studio private set') OR (public.tercis_studio_capabilities()->>'available')::boolean THEN RAISE EXCEPTION 'Administrator bypassed MFA';END IF;
+ PERFORM set_config('request.jwt.claims','{"aal":"aal2"}',true);
+ -- An older client can remove lines; current reads safely prune obsolete links.
+ SELECT * INTO result FROM public.save_budget_with_panels((h-'studio')||jsonb_build_object('version',result.version),'[]');
+ IF public.tercis_quote_studio(q)->'studio'->'assignments'<>'{}'::jsonb THEN RAISE EXCEPTION 'Legacy save left unusable current metadata';END IF;
+ h:=h||jsonb_build_object('version',result.version,'commercial_document',jsonb_build_object('issuer_name','SQL QA','issuer_tax_id','PT500000001','issuer_address','Local QA','payment_terms','30 days'));
+ SELECT * INTO result FROM public.save_quotation_studio(h,lines);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'pendente_aprovacao',result.version);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'aprovado',v);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'enviado',v);
+ UPDATE public.companies SET email='studio-qa@example.test' WHERE id='00000000-0000-4000-8000-000000000100';
+ job:=public.tercis_queue_studio_email(q,v,'studio-qa@example.test','Studio reviewed subject','<b>Reviewed message</b>');
+ IF NOT EXISTS(SELECT 1 FROM public.quote_email_outbox WHERE id=job AND email_options->>'subject'='Studio reviewed subject' AND email_options->>'message'='<b>Reviewed message</b>') THEN RAISE EXCEPTION 'Reviewed email copy lost';END IF;
+ BEGIN PERFORM public.tercis_queue_studio_email(q,v,'other@example.test','Subject','');RAISE EXCEPTION 'Unconfirmed recipient accepted';EXCEPTION WHEN serialization_failure THEN NULL;END;
+ BEGIN PERFORM public.tercis_queue_studio_email(q,v,'studio-qa@example.test','Changed subject','');RAISE EXCEPTION 'Existing email silently overwritten';EXCEPTION WHEN serialization_failure THEN NULL;END;
+ BEGIN PERFORM public.tercis_queue_studio_email(q,v,'studio-qa@example.test',E'Subject\r\nBcc: other@example.test','');RAISE EXCEPTION 'Email header injection accepted';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
+ metrics:=public.tercis_quote_studio_metrics(p_query=>'Studio SQL QA');
+ IF (metrics->>'count')::integer<>1 OR (metrics->>'total')::numeric<>28.89 OR (metrics->>'negotiation')::numeric<>28.89 THEN RAISE EXCEPTION 'Full filtered financial metrics disagree with SQL lines: %',metrics;END IF;
+ IF (public.tercis_quote_studio_metrics(p_query=>'Studio SQL QA%')->>'count')::integer<>0 THEN RAISE EXCEPTION 'Metrics query interpreted percent as wildcard';END IF;
+ BEGIN UPDATE public.quote_studio_documents SET version=v+1 WHERE budget_id=q;IF FOUND THEN RAISE EXCEPTION 'Published metadata was editable';END IF;EXCEPTION WHEN insufficient_privilege THEN NULL;END;
+END $$;
+RESET ROLE;
+SET LOCAL ROLE service_role;
+SET LOCAL request.jwt.claim.role='service_role';
+DO $$ BEGIN
+ IF NOT EXISTS(SELECT 1 FROM public.tercis_claim_quote_email_jobs(50) WHERE budget_id='00000000-0000-4000-8000-000000003300' AND snapshot->'email_options'->>'subject'='Studio reviewed subject') THEN RAISE EXCEPTION 'Worker did not receive reviewed email copy';END IF;
+END $$;
+ROLLBACK;
+SELECT 'Quotation studio atomic persistence, revisions, tenant isolation, client privacy, MFA, metrics and email tests PASSED';

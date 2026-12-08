@@ -1,0 +1,27 @@
+python.exe : Traceback (most recent call last):
+At line:4 char:1
++ & 'C:/Users/Diogo/AppData/Local/Programs/Python/Python312/python.exe' ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\tests\
+e2e\quotation_studio3.py", line 83, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\tests\
+e2e\quotation_studio3.py", line 77, in main
+    violations=[v for a in audits for v in a['violations']];assert not violations,violations
+                                                                   ^^^^^^^^^^^^^^
+AssertionError: [{'id': 'color-contrast', 'impact': 'serious', 'nodes': [['.tercis-brand-copy > 
+.text-\\[10px\\].block.text-muted'], ['section[aria-label="Principal"] > .tercis-sidebar-section-title'], 
+['section[aria-label="Gest�o"] > .tercis-sidebar-section-title'], ['section[aria-label="Administra��o"] > 
+.tercis-sidebar-section-title'], ['.tercis-sidebar-avatar']]}, {'id': 'color-contrast', 'impact': 'serious', 'nodes': 
+[['.quote-financial-total > span'], ['.quote-financial-total > small']]}, {'id': 'color-contrast', 'impact': 
+'serious', 'nodes': [['.text-\\[10px\\].font-medium.block'], ['section[aria-label="Principal"] > 
+.tercis-sidebar-section-title'], ['section[aria-label="Gest�o"] > .tercis-sidebar-section-title'], 
+['section[aria-label="Administra��o"] > .tercis-sidebar-section-title'], ['.tercis-sidebar-avatar']]}, {'id': 
+'color-contrast', 'impact': 'serious', 'nodes': [['.text-\\[10px\\].block.font-medium'], 
+['section[aria-label="Principal"] > .tercis-sidebar-section-title'], ['section[aria-label="Gest�o"] > 
+.tercis-sidebar-section-title'], ['section[aria-label="Administra��o"] > .tercis-sidebar-section-title'], 
+['.tercis-sidebar-avatar']]}]

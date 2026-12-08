@@ -1,0 +1,56 @@
+{
+  "scope": "Isolated PostgreSQL 17.12, real RLS with synthetic JWT settings, 1000 drafts, 2 CPU / 2 GiB. Five seconds per stage; not production capacity or real Auth/HTTP performance.",
+  "thresholds": {
+    "errorRate": 0.01,
+    "p95Ms": 2000
+  },
+  "reports": [
+    {
+      "clients": 10,
+      "seconds": 5,
+      "processed": 30,
+      "failed": 0,
+      "errorRate": 0,
+      "tps": 4.959972,
+      "p50Ms": 1921.22,
+      "p95Ms": 2596.621,
+      "p99Ms": 2599.457,
+      "samples": [
+        {
+          "BlockIO": "91.7MB / 54.6MB",
+          "CPUPerc": "218.61%",
+          "Container": "tercis-load-36f1c1bd",
+          "ID": "a3431ead6648",
+          "MemPerc": "5.45%",
+          "MemUsage": "111.7MiB / 2GiB",
+          "Name": "tercis-load-36f1c1bd",
+          "NetIO": "0B / 0B",
+          "PIDs": "18"
+        },
+        {
+          "BlockIO": "91.7MB / 54.6MB",
+          "CPUPerc": "198.39%",
+          "Container": "tercis-load-36f1c1bd",
+          "ID": "a3431ead6648",
+          "MemPerc": "5.46%",
+          "MemUsage": "111.7MiB / 2GiB",
+          "Name": "tercis-load-36f1c1bd",
+          "NetIO": "0B / 0B",
+          "PIDs": "18"
+        },
+        {
+          "BlockIO": "91.7MB / 54.6MB",
+          "CPUPerc": "192.07%",
+          "Container": "tercis-load-36f1c1bd",
+          "ID": "a3431ead6648",
+          "MemPerc": "4.07%",
+          "MemUsage": "83.28MiB / 2GiB",
+          "Name": "tercis-load-36f1c1bd",
+          "NetIO": "0B / 0B",
+          "PIDs": "6"
+        }
+      ],
+      "output": "pgbench (17.12)\ntransaction type: /tmp/tercis-load.sql\nscaling factor: 1\nquery mode: simple\nnumber of clients: 10\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 5 s\nnumber of transactions actually processed: 30\nnumber of failed transactions: 0 (0.000%)\nlatency average = 2016.140 ms\ninitial connection time = 15.553 ms\ntps = 4.959972 (without initial connection time)\n"
+    }
+  ]
+}

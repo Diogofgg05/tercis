@@ -1,0 +1,29 @@
+PASS: 86 migrations and 76 SQL regressions in isolated source cluster
+PASS: 200 conversation previews over 10000 synthetic messages, SQL execution 316.047 ms
+PASS: 30 simultaneous tenant readers, 49494 transactions and zero failures
+{
+  "scope": "two-local-postgres-clusters",
+  "generatedAt": "2026-12-05T19:29:38.960Z",
+  "image": "public.ecr.aws/supabase/postgres:17.12.0.000",
+  "migrations": 86,
+  "sqlRegressions": 76,
+  "tables": 34,
+  "budgetRows": 9,
+  "backupSha256": "5ea13b0358636804363d4d5f47c7449ba6529ae0e2fa8e4204bdb681424117ef",
+  "policiesFunctionsOwnersAndAclsMatch": true,
+  "privateSchemaGrantCorruptionDetected": true,
+  "concurrentLoad": {
+    "clients": 30,
+    "transactions": 49494,
+    "failures": 0
+  },
+  "rlsDenialAfterRestore": true,
+  "archiveFiles": 2,
+  "corruptFileDetected": true,
+  "durationMs": 140186,
+  "independentClusters": true,
+  "independentHost": false,
+  "realAuthService": false,
+  "realStorageApi": false,
+  "productionValidated": false
+}

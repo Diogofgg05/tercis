@@ -1,0 +1,98 @@
+{
+    ".gitattributes":  {
+                           "bytes":  82,
+                           "sha256":  "550d75746eb0b82018096cfaa4d63b4c9e2b4e86668aca9c96ab745a9195ea6e"
+                       },
+    "build.txt":  {
+                      "bytes":  5724,
+                      "sha256":  "04e3d3f2372983465c99a7a6cbc62f1b8e91e5b061ab70c87f9305b32897a2db"
+                  },
+    "commercial.pdf":  {
+                           "bytes":  83205,
+                           "sha256":  "2f467638d1c042da4dfef4e31a980f79331639bb495a7c647ba4ee69b5535b5c"
+                       },
+    "composition-1024.png":  {
+                                 "bytes":  177740,
+                                 "sha256":  "8fb3218effbf496f6fc7651ef75e2478e008b8299378a11ea9763c41077a6e32"
+                             },
+    "composition-1366.png":  {
+                                 "bytes":  227878,
+                                 "sha256":  "8e642cf1a066c5f21453b09667824e8d9e2898661b8b0f10b27022f63c893222"
+                             },
+    "composition-1440.png":  {
+                                 "bytes":  224388,
+                                 "sha256":  "9f8cadc642d2b5c7a0cd19e394faadbf9f24360c496edfd4d212670972aae9f8"
+                             },
+    "composition-1920.png":  {
+                                 "bytes":  231808,
+                                 "sha256":  "fc3ddc883ffd04f64c477d7ffdcab7dce7d3833b0b1ca5915595b2ba735a6f7e"
+                             },
+    "composition-360.png":  {
+                                "bytes":  168693,
+                                "sha256":  "0f331949f16b93a8b8106e200b9c33e568eed00347e4d9b7d10bd23738b7af8a"
+                            },
+    "composition-390.png":  {
+                                "bytes":  164072,
+                                "sha256":  "0853449d29d56e8b9a13e5ac85fc6f5cb0d41bf2f5ef47e619b7ee30f746069d"
+                            },
+    "composition-430.png":  {
+                                "bytes":  161592,
+                                "sha256":  "af9223dd816aa6fb8794634d20b628f208a84d9e0ab81ab16860be5538cdb2d8"
+                            },
+    "composition-768.png":  {
+                                "bytes":  181056,
+                                "sha256":  "6f08c6f4e0b3f8a89463127aa959d42d8fdd26c3c42a8728ce46c97cccdce0b6"
+                            },
+    "e2e.txt":  {
+                    "bytes":  122,
+                    "sha256":  "5ba9b7d7657ba7a7ab2f54cc6753ce301c6fdab5a7b6dd3473de1ab497fc4503"
+                },
+    "frontend.txt":  {
+                         "bytes":  15587,
+                         "sha256":  "c5d67567728497418c04d51e5ecff7efcf0adace07ea402c7616efcce3be90f0"
+                     },
+    "index.html":  {
+                       "bytes":  1467,
+                       "sha256":  "b2513089d6d8360c5aa4f210c9a49dfcd4c51bd45a4331342e06c00a4be5ee78"
+                   },
+    "industrial-scale-results.json":  {
+                                          "bytes":  323,
+                                          "sha256":  "f789020d50f1a9f2aeb710a666cb8c30fa0b686f5158bd548e3e23704f483cf2"
+                                      },
+    "lint.txt":  {
+                     "bytes":  61,
+                     "sha256":  "cfdd4711ee1a71234d1078d619889f50ad47da04073220960b4b8860df12d781"
+                 },
+    "pdf-page-1.png":  {
+                           "bytes":  56720,
+                           "sha256":  "41f04e2aaecf69b16d8dbc6e0149c63cc8b9825afa1e859010b983895b9c54ca"
+                       },
+    "regression-full_quote_templates.txt":  {
+                                                "bytes":  97,
+                                                "sha256":  "c57e20c223a92b6bd98beb4dca33bb6d78eeab7ee22035ad7145def37bd5b602"
+                                            },
+    "regression-industrial_scale.txt":  {
+                                            "bytes":  80,
+                                            "sha256":  "6b49c95cf3b2be22a3919368c521036ec010da3bb0ba389dc16f311b63219219"
+                                        },
+    "regression-quotation_studio3.txt":  {
+                                             "bytes":  82,
+                                             "sha256":  "ee47db306444f6d5c36a21bb53a98c8e8b13047a5089f074b8bd484ee02d8525"
+                                         },
+    "regression-quote_experience.txt":  {
+                                            "bytes":  113,
+                                            "sha256":  "e6ce66975c58ee4f67369523d137fd8c72eb9ff35d15ce2cf152af69c0dc5152"
+                                        },
+    "results.json":  {
+                         "bytes":  658,
+                         "sha256":  "1cd3b96588b765c6a7f89079aa84e6f8166f73c5c8198b008c5d4592a4ba224a"
+                     },
+    "sql-final.txt":  {
+                          "bytes":  3677,
+                          "sha256":  "588fde742dc18a636ab2cc68859083482a4ce1bacb89acbd9be1b553f42d4cbf"
+                      },
+    "typecheck.txt":  {
+                          "bytes":  91,
+                          "sha256":  "2d4fc80e321792a920eb9ed03995328a099398e1448d67fd77503d82c975bb5a"
+                      }
+}

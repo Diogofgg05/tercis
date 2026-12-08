@@ -1,0 +1,26 @@
+{
+  "scope": "isolated-real-local-supabase",
+  "project": "localhost:54321",
+  "workspace": ".tools.local/full-audit-local",
+  "createdAt": "2026-12-05T19:37:38.607Z",
+  "checks": [
+    "Real password login, AAL1 refusal and TOTP MFA producing AAL2 sessions",
+    "Real invitation acceptance, pending directory, approval and cross-organization administration refusal",
+    "Actual PostgREST RLS: commercial save, cross-tenant read denial and immediate suspension with an existing JWT",
+    "Real private Storage upload/read, foreign-tenant denial, deletion and SHA-256 verified restoration",
+    "Real recovery email captured locally, token verification and password change without reactivating a suspended account"
+  ],
+  "organizations": [
+    "d3ecff43-a156-48d4-8da7-1e28d3fe3618",
+    "b58af2b9-33ae-4f7a-acdb-1b4c3a9ed74a"
+  ],
+  "users": [
+    "4d65035e-8e9b-4740-8d75-751f30ba4339",
+    "183e7619-abc6-481d-b8fa-75b4f939abec",
+    "1c644bcd-d3ec-43b3-b151-ae8ea76636ce"
+  ],
+  "budgetId": "6cfafec1-cad3-4606-b301-c34ef899d42c",
+  "photoPath": "4d65035e-8e9b-4740-8d75-751f30ba4339/e8a16d45-0150-4384-8d54-1151832fa281.png",
+  "photoSha256": "05f549742a55e399c6571891c8c83026eb7acf8780e844f62d3deea5c26072b7",
+  "productionValidated": false
+}

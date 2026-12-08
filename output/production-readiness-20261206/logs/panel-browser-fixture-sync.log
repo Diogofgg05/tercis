@@ -1,0 +1,74 @@
+python.exe : Traceback (most recent call last):
+At line:2 char:391
++ ... er/panels'; & 'C:/Users/Diogo/AppData/Local/Programs/Python/Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\production-readiness-20261206\tests\e2e\panel_configurator.py", line 80, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\production-readiness-20261206\tests\e2e\panel_configurator.py", line 39, in main
+    page.locator('.panel-operational-fields summary').click();page.get_by_role('textbox',name='Identifica��o �nica do 
+quadro',exact=True).fill('Q-AUTO-001');page.get_by_role('textbox',name='Fabricante do 
+arm�rio',exact=True).fill('Fabricante declarado QA');page.get_by_role('textbox',name='Caracter�sticas 
+declaradas',exact=True).fill('Caracter�sticas fornecidas pelo respons�vel; confirmar 
+documenta��o');page.get_by_role('combobox',name='Respons�vel pelo 
+quadro',exact=True).select_option('00000000-0000-4000-8000-000000000001');page.get_by_role('combobox',name='Estado do 
+quadro',exact=True).select_option('review');page.locator('.panel-operational-fields 
+summary').click();checks.append('Operational identity, declared manufacturer, state and authorized responsible')
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\sync_api\_generated.py", line 13201, in select_option
+    self._sync(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\locator.py", line 779, in select_option
+    return await self._frame.select_option(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\frame.py", line 1051, in select_option
+    await self._channel.selectOption(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.select_option: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("combobox", name="Respons�vel pelo quadro", exact=True)
+    - locator resolved to <select aria-expanded="false" class="tercis-select " aria-labelledby=":r6m:" 
+aria-haspopup="listbox">�</select>
+  - attempting select option action
+    2 � waiting for element to be visible and enabled
+      - did not find some options
+    - retrying select option action
+    - waiting 20ms
+    2 � waiting for element to be visible and enabled
+      - did not find some options
+    - retrying select option action
+      - waiting 100ms
+    58 � waiting for element to be visible and enabled
+       - did not find some options
+     - retrying select option action
+       - waiting 500ms
+

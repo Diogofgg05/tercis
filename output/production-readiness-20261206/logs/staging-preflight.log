@@ -1,0 +1,4 @@
+PREFLIGHT PASS: quote-email-worker deployed and rejects untrusted requests
+PREFLIGHT PASS: quote-email-webhook deployed and rejects untrusted requests
+PREFLIGHT PASS: attachment-scan-worker deployed and rejects untrusted requests
+PREFLIGHT PASS: operations-health deployed and rejects untrusted requests

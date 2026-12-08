@@ -1,0 +1,11 @@
+python.exe : ......
+At line:2 char:765
++ ... tracts.log; & 'C:/Users/Diogo/AppData/Local/Programs/Python/Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (......:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK

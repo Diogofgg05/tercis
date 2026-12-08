@@ -1,0 +1,62 @@
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+SET LOCAL request.jwt.claims='{"aal":"aal2"}';
+DO $$
+DECLARE q uuid=gen_random_uuid();p uuid=gen_random_uuid();p2 uuid=gen_random_uuid();g uuid=gen_random_uuid();z uuid=gen_random_uuid();i uuid=gen_random_uuid();f uuid=gen_random_uuid();t uuid=gen_random_uuid();
+ h jsonb;lines jsonb;r record;v integer;snap jsonb;bad jsonb;denied boolean;path text;
+BEGIN
+ h:=jsonb_build_object('id',q,'name','Industrial panel QA','status','rascunho','company_id','00000000-0000-4000-8000-000000000100','assigned_to',auth.uid(),'date',current_date,'valid_until',current_date+30,'version',1,
+ 'panels',jsonb_build_array(jsonb_build_object('id',p,'name','QGBT','serial_number','SN-QA'),jsonb_build_object('id',p2,'name','Distribution','serial_number','SN-QA-2')),
+ 'commercial_document',jsonb_build_object('issuer_name','Panel QA','issuer_tax_id','PT500000001','issuer_address','Aveiro','payment_terms','30 days'),
+ 'studio',jsonb_build_object('schema',1,'groups',jsonb_build_array(jsonb_build_object('id',g,'name','Power','kind','programming')),'assignments',jsonb_build_object(i::text,g),'panel_specs',jsonb_build_object(p::text,jsonb_build_object('reference','QG-01','type','Automation','quantity',3,'width',600,'height',800,'group_ids',jsonb_build_array(g),'zones',jsonb_build_array(jsonb_build_object('id',z,'name','PRIVATE-ZONE')),'item_zones',jsonb_build_object(i::text,z)))));
+ lines:=jsonb_build_array(jsonb_build_object('id',i,'description','Real component','quantity',2,'unit_cost',100,'margin',20,'discount',10));
+ SELECT * INTO r FROM public.save_quotation_studio(h,lines);
+ h:=h||jsonb_build_object('version',r.version,'ref',r.ref);
+ path:=public.tercis_current_organization_id()::text||'/'||q::text||'/'||gen_random_uuid()::text||'-private.pdf';
+ INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('tercis-private-attachments',path,auth.uid()::text);
+ INSERT INTO public.budget_attachments(id,budget_id,company_id,uploaded_by,file_name,file_path,mime_type,size_bytes,visibility) VALUES(f,q,'00000000-0000-4000-8000-000000000100',auth.uid(),'private.pdf',path,'application/pdf',1234,'internal');
+ h:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'attachment_ids'],jsonb_build_array(f));
+ SELECT * INTO r FROM public.save_quotation_studio(h,lines);h:=jsonb_set(h,'{version}',to_jsonb(r.version));
+ IF (SELECT quantity FROM public.budget_items WHERE id=i)<>2 THEN RAISE EXCEPTION 'Panel quantity multiplied quote quantities';END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.quote_studio_revisions WHERE budget_id=q AND version=r.version AND snapshot->'studio'->'panel_specs'->p::text->'attachment_ids'=jsonb_build_array(f)) THEN RAISE EXCEPTION 'Private association not revisioned';END IF;
+ denied:=false;bad:=jsonb_set(h,ARRAY['studio','panel_specs',p2::text],jsonb_build_object('group_ids',jsonb_build_array(g)));
+ BEGIN PERFORM public.save_quotation_studio(bad,lines);EXCEPTION WHEN OTHERS THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'Double counted panel group accepted';END IF;
+ denied:=false;bad:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'quantity'],'1.5');
+ BEGIN PERFORM public.save_quotation_studio(bad,lines);EXCEPTION WHEN OTHERS THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'Fractional panel count accepted';END IF;
+ denied:=false;bad:=h #- '{studio,schema}';
+ BEGIN PERFORM public.save_quotation_studio(bad,lines);EXCEPTION WHEN OTHERS THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'Missing schema accepted';END IF;
+ denied:=false;bad:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'item_zones'],jsonb_build_object(gen_random_uuid()::text,z));
+ BEGIN PERFORM public.save_quotation_studio(bad,lines);EXCEPTION WHEN OTHERS THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'Foreign zone item accepted';END IF;
+ denied:=false;bad:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'attachment_ids'],jsonb_build_array(gen_random_uuid()));
+ BEGIN PERFORM public.save_quotation_studio(bad,lines);EXCEPTION WHEN insufficient_privilege THEN denied:=true;END;
+ IF NOT denied OR (SELECT version FROM public.budgets WHERE id=q)<>r.version THEN RAISE EXCEPTION 'Foreign attachment or partial save accepted';END IF;
+ INSERT INTO public.quote_panel_templates(id,organization_id,source_budget_id,source_panel_id,source_version,name,snapshot) VALUES(t,public.tercis_current_organization_id(),q,p,r.version,'Panel reusable','{"forged":true}');
+ IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.quote_panel_templates'::regclass) OR has_table_privilege('anon','public.quote_panel_templates','SELECT') OR has_function_privilege('anon','public.tercis_capture_panel_template()','EXECUTE') OR (SELECT prosecdef FROM pg_proc WHERE oid='public.tercis_capture_panel_template()'::regprocedure) THEN RAISE EXCEPTION 'Panel template access surface is unsafe';END IF;
+ SELECT snapshot INTO snap FROM public.quote_panel_templates WHERE id=t;
+ IF snap?'forged' OR snap->'spec'?'attachment_ids' OR snap->'panel'->>'serial_number'<>'' OR jsonb_array_length(snap->'items')<>1 OR jsonb_array_length(snap->'groups')<>1 OR (snap->'items'->0->>'unit_cost')::numeric<>100 OR snap->'items'->0?'global_markup' THEN RAISE EXCEPTION 'Panel model source is not canonical or private links copied';END IF;
+ BEGIN INSERT INTO public.quote_panel_templates(id,organization_id,source_budget_id,source_panel_id,source_version,name) VALUES(t,public.tercis_current_organization_id(),q,p,r.version,'Duplicate');RAISE EXCEPTION 'Template retry duplicated row';EXCEPTION WHEN unique_violation THEN NULL;END;
+ BEGIN INSERT INTO public.quote_panel_templates(id,organization_id,source_budget_id,source_panel_id,source_version,name) VALUES(gen_random_uuid(),public.tercis_current_organization_id(),q,p,r.version+1,'Stale');RAISE EXCEPTION 'Stale model accepted';EXCEPTION WHEN serialization_failure THEN NULL;END;
+ BEGIN UPDATE public.quote_panel_templates SET snapshot='{}' WHERE id=t;IF FOUND THEN RAISE EXCEPTION 'Immutable model changed';END IF;EXCEPTION WHEN insufficient_privilege THEN NULL;END;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000007',true);
+ IF EXISTS(SELECT 1 FROM public.quote_panel_templates WHERE id=t) OR public.tercis_quote_studio(q) IS NOT NULL THEN RAISE EXCEPTION 'Foreign tenant read a panel';END IF;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ IF EXISTS(SELECT 1 FROM public.quote_panel_templates WHERE id=t) OR EXISTS(SELECT 1 FROM public.budget_attachments WHERE id=f) THEN RAISE EXCEPTION 'Client read private model or photograph';END IF;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
+ PERFORM set_config('request.jwt.claims','{"aal":"aal1"}',true);
+ IF EXISTS(SELECT 1 FROM public.quote_panel_templates WHERE id=t) THEN RAISE EXCEPTION 'Model bypassed MFA';END IF;
+ PERFORM set_config('request.jwt.claims','{"aal":"aal2"}',true);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'pendente_aprovacao',r.version);
+ denied:=false;BEGIN PERFORM public.save_quotation_studio(jsonb_set(h,'{version}',to_jsonb(v)),lines);EXCEPTION WHEN OTHERS THEN denied:=true;END;
+ IF NOT denied THEN RAISE EXCEPTION 'Submitted panel was editable';END IF;
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'aprovado',v);
+ SELECT version INTO v FROM public.tercis_transition_quote(q,'enviado',v);
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000004',true);
+ snap:=public.tercis_client_quote(q);
+ IF snap::text LIKE '%PRIVATE-ZONE%' OR snap::text LIKE '%'||f::text||'%' OR snap?'studio' OR snap::text LIKE '%unit_cost%' OR jsonb_array_length(snap->'panels')<>2 THEN RAISE EXCEPTION 'Private panel configuration leaked';END IF;
+END $$;
+ROLLBACK;

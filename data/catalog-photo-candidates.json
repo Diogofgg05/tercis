@@ -1,0 +1,3096 @@
+[
+  {
+    "reference": "2CDS251001R0064",
+    "model": "S201-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0064/s201-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175457_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0204",
+    "model": "S201-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0204/s201-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002966_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0254",
+    "model": "S201-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0254/s201-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002882_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0324",
+    "model": "S201-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0324/s201-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000101340_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0404",
+    "model": "S201-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0404/s201-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000020156_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0634",
+    "model": "S201-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0634/s201-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310278_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0104",
+    "model": "S203-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0104/s203-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151037_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0204",
+    "model": "S203-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0204/s203-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003031_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0065",
+    "model": "S201-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0065/s201-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002951_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0065",
+    "model": "S202-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0065/s202-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010035_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0065",
+    "model": "S203-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0065/s203-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010065_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0105",
+    "model": "S201-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0105/s201-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002884_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0105",
+    "model": "S202-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0105/s202-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008767_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0105",
+    "model": "S203-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0105/s203-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003065_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0105",
+    "model": "S204-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0105/s204-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356155_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0165",
+    "model": "S202-B16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0165/s202-b16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081814_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0165",
+    "model": "S203-B16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0165/s203-b16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310282_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0165",
+    "model": "S204-B16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0165/s204-b16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127846_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0205",
+    "model": "S201-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0205/s201-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098044_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0205",
+    "model": "S203-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0205/s203-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098059_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0205",
+    "model": "S204-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0205/s204-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000040997_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0255",
+    "model": "S202-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0255/s202-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000102918_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0255",
+    "model": "S203-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0255/s203-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002984_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0325",
+    "model": "S201-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0325/s201-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172169_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0325",
+    "model": "S203-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0325/s203-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008774_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0325",
+    "model": "S204-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0325/s204-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000040984_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0405",
+    "model": "S201-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0405/s201-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003095_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0405",
+    "model": "S202-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0405/s202-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167675_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0405",
+    "model": "S203-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0405/s203-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000181979_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0505",
+    "model": "S201-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0505/s201-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002919_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0505",
+    "model": "S202-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0505/s202-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172187_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0635",
+    "model": "S201-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0635/s201-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000102909_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0635",
+    "model": "S203-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0635/s203-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000009994_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0014",
+    "model": "S201-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0014/s201-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081629_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0014",
+    "model": "S202-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0014/s202-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081818_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0014",
+    "model": "S203-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0014/s203-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081897_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0024",
+    "model": "S201-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0024/s201-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003020_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0024",
+    "model": "S202-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0024/s202-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175460_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0024",
+    "model": "S204-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0024/s204-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167690_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0034",
+    "model": "S201-C3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0034/s201-c3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081963_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0044",
+    "model": "S201-C4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0044/s201-c4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098041_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0064",
+    "model": "S203-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0064/s203-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010063_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0084",
+    "model": "S201-C8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0084/s201-c8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081669_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0104",
+    "model": "S202-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0104/s202-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008762_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0104",
+    "model": "S204-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0104/s204-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000041009_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0134",
+    "model": "S201-C13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0134/s201-c13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000102921_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0164",
+    "model": "S204-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0164/s204-c16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000243689_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0204",
+    "model": "S202-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0204/s202-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008754_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0204",
+    "model": "S204-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0204/s204-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151052_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0254",
+    "model": "S202-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0254/s202-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008755_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0254",
+    "model": "S203-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0254/s203-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002975_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0324",
+    "model": "S204-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0324/s204-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151055_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0404",
+    "model": "S202-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0404/s202-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000008763_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0404",
+    "model": "S203-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0404/s203-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151043_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0404",
+    "model": "S204-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0404/s204-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172196_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0504",
+    "model": "S201-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0504/s201-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010046_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0504",
+    "model": "S202-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0504/s202-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010030_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0504",
+    "model": "S203-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0504/s203-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175463_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0504",
+    "model": "S204-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0504/s204-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172199_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0634",
+    "model": "S202-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0634/s202-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184250_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0634",
+    "model": "S203-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0634/s203-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173787_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0634",
+    "model": "S204-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0634/s204-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173802_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0011",
+    "model": "S201-D1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0011/s201-d1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081633_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0031",
+    "model": "S201-D3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0031/s201-d3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081968_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0041",
+    "model": "S201-D4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0041/s201-d4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081736_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0061",
+    "model": "S201-D6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0061/s201-d6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172163_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0061",
+    "model": "S202-D6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0061/s202-d6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000319174_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0061",
+    "model": "S203-D6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0061/s203-d6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082624_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0081",
+    "model": "S201-D8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0081/s201-d8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081906_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0081",
+    "model": "S202-D8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0081/s202-d8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000102951_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0101",
+    "model": "S201-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0101/s201-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184435_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0101",
+    "model": "S203-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0101/s203-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172190_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0131",
+    "model": "S201-D13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0131/s201-d13",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021051S0012_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0131",
+    "model": "S202-D13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0131/s202-d13",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021052S0012_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0161",
+    "model": "S204-D16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0161/s204-d16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082563_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0201",
+    "model": "S201-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0201/s201-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081716_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0201",
+    "model": "S202-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0201/s202-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000003067_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0201",
+    "model": "S204-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0201/s204-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173796_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0251",
+    "model": "S201-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0251/s201-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172166_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0251",
+    "model": "S202-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0251/s202-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081901_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0251",
+    "model": "S203-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0251/s203-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082586_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0251",
+    "model": "S204-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0251/s204-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000140856_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0321",
+    "model": "S201-D32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0321/s201-d32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002955_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0321",
+    "model": "S204-D32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0321/s204-d32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175466_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0401",
+    "model": "S201-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0401/s201-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172178_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0401",
+    "model": "S204-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0401/s204-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173799_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0501",
+    "model": "S203-D50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0501/s203-d50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082522_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0501",
+    "model": "S204-D50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0501/s204-d50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000239246_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0631",
+    "model": "S201-D63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0631/s201-d63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299332_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0217",
+    "model": "S201-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0217/s201-k1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081664_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0217",
+    "model": "S202-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0217/s202-k1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081868_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0217",
+    "model": "S203-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0217/s203-k1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082681_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0217",
+    "model": "S204-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0217/s204-k1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082629_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0277",
+    "model": "S201-K2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0277/s201-k2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081682_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0277",
+    "model": "S202-K2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0277/s202-k2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081743_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0317",
+    "model": "S201-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0317/s201-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218863_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0317",
+    "model": "S202-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0317/s202-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081926_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0317",
+    "model": "S203-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0317/s203-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082657_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0317",
+    "model": "S204-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0317/s204-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360266_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0337",
+    "model": "S201-K4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0337/s201-k4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172172_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0337",
+    "model": "S202-K4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0337/s202-k4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081666_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0377",
+    "model": "S201-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0377/s201-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172175_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0377",
+    "model": "S202-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0377/s202-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299352_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0377",
+    "model": "S203-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0377/s203-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172193_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0377",
+    "model": "S204-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0377/s204-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082766_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0407",
+    "model": "S201-K8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0407/s201-k8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081690_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0407",
+    "model": "S202-K8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0407/s202-k8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081712_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0407",
+    "model": "S204-K8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0407/s204-k8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000383397_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0427",
+    "model": "S201-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0427/s201-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172181_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0427",
+    "model": "S202-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0427/s202-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081996_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0427",
+    "model": "S203-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0427/s203-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082590_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0427",
+    "model": "S204-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0427/s204-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082730_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0447",
+    "model": "S201-K13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0447/s201-k13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000102906_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0447",
+    "model": "S202-K13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0447/s202-k13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081833_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0467",
+    "model": "S201-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0467/s201-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184508_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0467",
+    "model": "S202-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0467/s202-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173778_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0467",
+    "model": "S203-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0467/s203-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151046_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0467",
+    "model": "S204-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0467/s204-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082705_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0487",
+    "model": "S201-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0487/s201-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081855_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0487",
+    "model": "S202-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0487/s202-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184422_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0487",
+    "model": "S203-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0487/s203-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151049_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0487",
+    "model": "S204-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0487/s204-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000319186_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0517",
+    "model": "S201-K25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0517/s201-k25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081761_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0517",
+    "model": "S202-K25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0517/s202-k25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081904_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0537",
+    "model": "S201-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0537/s201-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081782_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0537",
+    "model": "S202-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0537/s202-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081749_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0537",
+    "model": "S203-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0537/s203-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184402_400x400.jpg"
+  },
+  {
+    "reference": "2CDS254001R0537",
+    "model": "S204-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0537/s204-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082713_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0557",
+    "model": "S202-K40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0557/s202-k40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081935_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0557",
+    "model": "S203-K40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0557/s203-k40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167687_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0577",
+    "model": "S202-K50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0577/s202-k50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167678_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0577",
+    "model": "S203-K50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0577/s203-k50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082528_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0577",
+    "model": "S204-K50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0577/s204-k50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082728_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0607",
+    "model": "S201-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0607/s201-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218866_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0607",
+    "model": "S202-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0607/s202-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000319178_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0607",
+    "model": "S203-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0607/s203-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002888_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0607",
+    "model": "S204-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0607/s204-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175469_400x400.jpg"
+  },
+  {
+    "reference": "2CDS251001R0218",
+    "model": "S201-Z1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0218/s201-z1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000378810_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0218",
+    "model": "S202-Z1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0218/s202-z1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356075_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0218",
+    "model": "S203-Z1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0218/s203-z1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360214_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0218",
+    "model": "S204-Z1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0218/s204-z1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082627_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0278",
+    "model": "S201-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0278/s201-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299324_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0278",
+    "model": "S202-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0278/s202-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000368154_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0278",
+    "model": "S203-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0278/s203-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082575_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0278",
+    "model": "S204-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0278/s204-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082647_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0318",
+    "model": "S201-Z3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0318/s201-z3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081730_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0318",
+    "model": "S202-Z3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0318/s202-z3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081795_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0318",
+    "model": "S203-Z3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0318/s203-z3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082698_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0318",
+    "model": "S204-Z3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0318/s204-z3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082609_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0338",
+    "model": "S201-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0338/s201-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081804_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0338",
+    "model": "S202-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0338/s202-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081798_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0338",
+    "model": "S203-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0338/s203-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082626_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0338",
+    "model": "S204-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0338/s204-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082547_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0378",
+    "model": "S201-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0378/s201-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081725_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0378",
+    "model": "S202-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0378/s202-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081975_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0378",
+    "model": "S203-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0378/s203-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082678_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0378",
+    "model": "S204-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0378/s204-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082775_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0408",
+    "model": "S201-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0408/s201-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360174_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0408",
+    "model": "S202-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0408/s202-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000140185_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0408",
+    "model": "S203-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0408/s203-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000140184_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0428",
+    "model": "S201-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0428/s201-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299328_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0428",
+    "model": "S202-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0428/s202-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081803_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0428",
+    "model": "S203-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0428/s203-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082677_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0428",
+    "model": "S204-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0428/s204-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360270_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0468",
+    "model": "S201-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0468/s201-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310274_400x400.jpg"
+  },
+  {
+    "reference": "2CDS252001R0468",
+    "model": "S202-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0468/s202-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356083_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0468",
+    "model": "S203-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0468/s203-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082515_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0468",
+    "model": "S204-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0468/s204-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082749_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0488",
+    "model": "S202-Z20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0488/s202-z20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356087_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0518",
+    "model": "S201-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0518/s201-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081678_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0518",
+    "model": "S202-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0518/s202-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000356091_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0518",
+    "model": "S203-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0518/s203-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082616_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0518",
+    "model": "S204-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0518/s204-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082738_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0538",
+    "model": "S201-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0538/s201-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081731_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0538",
+    "model": "S202-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0538/s202-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081653_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0538",
+    "model": "S203-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0538/s203-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082560_400x400.png"
+  },
+  {
+    "reference": "2CDS254001R0538",
+    "model": "S204-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS254001R0538/s204-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082741_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0558",
+    "model": "S201-Z40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0558/s201-z40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360178_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0558",
+    "model": "S202-Z40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0558/s202-z40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081882_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0558",
+    "model": "S203-Z40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0558/s203-z40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082588_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0578",
+    "model": "S202-Z50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0578/s202-z50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081902_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0578",
+    "model": "S203-Z50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0578/s203-z50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082671_400x400.png"
+  },
+  {
+    "reference": "2CDS251001R0608",
+    "model": "S201-Z63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS251001R0608/s201-z63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000376869_400x400.png"
+  },
+  {
+    "reference": "2CDS252001R0608",
+    "model": "S202-Z63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS252001R0608/s202-z63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000081984_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0608",
+    "model": "S203-Z63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS253001R0608/s203-z63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000082540_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0065",
+    "model": "S201M-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0065/s201m-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002918_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0065",
+    "model": "S202M-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0065/s202m-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172217_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0065",
+    "model": "S203M-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0065/s203m-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167711_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0065",
+    "model": "S204M-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0065/s204m-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105192_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0105",
+    "model": "S201M-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0105/s201m-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098068_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0105",
+    "model": "S202M-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0105/s202m-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151061_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0105",
+    "model": "S203M-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0105/s203m-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000201745_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0105",
+    "model": "S204M-B10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0105/s204m-b10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167717_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0165",
+    "model": "S202M-B16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0165/s202m-b16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151067_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0165",
+    "model": "S203M-B16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0165/s203m-b16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167714_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0205",
+    "model": "S201M-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0205/s201m-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185544_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0205",
+    "model": "S202M-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0205/s202m-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167705_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0205",
+    "model": "S204M-B20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0205/s204m-b20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151100_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0255",
+    "model": "S201M-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0255/s201m-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218875_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0255",
+    "model": "S202M-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0255/s202m-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151073_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0255",
+    "model": "S203M-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0255/s203m-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000012015_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0255",
+    "model": "S204M-B25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0255/s204m-b25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105195_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0325",
+    "model": "S201M-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0325/s201m-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000249852_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0325",
+    "model": "S202M-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0325/s202m-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151076_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0325",
+    "model": "S203M-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0325/s203m-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000012004_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0325",
+    "model": "S204M-B32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0325/s204m-b32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299388_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0405",
+    "model": "S201M-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0405/s201m-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172208_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0405",
+    "model": "S202M-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0405/s202m-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151079_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0405",
+    "model": "S203M-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0405/s203m-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000012034_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0405",
+    "model": "S204M-B40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0405/s204m-b40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058200_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0505",
+    "model": "S201M-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0505/s201m-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010012_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0505",
+    "model": "S202M-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0505/s202m-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000201742_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0505",
+    "model": "S203M-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0505/s203m-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185693_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0505",
+    "model": "S204M-B50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0505/s204m-b50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000239249_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0635",
+    "model": "S201M-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0635/s201m-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172214_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0635",
+    "model": "S202M-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0635/s202m-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151085_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0635",
+    "model": "S203M-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0635/s203m-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000192130_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0635",
+    "model": "S204M-B63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0635/s204m-b63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000181988_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0014",
+    "model": "S202M-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0014/s202m-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127751_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0014",
+    "model": "S203M-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0014/s203m-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127845_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0014",
+    "model": "S204M-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0014/s204m-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058140_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0024",
+    "model": "S201M-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0024/s201m-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000087048_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0024",
+    "model": "S203M-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0024/s203m-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127748_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0024",
+    "model": "S204M-C2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0024/s204m-c2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127839_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0034",
+    "model": "S201M-C3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0034/s201m-c3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127872_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0034",
+    "model": "S202M-C3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0034/s202m-c3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127806_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0034",
+    "model": "S203M-C3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0034/s203m-c3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000149917_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0034",
+    "model": "S204M-C3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0034/s204m-c3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000002938_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0044",
+    "model": "S201M-C4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0044/s201m-c4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000305656_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0044",
+    "model": "S202M-C4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0044/s202m-c4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098074_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0044",
+    "model": "S203M-C4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0044/s203m-c4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127769_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0044",
+    "model": "S204M-C4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0044/s204m-c4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360294_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0064",
+    "model": "S201M-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0064/s201m-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310289_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0064",
+    "model": "S202M-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0064/s202m-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185601_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0064",
+    "model": "S203M-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0064/s203m-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000192129_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0064",
+    "model": "S204M-C6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0064/s204m-c6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058109_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0084",
+    "model": "S201M-C8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0084/s201m-c8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000257397_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0084",
+    "model": "S202M-C8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0084/s202m-c8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127777_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0084",
+    "model": "S203M-C8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0084/s203m-c8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058165_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0084",
+    "model": "S204M-C8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0084/s204m-c8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058203_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0104",
+    "model": "S201M-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0104/s201m-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010119_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0104",
+    "model": "S202M-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0104/s202m-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000192137_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0104",
+    "model": "S203M-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0104/s203m-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000181985_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0104",
+    "model": "S204M-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0104/s204m-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000246041_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0134",
+    "model": "S202M-C13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0134/s202m-c13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151064_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0134",
+    "model": "S203M-C13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0134/s203m-c13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000257460_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0134",
+    "model": "S204M-C13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0134/s204m-c13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058229_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0164",
+    "model": "S201M-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0164/s201m-c16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000324954_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0164",
+    "model": "S202M-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0164/s202m-c16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000192138_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0164",
+    "model": "S203M-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0164/s203m-c16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000010207_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0164",
+    "model": "S204M-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0164/s204m-c16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173805_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0204",
+    "model": "S201M-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0204/s201m-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218872_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0204",
+    "model": "S202M-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0204/s202m-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151070_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0204",
+    "model": "S203M-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0204/s203m-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151091_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0204",
+    "model": "S204M-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0204/s204m-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299384_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0254",
+    "model": "S201M-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0254/s201m-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172431_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0254",
+    "model": "S202M-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0254/s202m-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185608_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0254",
+    "model": "S203M-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0254/s203m-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000184449_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0254",
+    "model": "S204M-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0254/s204m-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000167723_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0324",
+    "model": "S201M-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0324/s201m-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310293_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0324",
+    "model": "S202M-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0324/s202m-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185697_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0324",
+    "model": "S203M-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0324/s203m-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000310505_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0324",
+    "model": "S204M-C32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0324/s204m-c32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000173808_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0404",
+    "model": "S201M-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0404/s201m-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172205_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0404",
+    "model": "S202M-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0404/s202m-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000246032_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0404",
+    "model": "S203M-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0404/s203m-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299380_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0404",
+    "model": "S204M-C40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0404/s204m-c40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172223_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0504",
+    "model": "S201M-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0504/s201m-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299368_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0504",
+    "model": "S202M-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0504/s202m-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185523_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0504",
+    "model": "S203M-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0504/s203m-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000319222_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0504",
+    "model": "S204M-C50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0504/s204m-c50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058117_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0634",
+    "model": "S201M-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0634/s201m-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218881_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0634",
+    "model": "S202M-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0634/s202m-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000246035_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0634",
+    "model": "S203M-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0634/s203m-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218884_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0634",
+    "model": "S204M-C63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0634/s204m-c63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299392_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0011",
+    "model": "S201M-D1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0011/s201m-d1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000232872_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0011",
+    "model": "S202M-D1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0011/s202m-d1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103089_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0011",
+    "model": "S204M-D1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0011/s204m-d1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058236_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0021",
+    "model": "S201M-D2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0021/s201m-d2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103011_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0021",
+    "model": "S202M-D2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0021/s202m-d2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127867_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0021",
+    "model": "S203M-D2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0021/s203m-d2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276595_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0021",
+    "model": "S204M-D2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0021/s204m-d2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058237_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0031",
+    "model": "S202M-D3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0031/s202m-d3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000153768_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0031",
+    "model": "S203M-D3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0031/s203m-d3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276599_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0041",
+    "model": "S201M-D4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0041/s201m-d4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103014_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0041",
+    "model": "S202M-D4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0041/s202m-d4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276419_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0061",
+    "model": "S201M-D6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0061/s201m-d6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000149881_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0061",
+    "model": "S203M-D6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0061/s203m-d6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127986_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0081",
+    "model": "S201M-D8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0081/s201m-d8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000280322_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0081",
+    "model": "S202M-D8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0081/s202m-d8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000154749_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0101",
+    "model": "S201M-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0101/s201m-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103023_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0101",
+    "model": "S202M-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0101/s202m-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000154752_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0101",
+    "model": "S203M-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0101/s203m-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127912_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0101",
+    "model": "S204M-D10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0101/s204m-d10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058144_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0131",
+    "model": "S202M-D13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0131/s202m-d13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000185550_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0131",
+    "model": "S204M-D13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0131/s204m-d13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160092_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0161",
+    "model": "S201M-D16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0161/s201m-d16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000154731_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0161",
+    "model": "S202M-D16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0161/s202m-d16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000257404_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0161",
+    "model": "S203M-D16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0161/s203m-d16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172220_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0201",
+    "model": "S201M-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0201/s201m-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299364_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0201",
+    "model": "S202M-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0201/s202m-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000299372_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0201",
+    "model": "S204M-D20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0201/s204m-d20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058137_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0251",
+    "model": "S201M-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0251/s201m-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160306_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0251",
+    "model": "S202M-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0251/s202m-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103104_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0251",
+    "model": "S203M-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0251/s203m-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151094_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0251",
+    "model": "S204M-D25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0251/s204m-d25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058177_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0321",
+    "model": "S202M-D32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0321/s202m-d32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000149893_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0321",
+    "model": "S203M-D32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0321/s203m-d32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000214002_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0401",
+    "model": "S201M-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0401/s201m-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000218878_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0401",
+    "model": "S202M-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0401/s202m-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103107_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0401",
+    "model": "S203M-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0401/s203m-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000214005_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0401",
+    "model": "S204M-D40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0401/s204m-d40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058205_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0501",
+    "model": "S201M-D50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0501/s201m-d50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160259_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0501",
+    "model": "S203M-D50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0501/s203m-d50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000098098_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0501",
+    "model": "S204M-D50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0501/s204m-d50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000383405_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0631",
+    "model": "S202M-D63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0631/s202m-d63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000151082_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0631",
+    "model": "S203M-D63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0631/s203m-d63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000175472_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0631",
+    "model": "S204M-D63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0631/s204m-d63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000360298_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0218",
+    "model": "S201M-Z1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0218/s201m-z1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160263_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0278",
+    "model": "S201M-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0278/s201m-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160249_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0278",
+    "model": "S202M-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0278/s202m-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000376917_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0278",
+    "model": "S204M-Z2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0278/s204m-z2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160088_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0318",
+    "model": "S201M-Z3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0318/s201m-z3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160360_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0338",
+    "model": "S201M-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0338/s201m-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160235_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0338",
+    "model": "S204M-Z4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0338/s204m-z4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160045_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0378",
+    "model": "S201M-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0378/s201m-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160231_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0378",
+    "model": "S203M-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0378/s203m-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000159522_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0408",
+    "model": "S201M-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0408/s201m-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160229_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0408",
+    "model": "S202M-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0408/s202m-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160549_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0408",
+    "model": "S203M-Z8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0408/s203m-z8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000159443_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0428",
+    "model": "S201M-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0428/s201m-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160062_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0428",
+    "model": "S204M-Z10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0428/s204m-z10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160346_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0468",
+    "model": "S201M-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0468/s201m-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160070_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0468",
+    "model": "S204M-Z16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0468/s204m-z16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160269_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0488",
+    "model": "S201M-Z20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0488/s201m-z20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160630_400x400.png"
+  },
+  {
+    "reference": "2CDS274001R0488",
+    "model": "S204M-Z20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0488/s204m-z20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160060_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0518",
+    "model": "S201M-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0518/s201m-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160318_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0518",
+    "model": "S202M-Z25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0518/s202m-z25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160373_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0538",
+    "model": "S201M-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0538/s201m-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160340_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0538",
+    "model": "S202M-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0538/s202m-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160527_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0538",
+    "model": "S203M-Z32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0538/s203m-z32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000159512_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0558",
+    "model": "S201M-Z40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0558/s201m-z40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160265_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0558",
+    "model": "S202M-Z40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0558/s202m-z40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160535_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0608",
+    "model": "S202M-Z63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0608/s202m-z63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000160500_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0608",
+    "model": "S203M-Z63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0608/s203m-z63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000159524_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0217",
+    "model": "S201M-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0217/s201m-k1",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021047S0012_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0217",
+    "model": "S203M-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0217/s203m-k1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000376933_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0277",
+    "model": "S201M-K2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0277/s201m-k2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172202_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0277",
+    "model": "S202M-K2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0277/s202m-k2",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127842_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0277",
+    "model": "S203M-K2",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0277/s203m-k2",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021023S0013_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0317",
+    "model": "S201M-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0317/s201m-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000280326_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0317",
+    "model": "S202M-K3",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0317/s202m-k3",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276431_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0337",
+    "model": "S201M-K4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0337/s201m-k4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000257400_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0337",
+    "model": "S203M-K4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0337/s203m-k4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127931_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0337",
+    "model": "S204M-K4",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0337/s204m-k4",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058212_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0377",
+    "model": "S201M-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0377/s201m-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103017_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0377",
+    "model": "S203M-K6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0377/s203m-k6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276607_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0407",
+    "model": "S201M-K8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0407/s201m-k8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000337633_400x400.png"
+  },
+  {
+    "reference": "2CDS272001R0407",
+    "model": "S202M-K8",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0407/s202m-k8",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103095_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0427",
+    "model": "S201M-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0427/s201m-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103020_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0427",
+    "model": "S203M-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0427/s203m-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127932_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0427",
+    "model": "S204M-K10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0427/s204m-k10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058096_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0447",
+    "model": "S201M-K13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0447/s201m-k13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000162006_400x400.png"
+  },
+  {
+    "reference": "2CDS273001R0447",
+    "model": "S203M-K13",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0447/s203m-k13",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000159534_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0467",
+    "model": "S201M-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0467/s201m-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103026_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0467",
+    "model": "S202M-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0467/s202m-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000149896_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0467",
+    "model": "S203M-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0467/s203m-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127924_400x400.jpg"
+  },
+  {
+    "reference": "2CDS274001R0467",
+    "model": "S204M-K16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS274001R0467/s204m-k16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000058196_400x400.png"
+  },
+  {
+    "reference": "2CDS271001R0487",
+    "model": "S201M-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0487/s201m-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103029_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0487",
+    "model": "S202M-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0487/s202m-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103098_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0487",
+    "model": "S203M-K20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0487/s203m-k20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276615_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0517",
+    "model": "S201M-K25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0517/s201m-k25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000249856_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0517",
+    "model": "S202M-K25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0517/s202m-k25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000154755_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0517",
+    "model": "S203M-K25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0517/s203m-k25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127832_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0537",
+    "model": "S201M-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0537/s201m-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103032_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0537",
+    "model": "S203M-K32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0537/s203m-k32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000149920_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0557",
+    "model": "S201M-K40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0557/s201m-k40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103035_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0557",
+    "model": "S202M-K40",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0557/s202m-k40",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276439_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0577",
+    "model": "S201M-K50",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0577/s201m-k50",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000280330_400x400.jpg"
+  },
+  {
+    "reference": "2CDS271001R0607",
+    "model": "S201M-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0607/s201m-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000103038_400x400.jpg"
+  },
+  {
+    "reference": "2CDS272001R0607",
+    "model": "S202M-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS272001R0607/s202m-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276443_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0607",
+    "model": "S203M-K63",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS273001R0607/s203m-k63",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000276623_400x400.jpg"
+  },
+  {
+    "reference": "2CDS282001R0065",
+    "model": "S202P-B6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS282001R0065/s202p-b6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105261_400x400.jpg"
+  },
+  {
+    "reference": "2CDS281001R0014",
+    "model": "S201P-C1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS281001R0014/s201p-c1",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000078883_400x400.png"
+  },
+  {
+    "reference": "2CDS283001R0104",
+    "model": "S203P-C10",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS283001R0104/s203p-c10",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000127799_400x400.jpg"
+  },
+  {
+    "reference": "2CDS283001R0164",
+    "model": "S203P-C16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS283001R0164/s203p-c16",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021296F0004_400x400.jpg"
+  },
+  {
+    "reference": "2CDS282001R0204",
+    "model": "S202P-C20",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS282001R0204/s202p-c20",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000305676_400x400.png"
+  },
+  {
+    "reference": "2CDS282001R0254",
+    "model": "S202P-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS282001R0254/s202p-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000070987_400x400.jpg"
+  },
+  {
+    "reference": "2CDS283001R0254",
+    "model": "S203P-C25",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS283001R0254/s203p-c25",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000105357_400x400.jpg"
+  },
+  {
+    "reference": "2CDS282001R0217",
+    "model": "S202P-K1",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS282001R0217/s202p-k1",
+    "source_url": "https://cdn.productimages.abb.com/2CDC021295F0004_400x400.jpg"
+  },
+  {
+    "reference": "2CDS284001R0378",
+    "model": "S204P-Z6",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS284001R0378/s204p-z6",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000085113_400x400.png"
+  },
+  {
+    "reference": "2CDS253001R0324",
+    "model": "S203-C32",
+    "brand": "ABB",
+    "product_url": "https://power-industrial.com/products/abb-2cds253001r0324",
+    "source_url": "https://power-industrial.com/cdn/shop/files/b43cd312660f41a550.jpg?v=1779381804"
+  },
+  {
+    "reference": "MBN113",
+    "model": "MBN113",
+    "brand": "Hager",
+    "product_url": "https://www.eibmarkt.com/gb/products/HAGER-Miniature-circuit-breaker-1-p-B13A-MBN113.html",
+    "source_url": "https://www.eibmarkt.com/isroot/eibmarkt/Files/bild2/hager-mbn113-leitungsschutzschalter-ns0606747_001.jpg"
+  },
+  {
+    "reference": "LC1D12BD",
+    "model": "LC1D12BD",
+    "brand": "Schneider Electric",
+    "product_url": "https://www.se.com/in/en/product/LC1D12BD/tesys-d-contactor-3p3-no-ac3-440-v-12-a-24-v-dc-coil/",
+    "source_url": "https://download.se.com/files?default_image=DefaultProductImage.png&p_Doc_Ref=LC1D12BD_Image&p_File_Type=rendition_369_jpg"
+  },
+  {
+    "reference": "95.05",
+    "model": "95.05",
+    "brand": "Finder",
+    "product_url": "https://www.tme.eu/pl/details/95.05/przekazniki-elektromagn-akcesoria/finder/",
+    "source_url": "https://cmrkzalcya.cloudimg.io/v7/_cdn_/4B/C1/10/00/1/72884_1.jpg?ci_sign=08316c71f909956f9f3284a03cfa4e30b0974e87&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS252001R0325",
+    "model": "S202-B32",
+    "brand": "ABB",
+    "product_url": "https://www.novaut.com/en/residential-third/421487-2cds252001r0325-abb.html",
+    "source_url": "https://www.novaut.com/2948649-large_default/2cds252001r0325-abb.jpg"
+  },
+  {
+    "reference": "2CDS252001R0044",
+    "model": "S202-C4",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/pl/details/s202-c4/wylaczniki-nadpradowe/abb/2cds252001r0044/",
+    "source_url": "https://cmrkzalcya.cloudimg.io/v7/_cdn_/B5/EF/60/00/0/458331_1.jpg?ci_sign=4f8db77c1938801dde371bee7ef52256bd11575c&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS254001R0044",
+    "model": "S204-C4",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s204-c4/circuit-breakers/abb/2cds254001r0044/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/AE/C5/F0/00/0/1006826_1.jpg?ci_sign=75312031a81a8805f81b2e37f6211faea9a8e965&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS254001R0254",
+    "model": "S204-C25",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s204-c25/circuit-breakers/abb/2cds254001r0254/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/29/DB/E0/00/0/966034_1.jpg?ci_sign=aa777ec11ba680961abe66a096450f1afd1b505b&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS253001R0011",
+    "model": "S203-D1",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s203-d1/circuit-breakers/abb/2cds253001r0011/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/DB/E3/E0/00/0/933565_1.jpg?ci_sign=8338285f38ca0155d924d30e149c53753dca573e&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS251001R0161",
+    "model": "S201-D16",
+    "brand": "ABB",
+    "product_url": "https://us.wiautomation.com/abb/drives-motors-circuits-protection/2cds251001r0161-abb-s201-d16",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/AzGtyjk3glSBJp2JPBdPswr7zZM2neOWUiHpTPXop3i1Lgbhy68rOcOava4B.jpg"
+  },
+  {
+    "reference": "2CDS252001R0161",
+    "model": "S202-D16",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/it/2CDS252001R0161/s202-d16",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172184_400x400.jpg"
+  },
+  {
+    "reference": "2CDS253001R0161",
+    "model": "S203-D16",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s203-d16/circuit-breakers/abb/2cds253001r0161/",
+    "source_url": "https://cmrkzalcya.cloudimg.io/v7/_cdn_/32/C2/A0/00/0/666659_1.jpg?ci_sign=f6637c9f047b754f0e0950d97518355a90911c16&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS253001R0401",
+    "model": "S203-D40",
+    "brand": "ABB",
+    "product_url": "https://abbstore.ru/product/avtomaticheskiy-vyklyuchatel-abb-s203-d40-40a-d-6ka-2cds253001r0401/",
+    "source_url": "https://abbstore.ru/wa-data/public/shop/products/52/40/4052/images/15547/15547.0x96.png"
+  },
+  {
+    "reference": "2CDS253001R0407",
+    "model": "S203-K8",
+    "brand": "ABB",
+    "product_url": "https://maverickindustrialsales.com/products/abb-2cds253001r0407-s203-k8-mcb-3-pole-8a-curve-k",
+    "source_url": "https://maverickindustrialsales.com/cdn/shop/files/57_5649827c-6814-4900-9b8e-4737dfdc67c0.png?v=1769676201&width=1599"
+  },
+  {
+    "reference": "2CDS254001R0517",
+    "model": "S204-K25",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200-4p-k-25-a-abb-s204-k25-2cds254001r0517",
+    "source_url": "https://www.electricautomationnetwork.com/354306-large_default/miniature-circuit-breaker-s200-4p-k-25-a-abb-s204-k25-2cds254001r0517.jpg"
+  },
+  {
+    "reference": "2CDS273001R0011",
+    "model": "S203M-D1",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s203m-d1/circuit-breakers/abb/2cds273001r0011/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/77/D6/F0/00/0/1011063_1.jpg?ci_sign=c5e0a48fc84985c5f6831be0877199c1dcde3841&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new_render3d.png&width=640"
+  },
+  {
+    "reference": "2CDS274001R0081",
+    "model": "S204M-D8",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200m-4p-d-8-a-abb-s204m-d8-2cds274001r0081",
+    "source_url": "https://www.electricautomationnetwork.com/354637-large_default/miniature-circuit-breaker-s200m-4p-d-8-a-abb-s204m-d8-2cds274001r0081.jpg"
+  },
+  {
+    "reference": "2CDS271001R0321",
+    "model": "S201M-D32",
+    "brand": "ABB",
+    "product_url": "https://new.abb.com/products/2CDS271001R0321/s201m-d32",
+    "source_url": "https://cdn.productimages.abb.com/9PAA00000172434_400x400.jpg"
+  },
+  {
+    "reference": "2CDS273001R0278",
+    "model": "S203M-Z2",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s203m-z2/circuit-breakers/abb/2cds273001r0278/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/77/D6/F0/00/0/1011063_1.jpg?ci_sign=c5e0a48fc84985c5f6831be0877199c1dcde3841&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new_render3d.png&width=640"
+  },
+  {
+    "reference": "2CDS272001R0338",
+    "model": "S202M-Z4",
+    "brand": "ABB",
+    "product_url": "https://prof-elec.com/all-categories/circuit-protection/modular-circuit-breakers/2cds272001r0338-en/",
+    "source_url": "https://prof-elec.com/all-categories/circuit-protection/modular-circuit-breakers/2cds272001r0338-en/image/cache/wp/cj/products/2CDS272001R0338-1-135x135.webp"
+  },
+  {
+    "reference": "2CDS273001R0468",
+    "model": "S203M-Z16",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s203m-z16/circuit-breakers/abb/2cds273001r0468/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/77/D6/F0/00/0/1011063_1.jpg?ci_sign=c5e0a48fc84985c5f6831be0877199c1dcde3841&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new_render3d.png&width=640"
+  },
+  {
+    "reference": "2CDS273001R0558",
+    "model": "S203M-Z40",
+    "brand": "ABB",
+    "product_url": "https://www.galaxus.it/en/s4/product/abb-s203m-z40-circuit-breaker-z-char-10-2cds273001r0558-residual-current-device-32374227",
+    "source_url": "https://static01.galaxus.com/productimages/6/6/1/3/6/0/1/3/7/5/2/8/1/6/6/9/0/2/2/f400d747-5c53-4c5d-bf72-50e6a1604b0f_cropped.jpg_720.jpeg"
+  },
+  {
+    "reference": "2CDS272001R0217",
+    "model": "S202M-K1",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200m-2p-k-1-a-abb-s202m-k1-2cds272001r0217",
+    "source_url": "https://www.electricautomationnetwork.com/354456-large_default/miniature-circuit-breaker-s200m-2p-k-1-a-abb-s202m-k1-2cds272001r0217.jpg"
+  },
+  {
+    "reference": "2CDS272001R0427",
+    "model": "S202M-K10",
+    "brand": "ABB",
+    "product_url": "https://www.tim.pl/wylacznik-nadpradowy-2p-char-k-10a-10ka-ac-s202m-k10-2cds272001r0427/p/0001-00021-41017",
+    "source_url": "https://www.tim.pl/images_D74hyTg0_nuxt_3/product_thumbnail.png"
+  },
+  {
+    "reference": "2CDS281001R0105",
+    "model": "S201P-B10",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s201p-b10/circuit-breakers/abb/2cds281001r0105/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/96/D2/A0/00/0/666985_1.jpg?ci_sign=0840c7f7ef45f0b1a8c44b6917fa276977958e75&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS282001R0165",
+    "model": "S202P-B16",
+    "brand": "ABB",
+    "product_url": "https://www.tme.eu/en/details/s202p-b16/circuit-breakers/abb/2cds282001r0165/",
+    "source_url": "https://ce8dc832c.cloudimg.io/v7/_cdn_/76/D2/A0/00/0/666983_1.jpg?ci_sign=e855eff1c1d4b531815b9da3d0888de4c613ef9c&height=480&wat=1&wat_scale=100p&wat_url=_tme-wrk_%2Ftme_new.png&width=640"
+  },
+  {
+    "reference": "2CDS283001R0255",
+    "model": "S203P-B25",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-3p-b-25-a-abb-s203p-b25-2cds283001r0255",
+    "source_url": "https://www.electricautomationnetwork.com/354851-large_default/miniature-circuit-breaker-s200p-3p-b-25-a-abb-s203p-b25-2cds283001r0255.jpg"
+  },
+  {
+    "reference": "2CDS283001R0325",
+    "model": "S203P-B32",
+    "brand": "ABB",
+    "product_url": "https://www.parmley-graham.co.uk/2CDS283001R0325",
+    "source_url": "https://www.parmley-graham.co.uk/image/cache/data/products/abb_pic03683-500x500.jpg"
+  },
+  {
+    "reference": "2CDS282001R0405",
+    "model": "S202P-B40",
+    "brand": "ABB",
+    "product_url": "https://catalog.industrialautomationco.com/products/2cds282001r0405",
+    "source_url": "https://catalog.industrialautomationco.com/cdn/shop/files/sPYvdnjeVO6DSkBLf1hHfzKhKD8JnihbaO3gzJrwxI2PhcmqmfmrObnyOfR3.jpg?v=1769194465&width=900"
+  },
+  {
+    "reference": "2CDS282001R0044",
+    "model": "S202P-C4",
+    "brand": "ABB",
+    "product_url": "https://primelec.com/products/abb-s202p-c4-2p-4a-25ka-440v-c-curve-miniature-circuit-breaker-2cds282001r0044",
+    "source_url": "https://primelec.com/cdn/shop/files/23625_252839p4080006_edited_%7Bwidth%7Dx.jpg?v=1775677155"
+  },
+  {
+    "reference": "2CDS282001R0064",
+    "model": "S202P-C6",
+    "brand": "ABB",
+    "product_url": "https://us.wiautomation.com/abb/drives-motors-circuits-protection/2CDS282001R0064",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/27_09_2023_14_56_02_2CDS282001R0064_ABB_S202P_C6.jpg"
+  },
+  {
+    "reference": "2CDS281001R0104",
+    "model": "S201P-C10",
+    "brand": "ABB",
+    "product_url": "https://www.lagerwerk.com/en/electrics-mechanics/automation-devices/abb/33764/abb-2cds281001r0104-s201p-c10-miniature-circuit-breaker-1-pole-c10",
+    "source_url": "https://www.lagerwerk.com/media/image/e5/bf/68/0201_1600x1067_600x600.jpg"
+  },
+  {
+    "reference": "2CDS284001R0204",
+    "model": "S204P-C20",
+    "brand": "ABB",
+    "product_url": "https://www.digitec.ch/en/s1/product/abb-s204p-c20-automatic-circuit-breaker-c-char-25-2cds284001r0204-residual-current-device-23347517",
+    "source_url": "https://static01.galaxus.com/productimages/7/2/0/6/3/9/4/9/4016779590792.jpg_720.jpeg"
+  },
+  {
+    "reference": "2CDS282001R0324",
+    "model": "S202P-C32",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-2p-c-32-a-abb-s202p-c32-2cds282001r0324",
+    "source_url": "https://www.electricautomationnetwork.com/354798-large_default/miniature-circuit-breaker-s200p-2p-c-32-a-abb-s202p-c32-2cds282001r0324.jpg"
+  },
+  {
+    "reference": "2CDS284001R0404",
+    "model": "S204P-C40",
+    "brand": "ABB",
+    "product_url": "https://www.techniekwebshop.nl/abb-s200-installatieautomaat-2cds284001r0404-4016779590822-installatie-automaat-4-karakteristiek-c-nominale-nominale-meetstroom-40-ampere-4-polen-totaal.html",
+    "source_url": "https://cdn.techniekwebshop.nl/thumbnails/ProductAfbeelding/2BA/image-thumb__1413026__ProductDetail/8712507900029-df7-20220805090831008_-689592490.jpg"
+  },
+  {
+    "reference": "2CDS281001R0021",
+    "model": "S201P-D2",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-1p-d-2-a-abb-s201p-d2-2cds281001r0021",
+    "source_url": "https://www.electricautomationnetwork.com/354709-large_default/miniature-circuit-breaker-s200p-1p-d-2-a-abb-s201p-d2-2cds281001r0021.jpg"
+  },
+  {
+    "reference": "2CDS284001R0041",
+    "model": "S204P-D4",
+    "brand": "ABB",
+    "product_url": "https://www.alibaba.co.th/product-detail/ABB-2CDS284001R0041-New_1601701177987.html",
+    "source_url": "https://s.alicdn.com/%40sc04/kf/H02a159ea8b934763bfe5895b8e08491b1.jpg_960x960q80.jpg"
+  },
+  {
+    "reference": "2CDS283001R0251",
+    "model": "S203P-D25",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-3p-d-25-a-abb-s203p-d25-2cds283001r0251",
+    "source_url": "https://www.electricautomationnetwork.com/354849-large_default/miniature-circuit-breaker-s200p-3p-d-25-a-abb-s203p-d25-2cds283001r0251.jpg"
+  },
+  {
+    "reference": "2CDS284001R0321",
+    "model": "S204P-D32",
+    "brand": "ABB",
+    "product_url": "https://www.electroquip.co.uk/abb-industrial-mcbs-kzuckucz/abb-s204pd32-4p-mcb-d32a-15ka-2cds284001r0321",
+    "source_url": "https://www.electroquip.co.uk/components/com_redshop/assets/images/product/thumb/1423483479_1349274134-electroquipbox_w400_h400.jpeg"
+  },
+  {
+    "reference": "2CDS284001R0401",
+    "model": "S204P-D40",
+    "brand": "ABB",
+    "product_url": "https://www.electroquip.co.uk/abb-industrial-mcbs-kzuckucz/abb-s204pd40-4p-mcb-d40a-15ka-2cds284001r0401",
+    "source_url": "https://www.electroquip.co.uk/components/com_redshop/assets/images/product/thumb/1423483479_1349274134-electroquipbox_w400_h400.jpeg"
+  },
+  {
+    "reference": "2CDS282001R0117",
+    "model": "S202P-K0.3",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-2p-k-03-a-abb-s202p-k03-2cds282001r0117",
+    "source_url": "https://www.electricautomationnetwork.com/354781-large_default/miniature-circuit-breaker-s200p-2p-k-03-a-abb-s202p-k03-2cds282001r0117.jpg"
+  },
+  {
+    "reference": "2CDS281001R0157",
+    "model": "S201P-K0.5",
+    "brand": "ABB",
+    "product_url": "https://www.onninen.no/en/abb-automatsikring-s201p-k0-5-2cds281001r0157/p/GAP836",
+    "source_url": "https://onninen-file-storage.imgix.net/pimimg/NOEFO_1215_14554.jpg?auto=format&fit=fill&h=300&ixlib=react-9.7.0&w=300"
+  },
+  {
+    "reference": "2CDS281001R0277",
+    "model": "S201P-K2",
+    "brand": "ABB",
+    "product_url": "https://www.radwell.co.uk/Buy/ASEA%20BROWN%20BOVERI/ASEA%20BROWN%20BOVERI/2CDS-281-001-R0277",
+    "source_url": "https://cdn.radwell.co.uk/productgoogleimages/fa77fa88e26448ceae3cda4df0a5fbd0.jpg"
+  },
+  {
+    "reference": "2CDS282001R0337",
+    "model": "S202P-K4",
+    "brand": "ABB",
+    "product_url": "https://groupsumi.pt/eletricidade/protecao-e-controle-eletrico/disjuntor/disjuntor-magnetotermico-s202p-k4-2p-4a-curva-k-25ka-2cds282001r0337",
+    "source_url": "https://groupsumi.pt/_next/image?q=75&url=https%3A%2F%2Fcdn.groupsumi.com%2Fp%2F8d8a606c9afafdf28ca6a77e6d8e2be102c44cfd_asset%2Fdisjuntor-magnetotermico-s202p-k4-2p-4a-curva-k-25ka-2cds282001r0337.jpg&w=3840"
+  },
+  {
+    "reference": "2CDS281001R0407",
+    "model": "S201P-K8",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-1p-k-8-a-abb-s201p-k8-2cds281001r0407",
+    "source_url": "https://www.electricautomationnetwork.com/354747-large_default/miniature-circuit-breaker-s200p-1p-k-8-a-abb-s201p-k8-2cds281001r0407.jpg"
+  },
+  {
+    "reference": "2CDS283001R0427",
+    "model": "S203P-K13",
+    "brand": "ABB",
+    "product_url": "https://nl.wiautomation.com/abb/drives-motors-circuits-protection/2cds283001r0427",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/18_03_2025_12_27_26_2CDS283001R0427_ABB_S203P_K10.png"
+  },
+  {
+    "reference": "2CDS283001R0487",
+    "model": "S203P-K20",
+    "brand": "ABB",
+    "product_url": "https://pa.wiautomation.com/abb/drives-motors-circuits-protection/2cds283001r0487",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/08_07_2026_18_48_45_S203_K20.png"
+  },
+  {
+    "reference": "2CDS283001R0557",
+    "model": "S203P-K40",
+    "brand": "ABB",
+    "product_url": "https://nl.wiautomation.com/abb/drives-motors-circuits-protection/2cds283001r0557",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/17_01_2025_12_51_46_2CDS283001R0557_ABB_S203P_K40.jpg"
+  },
+  {
+    "reference": "2CDS282001R0607",
+    "model": "S202P-K63",
+    "brand": "ABB",
+    "product_url": "https://www.electricautomationnetwork.com/en/abb/miniature-circuit-breaker-s200p-2p-k-63-a-abb-s202p-k63-2cds282001r0607",
+    "source_url": "https://www.electricautomationnetwork.com/354816-large_default/miniature-circuit-breaker-s200p-2p-k-63-a-abb-s202p-k63-2cds282001r0607.jpg"
+  },
+  {
+    "reference": "2CDS283001R0607",
+    "model": "S203P-K63",
+    "brand": "ABB",
+    "product_url": "https://us.wiautomation.com/abb/drives-motors-circuits-protection/2cds283001r0607",
+    "source_url": "https://images.wiautomation.com/public/images/landing/anticipa/product/17_10_2024_13_25_26_2CDS283001R0607_ABB_S203P_K63.jpg"
+  },
+  {
+    "reference": "2CDS282001R0578",
+    "model": "S202P-Z50",
+    "brand": "ABB",
+    "product_url": "https://www.santaclarasystems.com/abb/s202p-z50",
+    "source_url": "https://parts.santaclarasystems.com/images/t_thumbnail%2Cf_auto%2Cdpr_auto%2Cq_auto%2Cw_35/abb-s202p-z50-01/miniature-circuit-breaker-s200p-2p-z-50-a.jpg"
+  }
+]

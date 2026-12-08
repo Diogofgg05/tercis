@@ -1,0 +1,4 @@
+
+> vite-react-typescript-starter@0.30.0-rc.4 typecheck
+> tsc --noEmit -p tsconfig.app.json
+

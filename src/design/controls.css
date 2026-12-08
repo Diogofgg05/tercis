@@ -1,0 +1,180 @@
+/* TERCIS foundations: the same field and interaction language in every module. */
+
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input.tercis-input,select.tercis-input,textarea.tercis-input,.input-field),:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select {
+  border:var(--tc-border-width-default) solid var(--ui-border);
+  border-radius:var(--ui-radius-md);
+  background-color:var(--field-background,var(--ui-surface));
+  color:var(--field-ink,var(--ui-ink));
+  box-shadow:var(--tc-shadow-inset);
+  transition:border-color var(--tc-duration-fast) ease,box-shadow var(--tc-duration-fast) ease,background-color var(--tc-duration-fast) ease;
+  caret-color:var(--ui-primary);
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input.tercis-input,select.tercis-input,textarea.tercis-input,.input-field):hover:not(:disabled):not(:read-only),:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select:hover:not(:disabled) {
+  border-color:var(--tc-color-primary);
+  background-color:var(--field-hover-bg,var(--tc-color-surface));
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input.tercis-input,select.tercis-input,textarea.tercis-input,.input-field):focus,:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select:focus,:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select[data-select-open=true] {
+  outline:none;
+  border-color:var(--ui-primary);
+  background-color:var(--field-focus-bg,var(--tc-color-surface));
+  box-shadow:var(--ui-focus-shadow);
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input.tercis-input,textarea.tercis-input)::placeholder { color:var(--field-placeholder,var(--tc-color-primary)); opacity:1; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input.tercis-input,select.tercis-input,textarea.tercis-input):disabled,:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select:disabled {
+  border-color:var(--tc-color-on-primary-muted);
+  background-color:var(--tc-color-canvas);
+  color:var(--tc-color-primary);
+  cursor:not-allowed;
+  box-shadow:none;
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input,textarea,select).tercis-input[aria-invalid=true] {
+  border-color:var(--ui-danger);
+  background-color:var(--tc-color-canvas);
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(input,textarea,select).tercis-input[aria-invalid=true]:focus {
+  box-shadow:var(--tc-shadow-lg);
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-input[data-state=success] { border-color:var(--tc-color-success-ink); background:var(--tc-color-surface); }
+.tercis-form-label { color:var(--tc-color-primary); font-weight:var(--tc-font-weight-semibold); }
+.tercis-form-hint { color:var(--ui-muted); }
+:is(.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth-panel) :is(.text-slate-500,.text-slate-400) { color:var(--ui-muted); }
+.tercis-form-field:focus-within>.tercis-form-label { color:var(--field-label-active,var(--ui-primary)); }
+.tercis-form-field:has(>select[data-select-open=true])>.tercis-form-label { color:var(--field-label-active,var(--ui-primary)); }
+.quote-financial-summary { --field-label-active:var(--tc-color-surface-subtle); }
+.quote-financial-notes { --field-background:var(--tc-color-secondary); --field-focus-bg:var(--tc-color-secondary); --field-hover-bg:var(--tc-color-secondary); --field-ink:var(--tc-color-on-primary-muted); --field-placeholder:var(--tc-color-surface-muted); }
+.tercis-form-field:has(>[aria-invalid=true])>.tercis-form-label { color:var(--ui-danger); }
+.tercis-input[type=number] { appearance:textfield; font-variant-numeric:tabular-nums; }
+.tercis-input[type=number]::-webkit-inner-spin-button,.tercis-input[type=number]::-webkit-outer-spin-button { appearance:none; margin:0; }
+.tercis-input[type=date] { color-scheme:light; font-variant-numeric:tabular-nums; }
+.tercis-input[type=date]::-webkit-calendar-picker-indicator { cursor:pointer; padding:var(--tc-space-1); border-radius:var(--tc-radius-xs); opacity:.72; }
+.tercis-input[type=date]::-webkit-calendar-picker-indicator:hover { opacity:1; background-color:var(--tc-color-canvas); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-input:read-only:not(select) { background-color:var(--tc-color-canvas); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(.chat-search,.platform-search,.account-password-field):focus-within { border-color:var(--ui-primary); box-shadow:var(--ui-focus-shadow); background:var(--tc-color-surface); }
+
+/* A native trigger keeps form and permission semantics; its option panel is shared. */
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select {
+  appearance:none;
+  min-width:0;
+  min-height:36px;
+  max-width:100%;
+  padding:var(--tc-space-2) calc(var(--tc-space-8) * 1.125) var(--tc-space-2) var(--tc-space-3);
+  font-size:var(--tc-font-size-base);
+  line-height:1.4;
+  font-family:inherit;
+  text-overflow:ellipsis;
+  cursor:pointer;
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  background-size:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23536780' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select[data-select-open=true] {
+  background-color:var(--tc-color-canvas);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 10 4-4 4 4' stroke='%232857dc' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.tercis-select-popup {
+  z-index:350;
+  width:var(--radix-popover-trigger-width);
+  min-width:min(240px,calc(100vw - 24px));
+  max-width:min(480px,calc(100vw - 24px));
+  max-height:min(420px,var(--radix-popover-content-available-height));
+  padding:var(--tc-space-1);
+  border:var(--tc-border-width-default) solid var(--tc-color-border);
+  border-radius:var(--tc-radius-lg);
+  background:var(--tc-color-surface);
+  box-shadow:var(--ui-shadow-lg);
+  transform-origin:var(--radix-popover-content-transform-origin);
+  animation:tercis-select-enter var(--tc-duration-fast) ease-out;
+  outline:none;
+}
+.tercis-select-command { display:flex; flex-direction:column; max-height:inherit; min-width:0; }
+.tercis-select-search { display:flex; align-items:center; flex:none; gap:var(--tc-space-2); padding:var(--tc-space-1) var(--tc-space-2) var(--tc-space-2); margin:var(--tc-space-1) var(--tc-space-1) var(--tc-space-1); border-bottom:var(--tc-border-width-default) solid var(--tc-color-border); color:var(--tc-color-primary); }
+.tercis-select-search input { width:100%; min-width:0; outline:none; background:transparent; color:var(--ui-ink); font-size:var(--tc-font-size-base); line-height:1.5; padding:var(--tc-space-1) 0; border:0; box-shadow:none; }
+.tercis-select-search input::placeholder { color:var(--tc-color-primary); }
+.tercis-select-options { min-height:0; max-height:min(300px,calc(var(--radix-popover-content-available-height) - 92px)); overflow-y:auto; overscroll-behavior:contain; scroll-padding:6px; }
+.tercis-select-options [cmdk-group-heading] { color:var(--tc-color-primary); font-size:var(--tc-font-size-xs); font-weight:var(--tc-font-weight-bold); padding:var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); }
+.tercis-select-options [cmdk-item] { display:flex; align-items:flex-start; gap:var(--tc-space-2); min-height:36px; border:var(--tc-border-width-default) solid transparent; border-radius:var(--tc-radius-sm); padding:var(--tc-space-2); margin:var(--tc-space-1); color:var(--tc-color-primary); font-size:var(--tc-font-size-base); line-height:1.5; cursor:pointer; user-select:none; }
+.tercis-select-options [cmdk-item]>span:last-child { min-width:0; overflow-wrap:anywhere; }
+.tercis-select-options [cmdk-item][data-selected=true] { border-color:var(--tc-color-on-primary-muted); background:var(--tc-color-canvas); color:var(--tc-color-primary); }
+.tercis-select-options [cmdk-item][data-chosen=true] { color:var(--tc-color-primary); font-weight:var(--tc-font-weight-semibold); }
+.tercis-select-options [cmdk-item][data-disabled=true] { color:var(--tc-color-primary); cursor:not-allowed; background:var(--tc-color-canvas); }
+.tercis-select-check { display:grid; place-items:center; flex:none; width:17px; height:19px; color:var(--ui-primary); }
+.tercis-select-options [cmdk-empty] { padding:var(--tc-space-4) var(--tc-space-3); color:var(--ui-muted); font-size:var(--tc-font-size-base); }
+.tercis-select-hint { display:flex; flex:none; justify-content:space-between; gap:var(--tc-space-3); padding:var(--tc-space-2) var(--tc-space-2) var(--tc-space-1); border-top:var(--tc-border-width-default) solid var(--tc-color-border); color:var(--tc-color-primary); font-size:var(--tc-font-size-xs); }
+.tercis-select-loading { display:flex; align-items:center; gap:var(--tc-space-2); padding:var(--tc-space-3); color:var(--tc-color-primary); font-size:var(--tc-font-size-base); }
+@keyframes tercis-select-enter { from { opacity:0; transform:translateY(-3px) scale(.99); } to { opacity:1; transform:none; } }
+
+/* Button variants share type, borders, motion and focus across existing pages. */
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button { gap:var(--tc-space-2); font-weight:var(--tc-font-weight-semibold); transition:background-color var(--tc-duration-fast),border-color var(--tc-duration-fast),box-shadow var(--tc-duration-fast),color var(--tc-duration-fast); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-primary { border:var(--tc-border-width-default) solid var(--tc-color-border-control); background:linear-gradient(180deg,var(--tc-color-primary),var(--tc-color-primary)); color:var(--tc-color-on-primary); box-shadow:var(--tc-shadow-lg); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-primary:hover:not(:disabled) { background:linear-gradient(180deg,var(--tc-color-primary),var(--tc-color-primary)); border-color:var(--tc-color-primary); box-shadow:var(--tc-shadow-lg); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-primary:active:not(:disabled) { background:var(--tc-color-primary); box-shadow:var(--tc-shadow-inset); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-neutral { border:var(--tc-border-width-default) solid var(--tc-color-border); background:var(--tc-color-surface); color:var(--tc-color-primary); box-shadow:var(--ui-shadow-sm); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-neutral:hover:not(:disabled) { background:var(--tc-color-canvas); border-color:var(--tc-color-on-primary-muted); color:var(--tc-color-primary); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-neutral:active:not(:disabled) { background:var(--tc-color-canvas); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-ghost { border:var(--tc-border-width-default) solid transparent; background:transparent; color:var(--tc-color-primary); box-shadow:none; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-ghost:hover:not(:disabled) { border-color:var(--tc-color-on-primary-muted); background:var(--tc-color-canvas); color:var(--tc-color-primary); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-subtle { border:var(--tc-border-width-default) solid var(--tc-color-border); color:var(--tc-color-primary); background:var(--tc-color-canvas); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-subtle:hover:not(:disabled) { background:var(--tc-color-canvas); border-color:var(--tc-color-on-primary-muted); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-destructive { border:var(--tc-border-width-default) solid var(--tc-color-border-control); background:var(--tc-color-danger); color:var(--tc-color-on-primary); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button-destructive:hover:not(:disabled) { background:var(--tc-color-danger); border-color:var(--tc-color-danger-ink); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button[data-button-size=sm] { min-height:32px; padding:var(--tc-space-1) var(--tc-space-2); font-size:var(--tc-font-size-sm); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button[data-button-size=icon] { flex:none; width:36px; height:36px; min-height:36px; padding:0; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button:disabled { cursor:not-allowed; opacity:.55; box-shadow:none; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(.tercis-button,.quote-icon-button,.chat-icon-button,.product-card-icon,.workspace-icon-action,.notification-trigger):focus-visible { outline:2px solid var(--ui-primary); outline-offset:3px; box-shadow:var(--tc-shadow-lg); }
+
+/* One selected-state treatment for the light workspace's views and filters. */
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(.tercis-view-switcher,.catalog-layout-toggle,.communication-tabs,.quote-editor-tabs) { background:var(--tc-color-canvas); border-color:var(--tc-color-on-primary-muted); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(.tercis-view-switcher,.catalog-layout-toggle,.communication-tabs)>button[aria-pressed=true] { color:var(--tc-color-primary); background:var(--tc-color-surface); box-shadow:var(--tc-shadow-lg); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) :is(.tercis-view-switcher,.catalog-layout-toggle,.communication-tabs)>button:hover:not([aria-pressed=true]) { color:var(--tc-color-primary); background:var(--tc-color-canvas); }
+.budget-editor .quote-editor-tabs>button[aria-pressed=true] { color:var(--tc-color-primary); }
+.budget-editor .quote-editor-tabs>button>.quote-tab-highlight { background:var(--tc-color-surface); box-shadow:var(--tc-shadow-sm); }
+.budget-editor .quote-editor-tabs>button>span.quote-tab-step { background:var(--tc-color-surface-subtle); color:var(--tc-color-primary); }
+.quotes-status-tabs>button[aria-pressed=true] { background:var(--tc-color-primary); color:var(--tc-color-on-primary); }
+.catalog-page .catalog-brands>button[aria-pressed=true] { background:var(--tc-color-primary); border-color:var(--tc-color-primary); color:var(--tc-color-on-primary); }
+.product-detail-drawer .product-detail-tabs button[aria-pressed=true] { color:var(--tc-color-primary); border-bottom-color:var(--ui-primary); background:var(--tc-color-canvas); }
+.studio-dialog>.tercis-modal-header { background:linear-gradient(115deg,var(--tc-color-canvas),var(--tc-color-surface)); }
+.studio-dialog .tercis-dialog-mark { background:var(--tc-color-canvas); border-color:var(--tc-color-on-primary-muted); color:var(--tc-color-primary); }
+.studio-dialog .tercis-dialog-eyebrow { color:var(--tc-color-primary); }
+.tercis-main[data-redesigned=true] .tercis-card { border-color:var(--ui-border); box-shadow:var(--ui-shadow-sm); }
+.tercis-main[data-redesigned=true] { background:var(--ui-background); }
+.settings-page .settings-navigation { background:var(--tc-color-canvas); border-color:var(--tc-color-on-primary-muted); }
+.settings-page .settings-navigation .settings-nav-item.is-active { color:var(--tc-color-primary); border-color:var(--tc-color-on-primary-muted); background:var(--tc-color-surface); }
+.settings-page .settings-nav-icon,.settings-page .settings-section-icon { color:var(--tc-color-primary); background:var(--tc-color-canvas); }
+.notification-list>button { background:var(--tc-color-surface)!important; border-color:var(--tc-color-on-primary-muted)!important; border-left-color:var(--tc-color-primary)!important; }
+.notification-list>button:hover { background:var(--tc-color-canvas)!important; }
+.tercis-main[data-redesigned=true] .tercis-table th { background:var(--tc-color-canvas); color:var(--tc-color-primary); }
+.tercis-main[data-redesigned=true] .tercis-table tbody tr:hover td { background:var(--tc-color-canvas); }
+.tercis-main[data-redesigned=true] .tercis-table tr.is-selected td { background:var(--tc-color-canvas); }
+
+/* Accessible native controls with the same brand states as text fields. */
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input:is([type=checkbox],[type=radio]) { appearance:none; position:relative; flex:none; width:16px; height:16px; min-width:16px; min-height:16px; padding:0; margin:0; border:var(--tc-border-width-default) solid var(--tc-color-border-control); border-radius:var(--tc-radius-xs); background:var(--tc-color-surface); vertical-align:middle; cursor:pointer; transition:background-color var(--tc-duration-fast),border-color var(--tc-duration-fast),box-shadow var(--tc-duration-fast); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input[type=checkbox]:checked { background-color:var(--ui-primary); border-color:var(--ui-primary); background-position:center; background-repeat:no-repeat; background-size:12px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8 3 3 6-6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input[type=checkbox]:indeterminate { background:var(--ui-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat; border-color:var(--ui-primary); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input[type=radio] { border-radius:50%; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input[type=radio]:checked { border-color:var(--ui-primary); background:radial-gradient(circle,var(--ui-primary) 0 4px,var(--tc-color-surface) 4.5px); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input:is([type=checkbox],[type=radio]):hover:not(:disabled) { border-color:var(--ui-primary); box-shadow:var(--tc-shadow-lg); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input:is([type=checkbox],[type=radio]):focus-visible { outline:2px solid var(--ui-primary); outline-offset:3px; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input:is([type=checkbox],[type=radio]):disabled { opacity:.5; cursor:not-allowed; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input.tercis-switch[type=checkbox] { width:36px; min-width:36px; height:22px; border-radius:var(--tc-radius-xl); border-color:var(--tc-color-primary); background:var(--tc-color-selected); background-image:none; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input.tercis-switch[type=checkbox]::after { content:''; position:absolute; width:16px; height:16px; top:2px; left:2px; border-radius:50%; background:var(--tc-color-surface); box-shadow:var(--tc-shadow-lg); transition:transform var(--tc-duration-fast) ease; }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input.tercis-switch[type=checkbox]:checked { background:var(--ui-primary); border-color:var(--ui-primary); }
+:is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) input.tercis-switch[type=checkbox]:checked::after { transform:translateX(14px); }
+.tercis-upload-zone { border-color:var(--tc-color-on-primary-muted); background:var(--tc-color-canvas); transition:border-color var(--tc-duration-fast),background-color var(--tc-duration-fast),box-shadow var(--tc-duration-fast); }
+.tercis-upload-zone:hover,.tercis-upload-zone:focus-within,.tercis-upload-zone[data-dragging=true] { border-color:var(--ui-primary); background:var(--tc-color-canvas); box-shadow:var(--tc-shadow-sm); }
+input[type=file]::file-selector-button { padding:var(--tc-space-2) var(--tc-space-3); margin-right:var(--tc-space-3); border:var(--tc-border-width-default) solid var(--tc-color-border); border-radius:var(--tc-radius-md); background:var(--tc-color-canvas); color:var(--tc-color-primary); font:600 12px var(--studio-font); cursor:pointer; }
+:is(.tercis-select-options,.tercis-modal-body,.chat-history,.chat-contacts,.notification-list) { scrollbar-width:thin; scrollbar-color:var(--tc-color-on-primary-muted) transparent; }
+.tercis-skeleton { border-radius:var(--tc-radius-md); background:linear-gradient(100deg,var(--tc-color-canvas) 20%,var(--tc-color-canvas) 45%,var(--tc-color-canvas) 70%); background-size:220% 100%; animation:tercis-skeleton var(--tc-duration-skeleton) ease-in-out infinite; }
+@keyframes tercis-skeleton { to { background-position:-220% 0; } }
+@media(max-width:767px) {
+  :is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) select.tercis-select { min-height:44px; font-size:var(--tc-font-size-lg); }
+  .tercis-select-options [cmdk-item] { min-height:44px; font-size:var(--tc-font-size-md); padding:var(--tc-space-3) var(--tc-space-2); }
+  .tercis-select-search input { font-size:var(--tc-font-size-lg); min-height:32px; }
+  :is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button[data-button-size=icon] { width:44px; height:44px; min-height:44px; }
+  :is(.tercis-app,.tercis-main[data-redesigned=true],.tercis-modal-panel,.tercis-auth) .tercis-button[data-button-size=sm] { min-height:44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tercis-select-popup,.tercis-skeleton { animation:none; }
+  .tercis-select,.tercis-input,.tercis-button,.tercis-upload-zone { transition:none!important; }
+  input.tercis-switch::after { transition:none!important; }
+}

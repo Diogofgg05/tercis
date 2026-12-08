@@ -1,670 +1,209 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import {
-  Plus, Search, FileText, Trash2, Edit3, Download,
-  FileSpreadsheet, Copy, Filter, ChevronUp, ChevronDown,
-  ArrowUpDown, Tag, Calendar, Building2, User, CheckCircle2,
-  AlertTriangle, X,
-} from 'lucide-react';
-import { BudgetEditor } from './BudgetEditor'; // ajusta o caminho se necessário
+import {IconButton} from '../components/IconButton';
+import {Checkbox,Input} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {Archive,ArrowDownWideNarrow,CalendarDays,CheckCheck,ChevronDown,Columns3,Copy,Eye,FileDown,FileText,LayoutGrid,List,Loader2,Pencil,Plus,RefreshCw,RotateCcw,Search,SlidersHorizontal,Trash2,WifiOff,X} from 'lucide-react';
+import type {Budget,BudgetStatus,Company,Profile} from '../types';
+import {formatCurrency,totalWithTax} from '../calc';
+import {StatusBadge} from '../components/StatusBadge';
+import {STATUS_LABELS as labels} from '../domain/workflow';
+import {isClientUser} from '../domain/workflow';
+import {WorkspaceEmptyState} from '../components/WorkspacePrimitives';
+import {formatDatePt} from '../lib/formatDate';
+import {BudgetConsultationDialog} from '../components/BudgetConsultation';
+import {QuoteActionsMenu} from '../components/QuoteActionsMenu';
+import type {QuoteAction} from '../components/QuoteActionsMenu';
+import {DEFAULT_BUDGET_FILTERS,filterBudgets,hasBudgetFilters,validityWindow} from '../lib/budgetFilters';
+import type {BudgetFilters,BudgetSort} from '../lib/budgetFilters';
+import {downloadCompleteCsv} from '../lib/budgetCsv';
+import {useAuth} from '../auth/context';
+import {ViewSwitcher} from '../components/ViewSwitcher';
+import {readPreference,writePreference} from '../lib/browserStorage';
+import {QuoteMetrics} from '../quotation/CommercialCenter';
+import {useCommercialOperations} from '../hooks/useCommercialOperations';
+import {quotePreferenceKey,readQuotePresets} from '../lib/quotePreferences';
+import type {SavedQuoteFilter} from '../lib/quotePreferences';
 
-// ============================================================
-// Error Boundary (mantido)
-// ============================================================
-class ErrorBoundary extends React.Component<
-  { children: React.ReactNode },
-  { hasError: boolean; error: Error | null }
-> {
-  constructor(props: { children: React.ReactNode }) {
-    super(props);
-    this.state = { hasError: false, error: null };
+interface Props {
+  filters?:BudgetFilters;onFilters?:(filters:BudgetFilters)=>void;
+  loading?:boolean;loadingMore?:boolean;error?:string;moreError?:string;updatedAt?:number|null;
+  total?:number|null;onRetry?:()=>void;
+  budgets:Budget[];companies:Company[];team:Profile[];
+  onNew:()=>void;onEdit:(budget:Budget)=>void;onDelete:(id:string)=>void;onDuplicate:(budget:Budget)=>void;
+  canCreate?:boolean;canDelete?:(budget:Budget)=>boolean;canDuplicate?:(budget:Budget)=>boolean;canEdit?:(budget:Budget)=>boolean;canManage?:(budget:Budget)=>boolean;
+  canArchive?:boolean;onArchive?:(budget:Budget,archive:boolean)=>void;
+  hasMore?:boolean;onLoadMore?:()=>void;onExportAll?:()=>Promise<void>;
+  searchQuery?:string;onSearchQuery?:(query:string)=>void;
+  selectedStatus?:BudgetStatus|'todos';onSelectedStatus?:(status:BudgetStatus|'todos')=>void;
+  archivedOnly?:boolean;onArchivedOnly?:(archived:boolean)=>void;serverFiltered?:boolean;
+}
+
+const sorts:[BudgetSort,string][]=[['date_desc','Mais recentes'],['date_asc','Mais antigos'],['value_desc','Maior valor'],['value_asc','Menor valor'],['client_asc','Cliente: A a Z'],['client_desc','Cliente: Z a A'],['validity_asc','Validade mais próxima'],['validity_desc','Validade mais distante']];
+const quickStatuses:[BudgetStatus|'todos',string][]=[['todos','Todos'],['pendente_aprovacao','A aprovar'],['enviado','Enviados'],['aceite','Aceites']];
+const validityLabels={all:'Todas as validades',soon:'A terminar em 7 dias',expired:'Prazo ultrapassado',valid:'Dentro do prazo',none:'Sem validade definida'};
+const portalStatuses=new Set(['enviado','aceite','rejeitado','pedido_alteracoes','expirado','em_execucao','concluido']);
+
+function Validity({budget}:{budget:Budget}){
+  const {today,soon}=validityWindow(),date=budget.valid_until?.slice(0,10);
+  const actionable=['rascunho','pendente_aprovacao','em_analise_tecnica','aprovado','enviado','pedido_alteracoes'].includes(budget.status);
+  const tone=date&&actionable&&!budget.is_example?(date<today?'overdue':date<=soon?'soon':'normal'):'normal';
+  return <span className={'quote-validity '+tone} title={tone==='overdue'?'Validade ultrapassada':tone==='soon'?'Validade a terminar nos próximos 7 dias':undefined}>
+    <CalendarDays size={13} aria-hidden="true"/>{date?formatDatePt(date):'Sem prazo'}
+    {tone!=='normal'&&<span className="sr-only"> · {tone==='soon'?'Validade a terminar':'Validade ultrapassada'}</span>}
+  </span>;
+}
+
+export function BudgetList(props:Props){const {profile}=useAuth();return <BudgetListSession key={quotePreferenceKey(profile,'view')} {...props}/>;}
+function BudgetListSession({budgets,companies,team,filters,onFilters,loading=false,loadingMore=false,error,moreError,updatedAt,total,onRetry,onNew,onEdit,onDelete,onDuplicate,canCreate=true,canDelete=()=>false,canDuplicate=()=>false,canEdit=()=>false,canManage=()=>false,canArchive=false,onArchive,hasMore=false,onLoadMore,onExportAll,searchQuery,onSearchQuery,selectedStatus,onSelectedStatus,archivedOnly,onArchivedOnly,serverFiltered=false}:Props){
+  const {demoMode,profile}=useAuth();
+  const clientPortal=isClientUser(profile);
+  const viewScope=quotePreferenceKey(profile,'view');
+  const [presets,setPresets]=useState<SavedQuoteFilter[]>(()=>readQuotePresets(profile));
+  const [presetName,setPresetName]=useState('');
+  const [preferenceNotice,setPreferenceNotice]=useState('');
+  const columnScope='tercis:quotes:columns:'+JSON.stringify([profile?.organization_id,profile?.id,clientPortal]);
+  const [hiddenColumns,setHiddenColumns]=useState<string[]>(()=>{try{const value=JSON.parse(readPreference(columnScope)||'[]');return Array.isArray(value)?value.filter(k=>['client','status','validity','date','margin'].includes(k)):[];}catch{return [];}});
+  function toggleColumn(key:string){const next=hiddenColumns.includes(key)?hiddenColumns.filter(c=>c!==key):[...hiddenColumns,key];setHiddenColumns(next);writePreference(columnScope,JSON.stringify(next));}
+  const [local,setLocal]=useState(DEFAULT_BUDGET_FILTERS);
+  const [advancedOpen,setAdvancedOpen]=useState(false);
+  const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
+  const [consulting,setConsulting]=useState<string|null>(null);
+  const [layout,setLayout]=useState<'table'|'cards'|'board'>(()=>{const saved=readPreference(viewScope);return saved==='cards'||saved==='board'?saved:'table';});
+  const [selection,setSelection]=useState<Set<string>>(new Set());
+  const selectAllRef=useRef<HTMLInputElement>(null);
+  const pageRef=useRef<HTMLDivElement>(null);
+  function closeMenus(){pageRef.current?.querySelectorAll<HTMLDetailsElement>('.qs-columns[open]').forEach(menu=>{menu.open=false;});}
+  const active=useMemo(()=>filters??{...local,query:searchQuery??local.query,status:selectedStatus??local.status,archived:archivedOnly??local.archived},[filters,local,searchQuery,selectedStatus,archivedOnly]);
+  const filtered=useMemo(()=>serverFiltered?budgets:filterBudgets(budgets,active),[budgets,active,serverFiltered]);
+  const operations=useCommercialOperations(active,filtered,updatedAt);
+  const financialRows=operations.data?.can_financial?operations.data.rows:{};
+  const teamNames=useMemo(()=>new Map(team.map(member=>[member.id,member.full_name])),[team]);
+  const invalidDates=Boolean(active.dateFrom&&active.dateTo&&active.dateFrom>active.dateTo);
+  const searching=loading&&!invalidDates&&!error;
+  const hasFilters=hasBudgetFilters(active);
+  const extraCount=[active.companyId,active.assigneeId,active.dateFrom||active.dateTo,active.validity!=='all'].filter(Boolean).length;
+  const count=serverFiltered?total:filtered.length;
+  const selected=filtered.filter(budget=>selection.has(budget.id));
+  const allSelected=filtered.length>0&&selected.length===filtered.length;
+  const selectionScope=JSON.stringify(active);
+  useEffect(()=>{if(selectAllRef.current)selectAllRef.current.indeterminate=selected.length>0&&!allSelected;},[selected.length,allSelected]);
+  useEffect(()=>{setSelection(new Set());},[selectionScope]);
+  const groups=useMemo(()=>Object.entries(labels).map(([status,label])=>({status,label,items:filtered.filter(budget=>budget.status===status)})).filter(group=>group.items.length),[filtered]);
+  function changeLayout(value:typeof layout){setLayout(value);writePreference(viewScope,value);}
+  function savePresets(next:SavedQuoteFilter[]){setPresets(next);const saved=writePreference(quotePreferenceKey(profile,'presets'),JSON.stringify(next));setPreferenceNotice(saved?'Filtros guardados neste navegador, para este utilizador e empresa.':'Não foi possível guardar a preferência neste navegador.');}
+  function savePreset(){const name=presetName.trim();if(!name)return;savePresets([{name,filters:{...active}},...presets.filter(p=>p.name.toLocaleLowerCase('pt-PT')!==name.toLocaleLowerCase('pt-PT'))].slice(0,20));setPresetName('');closeMenus();}
+  function toggle(id:string){setSelection(current=>{const next=new Set(current);if(next.has(id))next.delete(id);else next.add(id);return next;});}
+
+  function update(patch:Partial<BudgetFilters>){
+    const next={...active,...patch};
+    if(onFilters)onFilters(next);
+    else {setLocal(next);onSearchQuery?.(next.query);onSelectedStatus?.(next.status);onArchivedOnly?.(next.archived);}
   }
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, error };
+  function clear(){update(DEFAULT_BUDGET_FILTERS);}
+  function open(budget:Budget){if(canEdit(budget)||canManage(budget))onEdit(budget);else setConsulting(budget.id);}
+  function actions(budget:Budget):QuoteAction[]{
+    const items:QuoteAction[]=[];
+    if(canDuplicate(budget))items.push({label:'Duplicar',icon:<Copy size={15}/>,onSelect:()=>onDuplicate(budget)});
+    if(canArchive&&onArchive)items.push({label:budget.archived_at?'Recuperar':'Arquivar',icon:budget.archived_at?<RotateCcw size={15}/>:<Archive size={15}/>,onSelect:()=>onArchive(budget,!budget.archived_at)});
+    if(canDelete(budget))items.push({label:'Eliminar',icon:<Trash2 size={15}/>,onSelect:()=>onDelete(budget.id),danger:true});
+    return items;
   }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="p-6 bg-red-50 text-red-700 rounded-xl m-4">
-          <h2 className="font-bold">Erro inesperado</h2>
-          <p className="text-sm mt-1">{this.state.error?.message}</p>
-          <button
-            onClick={() => this.setState({ hasError: false, error: null })}
-            className="mt-3 px-4 py-2 bg-red-600 text-white rounded-lg"
-          >
-            Tentar novamente
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
+  function exportSelection(){downloadCompleteCsv(selected.map(budget=>({ref:budget.ref,name:budget.name,company:budget.company?.name||'',status:budget.status,date:budget.date,valid_until:budget.valid_until,amount:totalWithTax(budget,budget.items||[])})),'tercis-orcamentos-selecionados.csv');}
+  function documentCard(budget:Budget){return <article key={budget.id} className="quote-document-card" data-status={budget.status}>
+    <header><Checkbox type="checkbox" className="quote-select" aria-label={'Selecionar '+budget.ref} checked={selection.has(budget.id)} onChange={()=>toggle(budget.id)}/><p className="quote-reference">{budget.ref}</p><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></header>
+    <button type="button" className="quote-name" onClick={()=>setConsulting(budget.id)}>{budget.name||'Sem nome'}</button><p className="quote-card-client">{budget.company?.name||'Cliente por associar'}</p>
+    {budget.is_example&&<span className="example-record-badge">Demonstração · valores ilustrativos</span>}
+    <div className="quote-card-value"><strong>{formatCurrency(totalWithTax(budget,budget.items||[]))}</strong><StatusBadge status={budget.status} size="sm"/></div>
+    <footer><Validity budget={budget}/><button type="button" aria-label={'Abrir '+budget.ref} onClick={()=>open(budget)}>{canEdit(budget)?'Editar':canManage(budget)?'Gerir':'Consultar'}<Eye size={14}/></button></footer>
+  </article>;}
+  async function exportCsv(){
+    if(exporting)return;
+    setExportError('');setExporting(true);
+    try{
+      if(onExportAll)await onExportAll();
+      else downloadCompleteCsv(filtered.map(budget=>({ref:budget.ref,name:budget.name,company:budget.company?.name||'',status:budget.status,date:budget.date,valid_until:budget.valid_until,amount:totalWithTax(budget,budget.items||[])})),'tercis-orcamentos.csv');
+    }catch(cause){setExportError(cause instanceof Error?cause.message:'Não foi possível exportar os orçamentos.');}
+    finally{setExporting(false);}
   }
-}
+  const chips:{key:string;label:string;remove:()=>void}[]=[];
+  if(active.query.trim())chips.push({key:'query',label:'Pesquisa: '+active.query,remove:()=>update({query:''})});
+  if(active.status!=='todos')chips.push({key:'status',label:labels[active.status],remove:()=>update({status:'todos'})});
+  if(active.companyId)chips.push({key:'company',label:active.companyId==='none'?'Sem cliente':companies.find(company=>company.id===active.companyId)?.name||'Cliente selecionado',remove:()=>update({companyId:''})});
+  if(active.assigneeId)chips.push({key:'assignee',label:active.assigneeId==='none'?'Sem responsável':teamNames.get(active.assigneeId)||'Responsável selecionado',remove:()=>update({assigneeId:''})});
+  if(active.dateFrom||active.dateTo)chips.push({key:'dates',label:[active.dateFrom&&'Desde '+formatDatePt(active.dateFrom),active.dateTo&&'até '+formatDatePt(active.dateTo)].filter(Boolean).join(' '),remove:()=>update({dateFrom:'',dateTo:''})});
+  if(active.validity!=='all')chips.push({key:'validity',label:validityLabels[active.validity],remove:()=>update({validity:'all'})});
 
-// ============================================================
-// TIPOS (compatíveis com o BudgetEditor)
-// ============================================================
-type BudgetStatus = 'rascunho' | 'em_analise_tecnica' | 'enviado' | 'aprovado' | 'rejeitado' | 'em_execucao' | 'concluido';
-
-interface BudgetItem {
-  id?: string;
-  code?: string;
-  description?: string;
-  reference?: string;
-  brand?: string;
-  category?: string;
-  sector?: string;
-  unit?: string;
-  unit_cost: number;
-  quantity: number;
-  margin: number;
-  discount: number;
-  notes?: string;
-  is_custom?: boolean;
-}
-
-interface Company {
-  id: string;
-  name: string;
-}
-
-interface Profile {
-  id: string;
-  full_name: string;
-  email?: string;
-}
-
-interface Budget {
-  id: string;
-  ref: string;
-  name: string;
-  company?: Company;
-  company_id: string;
-  sector?: string;
-  assignee?: Profile;
-  assigned_to?: string | null;
-  status: BudgetStatus;
-  items: BudgetItem[];
-  date: string;
-  valid_until: string;
-  client_contact?: string;
-  client_email?: string;
-  notes?: string;
-  tax_rate?: number;
-  include_tax?: boolean;
-}
-
-// ============================================================
-// HELPERS
-// ============================================================
-const STORAGE_PREFIX = 'catalog_';
-const BUDGETS_KEY = 'budgets';
-
-function generateId(): string {
-  try {
-    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-      return crypto.randomUUID();
-    }
-  } catch {}
-  return Date.now().toString(36) + '-' + Math.random().toString(36).substr(2, 9);
-}
-
-function grandTotal(items: BudgetItem[]): number {
-  return items?.reduce((s, i) => {
-    const pvp = i.unit_cost * (1 + i.margin / 100);
-    return s + pvp * (1 - i.discount / 100) * i.quantity;
-  }, 0) || 0;
-}
-
-function formatCurrency(val: number): string {
-  try {
-    return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(val);
-  } catch {
-    return `${val.toFixed(2)} €`;
-  }
-}
-
-// ============================================================
-// STATUS BADGE
-// ============================================================
-const STATUS_CONFIG: Record<BudgetStatus, { bg: string; text: string; dot: string }> = {
-  rascunho: { bg: 'bg-slate-100', text: 'text-slate-600', dot: 'bg-slate-400' },
-  em_analise_tecnica: { bg: 'bg-purple-50', text: 'text-purple-700', dot: 'bg-purple-500' },
-  enviado: { bg: 'bg-blue-50', text: 'text-blue-700', dot: 'bg-blue-500' },
-  aprovado: { bg: 'bg-emerald-50', text: 'text-emerald-700', dot: 'bg-emerald-500' },
-  rejeitado: { bg: 'bg-red-50', text: 'text-red-700', dot: 'bg-red-500' },
-  em_execucao: { bg: 'bg-amber-50', text: 'text-amber-700', dot: 'bg-amber-500' },
-  concluido: { bg: 'bg-cyan-50', text: 'text-cyan-700', dot: 'bg-cyan-600' },
-};
-
-const STATUS_LABELS: Record<BudgetStatus, string> = {
-  rascunho: 'Rascunho',
-  em_analise_tecnica: 'Análise Técnica',
-  enviado: 'Enviado',
-  aprovado: 'Aprovado',
-  rejeitado: 'Rejeitado',
-  em_execucao: 'Em Execução',
-  concluido: 'Concluído',
-};
-
-const StatusBadge: React.FC<{ status: BudgetStatus }> = ({ status }) => {
-  const c = STATUS_CONFIG[status] || STATUS_CONFIG.rascunho;
-  return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${c.bg} ${c.text}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
-      {STATUS_LABELS[status] || status}
-    </span>
-  );
-};
-
-// ============================================================
-// EXPORTAÇÕES (mock)
-// ============================================================
-function exportToPDF(budget: Budget): void {
-  const content = `Orçamento: ${budget.ref} - ${budget.name}\nCliente: ${budget.company?.name || 'N/A'}\nTotal: ${formatCurrency(grandTotal(budget.items))}\nEstado: ${STATUS_LABELS[budget.status] || budget.status}\nData: ${budget.date}`;
-  const blob = new Blob([content], { type: 'application/pdf' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${budget.ref}.pdf`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function exportToExcel(budget: Budget): void {
-  const rows = [
-    ['Ref', 'Nome', 'Cliente', 'Estado', 'Total', 'Data'],
-    [budget.ref, budget.name, budget.company?.name || '', STATUS_LABELS[budget.status] || budget.status, formatCurrency(grandTotal(budget.items)), budget.date],
-  ];
-  const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${budget.ref}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-// ============================================================
-// DADOS FIXOS
-// ============================================================
-const MOCK_COMPANIES: Company[] = [
-  { id: '1', name: 'Meevo - Soluções Digitais' },
-  { id: '2', name: 'FastRotator - Tecnologia Rápida' },
-  { id: '3', name: 'Coploca - Consultoria Lda' },
-  { id: '4', name: 'InovaTech SA' },
-  { id: '5', name: 'Grupo Energia Global' },
-];
-
-const MOCK_TEAM: Profile[] = [
-  { id: '101', full_name: 'João Silva (Comercial)' },
-  { id: '102', full_name: 'Maria Oliveira (Diretora)' },
-  { id: '103', full_name: 'Carlos Santos (Técnico)' },
-  { id: '104', full_name: 'Ana Costa (Financeiro)' },
-];
-
-// ============================================================
-// LEITURA / ESCRITA DO LOCAL STORAGE
-// ============================================================
-function loadBudgetsFromStorage(): Budget[] {
-  try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${BUDGETS_KEY}`);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return parsed.map((b: any) => ({
-      ...b,
-      company: MOCK_COMPANIES.find(c => c.id === b.company_id) || undefined,
-      assignee: MOCK_TEAM.find(t => t.id === b.assigned_to) || undefined,
-    }));
-  } catch {
-    return [];
-  }
-}
-
-function saveBudgetsToStorage(budgets: Budget[]) {
-  const clean = budgets.map(({ company, assignee, ...rest }) => rest);
-  localStorage.setItem(`${STORAGE_PREFIX}${BUDGETS_KEY}`, JSON.stringify(clean));
-}
-
-// ============================================================
-// MODAL DE EDIÇÃO SIMPLES (mantido)
-// ============================================================
-interface BudgetEditModalProps {
-  budget: Budget;
-  onClose: () => void;
-  onSave: (updated: Budget) => void;
-}
-
-const BudgetEditModal: React.FC<BudgetEditModalProps> = ({ budget, onClose, onSave }) => {
-  const [name, setName] = useState(budget.name);
-  const [status, setStatus] = useState<BudgetStatus>(budget.status);
-  const [validUntil, setValidUntil] = useState(budget.valid_until);
-  const [saving, setSaving] = useState(false);
-  const [errors, setErrors] = useState<{ name?: string; date?: string }>({});
-
-  const isDirty = name !== budget.name || status !== budget.status || validUntil !== budget.valid_until;
-
-  const handleSave = async () => {
-    if (!name.trim()) {
-      setErrors({ name: 'Nome obrigatório.' });
-      return;
-    }
-    if (!validUntil) {
-      setErrors({ date: 'Data de validade obrigatória.' });
-      return;
-    }
-    setSaving(true);
-    await new Promise(resolve => setTimeout(resolve, 300));
-    onSave({ ...budget, name: name.trim(), status, valid_until: validUntil });
-  };
-
-  // Este modal menor também será renderizado no portal para evitar problemas de stacking context
-  const modalContent = (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-          <h2 className="text-lg font-bold text-slate-800">Editar Orçamento</h2>
-          <button onClick={onClose} className="p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-            <X size={18} />
-          </button>
-        </div>
-        <div className="px-6 py-5 space-y-5">
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1.5">Nome</label>
-            <input type="text" value={name} onChange={e => setName(e.target.value)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm" />
-            {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1.5">Estado</label>
-            <select value={status} onChange={e => setStatus(e.target.value as BudgetStatus)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm">
-              {(Object.keys(STATUS_LABELS) as BudgetStatus[]).map(s => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-semibold text-slate-600 mb-1.5">Validade</label>
-            <input type="date" value={validUntil} onChange={e => setValidUntil(e.target.value)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm" />
-            {errors.date && <p className="text-xs text-red-500 mt-1">{errors.date}</p>}
-          </div>
-        </div>
-        <div className="px-6 py-4 bg-slate-50 border-t flex justify-end gap-2">
-          <button onClick={onClose} className="px-4 py-2 text-sm font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-100">Cancelar</button>
-          <button onClick={handleSave} disabled={!isDirty || saving} className="px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 disabled:opacity-50">
-            {saving ? 'Guardando...' : 'Guardar'}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
-  return createPortal(modalContent, document.body);
-};
-
-// ============================================================
-// COMPONENTE PRINCIPAL
-// ============================================================
-type SortField = 'ref' | 'name' | 'client' | 'date' | 'total' | 'status';
-type SortDir = 'asc' | 'desc';
-
-const ActionBtn: React.FC<{ icon: React.ReactNode; onClick: () => void; danger?: boolean; title?: string }> = ({ icon, onClick, danger, title }) => (
-  <button type="button" onClick={onClick} title={title} className={`p-1.5 rounded-lg transition-all ${danger ? 'text-slate-300 hover:text-red-600 hover:bg-red-50' : 'text-slate-300 hover:text-blue-600 hover:bg-blue-50'}`}>
-    {icon}
-  </button>
-);
-
-const StatCard: React.FC<{ icon: React.ReactNode; bg: string; label: string; value: string; valueClass?: string }> = ({ icon, bg, label, value, valueClass = 'text-slate-900' }) => (
-  <div className="bg-white rounded-xl border border-slate-100 px-4 py-3 flex items-center gap-3">
-    <div className={`w-10 h-10 ${bg} rounded-2xl flex items-center justify-center`}>{icon}</div>
-    <div>
-      <p className="text-xs text-slate-400 font-medium">{label}</p>
-      <p className={`text-lg font-black ${valueClass}`}>{value}</p>
-    </div>
-  </div>
-);
-
-interface BudgetListProps {
-  onNew?: () => void;
-}
-
-const BudgetListContent: React.FC<BudgetListProps> = ({ onNew }) => {
-  const [budgets, setBudgets] = useState<Budget[]>(() => loadBudgetsFromStorage());
-  const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
-  const [editorModalOpen, setEditorModalOpen] = useState(false);
-  const [editingFullBudget, setEditingFullBudget] = useState<Budget | null>(null);
-
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<BudgetStatus | 'all'>('all');
-  const [sortField, setSortField] = useState<SortField>('date');
-  const [sortDir, setSortDir] = useState<SortDir>('desc');
-  const [hoveredRow, setHoveredRow] = useState<string | null>(null);
-
-  // Atualizar lista quando a janela ganha foco
-  useEffect(() => {
-    const handleFocus = () => setBudgets(loadBudgetsFromStorage());
-    window.addEventListener('focus', handleFocus);
-    return () => window.removeEventListener('focus', handleFocus);
-  }, []);
-
-  // Recarregar lista ao fechar o editor
-  useEffect(() => {
-    if (!editorModalOpen) {
-      setBudgets(loadBudgetsFromStorage());
-    }
-  }, [editorModalOpen]);
-
-  // Bloquear scroll do body quando qualquer modal estiver aberto
-  useEffect(() => {
-    if (editorModalOpen || editingBudget) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [editorModalOpen, editingBudget]);
-
-  const toggleSort = useCallback((field: SortField) => {
-    if (sortField === field) setSortDir(d => d === 'asc' ? 'desc' : 'asc');
-    else { setSortField(field); setSortDir('asc'); }
-  }, [sortField]);
-
-  const filtered = useMemo(() => {
-    const list = budgets.filter(b => {
-      const q = search.toLowerCase();
-      const matchSearch = !q || b.ref.toLowerCase().includes(q) || b.name.toLowerCase().includes(q) || (b.company?.name || '').toLowerCase().includes(q);
-      const matchStatus = statusFilter === 'all' || b.status === statusFilter;
-      return matchSearch && matchStatus;
-    });
-    return [...list].sort((a, b) => {
-      let cmp = 0;
-      if (sortField === 'ref') cmp = a.ref.localeCompare(b.ref);
-      else if (sortField === 'name') cmp = a.name.localeCompare(b.name);
-      else if (sortField === 'client') cmp = (a.company?.name || '').localeCompare(b.company?.name || '');
-      else if (sortField === 'date') {
-        const da = new Date(a.date).getTime();
-        const db = new Date(b.date).getTime();
-        cmp = (isNaN(da) ? 0 : da) - (isNaN(db) ? 0 : db);
-      }
-      else if (sortField === 'total') cmp = grandTotal(a.items || []) - grandTotal(b.items || []);
-      else if (sortField === 'status') cmp = a.status.localeCompare(b.status);
-      return sortDir === 'asc' ? cmp : -cmp;
-    });
-  }, [budgets, search, statusFilter, sortField, sortDir]);
-
-  const summaryStats = useMemo(() => {
-    const total = filtered.reduce((s, b) => s + grandTotal(b.items || []), 0);
-    const approved = filtered.filter(b => b.status === 'aprovado').length;
-    const expired = filtered.filter(b => {
-      if (!b.valid_until) return false;
-      const d = new Date(b.valid_until);
-      if (isNaN(d.getTime())) return false;
-      return d < new Date() && !['aprovado', 'concluido'].includes(b.status);
-    }).length;
-    return { total, approved, expired, count: filtered.length };
-  }, [filtered]);
-
-  const SortHeader: React.FC<{ field: SortField; label: string; className?: string }> = ({ field, label, className = '' }) => {
-    const active = sortField === field;
-    return (
-      <th onClick={() => toggleSort(field)} className={`px-4 py-3 text-left text-[10px] font-bold uppercase tracking-widest cursor-pointer hover:text-slate-700 select-none whitespace-nowrap transition-colors ${active ? 'text-blue-600' : 'text-slate-400'} ${className}`}>
-        <span className="inline-flex items-center gap-1">
-          {label}
-          {active ? (sortDir === 'asc' ? <ChevronUp size={10} className="text-blue-600" /> : <ChevronDown size={10} className="text-blue-600" />) : <ArrowUpDown size={9} className="opacity-30" />}
-        </span>
-      </th>
-    );
-  };
-
-  const persistAndSet = useCallback((newBudgets: Budget[]) => {
-    setBudgets(newBudgets);
-    saveBudgetsToStorage(newBudgets);
-  }, []);
-
-  const handleNew = useCallback(() => {
-    if (onNew) {
-      onNew();
-      return;
-    }
-    const newBudget: Budget = {
-      id: generateId(),
-      ref: `ORC-${new Date().getFullYear()}-${String(budgets.length + 1).padStart(3, '0')}`,
-      name: 'Novo Orçamento',
-      company: MOCK_COMPANIES[0],
-      company_id: MOCK_COMPANIES[0].id,
-      sector: 'Geral',
-      assignee: undefined,
-      assigned_to: null,
-      status: 'rascunho',
-      items: [],
-      date: new Date().toISOString().slice(0, 10),
-      valid_until: new Date(new Date().setMonth(new Date().getMonth() + 1)).toISOString().slice(0, 10),
-    };
-    persistAndSet([newBudget, ...budgets]);
-  }, [budgets, onNew, persistAndSet]);
-
-  const handleEdit = useCallback((b: Budget) => setEditingBudget(b), []);
-  const handleSaveEdit = useCallback((updated: Budget) => {
-    const newList = budgets.map(b => b.id === updated.id ? updated : b);
-    persistAndSet(newList);
-    setEditingBudget(null);
-  }, [budgets, persistAndSet]);
-
-  const handleDelete = useCallback((id: string) => {
-    persistAndSet(budgets.filter(b => b.id !== id));
-  }, [budgets, persistAndSet]);
-
-  const handleDuplicate = useCallback((b: Budget) => {
-    const dup: Budget = {
-      ...b,
-      id: generateId(),
-      ref: `ORC-${new Date().getFullYear()}-${String(budgets.length + 1).padStart(3, '0')}`,
-      name: `${b.name} (cópia)`,
-      status: 'rascunho',
-      date: new Date().toISOString().slice(0, 10),
-      items: b.items.map(item => ({ ...item })),
-    };
-    persistAndSet([dup, ...budgets]);
-  }, [budgets, persistAndSet]);
-
-  // Abrir editor completo
-  const openFullEditor = useCallback((b: Budget) => {
-    setEditingFullBudget(b);
-    setEditorModalOpen(true);
-  }, []);
-
-  const handleFullEditorChange = useCallback((updated: Budget) => {
-    setEditingFullBudget(updated);
-    setBudgets(prev => prev.map(b => b.id === updated.id ? updated : b));
-  }, []);
-
-  const handleFullEditorClose = useCallback(() => {
-    setEditorModalOpen(false);
-    setEditingFullBudget(null);
-  }, []);
-
-  // Fechar com Escape
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && editorModalOpen) handleFullEditorClose();
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [editorModalOpen, handleFullEditorClose]);
-
-  // Modal do editor completo (portal)
-  const fullEditorModal = editorModalOpen && editingFullBudget ? (
-    createPortal(
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Overlay que cobre tudo */}
-        <div
-          className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm"
-          onClick={handleFullEditorClose}
-        />
-        {/* Conteúdo */}
-        <div className="relative z-10 w-full max-w-[1200px] max-h-[90vh] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-fade-in">
-          <button
-            onClick={handleFullEditorClose}
-            className="absolute top-4 right-4 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full shadow hover:bg-white transition-colors"
-            aria-label="Fechar editor"
-          >
-            <X size={18} className="text-slate-600" />
-          </button>
-          <div className="flex-1 overflow-auto">
-            <BudgetEditor
-              key={editingFullBudget.id}
-              budget={editingFullBudget}
-              onChange={handleFullEditorChange}
-              onBack={handleFullEditorClose}
-              companies={MOCK_COMPANIES.map(c => ({ id: c.id, name: c.name }))}
-              team={MOCK_TEAM.map(t => ({ id: t.id, full_name: t.full_name }))}
-            />
-          </div>
-        </div>
-      </div>,
-      document.body
-    )
-  ) : null;
-
-  return (
-    <div className="p-6 sm:p-8 space-y-5 max-w-7xl mx-auto">
-      {/* Cabeçalho */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Orçamentos</h1>
-          <p className="text-sm text-slate-400 mt-0.5">{budgets.length} orçamento{budgets.length !== 1 ? 's' : ''} no total</p>
-        </div>
-        <button onClick={handleNew} className="px-5 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 active:scale-95 transition-all flex items-center gap-2">
-          <Plus size={16} /> Novo Orçamento
+  return <div ref={pageRef} className="tercis-page quotes-workspace quotes-operations" aria-busy={searching||loadingMore} onKeyDown={event=>{if(event.key==='Escape'){const menu=(event.target as HTMLElement).closest('details.qs-columns');closeMenus();menu?.querySelector<HTMLElement>('summary')?.focus();}}}>
+    {consulting&&<BudgetConsultationDialog presentation="drawer" responsible={(()=>{const id=budgets.find(b=>b.id===consulting)?.assigned_to;return id&&teamNames.has(id)?{id,name:teamNames.get(id)!}:undefined;})()} budgetId={consulting} demoBudget={demoMode?budgets.find(budget=>budget.id===consulting):undefined} onClose={()=>setConsulting(null)} onOpenEditor={budget=>{setConsulting(null);onEdit(budget);}}/>}
+    <header className="quotes-header">
+      <div className="quotes-heading"><span className="quotes-heading-mark" aria-hidden="true"><FileText size={24}/></span><div><p className="quotes-eyebrow">{clientPortal?'PORTAL DO CLIENTE':'ESPAÇO COMERCIAL'}</p><h1>Orçamentos</h1><p className="quotes-subtitle">{clientPortal?'Documentos partilhados consigo, com o estado atualizado.':'Da primeira ideia à proposta aprovada.'}</p></div></div>
+      <div className="quotes-header-actions">
+        <details className="qs-columns quotes-presets"><summary>Filtros guardados{presets.length?' · '+presets.length:''}</summary><div><label>Nome do filtro<Input aria-label="Nome do filtro guardado" maxLength={60} value={presetName} onChange={e=>setPresetName(e.target.value)}/></label><button type="button" className="tercis-button tercis-button-neutral" disabled={!presetName.trim()} onClick={savePreset}>Guardar filtros atuais</button>{presets.map(preset=><div className="quote-preset-row" key={preset.name}><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{update(preset.filters);closeMenus();}}>{preset.name}</button><button type="button" aria-label={'Eliminar filtro '+preset.name} onClick={()=>savePresets(presets.filter(p=>p.name!==preset.name))}><X size={14}/></button></div>)}</div></details>
+        <details className="qs-columns"><summary><Columns3 size={15}/> Colunas</summary><div>{Object.entries({client:'Cliente / responsável',status:'Estado',date:'Emissão',validity:'Validade',...(operations.data?.can_financial?{margin:'Margem autorizada'}:{})}).map(([key,label])=><label key={key}><Checkbox checked={!hiddenColumns.includes(key)} onChange={()=>toggleColumn(key)}/>{label}</label>)}</div></details>
+        <button type="button" className="tercis-button tercis-button-neutral" disabled={exporting||searching||invalidDates||Boolean(error)||(!onExportAll&&!filtered.length)} onClick={()=>{void exportCsv();}}>
+          {exporting?<Loader2 size={15} className="animate-spin"/>:<FileDown size={15}/>}<span>{exporting?'A exportar…':onExportAll?'Exportar CSV completo':'Exportar CSV'}</span>
         </button>
+        {canCreate&&<button type="button" onClick={onNew} className="tercis-button tercis-button-primary"><Plus size={17}/> Novo orçamento</button>}
       </div>
+    </header>
+    {preferenceNotice&&<p role="status" className="quotes-preference-notice">{preferenceNotice}</p>}
 
-      {/* Mini dashboard */}
-      {filtered.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <StatCard icon={<FileText size={16} className="text-blue-600" />} bg="bg-blue-50" label="Orçamentos filtrados" value={summaryStats.count.toString()} />
-          <StatCard icon={<CheckCircle2 size={16} className="text-emerald-600" />} bg="bg-emerald-50" label="Aprovados" value={summaryStats.approved.toString()} valueClass="text-emerald-700" />
-          <StatCard icon={<AlertTriangle size={16} className="text-amber-600" />} bg="bg-amber-50" label="Atrasados" value={summaryStats.expired.toString()} valueClass="text-amber-700" />
-          <StatCard icon={<Tag size={16} className="text-cyan-600" />} bg="bg-cyan-50" label="Volume total" value={formatCurrency(summaryStats.total)} />
-        </div>
-      )}
 
-      {/* Filtros */}
-      <div className="flex flex-wrap gap-3 items-center">
-        <div className="flex-1 min-w-56 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-          <input type="text" placeholder="Pesquisar ref, nome, cliente..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 transition-all" />
-        </div>
-        <div className="flex gap-1.5 flex-wrap">
-          <button onClick={() => setStatusFilter('all')} className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${statusFilter === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'}`}>Todos</button>
-          {(Object.keys(STATUS_CONFIG) as BudgetStatus[]).map(status => {
-            const c = STATUS_CONFIG[status] || STATUS_CONFIG.rascunho;
-            const active = statusFilter === status;
-            return (
-              <button key={status} onClick={() => setStatusFilter(active ? 'all' : status)} className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${active ? `${c.bg} ${c.text} shadow-sm` : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'}`}>
-                {STATUS_LABELS[status] || status}
-              </button>
-            );
-          })}
+
+    <section className="quotes-command-center" aria-label="Pesquisa e filtros dos orçamentos">
+      <div className="quotes-searchbar">
+        <label className="quotes-search"><Search size={18} aria-hidden="true"/><span className="sr-only">Pesquisar orçamentos</span>
+          <Input bare maxLength={100} value={active.query} onChange={event=>update({query:event.target.value})} placeholder="Pesquisar referência, nome, cliente…"/>
+          {active.query&&<button type="button" aria-label="Limpar pesquisa" onClick={()=>update({query:''})}><X size={15}/></button>}
+        </label>
+        <label className="quotes-sort"><ArrowDownWideNarrow size={15} aria-hidden="true"/><span className="sr-only">Ordenar orçamentos</span><PremiumSelect value={active.sort} onChange={event=>update({sort:event.target.value as BudgetSort})}>{sorts.map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
+        <button type="button" className={'quotes-filter-toggle '+(advancedOpen?'is-active':'')} aria-label="Filtros e ordenação" aria-expanded={advancedOpen} aria-controls="budget-advanced-filters" onClick={()=>setAdvancedOpen(value=>!value)}><SlidersHorizontal size={16}/><span>Filtros e ordenação</span>{extraCount>0&&<small aria-hidden="true">{extraCount}</small>}<ChevronDown size={13}/></button>
+      </div>
+      <div className="quotes-scopebar">
+        <nav className="quotes-status-tabs" aria-label="Atalhos por estado">{quickStatuses.filter(([value])=>!clientPortal||value==='todos'||portalStatuses.has(value)).map(([value,label])=><button key={value} type="button" aria-pressed={active.status===value} onClick={()=>update({status:value})}>{label}</button>)}</nav>
+        <div className="quotes-scope-options">
+          <label><span className="sr-only">Filtrar estado</span><PremiumSelect aria-label="Filtrar estado" value={active.status} onChange={event=>update({status:event.target.value as BudgetStatus|'todos'})}><option value="todos">Todos os estados</option>{Object.entries(labels).filter(([value])=>!clientPortal||portalStatuses.has(value)).map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
+          {!clientPortal&&<label className={'quotes-archive-toggle '+(active.archived?'is-active':'')}><Archive size={14}/><Checkbox type="checkbox" checked={active.archived} onChange={event=>update({archived:event.target.checked})}/> Mostrar arquivo</label>}
         </div>
       </div>
-
-      {/* Tabela */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        {filtered.length === 0 ? (
-          <div className="py-16 text-center">
-            <div className="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Filter size={22} className="text-slate-300" />
-            </div>
-            <p className="font-semibold text-slate-600 text-sm">{budgets.length === 0 ? 'Sem orçamentos guardados' : 'Nenhum resultado'}</p>
-            <p className="text-slate-400 text-xs mt-1">{budgets.length === 0 ? 'Crie o seu primeiro orçamento no editor' : 'Tente ajustar os filtros'}</p>
-            {budgets.length === 0 && (
-              <button onClick={handleNew} className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 inline-flex items-center gap-2">
-                <Plus size={14} /> Criar primeiro orçamento
-              </button>
-            )}
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1100px] text-sm">
-              <thead className="bg-slate-50 border-b border-slate-100">
-                <tr>
-                  <SortHeader field="ref" label="Ref" />
-                  <SortHeader field="name" label="Nome" className="min-w-36" />
-                  <SortHeader field="client" label="Cliente" />
-                  <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Setor</th>
-                  <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Resp.</th>
-                  <SortHeader field="status" label="Estado" />
-                  <SortHeader field="total" label="Total" />
-                  <SortHeader field="date" label="Data" />
-                  <th className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-widest text-slate-400">Validade</th>
-                  <th className="px-4 py-3 text-center text-[10px] font-bold uppercase tracking-widest text-slate-400 w-36">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map(b => {
-                  const total = grandTotal(b.items || []);
-                  const validDate = b.valid_until ? new Date(b.valid_until) : null;
-                  const expired = validDate && !isNaN(validDate.getTime()) && validDate < new Date() && !['aprovado', 'concluido'].includes(b.status);
-                  const isHovered = hoveredRow === b.id;
-                  return (
-                    <tr
-                      key={b.id}
-                      onClick={() => openFullEditor(b)}
-                      onMouseEnter={() => setHoveredRow(b.id)}
-                      onMouseLeave={() => setHoveredRow(null)}
-                      className="border-b border-slate-50 hover:bg-blue-50/30 cursor-pointer transition-colors"
-                    >
-                      <td className="px-4 py-3.5"><span className="font-mono text-[11px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">{b.ref}</span></td>
-                      <td className="px-4 py-3.5 font-semibold text-slate-800 max-w-44"><span className="block truncate">{b.name}</span></td>
-                      <td className="px-4 py-3.5 text-xs text-slate-600">{b.company?.name ? <span className="flex items-center gap-1.5"><Building2 size={11} className="text-slate-400 flex-shrink-0" /><span className="truncate max-w-28">{b.company.name}</span></span> : <span className="text-slate-300">—</span>}</td>
-                      <td className="px-4 py-3.5 text-xs text-slate-500 max-w-24"><span className="block truncate">{b.sector || '—'}</span></td>
-                      <td className="px-4 py-3.5 text-xs text-slate-500">{b.assignee?.full_name ? <span className="flex items-center gap-1.5"><User size={10} className="text-slate-400" />{b.assignee.full_name.split(' ')[0]}</span> : <span className="text-slate-300">—</span>}</td>
-                      <td className="px-4 py-3.5"><StatusBadge status={b.status} /></td>
-                      <td className="px-4 py-3.5 font-bold text-slate-800">{formatCurrency(total)}</td>
-                      <td className="px-4 py-3.5 text-xs text-slate-500"><span className="flex items-center gap-1"><Calendar size={10} className="text-slate-400" />{new Date(b.date).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: '2-digit' })}</span></td>
-                      <td className={`px-4 py-3.5 text-xs ${expired ? 'text-red-600 font-bold' : 'text-slate-500'}`}><span className="flex items-center gap-1">{expired && <AlertTriangle size={10} className="text-red-500" />}{validDate ? validDate.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: '2-digit' }) : '—'}</span></td>
-                      <td className="px-4 py-3.5" onClick={e => e.stopPropagation()}>
-                        <div className={`flex gap-0.5 justify-center transition-opacity duration-150 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-                          <ActionBtn icon={<Edit3 size={13} />} title="Editar" onClick={() => handleEdit(b)} />
-                          <ActionBtn icon={<Copy size={13} />} title="Duplicar" onClick={() => handleDuplicate(b)} />
-                          <ActionBtn icon={<Download size={13} />} title="Exportar PDF" onClick={() => exportToPDF(b)} />
-                          <ActionBtn icon={<FileSpreadsheet size={13} />} title="Exportar Excel" onClick={() => exportToExcel(b)} />
-                          <ActionBtn icon={<Trash2 size={13} />} title="Eliminar" onClick={() => { if (confirm(`Eliminar "${b.name}"?`)) handleDelete(b.id); }} danger />
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <div id="budget-advanced-filters" className="quotes-advanced-filters" hidden={!advancedOpen}>
+        {!clientPortal&&<><label>Cliente<PremiumSelect aria-label="Filtrar por cliente" value={active.companyId} onChange={event=>update({companyId:event.target.value})}><option value="">Todos os clientes</option><option value="none">Sem cliente</option>{companies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}</PremiumSelect></label>
+        <label>Responsável<PremiumSelect aria-label="Filtrar por responsável" value={active.assigneeId} onChange={event=>update({assigneeId:event.target.value})}><option value="">Todos os responsáveis</option><option value="none">Sem responsável</option>{team.map(member=><option key={member.id} value={member.id}>{member.full_name}</option>)}</PremiumSelect></label></>}
+        <label>Validade<PremiumSelect aria-label="Filtrar validade" value={active.validity} onChange={event=>update({validity:event.target.value as BudgetFilters['validity']})}>{Object.entries(validityLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</PremiumSelect></label>
+        <label>Data desde<Input bare type="date" aria-label="Data do orçamento desde" aria-invalid={invalidDates} value={active.dateFrom} max={active.dateTo||undefined} onChange={event=>update({dateFrom:event.target.value})}/></label>
+        <label>Data até<Input bare type="date" aria-label="Data do orçamento até" aria-invalid={invalidDates} value={active.dateTo} min={active.dateFrom||undefined} onChange={event=>update({dateTo:event.target.value})}/></label>
       </div>
+      {(chips.length>0||active.archived)&&<div className="quotes-filter-chips" aria-label="Filtros ativos">{chips.map(chip=><button key={chip.key} type="button" aria-label={'Remover filtro: '+chip.label} onClick={chip.remove}>{chip.label}<X size={12}/></button>)}<button type="button" className="quotes-clear-filters" onClick={clear}>Limpar filtros</button></div>}
+    </section>
 
-      {/* Modal de edição simples (portal) */}
-      {editingBudget && (
-        <BudgetEditModal
-          budget={editingBudget}
-          onClose={() => setEditingBudget(null)}
-          onSave={handleSaveEdit}
-        />
-      )}
-
-      {/* Modal do editor completo (portal) */}
-      {fullEditorModal}
+    {!clientPortal&&<QuoteMetrics filters={active} operations={operations} onOpen={setConsulting}/>}
+    <div className="quotes-results-heading"><p role="status">{searching?'A pesquisar orçamentos…':invalidDates?'Reveja o intervalo de datas.':error?'Pesquisa indisponível':count==null?'Orçamentos':serverFiltered&&count>filtered.length?`Mostrados ${filtered.length} de ${count} orçamentos`:`${filtered.length} ${filtered.length===1?'orçamento':'orçamentos'}`}</p>
+      <div className="quote-results-tools">{!searching&&!error&&updatedAt&&<span><CheckCheck size={13}/> {new Date(updatedAt).toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})}</span>}<ViewSwitcher value={layout} onChange={changeLayout} label="Vista dos orçamentos" options={[{value:'table',label:'Tabela',icon:<List size={15}/>},{value:'cards',label:'Cartões',icon:<LayoutGrid size={15}/>},{value:'board',label:'Por estado',icon:<Columns3 size={15}/>} ]}/></div>
     </div>
-  );
-};
-
-// ============================================================
-// Exportação principal
-// ============================================================
-export function BudgetList({ onNew }: { onNew?: () => void }) {
-  return (
-    <ErrorBoundary>
-      <BudgetListContent onNew={onNew} />
-    </ErrorBoundary>
-  );
+    {selected.length>0&&!searching&&!error&&<div className="quotes-selection-bar" role="status"><strong>{selected.length} {selected.length===1?'orçamento selecionado':'orçamentos selecionados'}</strong><div><button type="button" className="tercis-button tercis-button-neutral" onClick={exportSelection}><FileDown size={14}/> Exportar seleção</button><button type="button" className="quote-icon-button" aria-label="Limpar seleção" onClick={()=>setSelection(new Set())}><X size={15}/></button></div></div>}
+    {exportError&&<p role="alert" className="quotes-inline-error">{exportError}</p>}
+    {invalidDates?<div role="alert" className="quotes-message is-error"><CalendarDays size={24}/><h2>Reveja as datas da pesquisa</h2><p>A data inicial deve ser anterior ou igual à data final.</p><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>{setAdvancedOpen(true);requestAnimationFrame(()=>document.getElementById('budget-advanced-filters')?.querySelector<HTMLInputElement>('input')?.focus());}}>Rever intervalo</button></div>
+      :error?<div role="alert" className="quotes-message is-error"><WifiOff size={25}/><h2>Não foi possível carregar os orçamentos</h2><p>{error}</p><button type="button" className="tercis-button tercis-button-primary" onClick={onRetry}><RefreshCw size={15}/> Tentar novamente</button></div>
+      :searching?<div className="quotes-loading" role="status" aria-label="A pesquisar orçamentos"><div className="quotes-loading-label"><Loader2 size={17} className="animate-spin"/> A pesquisar orçamentos…</div><div aria-hidden="true" className="quotes-skeletons">{[0,1,2,3].map(index=><div key={index}><span/><div><span/><span/></div><span/></div>)}</div></div>
+      :!filtered.length?<div className="quotes-empty"><WorkspaceEmptyState icon={<FileText size={26}/>} title={hasFilters?'Nenhum resultado para estes filtros':'Ainda não existem orçamentos'} description={hasFilters?'Experimente outros critérios ou volte a ver todos os documentos.':'Crie uma proposta, associe o cliente e transforme os seus artigos num orçamento.'} action={hasFilters?<button type="button" className="tercis-button tercis-button-neutral" onClick={clear}>Limpar filtros</button>:canCreate?<button type="button" className="tercis-button tercis-button-primary" onClick={onNew}><Plus size={16}/> Criar orçamento</button>:undefined}/></div>
+      :<>
+        {layout==='board'?<><p className="quotes-board-hint">Agrupado por estado · {filtered.length} documentos carregados{hasMore?' · carregue mais para completar a vista':''}. As alterações de estado são confirmadas na proposta.</p><div className="quotes-board" aria-label="Orçamentos por estado">{groups.map(group=><section className="quotes-board-column" key={group.status} aria-label={group.label}><header><i aria-hidden="true"/>{group.label}<span>{group.items.length}</span></header>{group.items.map(documentCard)}</section>)}</div></>:layout==='cards'?<div className="quotes-card-grid">{filtered.map(documentCard)}</div>:<>
+        <div className="quotes-desktop-list"><table className="quotes-table"><thead><tr><th scope="col"><Checkbox ref={selectAllRef} type="checkbox" className="quote-select" aria-label="Selecionar todos os orçamentos carregados" checked={allSelected} onChange={()=>setSelection(allSelected?new Set():new Set(filtered.map(budget=>budget.id)))}/></th><th scope="col" className="quote-cell-document">Orçamento</th>{!hiddenColumns.includes('client')&&<th scope="col" className="quote-cell-client">Cliente / responsável</th>}{!hiddenColumns.includes('status')&&<th scope="col">Estado</th>}{!hiddenColumns.includes('validity')&&<th scope="col">Validade</th>}{!hiddenColumns.includes('date')&&<th scope="col" className="quote-cell-date">Emissão</th>}{operations.data?.can_financial&&!hiddenColumns.includes('margin')&&<th scope="col" className="quote-row-total">Margem</th>}<th scope="col" className="quote-row-total quote-cell-total">Total</th><th scope="col"><span className="sr-only">Ações</span></th></tr></thead><tbody>
+          {filtered.map(budget=><tr key={budget.id} data-selected={selection.has(budget.id)}>
+            <td><Checkbox type="checkbox" className="quote-select" aria-label={'Selecionar '+budget.ref} checked={selection.has(budget.id)} onChange={()=>toggle(budget.id)}/></td>
+            <td className="quote-cell-document"><div className="quote-row-document"><span className="quote-row-icon" aria-hidden="true"><FileText size={18}/></span><div><button type="button" onClick={()=>setConsulting(budget.id)} className="quote-name">{budget.name||'Sem nome'}</button><p className="quote-reference">{budget.ref}<span>·</span>{formatDatePt(budget.date)}{Boolean(budget.panels?.length)&&<span>{budget.panels!.length} quadros</span>}</p>{budget.is_example&&<span className="example-record-badge">Demonstração</span>}</div></div></td>
+            {!hiddenColumns.includes('client')&&<td className="quote-cell-client"><strong className="quote-client-name">{budget.company?.name||'Cliente por associar'}</strong><small className="quote-assignee">{teamNames.get(budget.assigned_to??'')||'Sem responsável'}</small></td>}
+            {!hiddenColumns.includes('status')&&<td><StatusBadge status={budget.status} size="sm"/></td>}{!hiddenColumns.includes('validity')&&<td><Validity budget={budget}/></td>}
+            {!hiddenColumns.includes('date')&&<td className="quote-cell-date"><time dateTime={budget.date}>{formatDatePt(budget.date)}</time><small className="quote-assignee">Versão {budget.version??1}</small></td>}{operations.data?.can_financial&&!hiddenColumns.includes('margin')&&<td className="quote-row-total">{financialRows[budget.id]?.margin==null?'—':financialRows[budget.id].margin!.toLocaleString('pt-PT',{maximumFractionDigits:2})+'%'}</td>}<td className="quote-row-total quote-cell-total">{formatCurrency(totalWithTax(budget,budget.items||[]))}<small>{budget.include_tax?'IVA incluído':'Sem IVA'}</small></td>
+            <td><div className="quote-row-actions"><IconButton className="quote-icon-button is-open" label={'Abrir '+budget.ref} tooltip={canEdit(budget)?'Editar orçamento':canManage(budget)?'Gerir proposta':'Consultar orçamento'} onClick={()=>open(budget)}>{canEdit(budget)?<Pencil size={16}/>:<Eye size={16}/>}</IconButton><QuoteActionsMenu reference={budget.ref} actions={actions(budget)}/></div></td>
+          </tr>)}
+        </tbody></table></div>
+        <div className="quotes-mobile-list">{filtered.map(documentCard)}</div></>}
+      </>}
+    {!searching&&!invalidDates&&!error&&hasMore&&onLoadMore&&<div className="quotes-pagination">
+      {moreError&&<p role="alert" className="quotes-inline-error">{moreError} Os documentos já carregados continuam disponíveis.</p>}
+      <button type="button" disabled={loadingMore} className="tercis-button tercis-button-neutral" onClick={onLoadMore}>{loadingMore?<Loader2 size={15} className="animate-spin"/>:<ChevronDown size={15}/>} {loadingMore?'A carregar mais orçamentos…':moreError?'Tentar carregar mais':'Carregar mais orçamentos'}</button>
+    </div>}
+    <p className="quotes-disclaimer">Valores das propostas, sem representar faturação recebida. {onExportAll?'O CSV inclui todos os resultados autorizados pelos filtros, até 5000 propostas.':'O CSV inclui os documentos desta vista.'}</p>
+  </div>;
 }

@@ -1,0 +1,6 @@
+PASS Real password login, AAL1 refusal and TOTP MFA producing AAL2 sessions
+PASS Real invitation acceptance, pending directory, approval and cross-organization administration refusal
+PASS Actual PostgREST RLS: commercial save, cross-tenant read denial and immediate suspension with an existing JWT
+PASS Real private Storage upload/read, foreign-tenant denial, deletion and SHA-256 verified restoration
+PASS Real recovery email captured locally, token verification and password change without reactivating a suspended account
+{"checks":5,"report":".tools.local/full-audit-local/acceptance.json","productionValidated":false}

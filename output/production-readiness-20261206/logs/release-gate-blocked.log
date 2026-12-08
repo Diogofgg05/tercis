@@ -1,0 +1,22 @@
+node : PRODUCTION GATE BLOCKED
+At line:2 char:218
++ ... ifest.json; node scripts/check-release-gate.mjs *> output/production- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PRODUCTION GATE BLOCKED:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+- Evidence does not match the candidate commit
+- ci: evidence pending
+- hostedAuthRoles: evidence pending
+- hostedMfa: evidence pending
+- hostedSecurityHeaders: evidence pending
+- threeTenantIsolation: evidence pending
+- hostedStorageAndRealtime: evidence pending
+- hostedConcurrency: evidence pending
+- hostedRecovery: evidence pending
+- hostedMonitoring: evidence pending
+- emailAndPublishedPdf: evidence pending
+- hostedAntivirus: evidence pending
+- independentSecurityReview: evidence pending
+- manualAccessibility: evidence pending
+- hostedPerformance: evidence pending

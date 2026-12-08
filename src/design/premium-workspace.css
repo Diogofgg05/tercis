@@ -1,0 +1,258 @@
+/* TERCIS UI 1.1 — global presentation, built on the semantic token contract.
+   Owns shell density and module composition. Business rules remain in TS/SQL. */
+:root { color-scheme:light; }
+body { background:var(--tc-color-canvas); text-rendering:optimizeLegibility; }
+.tercis-app { --premium-line:var(--tc-color-border); background:var(--tc-color-canvas); }
+.tercis-app .tercis-sidebar {
+ background:var(--tc-color-navigation)!important; color:var(--tc-color-navigation-ink);
+ border-right:1px solid var(--tc-color-navigation-border)!important; box-shadow:none;
+}
+.tercis-sidebar .tercis-sidebar-brand { min-height:64px; padding:var(--tc-space-4); }
+.tercis-sidebar .tercis-brand-copy strong { color:var(--tc-color-navigation-ink); letter-spacing:-.04em; font-size:var(--tc-font-size-xl); }
+.tercis-sidebar .tercis-brand-copy>span { color:var(--tc-color-navigation-muted)!important; font-size:var(--tc-font-size-xs); }
+.tercis-sidebar .tercis-brand-symbol { background:var(--tc-color-accent); color:var(--tc-color-primary); }
+.tercis-sidebar .tercis-brand-period { color:var(--tc-color-accent); }
+.tercis-sidebar .tercis-organization { margin:var(--tc-space-2) var(--tc-space-3) var(--tc-space-4); background:var(--tc-color-navigation-hover); border-color:var(--tc-color-navigation-border); padding:var(--tc-space-2); }
+.tercis-sidebar .tercis-organization strong { color:var(--tc-color-navigation-ink); font-size:var(--tc-font-size-sm); }
+.tercis-sidebar .tercis-organization small { color:var(--tc-color-navigation-muted); }
+.tercis-sidebar .tercis-organization>span { background:var(--tc-color-navigation-selected); color:var(--tc-color-accent); }
+.tercis-sidebar .tercis-sidebar-nav { padding:var(--tc-space-2) var(--tc-space-3); }
+.tercis-sidebar .tercis-sidebar-section+.tercis-sidebar-section { margin-top:var(--tc-space-5); }
+.tercis-sidebar .tercis-sidebar-section-title { color:var(--tc-color-navigation-muted); letter-spacing:.075em; font-size:var(--tc-font-size-2xs); font-weight:var(--tc-font-weight-semibold); padding-inline:var(--tc-space-2); }
+.tercis-sidebar .tercis-nav-link { min-height:38px; padding:var(--tc-space-2); border-radius:var(--tc-radius-md); color:var(--tc-color-navigation-muted); font-size:var(--tc-font-size-sm); border:1px solid transparent; gap:var(--tc-space-2); }
+.tercis-sidebar .tercis-nav-link>svg { width:17px; height:17px; stroke-width:1.6; }
+.tercis-sidebar .tercis-nav-link:hover { color:var(--tc-color-navigation-ink); background:var(--tc-color-navigation-hover); }
+.tercis-sidebar .tercis-nav-link[aria-current=page] { color:var(--tc-color-navigation-ink); background:var(--tc-color-navigation-selected); border-color:var(--tc-color-navigation-border); font-weight:var(--tc-font-weight-semibold); }
+.tercis-sidebar .studio-nav-selection { background:var(--tc-color-navigation-selected); border:0; border-radius:var(--tc-radius-md); box-shadow:none; }
+.tercis-sidebar .tercis-sidebar-count { background:var(--tc-color-navigation-hover); color:var(--tc-color-navigation-muted); border-color:var(--tc-color-navigation-border); font-size:var(--tc-font-size-2xs); }
+.tercis-sidebar .tercis-sidebar-footer { border-color:var(--tc-color-navigation-border); background:transparent; padding:var(--tc-space-2); }
+.tercis-sidebar .tercis-sidebar-user { color:var(--tc-color-navigation-ink); }
+.tercis-sidebar .tercis-sidebar-user-copy>span { color:var(--tc-color-navigation-muted); }
+.tercis-sidebar .tercis-sidebar-avatar { color:var(--tc-color-accent); background:var(--tc-color-navigation-selected); border-color:var(--tc-color-navigation-border); }
+.tercis-sidebar :is(.tercis-sidebar-signout,.tercis-sidebar-collapse,.tercis-sidebar-close) { color:var(--tc-color-navigation-muted); background:transparent; border-color:transparent; }
+.tercis-sidebar :is(.tercis-sidebar-user,.tercis-sidebar-signout,.tercis-sidebar-collapse,.tercis-sidebar-close):hover { background:var(--tc-color-navigation-hover); color:var(--tc-color-navigation-ink); }
+.tercis-sidebar :is(button,a):focus-visible { outline:2px solid var(--tc-color-accent); outline-offset:2px; }
+
+.tercis-app .tercis-topbar { min-height:var(--tc-height-topbar); padding:var(--tc-space-2) var(--tc-space-6); background:var(--tc-color-surface); border-bottom:1px solid var(--tc-color-border); backdrop-filter:none; }
+.tercis-topbar .tercis-topbar-trail { font-size:var(--tc-font-size-sm); }
+.tercis-topbar .tercis-topbar-trail>svg { color:var(--tc-color-subtle); }
+.tercis-topbar .tercis-topbar-actions { gap:var(--tc-space-3); }
+.tercis-topbar .tercis-search-trigger { min-width:248px; min-height:34px; padding:var(--tc-space-1) var(--tc-space-3); border-color:var(--tc-color-border); background:var(--tc-color-canvas); border-radius:var(--tc-radius-md); color:var(--tc-color-muted); font-size:var(--tc-font-size-sm); }
+.tercis-topbar .tercis-search-trigger:hover { border-color:var(--tc-color-border-control); background:var(--tc-color-surface-subtle); }
+.tercis-topbar .tercis-search-trigger kbd { padding:2px var(--tc-space-1); font-size:var(--tc-font-size-2xs); }
+.tercis-topbar .notification-trigger { width:34px; height:34px; border-color:var(--tc-color-border); background:var(--tc-color-surface); }
+.workspace-sync-trigger { display:inline-flex; align-items:center; gap:var(--tc-space-1); min-height:32px; border:0; border-radius:var(--tc-radius-sm); padding:var(--tc-space-1) var(--tc-space-2); color:var(--tc-color-muted); background:transparent; font:inherit; font-size:var(--tc-font-size-xs); white-space:nowrap; }
+.workspace-sync-trigger:hover { background:var(--tc-color-surface-subtle); color:var(--tc-color-ink); }
+.workspace-sync-trigger[data-state=current]>svg { color:var(--tc-color-success); }
+.workspace-sync-trigger[data-state=syncing]>svg { animation:premium-spin 1s linear infinite; }
+.workspace-sync-trigger:is([data-state=error],[data-state=offline]) { color:var(--tc-color-warning-ink); background:var(--tc-color-warning-soft); }
+.workspace-sync-panel { z-index:var(--tc-z-notification); width:var(--tc-width-popover); max-width:calc(100vw - 24px); padding:var(--tc-space-4); background:var(--tc-color-surface); color:var(--tc-color-ink); border:1px solid var(--tc-color-border); border-radius:var(--tc-radius-lg); box-shadow:var(--tc-shadow-lg); font-family:var(--tc-font-sans); animation:premium-enter var(--tc-duration-fast) var(--tc-ease-enter); }
+.workspace-sync-panel header { display:flex; align-items:center; gap:var(--tc-space-2); }
+.workspace-sync-symbol { display:grid; place-items:center; width:32px; height:32px; color:var(--tc-color-secondary); background:var(--tc-color-selected-soft); border-radius:var(--tc-radius-md); }
+.workspace-sync-panel h2 { font-size:var(--tc-font-size-md); font-weight:var(--tc-font-weight-semibold); }
+.workspace-sync-panel p { color:var(--tc-color-muted); font-size:var(--tc-font-size-sm); line-height:1.6; }
+.workspace-sync-panel>p { margin-block:var(--tc-space-3); }
+.workspace-sync-panel header p { font-size:var(--tc-font-size-xs); }
+.workspace-sync-panel header>button { margin-left:auto; color:var(--tc-color-muted); padding:var(--tc-space-2); border-radius:var(--tc-radius-sm); }
+.workspace-sync-panel time { display:block; font-size:var(--tc-font-size-xs); color:var(--tc-color-subtle); }
+.workspace-sync-panel>.tercis-button { margin-top:var(--tc-space-3); }
+
+/* Neutral typography is the default. Green signals an action or a selection. */
+.tercis-main[data-redesigned=true] .tercis-page { padding:var(--tc-space-5) var(--tc-space-6) var(--tc-space-6); gap:var(--tc-page-gap,var(--tc-space-4)); }
+.tercis-main[data-redesigned=true] :is(.tercis-title,.quotes-heading h1) { color:var(--tc-color-ink); font-size:var(--tc-font-size-page); font-weight:var(--tc-font-weight-semibold); letter-spacing:-.045em; }
+.tercis-main[data-redesigned=true] :is(.tercis-head,.quotes-header,.overview-heading) { border-bottom:0; padding-bottom:var(--tc-space-1); align-items:center; }
+.tercis-main[data-redesigned=true] :is(.tercis-eyebrow,.quotes-eyebrow) { color:var(--tc-color-subtle); font-size:var(--tc-font-size-2xs)!important; letter-spacing:.09em; }
+.tercis-main[data-redesigned=true] :is(.tercis-subtitle,.quotes-subtitle,.overview-heading p:last-child) { color:var(--tc-color-muted); font-size:var(--tc-font-size-sm); }
+:is(.tercis-main[data-redesigned=true],.tercis-modal-panel) :is(h2,h3,.tc-metric-value,.overview-document-identity>strong,.overview-document-value,.client-row-identity button,.product-card-title>button) { color:var(--tc-color-ink); }
+:is(.tercis-main[data-redesigned=true],.tercis-modal-panel) .tercis-card { border-color:var(--tc-color-border); box-shadow:none; }
+:is(.tercis-app,.tercis-modal-panel) :is(.tc-metric,.quote-metric) { border-color:var(--tc-color-border); box-shadow:none; }
+.tercis-app .tc-metric { min-height:104px; padding:var(--tc-space-4); gap:var(--tc-space-1); background:var(--tc-color-surface); }
+.tercis-app .tc-metric :is(.tc-metric-heading,.tc-metric-hint) { color:var(--tc-color-muted); }
+.tercis-app .tc-metric .tc-metric-icon { background:var(--tc-color-surface-subtle); border:0; color:var(--tc-color-secondary); }
+.tercis-app .tc-metric .tc-metric-value { color:var(--tc-color-ink); letter-spacing:-.035em; }
+.tercis-app .tc-metric[data-tone=primary] { background:var(--tc-color-surface); border-top:2px solid var(--tc-color-secondary); }
+.tercis-app .tc-metric.is-interactive:hover { box-shadow:var(--tc-shadow-sm); border-color:var(--tc-color-border-control); transform:none; }
+.tercis-app .tc-segmented { background:var(--tc-color-surface-subtle); border-color:var(--tc-color-border); border-radius:var(--tc-radius-md); box-shadow:none; padding:var(--tc-space-1); }
+.tercis-app .tc-segmented>button { color:var(--tc-color-muted); font-size:var(--tc-font-size-sm); min-height:30px; border-radius:var(--tc-radius-sm); padding:var(--tc-space-1) var(--tc-space-3); }
+.tercis-app .tc-segmented>button[aria-pressed=true] { color:var(--tc-color-primary); background:var(--tc-color-surface); border-color:var(--tc-color-border); box-shadow:var(--tc-shadow-sm); }
+.tercis-app .tc-badge { --badge-ink:var(--tc-color-muted); --badge-fill:var(--tc-color-surface-subtle); --badge-line:var(--tc-color-border); border-radius:var(--tc-radius-sm); }
+.tercis-app .tc-badge.is-primary { --badge-ink:var(--tc-color-primary); --badge-fill:var(--tc-color-selected-soft); }
+.tercis-app .tc-badge.is-info { --badge-ink:var(--tc-color-info-ink); --badge-fill:var(--tc-color-info-soft); --badge-line:var(--tc-color-info-border); }
+.tercis-app .tc-badge.is-success { --badge-ink:var(--tc-color-success-ink); --badge-fill:var(--tc-color-success-soft); --badge-line:var(--tc-color-success-border); }
+.tercis-app .tc-badge.is-warning { --badge-ink:var(--tc-color-warning-ink); --badge-fill:var(--tc-color-warning-soft); --badge-line:var(--tc-color-warning-border); }
+.tercis-app .tc-badge.is-danger { --badge-ink:var(--tc-color-danger-ink); --badge-fill:var(--tc-color-danger-soft); --badge-line:var(--tc-color-danger-border); }
+
+/* Dashboard: decisions and real indicators, without the decorative hero. */
+.overview-page .overview-metrics { gap:var(--tc-space-3); margin:0; }
+.tercis-app .overview-page .tc-metric { min-height:112px; padding:var(--tc-space-3) var(--tc-space-4); grid-template-rows:auto auto auto; }
+.tercis-app .overview-page .tc-metric[data-tone=primary] { background:var(--tc-color-surface); border-color:var(--tc-color-border); border-top:2px solid var(--tc-color-secondary); }
+.tercis-app .overview-page .tc-metric .tc-metric-value { line-height:1.2; margin:0; }
+.tercis-app .overview-page .tc-metric :is(.tc-metric-heading,.tc-metric-hint) { line-height:1.4; }
+.overview-focus { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:var(--tc-space-3); }
+.overview-focus-document,.overview-focus-empty { display:flex; align-items:center; min-width:0; gap:var(--tc-space-3); padding:var(--tc-space-3) var(--tc-space-4); background:var(--tc-color-surface); border:1px solid var(--tc-color-border); border-radius:var(--tc-radius-lg); color:var(--tc-color-ink); text-align:left; }
+.overview-focus-document:hover { border-color:var(--tc-color-border-control); background:var(--tc-color-surface-subtle); }
+.overview-focus-mark { display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:var(--tc-radius-md); background:var(--tc-color-selected-soft); color:var(--tc-color-primary); }
+.overview-focus-mark svg { width:22px; height:22px; }
+.overview-focus-copy { display:grid; gap:var(--tc-space-1); min-width:0; flex:1; }
+.overview-focus-copy small { color:var(--tc-color-subtle); font-size:var(--tc-font-size-2xs); letter-spacing:.03em; }
+.overview-focus-copy strong { font-size:var(--tc-font-size-sm); line-height:1.4; }
+.overview-focus-copy>span { color:var(--tc-color-muted); font-size:var(--tc-font-size-xs); }
+.overview-focus-value { display:grid; justify-items:end; gap:var(--tc-space-2); flex:none; }
+.overview-focus-value b { font-size:var(--tc-font-size-sm); font-weight:var(--tc-font-weight-semibold); font-variant-numeric:tabular-nums; }
+.overview-focus .overview-priorities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--tc-space-3); }
+.overview-focus .overview-priority { display:grid; grid-template-columns:24px minmax(0,1fr); align-content:center; gap:var(--tc-space-1) var(--tc-space-2); padding:var(--tc-space-3); min-height:0; color:var(--tc-color-ink); background:var(--tc-color-surface); border-color:var(--tc-color-border); box-shadow:none; }
+.overview-focus .overview-priority-top { display:flex; grid-column:1; grid-row:1 / 3; align-self:center; padding:0; }
+.overview-focus .overview-priority-top>svg,.overview-focus .overview-priority-hint { display:none; }
+.overview-focus .overview-priority-icon { width:24px; height:24px; border:0; color:var(--tc-color-secondary); background:transparent; }
+.overview-focus .overview-priority-count { grid-column:2; grid-row:1; font-size:var(--tc-font-size-xl); line-height:1.1; color:var(--tc-color-ink); }
+.overview-focus .overview-priority>strong { grid-column:2; grid-row:2; min-width:0; font-size:var(--tc-font-size-xs); color:var(--tc-color-muted); font-weight:var(--tc-font-weight-medium); }
+.overview-focus .overview-priority.is-deadline .overview-priority-icon { color:var(--tc-color-warning-ink); }
+.overview-page .overview-detail-grid { grid-template-columns:minmax(0,2.4fr) minmax(260px,1fr); gap:var(--tc-space-4); align-items:start; }
+.overview-page :is(.overview-recent,.overview-pipeline,.overview-client-card) { border-color:var(--tc-color-border); box-shadow:none; }
+.overview-page .overview-recent>header { padding:var(--tc-space-4); }
+.overview-page .overview-document { min-height:60px; padding:var(--tc-space-3) var(--tc-space-4); }
+.overview-page .overview-document:hover { background:var(--tc-color-surface-subtle); }
+.overview-page .overview-document-identity>strong { color:var(--tc-color-ink); font-weight:var(--tc-font-weight-medium); }
+.overview-page .overview-document-identity>small { color:var(--tc-color-muted); }
+.overview-page :is(.overview-pipeline h2,.overview-client-card h2) { color:var(--tc-color-ink); font-size:var(--tc-font-size-md); }
+.overview-page :is(.overview-pipeline p,.overview-client-card>p) { color:var(--tc-color-muted); }
+
+/* One restrained geometry for working surfaces and overlays. */
+.tercis-main .quotes-workspace { gap:var(--tc-space-3); }
+.tercis-main .quotes-workspace .quotes-header-actions>.tercis-button-primary { background:var(--tc-color-primary); border-color:var(--tc-color-primary); color:var(--tc-color-on-primary); }
+.tercis-main .quotes-workspace .quotes-header-actions>.tercis-button-primary:hover { background:var(--tc-color-primary-hover); }
+.tercis-main .quotes-workspace .qs-list-metrics .tc-card { min-height:88px; padding:var(--tc-space-3); }
+.tercis-main .quotes-workspace .qs-list-metrics .tc-metric-label { min-height:2.8em; }
+.tercis-main .quotes-workspace .qs-list-metrics .tc-metric-value { color:var(--tc-color-ink); margin-top:var(--tc-space-1); }
+.tercis-main .quotes-workspace .quotes-value strong { color:var(--tc-color-ink); }
+.tercis-main .quotes-workspace .quote-row-total strong { color:var(--tc-color-ink); }
+.tercis-app .tercis-main select.tercis-select:not(:disabled):not([aria-invalid=true]),.tercis-modal-panel select.tercis-select:not(:disabled):not([aria-invalid=true]),.tercis-auth select.tercis-select:not(:disabled):not([aria-invalid=true]) { border-color:var(--tc-color-border-control); color:var(--tc-color-ink); background-color:var(--tc-color-surface); }
+.tercis-app .tercis-main select.tercis-select:not(:disabled):hover { border-color:var(--tc-color-border-strong); }
+.tercis-app .tercis-main select.tercis-select:is(:focus,[data-select-open=true]) { border-color:var(--tc-color-primary); box-shadow:var(--ui-focus-shadow); }
+.quotes-workspace .quotes-header { margin-bottom:0; }
+.quotes-workspace :is(.quotes-filter-panel,.quotes-toolbar,.quotes-table-wrap,.quotes-card,.quotes-lane) { border-color:var(--tc-color-border); box-shadow:none; }
+.quotes-workspace .quotes-results-bar { margin-block:0; min-height:44px; }
+.quotes-workspace .quotes-status-tabs>button[aria-pressed=true] { background:var(--tc-color-selected-soft); border-color:var(--tc-color-border); color:var(--tc-color-primary); }
+.quotes-workspace .quote-metric { min-height:80px; padding:var(--tc-space-3); }
+.quotes-workspace .quote-metric strong { color:var(--tc-color-ink); }
+.tercis-main[data-redesigned=true] table th { color:var(--tc-color-muted); background:var(--tc-color-surface-subtle); text-transform:none; letter-spacing:0; font-size:var(--tc-font-size-xs); font-weight:var(--tc-font-weight-medium); padding-block:var(--tc-space-2); }
+.tercis-main[data-redesigned=true] table td { padding-block:var(--tc-space-2); border-color:var(--tc-color-border); }
+.tercis-main[data-redesigned=true] table tbody tr:hover { background:var(--tc-color-surface-subtle); }
+.tercis-main[data-redesigned=true] :is(.quotes-row-name,.quotes-row-value,.client-row-name) { color:var(--tc-color-ink); }
+.tercis-main[data-redesigned=true] :is(.tercis-workspace-empty,.quotes-message) { min-height:200px; padding:var(--tc-space-6); background:var(--tc-color-surface); border:1px dashed var(--tc-color-border); border-radius:var(--tc-radius-lg); }
+.tercis-workspace-empty :is(strong,h2),.quotes-message h2 { color:var(--tc-color-ink); }
+.tercis-workspace-empty p,.quotes-message p { color:var(--tc-color-muted); max-width:46ch; }
+.studio-dialog-overlay { background:rgb(var(--tc-color-overlay-rgb) / .32); backdrop-filter:none; }
+.studio-dialog-overlay .studio-dialog { border-color:var(--tc-color-border); border-radius:var(--tc-radius-xl); box-shadow:var(--tc-shadow-lg); }
+.studio-dialog-overlay .studio-dialog>.tercis-modal-header { background:var(--tc-color-surface); border-bottom:1px solid var(--tc-color-border); padding:var(--tc-space-4) var(--tc-space-5); }
+.studio-dialog-overlay .studio-dialog h2 { color:var(--tc-color-ink); font-size:var(--tc-font-size-lg); }
+.studio-dialog-overlay .studio-dialog>.tercis-modal-footer { background:var(--tc-color-canvas); border-top:1px solid var(--tc-color-border); padding:var(--tc-space-3) var(--tc-space-5); }
+.studio-dialog-overlay.is-drawer .studio-dialog { border-radius:var(--tc-radius-xl) 0 0 var(--tc-radius-xl); }
+.notification-list .tc-notification-item { border-radius:var(--tc-radius-md); padding:var(--tc-space-3); }
+.notification-list .tc-notification-copy>strong { color:var(--tc-color-ink); }
+.notification-list .tc-notification-copy>small,.notification-list .tc-notification-meta { color:var(--tc-color-muted); }
+.notification-list .tc-notification-item:hover { background:var(--tc-color-surface-subtle); }
+.tercis-main .quotation-studio :is(.quote-editor-tabs,.quote-editor-card) { border-color:var(--tc-color-border); box-shadow:none; }
+.tercis-main .quotation-studio .quote-editor-tabs button { font-size:var(--tc-font-size-sm); }
+.tercis-main .quotation-studio .quote-editor-tabs button[aria-pressed=true] { color:var(--tc-color-primary); background:var(--tc-color-selected-soft); }
+.tercis-main :is(.settings-nav,.platform-side-nav) { background:var(--tc-color-surface-subtle); border-color:var(--tc-color-border); }
+.tercis-main :is(.client-directory-card,.product-card,.team-member-card) { border-color:var(--tc-color-border); box-shadow:none; }
+.tercis-main :is(.client-directory-card,.product-card,.team-member-card):hover { border-color:var(--tc-color-border-control); box-shadow:var(--tc-shadow-sm); transform:none; }
+.tercis-main :is(.direct-chat,.chat-directory,.chat-conversation) { border-color:var(--tc-color-border); box-shadow:none; }
+.tercis-main .chat-directory { background:var(--tc-color-surface-subtle); }
+.tercis-main .chat-message-bubble { border-radius:var(--tc-radius-lg); }
+.tercis-main .portal-welcome { background:var(--tc-color-selected-soft); color:var(--tc-color-ink); border-color:var(--tc-color-border); padding:var(--tc-space-5); min-height:0; }
+.tercis-main .portal-welcome h2 { font-size:var(--tc-font-size-2xl); color:var(--tc-color-primary); }
+.tercis-main .portal-welcome p { color:var(--tc-color-muted); }
+.tercis-main .portal-proposal { background:var(--tc-color-surface); color:var(--tc-color-ink); border-color:var(--tc-color-border); box-shadow:none; }
+.tercis-main .portal-proposal>strong,.tercis-main .portal-proposal-value { color:var(--tc-color-ink); }
+
+/* Auth and public product story use the same quiet brand foundations. */
+.tercis-auth { background:var(--tc-color-canvas); }
+.tercis-login-page>div:first-child { max-width:var(--tc-width-auth); border-color:var(--tc-color-border); border-radius:var(--tc-radius-xl); box-shadow:var(--tc-shadow-md); }
+.tercis-login-page .auth-context { background:var(--tc-color-surface-subtle); padding:var(--tc-space-8); gap:var(--tc-space-4); }
+.tercis-login-page .auth-context .auth-context-label { display:flex; align-items:center; gap:var(--tc-space-2); color:var(--tc-color-secondary); font-size:var(--tc-font-size-xs); }
+.tercis-login-page .auth-context h2 { font-size:var(--tc-font-size-3xl); line-height:1.3; letter-spacing:-.04em; font-weight:var(--tc-font-weight-semibold); color:var(--tc-color-ink); margin:0; }
+.tercis-login-page .auth-context>p { font-size:var(--tc-font-size-sm); color:var(--tc-color-muted); line-height:1.6; margin:0; }
+.auth-context-features { display:grid; gap:var(--tc-space-5); margin-block:var(--tc-space-4); }
+.auth-context-features article { display:flex; align-items:flex-start; gap:var(--tc-space-3); }
+.auth-context-features article>span { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:var(--tc-radius-md); background:var(--tc-color-surface); color:var(--tc-color-secondary); border:1px solid var(--tc-color-border); }
+.auth-context-features h3 { font-size:var(--tc-font-size-sm); font-weight:var(--tc-font-weight-semibold); color:var(--tc-color-ink); }
+.auth-context-features p { font-size:var(--tc-font-size-xs); color:var(--tc-color-muted); line-height:1.6; margin-top:var(--tc-space-1); }
+.tercis-login-page .auth-context .auth-context-footer { margin-top:auto; padding-top:var(--tc-space-4); border-top:1px solid var(--tc-color-border); color:var(--tc-color-subtle); font-size:var(--tc-font-size-xs); line-height:1.5; }
+.tercis-toast { border-radius:var(--tc-radius-lg); border-color:var(--tc-color-border); border-left:3px solid var(--tc-color-secondary); box-shadow:var(--tc-shadow-md); animation:premium-enter var(--tc-duration-fast) var(--tc-ease-enter); }
+.tercis-toast[data-tone=error] { border-left-color:var(--tc-color-danger); }
+.tercis-toast[data-tone=warning] { border-left-color:var(--tc-color-warning); }
+.tercis-auth :is(input,textarea).tercis-input { background:var(--tc-color-surface); }
+:is(.tercis-app,.tercis-modal-panel,.tercis-auth) .tercis-control.tercis-input:not(:disabled):not([readonly]):not([aria-invalid=true]) { border-color:var(--tc-color-border-control); color:var(--tc-color-ink); box-shadow:none; }
+:is(.tercis-app,.tercis-modal-panel,.tercis-auth) .tercis-control.tercis-input:not(:disabled):not([readonly]):hover { border-color:var(--tc-color-border-strong); }
+:is(.tercis-app,.tercis-modal-panel,.tercis-auth) .tercis-control.tercis-input:focus { border-color:var(--tc-color-primary); outline:2px solid rgb(var(--tc-color-primary-rgb) / .16); outline-offset:2px; }
+.tercis-auth h1 { font-weight:var(--tc-font-weight-semibold); color:var(--tc-color-ink); }
+.tercis-public { color:var(--tc-color-ink); background:var(--tc-color-canvas); }
+.tercis-public .public-nav { min-height:72px; padding-block:var(--tc-space-4); border-bottom:1px solid var(--tc-color-border); }
+.tercis-public .public-hero { padding-block:var(--tc-space-8); gap:var(--tc-space-8); }
+.tercis-public .public-hero h1 { font-size:clamp(40px,4.6vw,64px); letter-spacing:-.055em; color:var(--tc-color-ink); }
+.tercis-public .public-hero h1 em { color:var(--tc-color-secondary); }
+.tercis-public :is(.public-hero p,.public-section-heading>p,.public-stage-copy p,.public-bento p,.public-security p) { color:var(--tc-color-muted); }
+.tercis-public :is(.public-browser,.public-product-stage,.public-bento>article) { box-shadow:var(--tc-shadow-sm); border-color:var(--tc-color-border); }
+.tercis-public .public-project-note { display:none; }
+.tercis-public :is(.public-platform,.public-team,.public-security,.public-final) { padding-block:var(--tc-space-12); }
+.tercis-public .public-section-heading h2 { font-size:clamp(28px,3vw,40px); }
+.tercis-public .public-kicker { color:var(--tc-color-muted); }
+.tercis-public .public-bento h3 { color:var(--tc-color-ink); }
+.tercis-public .public-bento-team { background:var(--tc-color-primary); }
+.tercis-public .public-bento-team :is(h3,p) { color:var(--tc-color-on-primary-muted); }
+.tercis-public .public-primary { border-radius:var(--tc-radius-md); background:var(--tc-color-primary); color:var(--tc-color-on-primary); }
+
+/* Fast feedback: no displacement of data, no exit queues, no decorative loops. */
+@media(prefers-reduced-motion:no-preference) {
+ :is(.tercis-button,.tercis-nav-link,.overview-focus-document,.tc-segmented>button,.quotes-status-tabs>button,.notification-list button) { transition:background-color var(--tc-duration-fast) var(--tc-ease-standard),border-color var(--tc-duration-fast) var(--tc-ease-standard),color var(--tc-duration-fast) var(--tc-ease-standard),box-shadow var(--tc-duration-fast) var(--tc-ease-standard); }
+ .tercis-button:active:not(:disabled) { transform:translateY(1px); }
+ .workspace-sync-panel[data-state=open] { animation:premium-enter var(--tc-duration-fast) var(--tc-ease-enter); }
+}
+@keyframes premium-enter { from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)} }
+@keyframes premium-spin { to{transform:rotate(360deg)} }
+@media(min-width:1024px) { .tercis-app .tercis-sidebar:not([data-collapsed=true]) { width:var(--tc-width-sidebar)!important; } }
+@media(max-width:1279px) { .workspace-today { display:none; } .overview-focus { grid-template-columns:minmax(0,1fr); } .overview-focus .overview-priorities { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:1023px) {
+ .tercis-app .tercis-topbar { padding-left:64px; padding-right:var(--tc-space-4); }
+ .tercis-topbar .tercis-search-trigger { min-width:0; }
+ .overview-page .overview-detail-grid { grid-template-columns:minmax(0,1fr); }
+ .overview-page .overview-context { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--tc-space-3); }
+}
+@media(max-width:639px) {
+ .tercis-main[data-redesigned=true] .tercis-page { padding:var(--tc-space-4) var(--tc-space-3); gap:var(--tc-space-3); }
+ .tercis-main[data-redesigned=true] :is(.tercis-title,.quotes-heading h1) { font-size:var(--tc-font-size-3xl); }
+ .tercis-topbar .tercis-topbar-trail { font-size:var(--tc-font-size-sm); }
+ .tercis-topbar .tercis-topbar-actions { gap:var(--tc-space-1); }
+ .tercis-topbar .tercis-search-trigger { width:36px; height:36px; padding:var(--tc-space-2); }
+ .workspace-sync-trigger>span { display:none; }
+ .workspace-sync-trigger { width:32px; justify-content:center; padding:var(--tc-space-1); }
+ .overview-page .overview-heading { display:flex; flex-direction:column; align-items:stretch; gap:var(--tc-space-3); }
+ .overview-page .overview-heading>.tercis-button { width:100%; }
+ .overview-page .overview-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--tc-space-2); }
+ .overview-page .overview-metrics>.tc-metric:first-child { grid-column:auto; }
+ .tercis-app .tc-metric { min-height:100px; padding:var(--tc-space-3); }
+ .overview-focus-document { flex-wrap:wrap; padding:var(--tc-space-3); }
+ .overview-focus-mark { display:none; }
+ .overview-focus-copy { flex-basis:60%; }
+ .overview-focus-value { flex-basis:100%; display:flex; align-items:center; justify-content:space-between; }
+ .overview-focus-document>svg { margin-left:auto; }
+ .overview-page .overview-focus .overview-priority { display:flex; align-items:center; gap:var(--tc-space-2); padding:var(--tc-space-3); min-height:72px; }
+ .overview-page .overview-focus .overview-priority-top { flex:none; }
+ .overview-page .overview-focus .overview-priority-count { flex:none; position:static; margin:0; align-self:center; font-size:var(--tc-font-size-lg); }
+ .overview-page .overview-focus .overview-priority>strong { flex:1; text-align:left; font-size:var(--tc-font-size-xs); }
+ .overview-page .overview-context { grid-template-columns:minmax(0,1fr); }
+ .overview-page .overview-document { padding:var(--tc-space-3); }
+ .studio-dialog-overlay .studio-dialog { border-radius:var(--tc-radius-lg); }
+ .studio-dialog-overlay.is-drawer .studio-dialog { border-radius:var(--tc-radius-lg) var(--tc-radius-lg) 0 0; }
+ .tercis-public .public-hero { padding-block:var(--tc-space-6); }
+ .tercis-public .public-hero h1 { font-size:40px; }
+}
+@media(pointer:coarse) { :is(.tercis-app,.tercis-modal-panel,.tercis-auth) :is(.tercis-button,.tercis-nav-link,.tercis-search-trigger,.notification-trigger,.workspace-sync-trigger,.tc-segmented>button) { min-height:var(--tc-height-touch); } }
+@media(prefers-reduced-motion:reduce) {
+ .workspace-sync-trigger>svg,.workspace-sync-panel { animation:none!important; }
+ .tercis-toast { animation:none; }
+ :is(.tercis-button,.tercis-nav-link,.overview-focus-document,.tc-segmented>button,.notification-list button) { transition:none; }
+ .tercis-button:active:not(:disabled) { transform:none; }
+}

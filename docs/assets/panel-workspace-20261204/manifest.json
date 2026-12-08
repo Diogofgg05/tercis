@@ -1,0 +1,130 @@
+{
+    ".gitattributes":  {
+                           "bytes":  82,
+                           "sha256":  "550d75746eb0b82018096cfaa4d63b4c9e2b4e86668aca9c96ab745a9195ea6e"
+                       },
+    "baseline-browser.txt":  {
+                                 "bytes":  82,
+                                 "sha256":  "ee47db306444f6d5c36a21bb53a98c8e8b13047a5089f074b8bd484ee02d8525"
+                             },
+    "baseline-frontend.txt":  {
+                                  "bytes":  15598,
+                                  "sha256":  "4378a80238623721fa3d49e2ec6f8e2a4b37d9377ce76f57b599a670d46aa9b6"
+                              },
+    "baseline-typecheck.txt":  {
+                                   "bytes":  91,
+                                   "sha256":  "2d4fc80e321792a920eb9ed03995328a099398e1448d67fd77503d82c975bb5a"
+                               },
+    "before/panels-1440.png":  {
+                                   "bytes":  129093,
+                                   "sha256":  "0b7ffe3d0cde3c6cf0cea984fbd72a166c8fbea5c067c00ccd9f0e731c029101"
+                               },
+    "before/panels-390.png":  {
+                                  "bytes":  117092,
+                                  "sha256":  "ee482f5b4b7019ef855f238ea23aa51a67c2d31cf73d31bad5e0cf47e15d825b"
+                              },
+    "build.txt":  {
+                      "bytes":  5778,
+                      "sha256":  "624df89ae589bb70e1d659c2cebbcc3c76214834f779f4f62dce2fa16c9b2c81"
+                  },
+    "final-commercial_composition.txt":  {
+                                             "bytes":  122,
+                                             "sha256":  "5ba9b7d7657ba7a7ab2f54cc6753ce301c6fdab5a7b6dd3473de1ab497fc4503"
+                                         },
+    "final-full_quote_templates.txt":  {
+                                           "bytes":  97,
+                                           "sha256":  "c57e20c223a92b6bd98beb4dca33bb6d78eeab7ee22035ad7145def37bd5b602"
+                                       },
+    "final-industrial_scale.txt":  {
+                                       "bytes":  80,
+                                       "sha256":  "6b49c95cf3b2be22a3919368c521036ec010da3bb0ba389dc16f311b63219219"
+                                   },
+    "final-panel_workspace.txt":  {
+                                      "bytes":  113,
+                                      "sha256":  "276c628e6b3becca4f1a903b6801221e1026e23f1266d4023c078b352452fe3c"
+                                  },
+    "final-quotation_studio3.txt":  {
+                                        "bytes":  82,
+                                        "sha256":  "ee47db306444f6d5c36a21bb53a98c8e8b13047a5089f074b8bd484ee02d8525"
+                                    },
+    "final-quote_experience.txt":  {
+                                       "bytes":  113,
+                                       "sha256":  "e6ce66975c58ee4f67369523d137fd8c72eb9ff35d15ce2cf152af69c0dc5152"
+                                   },
+    "index.html":  {
+                       "bytes":  2180,
+                       "sha256":  "628ed8311d790e8e529590f0bec40d1cf1d97734ee142345d7c94b10f0631017"
+                   },
+    "lint.txt":  {
+                     "bytes":  61,
+                     "sha256":  "cfdd4711ee1a71234d1078d619889f50ad47da04073220960b4b8860df12d781"
+                 },
+    "panel-models-1440.png":  {
+                                  "bytes":  289831,
+                                  "sha256":  "47fbc20b872ce73c86743ffe16015dcf1fdda7b22dcbcf7586a24586ec0a690d"
+                              },
+    "panel-models-390.png":  {
+                                 "bytes":  235695,
+                                 "sha256":  "d08cfae65000afcbc6565d35d18739f7c970a460ba67d0d373bc8674b73bfc6c"
+                             },
+    "panels-1024.png":  {
+                            "bytes":  235485,
+                            "sha256":  "292b2aeb401400bdc81edd3d34650933cbf5672538b22f328f46295ed71d3662"
+                        },
+    "panels-1366.png":  {
+                            "bytes":  237146,
+                            "sha256":  "6003b75d21ab20a5745eef574a6918833a81fc3fe60249dfefa0327e5360c6a0"
+                        },
+    "panels-1440.png":  {
+                            "bytes":  234480,
+                            "sha256":  "43b584ebf8c5a19fa3f164af453b47d0a2d297c7144aef0148b94b7198e45c5b"
+                        },
+    "panels-1920.png":  {
+                            "bytes":  241246,
+                            "sha256":  "d1bfa8786c1ab125be476b5d5f6aa2e10799a95df089462a74f659f634c9734e"
+                        },
+    "panels-360.png":  {
+                           "bytes":  214768,
+                           "sha256":  "0ef9c4231cecf2c8bc8cb568fb1493d18416327f65ba678f406200982defb768"
+                       },
+    "panels-390.png":  {
+                           "bytes":  217719,
+                           "sha256":  "ba4f2bd1ff202c3f7c569d0b5fd04118ffd813400b3f00a25f9c435a747cb0c6"
+                       },
+    "panels-430.png":  {
+                           "bytes":  215577,
+                           "sha256":  "c2752f0899d881d7f839a867fd6d8b848e04c0914032640296258c835bba5c06"
+                       },
+    "panels-5000.png":  {
+                            "bytes":  253838,
+                            "sha256":  "e001108d94aa9ac11009ce477bfd3d28cdc9233860c1460118de18a8de02271b"
+                        },
+    "panels-768.png":  {
+                           "bytes":  229573,
+                           "sha256":  "3b4b5cb1acd583ccfde93436751fd4b0aa19d1007e259454e20edd913ec70864"
+                       },
+    "private-files-1440.png":  {
+                                   "bytes":  310002,
+                                   "sha256":  "76f3c3dcc09107a0d618bcd50e4fd6fca9ed858769d7568b504c78383545468e"
+                               },
+    "private-files-390.png":  {
+                                  "bytes":  263553,
+                                  "sha256":  "33e9e1ee6128e016048e6ed413dbeb7bbb1f93bb1407d05b198a86b06717d0c5"
+                              },
+    "results.json":  {
+                         "bytes":  1299,
+                         "sha256":  "c2f2d7d6ddc47b2ebcf350c3564c913e665f79c30d618b0d1d4ba7908f9b4aae"
+                     },
+    "sql.txt":  {
+                    "bytes":  3712,
+                    "sha256":  "dde62767f93c1229d9f937abd485fc348b54bb8d992dec1a8a40bd10b08268fb"
+                },
+    "test-frontend.txt":  {
+                              "bytes":  16187,
+                              "sha256":  "01b9c5666f754c0d68cb0ccd473c3804b29407a5ecd21e17f70d72c5172394e2"
+                          },
+    "typecheck.txt":  {
+                          "bytes":  91,
+                          "sha256":  "2d4fc80e321792a920eb9ed03995328a099398e1448d67fd77503d82c975bb5a"
+                      }
+}

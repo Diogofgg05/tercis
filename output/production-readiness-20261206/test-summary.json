@@ -1,0 +1,26 @@
+{
+  "scope": "Local source/runtime evidence. Hosted provider validation has separate scope. No production authorization.",
+  "tests": {
+    "frontend": {
+      "tests": 209,
+      "pass": 209
+    },
+    "postgres": {
+      "migrations": 91,
+      "regressions": 84,
+      "restoreSecurityMetadata": true
+    },
+    "panels": {
+      "checks": 19,
+      "audits": 12
+    },
+    "studio": {
+      "checks": 12,
+      "audits": 62
+    },
+    "global": {
+      "screens": 28,
+      "checks": 5
+    }
+  }
+}

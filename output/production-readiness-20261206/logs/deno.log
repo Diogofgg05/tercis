@@ -1,0 +1,12 @@
+npx.cmd : Check supabase/functions/attachment-scan-worker/index.ts
+At line:2 char:139
++ ... index.ts'}; & npx.cmd --yes --package deno@2.9.6 deno check --no-conf ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Check supabase/...worker/index.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Check supabase/functions/create-team-account/index.ts
+Check supabase/functions/operations-health/index.ts
+Check supabase/functions/platform-readiness/index.ts
+Check supabase/functions/quote-email-webhook/index.ts
+Check supabase/functions/quote-email-worker/index.ts

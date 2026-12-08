@@ -1,0 +1,100 @@
+{
+  "baselineRevision": "4e86f5e7666ae73204748eb26a287672d50273d7",
+  "date": "2026-12-03",
+  "productSourceModifiedBeforeBaseline": false,
+  "preservedParentBranch": "design/quotation-studio-3-20261202",
+  "branch": "audit/quotes-20261203",
+  "frontendTests": 131,
+  "migrations": 79,
+  "sqlRegressions": 69,
+  "screenshots": 50,
+  "retainedScreenshots": 14,
+  "screenshotsSha256": [
+    {
+      "file": "list-table-1440.png",
+      "sha256": "61499fa4a229d1ba77e1b0a1ca38f02c414e9969c222d277056ce47e10479dac",
+      "bytes": 207075
+    },
+    {
+      "file": "list-cards-390.png",
+      "sha256": "cea05c8ee21b2f36be5cfcd637b431606c17e5ed1edba3eba4cbc193031e3f9a",
+      "bytes": 141512
+    },
+    {
+      "file": "list-board-1024.png",
+      "sha256": "674d57f3f7dd7fcc02dd1710ccc36eb5caae2fc955575e42c3f37c323a6d3186",
+      "bytes": 190035
+    },
+    {
+      "file": "editor-info-1920.png",
+      "sha256": "9677856e88fc59c46b7905cac988c7e7fb02fe587ec07f18662f4acf7b427a86",
+      "bytes": 225664
+    },
+    {
+      "file": "editor-info-390.png",
+      "sha256": "e39e7038ffdf18b67e8007375138548867c3fa6773b5cf805e5081eb527e3656",
+      "bytes": 198028
+    },
+    {
+      "file": "editor-items-1440.png",
+      "sha256": "cdbcb1d880ff7f3e1bddef6c89ae0ea91491abf0c9a9b33df00edbc8dcfc9311",
+      "bytes": 179492
+    },
+    {
+      "file": "editor-files-1440.png",
+      "sha256": "56fdf0e58cacce2a088e907b8a9990e6b9b652ede191cbca71e7a6fecef0efb0",
+      "bytes": 80540
+    },
+    {
+      "file": "consultation-drawer.png",
+      "sha256": "7c2be63409a4a956a54d20d09322681deceae54aebfa7efdec527a92a28b1401",
+      "bytes": 252961
+    },
+    {
+      "file": "preview-desktop.png",
+      "sha256": "57ef7f1ff3ae3805a1a2f79deafee7a11ff5cb064dfc498159b9982a28295154",
+      "bytes": 232038
+    },
+    {
+      "file": "preview-mobile.png",
+      "sha256": "b1f56f49f27a173e08e3b4c62eeed873c8ecdb670c0a2baf38e18443ee9e702e",
+      "bytes": 222031
+    },
+    {
+      "file": "workflow-confirm.png",
+      "sha256": "9c83ba103babfa193a16e2ad04b4ec5ed923e0b161d8ad7cf5a8c2dbf82ef23b",
+      "bytes": 255015
+    },
+    {
+      "file": "published-detail-email-history.png",
+      "sha256": "26e9df8a1fa049fade1613a53604c41c80f8c07e2992c554afa2cbdcccc914a7",
+      "bytes": 251517
+    },
+    {
+      "file": "client-response-confirm.png",
+      "sha256": "ab11380aff292cf8b56028c70b62e394dea865c0f09a6fd79c95618e2ddfc455",
+      "bytes": 232749
+    },
+    {
+      "file": "client-portal-mobile.png",
+      "sha256": "3c44498d2334d3c31b956db9d2904355da5d3ed9e662513e4604978187ad6d58",
+      "bytes": 102146
+    }
+  ],
+  "browser": "Microsoft Edge headless",
+  "transport": "synthetic, production React components and built CSS; not real Supabase API",
+  "localPostgres": "17.12.0.000, actual RLS; Auth and Storage stand-ins",
+  "knownBaselineTestFailure": {
+    "test": "tests/e2e/quote_experience.py:41",
+    "reason": "stale assertion for recovery text moved to notifications; remaining assertions did not run"
+  },
+  "contrastViolations": {
+    "states": 2,
+    "rule": "color-contrast",
+    "surfaces": [
+      "preview-desktop",
+      "preview-mobile"
+    ]
+  },
+  "productionValidated": false
+}

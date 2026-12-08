@@ -1,0 +1,12 @@
+node : Local recovery drill failed: Command failed: docker exec -i tercis-recovery-40f64d9e-source psql -h /tmp -X 
+-qAt -U postgres -v ON_ERROR_STOP=1 -d postgres
+At line:2 char:91
++ ... +$env:PATH; node scripts/local-independent-recovery.mjs > output/full ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Local recovery ...P=1 -d postgres:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v
+1.56/exec/cb96c1c81dd8b5e9cc8bf79d2ae20cbc29d0bf538c742c7b77a6ad5753b01ce1/json, check if the server supports the 
+requested API version
+

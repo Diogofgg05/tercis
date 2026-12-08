@@ -1,0 +1,147 @@
+{
+  "scope": "Local real App with production CSS, isolated synthetic transport and unminified QA JavaScript. Empty dashboard, five fresh browser contexts per bundle, alternating order, same machine and 1440x900 viewport. No CPU/network throttling. LCP observed for one second after fonts/heading ready. Not production JavaScript timing, hosted performance, actual API latency or Lighthouse. Production asset sizes measured separately in bundle.json.",
+  "medians": {
+    "before": {
+      "fontAndHeadingReadyMs": 1219.5,
+      "fcp": 972,
+      "lcp": 972,
+      "cls": 0.07930353260432742,
+      "longTasks": 729,
+      "domContentLoaded": 980.2999999821186,
+      "load": 1025.5,
+      "resources": 4614007
+    },
+    "after": {
+      "fontAndHeadingReadyMs": 1131.4000000059605,
+      "fcp": 932,
+      "lcp": 932,
+      "cls": 0.07930533904401363,
+      "longTasks": 720,
+      "domContentLoaded": 941.0999999940395,
+      "load": 984.7000000178814,
+      "resources": 4614194
+    }
+  },
+  "runs": [
+    {
+      "build": "before",
+      "iteration": 0,
+      "fontAndHeadingReadyMs": 2214,
+      "cls": 0.07930353260432742,
+      "lcp": 1916,
+      "longTasks": 1127,
+      "fcp": 1916,
+      "domContentLoaded": 2003.7000000178814,
+      "load": 2009.5,
+      "resources": 4614642
+    },
+    {
+      "build": "after",
+      "iteration": 0,
+      "fontAndHeadingReadyMs": 1222.8999999761581,
+      "cls": 0.07930533904401363,
+      "lcp": 980,
+      "longTasks": 872,
+      "fcp": 980,
+      "domContentLoaded": 993,
+      "load": 1067.2999999821186,
+      "resources": 4614829
+    },
+    {
+      "build": "after",
+      "iteration": 1,
+      "fontAndHeadingReadyMs": 1232.4000000059605,
+      "cls": 0.07930533904401363,
+      "lcp": 1016,
+      "longTasks": 836,
+      "fcp": 1016,
+      "domContentLoaded": 1012,
+      "load": 1051.5999999940395,
+      "resources": 4614194
+    },
+    {
+      "build": "before",
+      "iteration": 1,
+      "fontAndHeadingReadyMs": 1330.699999988079,
+      "cls": 0.07930353260432742,
+      "lcp": 1144,
+      "longTasks": 736,
+      "fcp": 1144,
+      "domContentLoaded": 1148.5999999940395,
+      "load": 1194,
+      "resources": 4614007
+    },
+    {
+      "build": "before",
+      "iteration": 2,
+      "fontAndHeadingReadyMs": 1219.5,
+      "cls": 0.07930353260432742,
+      "lcp": 972,
+      "longTasks": 729,
+      "fcp": 972,
+      "domContentLoaded": 980.2999999821186,
+      "load": 1025.5,
+      "resources": 4614007
+    },
+    {
+      "build": "after",
+      "iteration": 2,
+      "fontAndHeadingReadyMs": 1125.199999988079,
+      "cls": 0.07930533904401363,
+      "lcp": 928,
+      "longTasks": 720,
+      "fcp": 928,
+      "domContentLoaded": 934.2999999821186,
+      "load": 975.1999999880791,
+      "resources": 4614194
+    },
+    {
+      "build": "after",
+      "iteration": 3,
+      "fontAndHeadingReadyMs": 1131.4000000059605,
+      "cls": 0.07930533904401363,
+      "lcp": 932,
+      "longTasks": 714,
+      "fcp": 932,
+      "domContentLoaded": 941.0999999940395,
+      "load": 984.7000000178814,
+      "resources": 4614194
+    },
+    {
+      "build": "before",
+      "iteration": 3,
+      "fontAndHeadingReadyMs": 1087.4000000059605,
+      "cls": 0.07930353260432742,
+      "lcp": 900,
+      "longTasks": 689,
+      "fcp": 900,
+      "domContentLoaded": 904.4000000059605,
+      "load": 943.4000000059605,
+      "resources": 4614007
+    },
+    {
+      "build": "before",
+      "iteration": 4,
+      "fontAndHeadingReadyMs": 1121.300000011921,
+      "cls": 0.07930353260432742,
+      "lcp": 932,
+      "longTasks": 718,
+      "fcp": 932,
+      "domContentLoaded": 938.9000000059605,
+      "load": 978.2000000178814,
+      "resources": 4614007
+    },
+    {
+      "build": "after",
+      "iteration": 4,
+      "fontAndHeadingReadyMs": 1079.5999999940395,
+      "cls": 0.07930533904401363,
+      "lcp": 912,
+      "longTasks": 699,
+      "fcp": 912,
+      "domContentLoaded": 914.0999999940395,
+      "load": 952.0999999940395,
+      "resources": 4614194
+    }
+  ]
+}

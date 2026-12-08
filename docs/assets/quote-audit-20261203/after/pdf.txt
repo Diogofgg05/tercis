@@ -1,0 +1,1 @@
+PASS: actual A4 PDFs, all references, four-decimal units, no private fields, repeated headers and bounded text; 4 pages rendered for visual inspection

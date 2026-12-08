@@ -1,0 +1,3186 @@
+[
+  {
+    "path": "/catalog/abb-s201-540.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0164",
+    "model": "S201-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/abb-s202-540.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0064",
+    "model": "S202-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/abb-s203-540.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0164",
+    "model": "S203-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/abb-2cds251001r0255.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0255",
+    "model": "S201-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0064.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0064",
+    "model": "S201-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0204.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0204",
+    "model": "S201-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0254.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0254",
+    "model": "S201-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0324",
+    "model": "S201-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0404.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0404",
+    "model": "S201-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0634",
+    "model": "S201-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0104",
+    "model": "S203-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0204.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0204",
+    "model": "S203-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0065.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0065",
+    "model": "S201-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0065.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0065",
+    "model": "S202-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0065.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0065",
+    "model": "S203-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0105.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0105",
+    "model": "S201-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0105.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0105",
+    "model": "S202-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0105.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0105",
+    "model": "S203-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0105.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0105",
+    "model": "S204-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0165.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0165",
+    "model": "S202-B16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0165.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0165",
+    "model": "S203-B16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0165.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0165",
+    "model": "S204-B16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0205.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0205",
+    "model": "S201-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0205.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0205",
+    "model": "S203-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0205.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0205",
+    "model": "S204-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0255.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0255",
+    "model": "S202-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0255.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0255",
+    "model": "S203-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0325.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0325",
+    "model": "S201-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0325.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0325",
+    "model": "S203-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0325.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0325",
+    "model": "S204-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0405.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0405",
+    "model": "S201-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0405.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0405",
+    "model": "S202-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0405.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0405",
+    "model": "S203-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0505.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0505",
+    "model": "S201-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0505.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0505",
+    "model": "S202-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0635.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0635",
+    "model": "S203-B63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0014.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0014",
+    "model": "S201-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0014.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0014",
+    "model": "S202-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0014.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0014",
+    "model": "S203-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0024.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0024",
+    "model": "S201-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0024.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0024",
+    "model": "S202-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0024.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0024",
+    "model": "S204-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0034.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0034",
+    "model": "S201-C3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0044.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0044",
+    "model": "S201-C4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0064.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0064",
+    "model": "S203-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0084.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0084",
+    "model": "S201-C8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0104.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0104",
+    "model": "S202-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0104.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0104",
+    "model": "S204-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0134.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0134",
+    "model": "S201-C13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0164.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0164",
+    "model": "S204-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0204.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0204",
+    "model": "S202-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0204.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0204",
+    "model": "S204-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0254.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0254",
+    "model": "S202-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0254.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0254",
+    "model": "S203-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0324",
+    "model": "S204-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0404.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0404",
+    "model": "S202-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0404.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0404",
+    "model": "S203-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0404.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0404",
+    "model": "S204-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0504.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0504",
+    "model": "S201-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0504.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0504",
+    "model": "S202-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0504.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0504",
+    "model": "S203-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0504.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0504",
+    "model": "S204-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0634",
+    "model": "S202-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0634",
+    "model": "S203-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0634",
+    "model": "S204-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0011.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0011",
+    "model": "S201-D1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0031.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0031",
+    "model": "S201-D3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0041.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0041",
+    "model": "S201-D4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0061.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0061",
+    "model": "S201-D6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0061.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0061",
+    "model": "S202-D6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0061.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0061",
+    "model": "S203-D6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0081.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0081",
+    "model": "S201-D8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0081.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0081",
+    "model": "S202-D8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0101.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0101",
+    "model": "S201-D10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0101.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0101",
+    "model": "S203-D10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0161.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0161",
+    "model": "S204-D16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0201.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0201",
+    "model": "S201-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0201.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0201",
+    "model": "S202-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0201.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0201",
+    "model": "S204-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0251.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0251",
+    "model": "S201-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0251.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0251",
+    "model": "S202-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0251.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0251",
+    "model": "S203-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0251.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0251",
+    "model": "S204-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0321.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0321",
+    "model": "S201-D32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0321.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0321",
+    "model": "S204-D32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0401.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0401",
+    "model": "S201-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0401.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0401",
+    "model": "S204-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0501.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0501",
+    "model": "S203-D50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0501.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0501",
+    "model": "S204-D50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0631.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0631",
+    "model": "S201-D63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0217.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0217",
+    "model": "S201-K1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0217.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0217",
+    "model": "S202-K1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0217.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0217",
+    "model": "S203-K1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0217.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0217",
+    "model": "S204-K1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0277.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0277",
+    "model": "S201-K2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0277.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0277",
+    "model": "S202-K2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0317.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0317",
+    "model": "S201-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0317.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0317",
+    "model": "S202-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0317.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0317",
+    "model": "S203-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0317.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0317",
+    "model": "S204-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0337.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0337",
+    "model": "S201-K4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0337.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0337",
+    "model": "S202-K4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0377.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0377",
+    "model": "S201-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0377.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0377",
+    "model": "S202-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0377.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0377",
+    "model": "S203-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0377.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0377",
+    "model": "S204-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0407.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0407",
+    "model": "S201-K8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0407.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0407",
+    "model": "S202-K8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0407.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0407",
+    "model": "S204-K8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0427.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0427",
+    "model": "S201-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0427.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0427",
+    "model": "S202-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0427.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0427",
+    "model": "S203-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0427.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0427",
+    "model": "S204-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0447.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0447",
+    "model": "S201-K13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0447.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0447",
+    "model": "S202-K13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0467.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0467",
+    "model": "S201-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0467.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0467",
+    "model": "S202-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0467.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0467",
+    "model": "S203-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0467.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0467",
+    "model": "S204-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0487.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0487",
+    "model": "S201-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0487.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0487",
+    "model": "S202-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0487.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0487",
+    "model": "S203-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0487.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0487",
+    "model": "S204-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0517.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0517",
+    "model": "S201-K25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0517.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0517",
+    "model": "S202-K25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0537.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0537",
+    "model": "S201-K32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0537.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0537",
+    "model": "S202-K32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0537.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0537",
+    "model": "S203-K32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0537.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0537",
+    "model": "S204-K32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0557.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0557",
+    "model": "S202-K40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0557.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0557",
+    "model": "S203-K40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0577.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0577",
+    "model": "S202-K50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0577.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0577",
+    "model": "S203-K50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0577.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0577",
+    "model": "S204-K50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0607.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0607",
+    "model": "S201-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0607.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0607",
+    "model": "S202-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0607.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0607",
+    "model": "S203-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0607.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0607",
+    "model": "S204-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0218.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0218",
+    "model": "S201-Z1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0218.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0218",
+    "model": "S202-Z1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0218.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0218",
+    "model": "S203-Z1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0218.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0218",
+    "model": "S204-Z1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0278",
+    "model": "S201-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0278",
+    "model": "S202-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0278",
+    "model": "S203-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0278",
+    "model": "S204-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0318.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0318",
+    "model": "S201-Z3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0318.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0318",
+    "model": "S202-Z3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0318.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0318",
+    "model": "S203-Z3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0318.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0318",
+    "model": "S204-Z3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0338",
+    "model": "S201-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0338",
+    "model": "S202-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0338",
+    "model": "S203-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0338",
+    "model": "S204-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0378",
+    "model": "S201-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0378",
+    "model": "S202-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0378",
+    "model": "S203-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0378",
+    "model": "S204-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0408",
+    "model": "S201-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0408",
+    "model": "S202-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0408",
+    "model": "S203-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0428.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0428",
+    "model": "S201-Z10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0428.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0428",
+    "model": "S202-Z10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0428.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0428",
+    "model": "S203-Z10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0428.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0428",
+    "model": "S204-Z10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0468.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0468",
+    "model": "S201-Z16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0468.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0468",
+    "model": "S202-Z16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0468.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0468",
+    "model": "S203-Z16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0468.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0468",
+    "model": "S204-Z16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0488.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0488",
+    "model": "S202-Z20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0518",
+    "model": "S201-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0518",
+    "model": "S202-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0518",
+    "model": "S203-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0518",
+    "model": "S204-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0538",
+    "model": "S201-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0538",
+    "model": "S202-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0538",
+    "model": "S203-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0538",
+    "model": "S204-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0558.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0558",
+    "model": "S201-Z40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0558.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0558",
+    "model": "S202-Z40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0558.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0558",
+    "model": "S203-Z40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0578.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0578",
+    "model": "S202-Z50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0578.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0578",
+    "model": "S203-Z50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0608.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0608",
+    "model": "S201-Z63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0608.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0608",
+    "model": "S202-Z63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds253001r0608.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS253001R0608",
+    "model": "S203-Z63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0065.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0065",
+    "model": "S201M-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0065.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0065",
+    "model": "S202M-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0065.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0065",
+    "model": "S203M-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0065.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0065",
+    "model": "S204M-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0105.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0105",
+    "model": "S201M-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0105.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0105",
+    "model": "S202M-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0105.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0105",
+    "model": "S203M-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0105.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0105",
+    "model": "S204M-B10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0165.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0165",
+    "model": "S202M-B16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0165.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0165",
+    "model": "S203M-B16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0205.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0205",
+    "model": "S201M-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0205.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0205",
+    "model": "S202M-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0205.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0205",
+    "model": "S204M-B20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0255.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0255",
+    "model": "S201M-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0255.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0255",
+    "model": "S202M-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0255.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0255",
+    "model": "S203M-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0255.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0255",
+    "model": "S204M-B25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0325.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0325",
+    "model": "S201M-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0325.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0325",
+    "model": "S202M-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0325.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0325",
+    "model": "S203M-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0325.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0325",
+    "model": "S204M-B32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0405.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0405",
+    "model": "S201M-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0405.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0405",
+    "model": "S202M-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0405.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0405",
+    "model": "S203M-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0405.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0405",
+    "model": "S204M-B40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0505.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0505",
+    "model": "S201M-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0505.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0505",
+    "model": "S202M-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0505.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0505",
+    "model": "S203M-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0505.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0505",
+    "model": "S204M-B50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0635.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0635",
+    "model": "S201M-B63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0635.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0635",
+    "model": "S202M-B63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0635.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0635",
+    "model": "S203M-B63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0635.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0635",
+    "model": "S204M-B63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0014.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0014",
+    "model": "S202M-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0014.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0014",
+    "model": "S203M-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0014.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0014",
+    "model": "S204M-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0024.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0024",
+    "model": "S201M-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0024.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0024",
+    "model": "S203M-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0024.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0024",
+    "model": "S204M-C2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0034.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0034",
+    "model": "S201M-C3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0034.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0034",
+    "model": "S202M-C3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0034.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0034",
+    "model": "S203M-C3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0034.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0034",
+    "model": "S204M-C3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0044.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0044",
+    "model": "S201M-C4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0044.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0044",
+    "model": "S202M-C4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0044.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0044",
+    "model": "S203M-C4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0044.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0044",
+    "model": "S204M-C4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0064.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0064",
+    "model": "S201M-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0064.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0064",
+    "model": "S202M-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0064.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0064",
+    "model": "S203M-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0064.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0064",
+    "model": "S204M-C6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0084.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0084",
+    "model": "S201M-C8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0084.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0084",
+    "model": "S202M-C8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0084.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0084",
+    "model": "S203M-C8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0084.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0084",
+    "model": "S204M-C8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0104.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0104",
+    "model": "S201M-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0104",
+    "model": "S202M-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0104",
+    "model": "S203M-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0104",
+    "model": "S204M-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0134.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0134",
+    "model": "S202M-C13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0134.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0134",
+    "model": "S203M-C13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0134.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0134",
+    "model": "S204M-C13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0164.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0164",
+    "model": "S201M-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0164.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0164",
+    "model": "S202M-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0164.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0164",
+    "model": "S203M-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0164.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0164",
+    "model": "S204M-C16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0204.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0204",
+    "model": "S201M-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0204.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0204",
+    "model": "S202M-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0204.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0204",
+    "model": "S203M-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0204.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0204",
+    "model": "S204M-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0254",
+    "model": "S201M-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0254",
+    "model": "S202M-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0254",
+    "model": "S203M-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0254",
+    "model": "S204M-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0324",
+    "model": "S201M-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0324",
+    "model": "S202M-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0324",
+    "model": "S203M-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0324",
+    "model": "S204M-C32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0404.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0404",
+    "model": "S201M-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0404.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0404",
+    "model": "S202M-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0404.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0404",
+    "model": "S203M-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0404.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0404",
+    "model": "S204M-C40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0504.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0504",
+    "model": "S201M-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0504.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0504",
+    "model": "S202M-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0504.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0504",
+    "model": "S203M-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0504.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0504",
+    "model": "S204M-C50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0634",
+    "model": "S201M-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0634",
+    "model": "S202M-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0634",
+    "model": "S203M-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0634.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0634",
+    "model": "S204M-C63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0011.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0011",
+    "model": "S201M-D1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0011.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0011",
+    "model": "S202M-D1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0011.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0011",
+    "model": "S204M-D1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0021.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0021",
+    "model": "S201M-D2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0021.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0021",
+    "model": "S202M-D2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0021.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0021",
+    "model": "S203M-D2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0021.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0021",
+    "model": "S204M-D2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0031.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0031",
+    "model": "S203M-D3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0041.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0041",
+    "model": "S201M-D4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0041.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0041",
+    "model": "S202M-D4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0061.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0061",
+    "model": "S203M-D6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0081.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0081",
+    "model": "S201M-D8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0081.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0081",
+    "model": "S202M-D8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0101.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0101",
+    "model": "S201M-D10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0101.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0101",
+    "model": "S203M-D10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0101.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0101",
+    "model": "S204M-D10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0131.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0131",
+    "model": "S202M-D13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0131.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0131",
+    "model": "S204M-D13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0161.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0161",
+    "model": "S202M-D16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0161.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0161",
+    "model": "S203M-D16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0201.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0201",
+    "model": "S201M-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0201.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0201",
+    "model": "S202M-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0201.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0201",
+    "model": "S204M-D20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0251.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0251",
+    "model": "S201M-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0251.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0251",
+    "model": "S202M-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0251.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0251",
+    "model": "S203M-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0251.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0251",
+    "model": "S204M-D25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0321.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0321",
+    "model": "S202M-D32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0321.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0321",
+    "model": "S203M-D32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0401.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0401",
+    "model": "S201M-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0401.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0401",
+    "model": "S202M-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0401.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0401",
+    "model": "S203M-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0401.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0401",
+    "model": "S204M-D40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0501.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0501",
+    "model": "S201M-D50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0501.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0501",
+    "model": "S203M-D50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0501.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0501",
+    "model": "S204M-D50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0631.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0631",
+    "model": "S202M-D63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0631.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0631",
+    "model": "S203M-D63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0631.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0631",
+    "model": "S204M-D63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0218.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0218",
+    "model": "S201M-Z1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0278",
+    "model": "S201M-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0278",
+    "model": "S202M-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0278.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0278",
+    "model": "S204M-Z2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0318.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0318",
+    "model": "S201M-Z3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0338",
+    "model": "S201M-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0338.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0338",
+    "model": "S204M-Z4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0378",
+    "model": "S201M-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0378",
+    "model": "S203M-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0408",
+    "model": "S201M-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0408",
+    "model": "S202M-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0408.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0408",
+    "model": "S203M-Z8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0488.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0488",
+    "model": "S204M-Z20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0518",
+    "model": "S201M-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0518.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0518",
+    "model": "S202M-Z25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0538",
+    "model": "S201M-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0538",
+    "model": "S202M-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0538.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0538",
+    "model": "S203M-Z32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0558.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0558",
+    "model": "S201M-Z40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0558.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0558",
+    "model": "S202M-Z40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0608.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0608",
+    "model": "S202M-Z63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0608.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0608",
+    "model": "S203M-Z63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0217.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0217",
+    "model": "S203M-K1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0277.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0277",
+    "model": "S201M-K2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0277.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0277",
+    "model": "S202M-K2",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0317.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0317",
+    "model": "S201M-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0317.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0317",
+    "model": "S202M-K3",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0337.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0337",
+    "model": "S201M-K4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0337.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0337",
+    "model": "S203M-K4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0337.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0337",
+    "model": "S204M-K4",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0377.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0377",
+    "model": "S201M-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0377.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0377",
+    "model": "S203M-K6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0407.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0407",
+    "model": "S201M-K8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0407.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0407",
+    "model": "S202M-K8",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0427.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0427",
+    "model": "S201M-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0427.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0427",
+    "model": "S203M-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0427.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0427",
+    "model": "S204M-K10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0447.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0447",
+    "model": "S201M-K13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0447.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0447",
+    "model": "S203M-K13",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0467.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0467",
+    "model": "S201M-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0467.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0467",
+    "model": "S203M-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0467.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0467",
+    "model": "S204M-K16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0487.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0487",
+    "model": "S201M-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0487.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0487",
+    "model": "S202M-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0487.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0487",
+    "model": "S203M-K20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0517.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0517",
+    "model": "S201M-K25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0517.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0517",
+    "model": "S203M-K25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0537.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0537",
+    "model": "S201M-K32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0557.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0557",
+    "model": "S201M-K40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0557.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0557",
+    "model": "S202M-K40",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0577.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0577",
+    "model": "S201M-K50",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0607.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0607",
+    "model": "S201M-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds272001r0607.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS272001R0607",
+    "model": "S202M-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds273001r0607.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS273001R0607",
+    "model": "S203M-K63",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds282001r0065.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS282001R0065",
+    "model": "S202P-B6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds281001r0014.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS281001R0014",
+    "model": "S201P-C1",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds283001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS283001R0104",
+    "model": "S203P-C10",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds282001r0204.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS282001R0204",
+    "model": "S202P-C20",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds282001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS282001R0254",
+    "model": "S202P-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds283001r0254.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS283001R0254",
+    "model": "S203P-C25",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds284001r0378.png",
+    "manufacturer": "ABB",
+    "reference": "2CDS284001R0378",
+    "model": "S204P-Z6",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds251001r0161.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS251001R0161",
+    "model": "S201-D16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds252001r0161.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS252001R0161",
+    "model": "S202-D16",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds254001r0517.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS254001R0517",
+    "model": "S204-K25",
+    "width": 458,
+    "height": 458
+  },
+  {
+    "path": "/catalog/verified/2cds274001r0081.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS274001R0081",
+    "model": "S204M-D8",
+    "width": 458,
+    "height": 458
+  },
+  {
+    "path": "/catalog/verified/2cds271001r0321.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS271001R0321",
+    "model": "S201M-D32",
+    "width": 540,
+    "height": 540
+  },
+  {
+    "path": "/catalog/verified/2cds281001r0104.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS281001R0104",
+    "model": "S201P-C10",
+    "width": 600,
+    "height": 400
+  },
+  {
+    "path": "/catalog/verified/2cds282001r0324.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS282001R0324",
+    "model": "S202P-C32",
+    "width": 458,
+    "height": 458
+  },
+  {
+    "path": "/catalog/verified/2cds281001r0277.jpg",
+    "manufacturer": "ABB",
+    "reference": "2CDS281001R0277",
+    "model": "S201P-K2",
+    "width": 800,
+    "height": 600
+  },
+  {
+    "path": "/catalog/verified/lc1d12bd.jpg",
+    "manufacturer": "Schneider Electric",
+    "reference": "LC1D12BD",
+    "model": "LC1D12BD",
+    "width": 369,
+    "height": 369
+  },
+  {
+    "path": "/catalog/verified/mbn106.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN106",
+    "model": "MBN106",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn110.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN110",
+    "model": "MBN110",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn113.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN113",
+    "model": "MBN113",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn116.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN116",
+    "model": "MBN116",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn120.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN120",
+    "model": "MBN120",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn125.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN125",
+    "model": "MBN125",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn132.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN132",
+    "model": "MBN132",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/mbn140.webp",
+    "manufacturer": "Hager",
+    "reference": "MBN140",
+    "model": "MBN140",
+    "width": 2160,
+    "height": 2160
+  },
+  {
+    "path": "/catalog/verified/221-412.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-412",
+    "model": "221-412",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-413.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-413",
+    "model": "221-413",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-415.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-415",
+    "model": "221-415",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-612.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-612",
+    "model": "221-612",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "path": "/catalog/verified/221-613.jpg",
+    "manufacturer": "WAGO",
+    "reference": "221-613",
+    "model": "221-613",
+    "width": 768,
+    "height": 768
+  }
+]

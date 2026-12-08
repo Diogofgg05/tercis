@@ -1,71 +1,59 @@
-import React, { useState, useCallback, useMemo, memo, useEffect, useReducer, useRef } from 'react';
+import {Input,Textarea} from '../components/Input';
+import {PremiumSelect} from '../components/PremiumSelect';
+import {StatusBadge,ComponentSelect,QuantityField} from '../components/budget-editor/EditorFields';
+import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
+import {motion,useReducedMotion} from 'framer-motion';
 import {
-  ArrowLeft, Save, Download, FileSpreadsheet, Plus, Info,
-  ReceiptText, Tag, FileText, Percent, DollarSign,
-  CheckCircle2, AlertCircle, Layers, Trash2,
+  ArrowLeft, Save, Download, Plus, Info, ReceiptText, FileText, Eye, ChevronRight, PackagePlus, PanelRightClose,PanelRightOpen,FileSpreadsheet,
 } from 'lucide-react';
 import { exportToPDF } from '../pdf';
+import { BudgetAttachments } from '../components/BudgetAttachments';
+import { DemoAttachmentPreview } from '../components/DemoAttachmentPreview';
+import { ConfirmActionDialog } from '../components/ConfirmActionDialog';
+import { FormSection, FormGrid, FormField } from '../components/FormLayout';
+import {calcItem as sharedCalcItem,formatCurrency} from '../calc';
+import type { Budget as SharedBudget } from '../types';
+import { useAuth } from '../auth/context';
+import { nextBudgetStatuses, STATUS_LABELS } from '../domain/workflow';
+import { DEMO_REFERENCE_CATALOG, loadOrganizationCatalogPage } from '../lib/commercialCatalog';
+import {QuotePreview} from '../components/QuotePreview';
+import {CommercialDocumentFields} from '../components/CommercialDocumentFields';
+import {FinancialSummary} from '../components/budget-editor/FinancialSummary';
+import {WorkspaceDialog} from '../components/WorkspaceDialog';
+import {prepareBudgetItem} from '../lib/budgetItems';
+import {useOrganizationCommercial} from '../hooks/useOrganizationCommercial';
+import {withIssuerDefaults} from '../lib/organizationCommercial';
+import {QuotePanels} from '../components/QuotePanels';
+import {QuoteActionsMenu} from '../components/QuoteActionsMenu';
+import {hasPermission} from '../domain/workflow';
+import {StudioItems} from '../quotation/StudioItems';
+import {IndustrialCosts} from '../quotation/IndustrialCosts';
+import {IndustrialGovernance} from '../quotation/IndustrialGovernance';
+import {Profitability} from '../quotation/Profitability';
+import {StudioHistory} from '../quotation/StudioHistory';
+import {PanelSpecifications} from '../quotation/PanelSpecifications';
+import {BomImport} from '../quotation/BomImport';
+import {MaterialSets} from '../quotation/MaterialSets';
+import {DocumentTemplates} from '../quotation/DocumentTemplates';
+import {CommercialComposition} from '../quotation/CommercialComposition';
+import {ItemTechnicalDetails} from '../quotation/ItemTechnicalDetails';
+import {loadExactCatalog} from '../lib/commercialCatalog';
+import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis} from '../quotation/studio';
+import {useStudio} from '../quotation/useStudio';
+import {insertPanelItems,panelItems} from '../quotation/panelWorkspace';
+import '../quotation/panels.css';
+import '../quotation/panel-configurator.css';
+import '../quotation/industrial.css';
 
-// ==================== TIPOS ====================
-export type BudgetStatus =
-  | 'rascunho'
-  | 'em_analise_tecnica'
-  | 'aprovado'
-  | 'rejeitado'
-  | 'em_execucao'
-  | 'enviado'
-  | 'concluido'
-  | 'pendente_aprovacao'
-  | 'pedido_alteracoes'
-  | 'aceite'
-  | 'expirado';
 
-export interface CatalogItem {
-  id: string;
-  code: string;
-  description: string;
-  reference?: string;
-  brand?: string;
-  category?: string;
-  sector?: string;
-  unit: string;
-  unit_cost: number;
-  is_custom?: boolean;
-}
-
-export interface BudgetItem extends CatalogItem {
-  quantity: number;
-  margin: number;
-  discount: number;
-  notes?: string;
-}
-
-export interface Budget {
-  id: string;
-  ref: string;
-  name: string;
-  sector: string;
-  company_id: string | null;
-  assigned_to: string | null;
-  date: string;
-  valid_until: string;
-  client_contact: string;
-  client_email: string;
-  notes: string;
-  tax_rate: number;
-  include_tax: boolean;
-  status: BudgetStatus;
-  items: BudgetItem[];
-}
-
-export interface CalculatedItem extends BudgetItem {
-  pvp: number;
-  finalPrice: number;
-  totalPrice: number;
-}
+export type {BudgetStatus} from '../types';
+import type {BudgetStatus,QuoteGroupKind,EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget} from '../types';
+export type {EditorCatalogItem as CatalogItem,EditorBudgetItem as BudgetItem,EditorBudget as Budget,EditorCalculatedItem as CalculatedItem} from '../types';
+import {normaliseEditorBudget,validateBudget} from '../lib/budgetValidation';
+import type {BudgetIssue} from '../lib/budgetValidation';
 
 // ==================== DADOS EXTERNOS ====================
-type ExternalCompany = {
+type ExternalCompany = Omit<Partial<NonNullable<SharedBudget['company']>>,'id'> & {
   id?: string | number;
   ID?: string | number;
   name?: string;
@@ -76,290 +64,110 @@ type ExternalTeamMember = {
   id?: string | number;
   ID?: string | number;
   full_name?: string;
+  active?:boolean;
   nome_completo?: string;
   name?: string;
   nome?: string;
 };
 
-export const FIXED_COMPANIES = [
-  { id: '1', name: 'Meevo - Soluções Digitais' },
-  { id: '2', name: 'FastRotator - Tecnologia Rápida' },
-  { id: '3', name: 'Coploca - Consultoria Lda' },
-  { id: '4', name: 'InovaTech SA' },
-  { id: '5', name: 'Grupo Energia Global' },
-];
-export const FIXED_TEAM = [
-  { id: '101', full_name: 'João Silva (Comercial)' },
-  { id: '102', full_name: 'Maria Oliveira (Diretora)' },
-  { id: '103', full_name: 'Carlos Santos (Técnico)' },
-  { id: '104', full_name: 'Ana Costa (Financeiro)' },
-];
-
-// ==================== UTILITÁRIOS ====================
-export const calcItem = (item: BudgetItem): CalculatedItem => {
-  const pvp = item.unit_cost * (1 + item.margin / 100);
-  const finalPrice = pvp * (1 - item.discount / 100);
-  const totalPrice = finalPrice * item.quantity;
-  return { ...item, pvp, finalPrice, totalPrice };
-};
-export const grandTotal = (items: CalculatedItem[]): number =>
-  items.reduce((sum, i) => sum + i.totalPrice, 0);
-export const totalWithTax = (budget: Budget, items: CalculatedItem[]): number => {
-  const total = grandTotal(items);
-  return budget.include_tax ? total * (1 + budget.tax_rate / 100) : total;
-};
-export const avgMargin = (items: BudgetItem[]): number => {
-  if (!items.length) return 0;
-  return items.reduce((s, i) => s + i.margin, 0) / items.length;
-};
-export const formatCurrency = (value: number): string =>
-  new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value);
-
 // ==================== CATÁLOGO ====================
-export const SECTORS = [
+const SECTORS = [
   { id: 'eletricidade', label: 'Eletricidade' },
   { id: 'iluminacao', label: 'Iluminação' },
   { id: 'automacao', label: 'Automação' },
 ];
-export const ALL_CATALOG_ITEMS: CatalogItem[] = [
-  { code: 'DISJ-16A', description: 'Disjuntor 16A', reference: 'D16', brand: 'Schneider', category: 'Proteção', sector: 'eletricidade', unit: 'un', unit_cost: 12.5 },
-  { code: 'LED-10W', description: 'Lâmpada LED 10W', reference: 'L10', brand: 'Philips', category: 'Iluminação', sector: 'iluminacao', unit: 'un', unit_cost: 4.2 },
-  { code: 'CLP-21', description: 'Controlador Lógico', reference: 'CLP21', brand: 'Siemens', category: 'Automação', sector: 'automacao', unit: 'un', unit_cost: 89.9 },
-];
-
-// ==================== LOCAL STORAGE ====================
-const STORAGE_PREFIX = 'catalog_';
-const CATALOG_ITEMS_KEY = 'all_items';
-const BUDGETS_KEY = 'budgets';
-
-function loadAllItemsFromStorage(): CatalogItem[] {
-  try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${CATALOG_ITEMS_KEY}`);
-    if (!raw) return ALL_CATALOG_ITEMS.map(item => ({ ...item, is_custom: false }));
-    const items = JSON.parse(raw);
-    return Array.isArray(items) ? items : ALL_CATALOG_ITEMS.map(item => ({ ...item, is_custom: false }));
-  } catch {
-    return ALL_CATALOG_ITEMS.map(item => ({ ...item, is_custom: false }));
-  }
-}
-
-function loadBudgets(): Budget[] {
-  try {
-    const raw = localStorage.getItem(`${STORAGE_PREFIX}${BUDGETS_KEY}`);
-    return raw ? JSON.parse(raw) : [];
-  } catch { return []; }
-}
-function saveBudgets(budgets: Budget[]) {
-  localStorage.setItem(`${STORAGE_PREFIX}${BUDGETS_KEY}`, JSON.stringify(budgets));
-}
+// Editorial reference catalog; prices must be verified before quoting clients.
+const ALL_CATALOG_ITEMS: CatalogItem[] = DEMO_REFERENCE_CATALOG;
 
 // ==================== COMPONENTES AUXILIARES ====================
-const inputCls = "w-full px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-50 transition-all bg-white";
-
-const STATUS_CONFIG: Record<BudgetStatus, { bg: string; text: string; dot: string }> = {
-  rascunho: { bg: 'bg-slate-100', text: 'text-slate-700', dot: 'bg-slate-400' },
-  em_analise_tecnica: { bg: 'bg-purple-100', text: 'text-purple-800', dot: 'bg-purple-500' },
-  aprovado: { bg: 'bg-emerald-100', text: 'text-emerald-800', dot: 'bg-emerald-500' },
-  rejeitado: { bg: 'bg-red-100', text: 'text-red-800', dot: 'bg-red-500' },
-  em_execucao: { bg: 'bg-amber-100', text: 'text-amber-800', dot: 'bg-amber-500' },
-  enviado: { bg: 'bg-blue-100', text: 'text-blue-800', dot: 'bg-blue-500' },
-  concluido: { bg: 'bg-cyan-100', text: 'text-cyan-800', dot: 'bg-cyan-600' },
-  pendente_aprovacao: { bg: 'bg-gray-100', text: 'text-gray-700', dot: 'bg-gray-400' },
-  pedido_alteracoes: { bg: 'bg-orange-100', text: 'text-orange-700', dot: 'bg-orange-400' },
-  aceite: { bg: 'bg-teal-100', text: 'text-teal-700', dot: 'bg-teal-400' },
-  expirado: { bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-400' },
-};
-
-const STATUS_LABEL: Partial<Record<BudgetStatus, string>> = {
-  rascunho: 'Rascunho',
-  em_analise_tecnica: 'Análise Técnica',
-  aprovado: 'Aprovado',
-  enviado: 'Enviado ao Comercial',
-  concluido: 'Concluído',
-};
-
-const StatusBadge = memo<{ status: BudgetStatus; size?: 'sm' | 'md' }>(({ status, size = 'md' }) => {
-  const { bg, text, dot } = STATUS_CONFIG[status] ?? { bg: '', text: '', dot: '' };
-  const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm';
-  return (
-    <span className={`inline-flex items-center gap-1.5 ${sizeClasses} font-medium rounded-full ${bg} ${text}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-      {STATUS_LABEL[status]}
-    </span>
-  );
-});
-
-const Field = memo<{ label: string; children: React.ReactNode; error?: string; className?: string }>(
-  ({ label, children, error, className = '' }) => (
-    <div className={className}>
-      <label className="block text-xs font-semibold text-slate-500 mb-1.5 uppercase tracking-wide">{label}</label>
-      {children}
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-    </div>
-  )
-);
-
-const SummaryCard = memo<{ title: string; value: string; icon: React.ReactNode; variant?: 'default' | 'dark' }>(
-  ({ title, value, icon, variant = 'default' }) => {
-    const bg = variant === 'dark' ? 'bg-slate-900 text-white' : 'bg-white';
-    return (
-      <div className={`rounded-2xl border border-slate-100 shadow-sm p-4 ${bg}`}>
-        <div className="flex items-center gap-2 mb-2">
-          {icon}
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-wide">{title}</p>
-        </div>
-        <p className={`text-xl font-black ${variant === 'dark' ? 'text-white' : 'text-slate-800'}`}>{value}</p>
-      </div>
-    );
-  }
-);
-
-// ---------- ComponentSelect ----------
-const ComponentSelect = memo<{ options: CatalogItem[]; value: CatalogItem | null; onChange: (v: CatalogItem | null) => void }>(
-  ({ options, value, onChange }) => {
-    const grouped = useMemo(() => {
-      const g: Record<string, CatalogItem[]> = {};
-      options.forEach(o => {
-        const cat = o.category || 'Sem Categoria';
-        (g[cat] ??= []).push(o);
-      });
-      return g;
-    }, [options]);
-
-    if (!options.length) {
-      return <div className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5">Nenhum componente disponível</div>;
-    }
-
-    return (
-      <select
-        className={inputCls}
-        value={value?.code ?? ''}
-        onChange={e => onChange(options.find(o => o.code === e.target.value) ?? null)}
-      >
-        <option value="">Selecionar componente...</option>
-        {Object.entries(grouped).map(([cat, items]) => (
-          <optgroup key={cat} label={cat}>
-            {items.map(o => (
-              <option key={o.code} value={o.code}>{o.code} - {o.description}{o.is_custom ? ' ⭐' : ''}</option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-    );
-  }
-);
-
-// ---------- ItemsTable ----------
-const ItemsTable = memo<{ items: CalculatedItem[]; onRemove: (id: string) => void; onUpdate: (id: string, f: keyof BudgetItem, v: string | number) => void }>(
-  ({ items, onRemove, onUpdate }) => (
-    <div className="overflow-x-auto">
-      <table className="min-w-full text-sm">
-        <thead className="bg-slate-50 border-b border-slate-100">
-          <tr>
-            <th className="p-3 text-left font-semibold text-slate-600">Código</th>
-            <th className="p-3 text-left font-semibold text-slate-600">Descrição</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Qtd</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Unitário</th>
-            <th className="p-3 text-right font-semibold text-slate-600">Total</th>
-            <th className="p-3 text-center font-semibold text-slate-600">Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map(item => (
-            <tr key={item.id} className="border-b border-slate-100 hover:bg-slate-50">
-              <td className="p-3 font-mono text-xs">{item.code}</td>
-              <td className="p-3">{item.description}</td>
-              <td className="p-3 text-right">
-                <input
-                  type="number"
-                  min="1"
-                  value={item.quantity}
-                  onChange={e => onUpdate(item.id, 'quantity', parseInt(e.target.value, 10) || 1)}
-                  className="w-20 px-2 py-1 border rounded text-right"
-                />
-              </td>
-              <td className="p-3 text-right">{formatCurrency(item.pvp)}</td>
-              <td className="p-3 text-right font-semibold">{formatCurrency(item.totalPrice)}</td>
-              <td className="p-3 text-center">
-                <button onClick={() => onRemove(item.id)} className="text-red-500 hover:text-red-700">
-                  <Trash2 size={16} />
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-);
+const inputCls = "tercis-input";
 
 // ==================== HOOKS ====================
 const useBudgetCalculations = (items: BudgetItem[], budget: Budget) => {
+  const {include_tax,tax_rate,studio}=budget;
   return useMemo(() => {
-    const calcItems = items.map(calcItem);
-    const total = grandTotal(calcItems);
-    const totalTax = totalWithTax(budget, calcItems);
-    const costTotal = items.reduce((s, i) => s + i.unit_cost * i.quantity, 0);
-    const marginAvg = avgMargin(items);
-    const discountTotal = calcItems.reduce((s, i) => s + (i.pvp - i.finalPrice) * i.quantity, 0);
-    return { calcItems, total, totalTax, costTotal, marginAvg, discountTotal, itemCount: items.length };
-  }, [items, budget]);
-};
-
-const useAutoSave = (save: () => void, budget: Budget, delay = 2000) => {
-  const timer = useRef<ReturnType<typeof setTimeout>>();
-  const lastSaved = useRef<Budget>(budget);
-  const saveRef = useRef(save);
-  saveRef.current = save;
-
-  useEffect(() => {
-    if (JSON.stringify(budget) !== JSON.stringify(lastSaved.current)) {
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => {
-        saveRef.current();
-        lastSaved.current = budget;
-      }, delay);
-    }
-    return () => clearTimeout(timer.current);
-  }, [budget, delay]);
-
-  useEffect(() => {
-    return () => {
-      if (JSON.stringify(budget) !== JSON.stringify(lastSaved.current)) {
-        saveRef.current();
-      }
-    };
-  }, []);
+    const analysis=quotationAnalysis({items,include_tax,tax_rate,studio});
+    return {analysis,totalTax:analysis.gross,itemCount:items.length};
+  }, [items,include_tax,tax_rate,studio]);
 };
 
 // ==================== COMPONENTE PRINCIPAL ====================
 interface BudgetEditorProps {
-  budget: Budget;
+  notifications?:React.ReactNode;
+  budget: SharedBudget;
   companies?: ExternalCompany[];
   team?: ExternalTeamMember[];
-  onChange: (b: Budget) => void;
+  onChange: (b: SharedBudget) => void;
   onBack: () => void;
+  onSave: () => Promise<void> | void;
+  onTransition?: (status:BudgetStatus,reason?:string)=>Promise<void>;
+  saving?: boolean;
+  unsaved?: boolean;
+  canChangeAssignment?: boolean;
+  autosaveError?: string;
+  lastSaved?: string;
+  onCompareConflict?:()=>void;
+  onCreateReal?:()=>void;
 }
 
 export const BudgetEditor: React.FC<BudgetEditorProps> = ({
+  notifications,
   budget: initialBudget,
   companies: externalCompanies,
-  team: externalTeam,
+  team: externalTeam=[],
   onChange,
   onBack,
+  onSave,
+  onTransition,
+  saving = false,
+  unsaved = false,
+  canChangeAssignment = false,
+  autosaveError = '',
+  lastSaved = '',
+  onCompareConflict,
+  onCreateReal,
 }) => {
-  const [budget, setBudget] = useState<Budget>(() => {
-    if (initialBudget.id) {
-      const existing = loadBudgets().find(b => b.id === initialBudget.id);
-      return existing ?? initialBudget;
-    }
-    return initialBudget;
-  });
+  const { profile, demoMode } = useAuth();
+  const reducedMotion=useReducedMotion();
+  const studio=useStudio();
+  const canSeeProfit=hasPermission(profile,'view_reports');
+  const readOnly=initialBudget.status!=='rascunho'||Boolean(initialBudget.archived_at);
+  const [railOpen,setRailOpen]=useState(()=>window.matchMedia('(min-width:1181px)').matches),[importOpen,setImportOpen]=useState(false),[setsOpen,setSetsOpen]=useState(false),[previewZoom,setPreviewZoom]=useState(100);
+  const [templateSelection,setTemplateSelection]=useState<string[]|null>(null);
+  const [documentTemplatesOpen,setDocumentTemplatesOpen]=useState(false);
+  const [technicalItem,setTechnicalItem]=useState<BudgetItem|null>(null);
+  const [selectedPanel,setSelectedPanel]=useState('');
+  const [panelTarget,setPanelTarget]=useState<{id:string;kind:QuoteGroupKind}|null>(null);
+  useEffect(()=>{const media=window.matchMedia('(min-width:1181px)'),collapse=(event:MediaQueryListEvent)=>{if(!event.matches)setRailOpen(false);};media.addEventListener('change',collapse);return()=>media.removeEventListener('change',collapse);},[]);
+  const [previewOpen,setPreviewOpen]=useState(false);
+  const [validationMode,setValidationMode]=useState<'save'|'submit'|null>(null);
+  const [statusError, setStatusError] = useState('');
+  const [confirmStatus,setConfirmStatus] = useState<BudgetStatus|null>(null);
+  const [transitionReason,setTransitionReason]=useState('');
+  const [transitioning,setTransitioning] = useState(false);
+  // Normalise the shared database model once at the editor boundary.
+  // The local editor needs concrete defaults, whereas Supabase rows can be nullable.
+  const [budget, setBudget] = useState<Budget>(() => normaliseEditorBudget(initialBudget));
+  const persisted=Boolean(initialBudget.created_at||lastSaved);
+  const currentPanelId=budget.panels?.some(panel=>panel.id===selectedPanel)?selectedPanel:budget.panels?.[0]?.id;
+  const issuer=useOrganizationCommercial();
+  useEffect(()=>{
+    if(!issuer.source||initialBudget.sent_at||budget.status!=='rascunho')return;
+    const document=withIssuerDefaults(budget.commercial_document,issuer.source.document);
+    if(JSON.stringify(document)===JSON.stringify(budget.commercial_document??{}))return;
+    const updated={...budget,commercial_document:document,...(studio.available&&!budget.studio?{studio:emptyStudio()}: {})};
+    setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));
+  },[issuer.source,budget,initialBudget.sent_at,onChange,studio.available]);
 
-  const [activeSection, setActiveSection] = useState<'info' | 'items'>('info');
+  const [activeSection, setActiveSection] = useState<'info' | 'items' | 'composition' | 'panels' | 'industrial' | 'costs' | 'files' | 'history'>('info');
+  useEffect(()=>{if(activeSection==='items'&&window.matchMedia('(max-width:1599px)').matches)setRailOpen(false);},[activeSection]);
   const [selectedComponent, setSelectedComponent] = useState<CatalogItem | null>(null);
+  const [pendingCost,setPendingCost]=useState('');
+  const [itemError,setItemError]=useState('');
+  const [catalogRetry,setCatalogRetry]=useState(0);
   const [itemForm, dispatchItemForm] = useReducer(
-    (s: { quantity: number; margin: number; discount: number; notes: string }, a: any) => {
+    (s: { quantity: number; margin: number; discount: number; notes: string },
+     a: { type: 'RESET' } | { type: 'SET_FIELD'; field: 'quantity'|'margin'|'discount'|'notes'; value: string | number }) => {
       if (a.type === 'RESET') return { quantity: 1, margin: 30, discount: 0, notes: '' };
       return { ...s, [a.field]: a.value };
     },
@@ -367,361 +175,328 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   );
   const [catalogItems, setCatalogItems] = useState<CatalogItem[]>([]);
   const [isLoadingCatalog, setIsLoadingCatalog] = useState(true);
-  const [autoSaved, setAutoSaved] = useState(false);
+  const [catalogLoadError,setCatalogLoadError] = useState('');
+  const [catalogSearch,setCatalogSearch] = useState('');
 
   useEffect(() => {
-    try {
-      setCatalogItems(loadAllItemsFromStorage());
-    } catch {
-      setCatalogItems(ALL_CATALOG_ITEMS);
-    } finally {
-      setIsLoadingCatalog(false);
-    }
-  }, []);
+    let active=true;
+    setCatalogLoadError('');setIsLoadingCatalog(true);
+    const load=async()=>{
+      setIsLoadingCatalog(true);
+      try {
+        if(demoMode) {
+          if(active) {setCatalogItems(ALL_CATALOG_ITEMS.filter(item=>!catalogSearch||[item.code,item.reference,item.description,item.brand,item.category].join(' ').toLowerCase().includes(catalogSearch.toLowerCase())));setCatalogLoadError('');}
+          return;
+        }
+        const result=await loadOrganizationCatalogPage({search:catalogSearch,page:0,pageSize:50,extended:true});
+        if(active) {
+          setCatalogLoadError('');
+          setCatalogItems(result.items);
+        }
+      } catch (cause) {
+        if(active) {
+          setCatalogItems([]);
+          setCatalogLoadError(cause instanceof Error ? cause.message : 'Não foi possível carregar o catálogo seguro.');
+        }
+      } finally {if(active)setIsLoadingCatalog(false);}
+    };
+    const timer=window.setTimeout(()=>{void load();},demoMode?0:200);
+    return ()=>{active=false;window.clearTimeout(timer);};
+  }, [demoMode,profile?.id,profile?.organization_id,catalogSearch,catalogRetry]);
 
   useEffect(() => {
-    if (initialBudget.id && initialBudget.id !== budget.id) {
-      const stored = loadBudgets().find(b => b.id === initialBudget.id);
-      setBudget(stored ?? initialBudget);
+    // Adopt confirmed server fields only when no edits were made during save.
+    setBudget(current => current.id === initialBudget.id &&
+      (current.version !== initialBudget.version || current.status !== initialBudget.status || current.ref !== initialBudget.ref || current.is_example!==initialBudget.is_example)
+      ? !unsaved ? normaliseEditorBudget(initialBudget)
+        : { ...current, version: initialBudget.version, status: initialBudget.status, ref:initialBudget.ref,is_example:initialBudget.is_example }
+      : current
+    );
+    setStatusError('');
+    setConfirmStatus(null);
+  }, [initialBudget,unsaved]);
+
+  // Save to the authenticated source of truth via App.handleSave.
+  // No simulated approvals or delayed status transitions.
+  const saveBudget = () => {
+    if(saving||transitioning||readOnly)return;
+    if(studio.available&&!budget.studio){const updated={...budget,studio:emptyStudio()};setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));requestAnimationFrame(()=>shortcutSave.current());return;}
+    setValidationMode('save');
+    const issues=validateBudget(budget);
+    if(issues.length){focusIssue(issues[0],'save');return;}
+    void onSave();
+  };
+  const shortcutSave=React.useRef(saveBudget);shortcutSave.current=saveBudget;
+  useEffect(()=>{
+    function shortcut(event:KeyboardEvent){
+      if(event.key.toLowerCase()==='s'&&(event.ctrlKey||event.metaKey)){
+        event.preventDefault();
+        if(!saving&&!transitioning&&!document.querySelector('[role="dialog"]')){
+          if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+          requestAnimationFrame(()=>shortcutSave.current());
+        }
+      }
+      if(event.altKey&&event.key.toLowerCase()==='i'&&!document.querySelector('[role="dialog"]')){
+        event.preventDefault();setActiveSection('items');
+        requestAnimationFrame(()=>document.getElementById('quote-catalog-component')?.focus());
+      }
     }
-  }, [initialBudget.id]);
+    document.addEventListener('keydown',shortcut);return()=>document.removeEventListener('keydown',shortcut);
+  });
 
-  const persist = useCallback((b: Budget) => {
-    const all = loadBudgets();
-    const idx = all.findIndex(x => x.id === b.id);
-    if (idx >= 0) all[idx] = b;
-    else all.push(b);
-    saveBudgets(all);
-    setAutoSaved(true);
-    setTimeout(() => setAutoSaved(false), 2500);
-  }, []);
+  const effectiveCompanies = useMemo(() => (externalCompanies||[]).filter(c=>(c.active!==false||c.id===budget.company_id)&&(demoMode||budget.is_example||!c.is_example)).map(c => ({
+    ...c,id: String(c.id ?? c.ID), name:c.name ?? c.nome ?? c.designacao ?? 'Cliente',created_at:c.created_at??'',
+  })),[externalCompanies,demoMode,budget.is_example,budget.company_id]);
+  const selectedCustomer=effectiveCompanies.find(company=>company.id===budget.company_id)
+    ??(budget.company?.id===budget.company_id?budget.company:undefined);
+  const customerDetails=([
+    ['NIF',selectedCustomer?.tax_id],['Email',selectedCustomer?.email],['Telefone',selectedCustomer?.phone],
+    ['Morada',[selectedCustomer?.address,selectedCustomer?.city,selectedCustomer?.country].filter(Boolean).join(' · ')],
+  ] as const).filter(([,value])=>value);
 
-  const saveDraft = useCallback(() => {
-    const draft = { ...budget, id: budget.id || crypto.randomUUID() };
-    if (!budget.id) {
-      setBudget(draft);
-      onChange(draft);
-    }
-    persist(draft);
-  }, [budget, onChange, persist]);
-
-  useAutoSave(saveDraft, budget, 2000);
-
-  const saveBudget = useCallback(() => {
-    let updated = { ...budget, id: budget.id || crypto.randomUUID() };
-    if (updated.status === 'rascunho') {
-      updated.status = 'em_analise_tecnica';
-    }
-    setBudget(updated);
-    onChange(updated);
-    persist(updated);
-
-    setTimeout(() => {
-      setBudget(prev => ({ ...prev, status: 'aprovado' }));
-      onChange({ ...updated, status: 'aprovado' });
-      persist({ ...updated, status: 'aprovado' });
-
-      setTimeout(() => {
-        setBudget(prev => ({ ...prev, status: 'enviado' }));
-        onChange({ ...updated, status: 'enviado' });
-        persist({ ...updated, status: 'enviado' });
-      }, 2000);
-    }, 2000);
-  }, [budget, onChange, persist]);
-
-  const effectiveCompanies = useMemo(() => {
-    if (externalCompanies?.length) {
-      return externalCompanies.map(c => ({ id: String(c.id ?? c.ID), name: c.name ?? c.nome ?? c.designacao ?? 'Cliente' }));
-    }
-    return FIXED_COMPANIES;
-  }, [externalCompanies]);
-
-  const effectiveTeam = useMemo(() => {
-    if (externalTeam?.length) {
-      return externalTeam.map(t => ({ id: String(t.id ?? t.ID), full_name: t.full_name ?? t.nome_completo ?? t.name ?? t.nome ?? 'Responsável' }));
-    }
-    return FIXED_TEAM;
-  }, [externalTeam]);
-
-  const { calcItems, total, totalTax, costTotal, marginAvg, discountTotal, itemCount } = useBudgetCalculations(budget.items, budget);
+  const {analysis,totalTax,itemCount} = useBudgetCalculations(budget.items, budget);
   const hasItems = itemCount > 0;
+  const submissionIssues=validateBudget(budget,true);
 
-  const filteredCatalog = useMemo(() => {
-    if (!budget.sector) return catalogItems;
-    const filtered = catalogItems.filter(c => c.sector === budget.sector);
-    return filtered.length ? filtered : catalogItems;
-  }, [catalogItems, budget.sector]);
+  const issues=validationMode||autosaveError?validateBudget(budget,validationMode==='submit'):[];
+  const fieldErrors=Object.fromEntries(issues.filter(issue=>!issue.itemId).map(issue=>[issue.field,issue.message]));
+  function focusIssue(issue:BudgetIssue,mode:'save'|'submit'='submit'){
+    setValidationMode(mode);setActiveSection(issue.field.startsWith('panel-')?'panels':issue.section);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const field=document.querySelector(`[data-validation-field="${issue.itemId?'item-'+issue.itemId:issue.field}"]`);
+      field?.scrollIntoView({behavior:'smooth',block:'center'});
+      (field?.querySelector<HTMLElement>('[aria-invalid="true"]')??field?.querySelector<HTMLElement>('input,select,textarea'))?.focus();
+    }));
+  }
 
-  const selectedCompany = effectiveCompanies.find(c => c.id === budget.company_id);
-  const selectedAssignee = effectiveTeam.find(t => t.id === budget.assigned_to);
 
-  const expiresIn = useMemo(() => {
-    if (!budget.valid_until) return null;
-    return Math.round((new Date(budget.valid_until).getTime() - Date.now()) / 86400000);
-  }, [budget.valid_until]);
 
-  const expiresLabel = expiresIn !== null
-    ? expiresIn >= 0 ? `Vence em ${expiresIn} dia${expiresIn === 1 ? '' : 's'}` : `Vencido há ${Math.abs(expiresIn)} dia(s)`
-    : 'Data indefinida';
 
   const updateBudget = useCallback(<K extends keyof Budget>(key: K, value: Budget[K]) => {
-    const updated = { ...budget, [key]: value };
+    if(readOnly)return;
+    let updated = { ...budget, [key]: value,...(studio.available&&!budget.studio?{studio:emptyStudio()}: {}) };
+    if(updated.studio)updated={...updated,studio:pruneStudio(updated.studio,updated.items,updated.panels)};
     setBudget(updated);
     onChange(updated);
-  }, [budget, onChange]);
+  }, [budget, onChange,readOnly,studio.available]);
+  function replaceBudget(value:SharedBudget){if(readOnly)return;const next=normaliseEditorBudget({...value,...(studio.available&&!value.studio?{studio:emptyStudio()}: {})});setBudget(next);onChange(next);}
+  function appendItems(items:BudgetItem[],group?:{name:string;kind:QuoteGroupKind}){if(readOnly||budget.items.length+items.length>5000)return;try{let next={...budget,items:[...budget.items,...items]};if(panelTarget)next=insertPanelItems(budget,panelTarget.id,items,group?.kind??panelTarget.kind);else if(group){const data=budget.studio??emptyStudio();if(data.groups.length>=100)throw Error('Limite de 100 grupos atingido.');const id=crypto.randomUUID();next={...next,studio:{...data,groups:[...data.groups,{id,name:group.name,kind:group.kind}],assignments:{...data.assignments,...Object.fromEntries(items.map(i=>[i.id,id]))}}};}replaceBudget(next);setActiveSection(panelTarget?'panels':'items');}catch(cause){setItemError((cause as Error).message);}}
+  async function searchCatalog(query:string){return demoMode?ALL_CATALOG_ITEMS.filter(i=>[i.code,i.reference,i.description,i.brand,i.category].join(' ').toLowerCase().includes(query.toLowerCase())):loadExactCatalog(query);}
+
+  function selectCustomer(id:string){
+    if(!canChangeAssignment||id===budget.company_id)return;
+    const company=effectiveCompanies.find(row=>row.id===id);
+    // One selection supplies the customer snapshot; never retain the previous
+    // customer's contact/email when associating a different company.
+    const updated={...budget,company_id:id||null,company,client_contact:'',client_email:company?.email??'',...(studio.available&&!budget.studio?{studio:emptyStudio()}: {})};
+    setBudget(normaliseEditorBudget(updated));onChange(normaliseEditorBudget(updated));
+  }
 
   const addItem = useCallback(() => {
-    if (!selectedComponent) return;
-    const newItem: BudgetItem = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2),
-      ...selectedComponent,
-      quantity: itemForm.quantity,
-      margin: itemForm.margin,
-      discount: itemForm.discount,
-      notes: itemForm.notes,
-    };
-    const updated = { ...budget, items: [...budget.items, newItem] };
+    if(readOnly||budget.items.length>=5000){setItemError('Esta proposta admite no máximo 5000 linhas.');return;}
+    if(!selectedComponent){setItemError('Seleciona primeiro um artigo ou serviço.');return;}
+    let newItem:BudgetItem;
+    try{newItem=prepareBudgetItem(selectedComponent,itemForm,pendingCost,crypto.randomUUID());}
+    catch(cause){setItemError(cause instanceof Error?cause.message:'Verifica os dados do produto.');return;}
+    let updated:Budget;
+    try{updated=panelTarget?insertPanelItems(budget,panelTarget.id,[newItem],panelTarget.kind):{ ...budget, items: [...budget.items, newItem],...(studio.available&&!budget.studio?{studio:emptyStudio()}: {}) };}catch(cause){setItemError((cause as Error).message);return;}
     setBudget(updated);
     onChange(updated);
     setSelectedComponent(null);
+    setPendingCost('');setItemError('');
     dispatchItemForm({ type: 'RESET' });
-    setActiveSection('items');
-  }, [selectedComponent, itemForm, budget, onChange]);
+    setActiveSection(panelTarget?'panels':'items');
+  }, [selectedComponent, itemForm, pendingCost, budget, onChange,readOnly,studio.available,panelTarget]);
 
-  const removeItem = useCallback((id: string) => {
-    const updated = { ...budget, items: budget.items.filter(i => i.id !== id) };
-    setBudget(updated);
-    onChange(updated);
-  }, [budget, onChange]);
+  function selectComponent(component:CatalogItem|null){
+    setSelectedComponent(component);setPendingCost('');setItemError('');
+  }
 
-  const updateItem = useCallback((id: string, field: keyof BudgetItem, value: string | number) => {
-    const updated = {
-      ...budget,
-      items: budget.items.map(i => i.id === id ? { ...i, [field]: value } : i),
-    };
-    setBudget(updated);
-    onChange(updated);
-  }, [budget, onChange]);
 
   const previewPrice = useMemo(() => {
     if (!selectedComponent) return null;
-    const pvp = selectedComponent.unit_cost * (1 + itemForm.margin / 100);
-    const final = pvp * (1 - itemForm.discount / 100) * itemForm.quantity;
-    return { pvp, final };
-  }, [selectedComponent, itemForm]);
+    try {
+      const price=sharedCalcItem(prepareBudgetItem(selectedComponent,itemForm,pendingCost,'preview'));
+      return {pvp:price.pvp,final:price.totalPrice};
+    } catch {return null;}
+  }, [selectedComponent, itemForm, pendingCost]);
 
-  if (isLoadingCatalog) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  const exportDocument=()=>{
+    setStatusError('');
+    try{exportToPDF({...budget,company:selectedCustomer});}catch(cause){setStatusError(cause instanceof Error?cause.message:'Não foi possível exportar o orçamento.');}
+  };
+  const availableStatuses=nextBudgetStatuses(profile,budget.status);
+  const transitionLabel=(target:BudgetStatus)=>target==='pendente_aprovacao'?'Submeter para aprovação':target==='enviado'?'Publicar no portal do cliente':target==='aprovado'?'Aprovar proposta':target==='em_analise_tecnica'?'Enviar para análise técnica':STATUS_LABELS[target];
+  function requestTransition(target:BudgetStatus){if(saving||transitioning||unsaved)return;setStatusError('');if(['pendente_aprovacao','aprovado','enviado'].includes(target)&&submissionIssues.length){focusIssue(submissionIssues[0]);setStatusError('Complete os campos assinalados antes de continuar.');return;}setConfirmStatus(target);}
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50 w-full overflow-x-hidden">
-      <header className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <button onClick={onBack} className="flex items-center gap-1.5 text-slate-500 hover:text-slate-800 text-sm font-medium transition-colors px-2 py-1.5 rounded-lg hover:bg-slate-100">
-                <ArrowLeft size={15} />
-                <span className="hidden sm:inline">Voltar</span>
-              </button>
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <span className="font-mono text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded">{budget.ref}</span>
-                <span className="font-bold text-slate-800 truncate text-sm">{budget.name || 'Sem nome'}</span>
-                {autoSaved && <span className="flex items-center gap-1 text-xs text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full"><CheckCircle2 size={10} />Guardado</span>}
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <StatusBadge status={budget.status} size="sm" />
-              <button
-                onClick={() => exportToPDF(budget)}
-                disabled={!hasItems}
-                className={`p-2 border border-slate-200 rounded-xl ${hasItems ? 'text-blue-600 hover:bg-blue-50' : 'text-slate-300 opacity-40'}`}
-                title={hasItems ? "Exportar PDF" : "Adicione itens"}
-              >
-                <Download size={15} />
-              </button>
-              <button onClick={saveBudget} className="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 flex items-center gap-1.5">
-                <Save size={14} />
-                <span className="hidden sm:inline">Guardar</span>
-              </button>
-            </div>
+    <div className="budget-editor quotation-studio" data-rail={railOpen?'open':'closed'}>
+      {budget.is_example&&<div className="example-record-notice"><Info size={18}/><span>Este é um exemplo e não pode ser enviado. Crie uma proposta real, associe um cliente real e confirme os custos.</span>{onCreateReal&&<button type="button" className="tercis-button tercis-button-neutral" onClick={onCreateReal}>Criar proposta real a partir deste exemplo</button>}</div>}
+      <header className="quote-editor-header">
+        <div className="quote-editor-heading">
+          <div className="quote-editor-title">
+            <nav className="quote-breadcrumbs" aria-label="Localização do orçamento"><button type="button" aria-label="Voltar" onClick={onBack}><ArrowLeft size={12}/> Orçamentos</button><ChevronRight size={12}/><span>{persisted?'Editar orçamento':'Novo orçamento'}</span></nav>
+            <div className="quote-title-line"><h1>{budget.name||'Nova proposta'}</h1><StatusBadge status={budget.status} size="sm"/></div>
+            <p><span className="qs-reference">{budget.ref||'Referência após gravação'}</span> <span>· v{budget.version||1}</span> <span className="qs-studio-mark">Quotation Studio</span></p>
+          </div>
+          <div className="quote-editor-actions">
+            {notifications}
+            <button type="button" onClick={()=>setPreviewOpen(true)} className="tercis-button tercis-button-neutral"><Eye size={16}/><span>Pré-visualizar</span></button>
+            {onTransition&&availableStatuses.length>0&&!budget.is_example&&<div className="quote-workflow-actions">{availableStatuses.slice(0,1).map(target=><button key={target} type="button" disabled={saving||transitioning||unsaved} className={'tercis-button '+(readOnly?'tercis-button-primary':'tercis-button-neutral')} title={unsaved?'Aguarde a gravação das alterações.':undefined} onClick={()=>requestTransition(target)}>{transitionLabel(target)}</button>)}</div>}
+            {!readOnly&&<button type="button" onClick={saveBudget} disabled={saving} className="tercis-button tercis-button-primary"><Save size={16}/><span>{saving?'A guardar…':'Guardar'}</span></button>}
+            <QuoteActionsMenu reference={budget.ref||'proposta'} actions={[...(!readOnly?[{label:'Modelos de orçamento',icon:<FileText size={16}/>,onSelect:()=>setDocumentTemplatesOpen(true)}]:[]),{label:'Exportar PDF',icon:<Download size={16}/>,onSelect:exportDocument,disabled:!hasItems},...(onTransition&&!budget.is_example?availableStatuses.slice(1).map(target=>({label:transitionLabel(target),icon:<ChevronRight size={16}/>,onSelect:()=>requestTransition(target),disabled:saving||transitioning||unsaved})):[])]}/>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex border-t border-slate-50">
-          <button onClick={() => setActiveSection('info')} className={`px-4 py-2 text-xs font-semibold border-b-2 ${activeSection === 'info' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400'}`}>
-            <FileText size={13} /> Dados
-          </button>
-          <button onClick={() => setActiveSection('items')} className={`px-4 py-2 text-xs font-semibold border-b-2 ${activeSection === 'items' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-400'}`}>
-            <Layers size={13} /> Itens {hasItems && `(${itemCount})`}
-          </button>
+        <div className="quote-editor-meta">
+        <div className="quote-editor-status">
+          <span className={saving?'is-saving':unsaved?'is-unsaved':'is-saved'} role="status">{saving?'A guardar…':unsaved?'Alterações por guardar':demoMode?'Documento disponível neste dispositivo':lastSaved?'Guardado às '+lastSaved+' · confirmado no servidor':persisted?'Versão '+(initialBudget.version||1)+' carregada do servidor':'Novo documento'}</span>
         </div>
+        {!['history','files'].includes(activeSection)&&<div className="qs-summary-toggle"><button type="button" className="tercis-button tercis-button-neutral" aria-expanded={railOpen} aria-controls={railOpen?'qs-financial-rail':undefined} onClick={()=>setRailOpen(value=>!value)}>{railOpen?<PanelRightClose size={15}/>:<PanelRightOpen size={15}/>} {railOpen?'Recolher resumo':'Mostrar resumo'}</button></div>}
+        </div>
+        {onCompareConflict&&<button type="button" className="tercis-button tercis-button-neutral" onClick={onCompareConflict}>Comparar com a versão do servidor</button>}
+        {autosaveError&&<p role="alert" className="quote-editor-alert">Gravação automática em pausa: {autosaveError} As alterações continuam no editor. Revê o documento antes de guardar.</p>}
+        {statusError&&<p role="alert" className="quote-editor-alert">{statusError}</p>}
+        {readOnly&&<p className="qs-notice" role="status">A proposta está em consulta. Os dados comerciais estão bloqueados neste estado.</p>}
+        {studio.error&&<p className="qs-notice" role="status">{studio.error}</p>}
+        <nav className="quote-editor-tabs" aria-label="Secções do orçamento">
+          {([['info','Visão geral'],['items','Artigos e serviços'],['composition','Composição comercial'],['panels','Quadros elétricos'],['industrial','Motor industrial'],...(canSeeProfit?[['costs','Rentabilidade'] as const]:[]),['files','Documentos'],['history','Histórico']] as const).map(([section,label],index)=><button key={section} type="button" aria-pressed={activeSection===section} onClick={()=>setActiveSection(section)}>
+            {activeSection===section&&<motion.span className="quote-tab-highlight" aria-hidden="true" layoutId="quote-editor-active-tab" transition={reducedMotion?{duration:0}:{type:'spring',stiffness:450,damping:36}}/>}
+            <span className="quote-tab-step" aria-hidden="true">{index+1}</span>{label}{section==='items'&&hasItems&&<small>{itemCount}</small>}
+          </button>)}
+        </nav>
       </header>
 
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 space-y-5">
-        {activeSection === 'info' && (
-          <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center"><ReceiptText size={15} className="text-blue-600" /></div>
-              <h2 className="text-base font-bold text-slate-800">Dados do Orçamento</h2>
-            </div>
-            <div className="grid grid-cols-1 xl:grid-cols-[1.7fr_0.95fr] gap-6">
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <Field label="Designação *">
-                    <input type="text" value={budget.name} onChange={e => updateBudget('name', e.target.value)} placeholder="Ex: Quadro Geral BT" className={inputCls} />
-                  </Field>
-                  <Field label="Setor">
-                    <select value={budget.sector} onChange={e => updateBudget('sector', e.target.value)} className={inputCls}>
-                      <option value="">Selecionar setor...</option>
-                      {SECTORS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
-                    </select>
-                  </Field>
-                  <Field label="Cliente">
-                    <select value={budget.company_id ?? ''} onChange={e => updateBudget('company_id', e.target.value || null)} className={inputCls}>
-                      <option value="">Selecionar cliente...</option>
-                      {effectiveCompanies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                    </select>
-                  </Field>
-                  <Field label="Responsável">
-                    <select value={budget.assigned_to ?? ''} onChange={e => updateBudget('assigned_to', e.target.value || null)} className={inputCls}>
-                      <option value="">Atribuir a...</option>
-                      {effectiveTeam.map(t => <option key={t.id} value={t.id}>{t.full_name}</option>)}
-                    </select>
-                  </Field>
-                  <Field label="Data de Emissão">
-                    <input type="date" value={budget.date.slice(0, 10)} onChange={e => updateBudget('date', e.target.value)} className={inputCls} />
-                  </Field>
-                  <Field label="Válido até">
-                    <input type="date" value={budget.valid_until.slice(0, 10)} onChange={e => updateBudget('valid_until', e.target.value)} className={inputCls} />
-                  </Field>
-                  <Field label="Contacto Cliente">
-                    <input type="text" value={budget.client_contact} onChange={e => updateBudget('client_contact', e.target.value)} placeholder="Nome do contacto" className={inputCls} />
-                  </Field>
-                  <Field label="Email Cliente">
-                    <input type="email" value={budget.client_email} onChange={e => updateBudget('client_email', e.target.value)} placeholder="email@empresa.pt" className={inputCls} />
-                  </Field>
-                  <Field label="IVA (%)">
-                    <div className="flex gap-2 items-center">
-                      <input type="number" value={budget.tax_rate} min="0" max="100" step="0.5" onChange={e => updateBudget('tax_rate', parseFloat(e.target.value) || 0)} className="w-24 px-3 py-2.5 border border-slate-200 rounded-xl text-sm text-center" />
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <div className={`w-10 h-6 rounded-full transition-colors relative ${budget.include_tax ? 'bg-blue-600' : 'bg-slate-200'}`} onClick={() => updateBudget('include_tax', !budget.include_tax)}>
-                          <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${budget.include_tax ? 'left-5' : 'left-1'}`} />
-                        </div>
-                        <span className="text-xs text-slate-600 font-medium">Incluir</span>
-                      </label>
-                    </div>
-                  </Field>
+      <fieldset disabled={transitioning||readOnly&&!['history','files','panels','industrial'].includes(activeSection)} className="contents">
+      <div key={activeSection} className="quote-composer" data-section={activeSection}>
+        <div className="quote-composer-fields">
+          {activeSection==='info'&&<div className="quote-data-stack" aria-label="Dados do orçamento">
+            <section className="quote-editor-card quote-information" aria-labelledby="quote-information-heading">
+              <header className="quote-information-heading">
+                <div className="quote-information-title">
+                  <span className="quote-section-mark" aria-hidden="true"><ReceiptText size={19}/></span>
+                  <div><h2 id="quote-information-heading">Informações do orçamento</h2><p>Identificação, cliente e prazos do documento.</p></div>
                 </div>
-                <Field label="Observações">
-                  <textarea value={budget.notes} onChange={e => updateBudget('notes', e.target.value)} placeholder="Notas..." rows={4} className={`${inputCls} resize-none`} />
-                </Field>
-              </div>
-              <aside className="space-y-4">
-                <div className="rounded-3xl border border-slate-100 bg-slate-950 p-5 text-white shadow-sm">
-                  <div className="flex justify-between"><p className="text-xs uppercase text-slate-400">Resumo</p><StatusBadge status={budget.status} size="sm" /></div>
-                  <p className="mt-3 text-lg font-bold truncate">{budget.name || 'Sem nome'}</p>
-                  <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="rounded-2xl bg-slate-900/80 p-3"><p className="text-[11px] text-slate-400">Itens</p><p className="mt-2 text-xl font-bold">{itemCount}</p></div>
-                    <div className="rounded-2xl bg-slate-900/80 p-3"><p className="text-[11px] text-slate-400">Desconto</p><p className="mt-2 text-xl font-bold">{formatCurrency(discountTotal)}</p></div>
-                  </div>
-                  <div className="mt-3 rounded-3xl bg-slate-900/80 p-4"><p className="text-[11px] text-slate-400">Validade</p><p className="mt-2 text-base font-semibold">{expiresLabel}</p></div>
-                </div>
-                <div className="rounded-3xl border border-slate-100 bg-white p-5">
-                  <p className="text-xs uppercase tracking-wider text-slate-500">Cliente & Responsável</p>
-                  <div className="mt-4 space-y-3 text-sm">
-                    <div><p className="text-slate-500">Cliente</p><p className="font-semibold truncate">{selectedCompany?.name ?? 'A definir'}</p></div>
-                    <div><p className="text-slate-500">Contacto</p><p>{budget.client_contact || '—'}{budget.client_email && ` (${budget.client_email})`}</p></div>
-                    <div><p className="text-slate-500">Responsável</p><p className="font-semibold">{selectedAssignee?.full_name ?? 'Não atribuído'}</p></div>
-                  </div>
-                </div>
-              </aside>
-            </div>
-          </section>
-        )}
-
-        {activeSection === 'items' && (
-          <>
-            <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center"><Plus size={15} className="text-emerald-600" /></div>
-                <h2 className="text-base font-bold text-slate-800">Adicionar Item</h2>
-                <span className="text-xs text-slate-400 ml-2">({filteredCatalog.length} componentes)</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
-                <div className="lg:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Componente</label>
-                  <ComponentSelect options={filteredCatalog} value={selectedComponent} onChange={setSelectedComponent} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Qtd</label>
-                  <input type="number" min="1" value={itemForm.quantity} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'quantity', value: Math.max(1, +e.target.value || 1) })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Margem %</label>
-                  <input type="number" min="0" step="0.5" value={itemForm.margin} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'margin', value: +e.target.value || 0 })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Desc. %</label>
-                  <input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'discount', value: Math.min(100, +e.target.value || 0) })} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1.5">Notas</label>
-                  <input type="text" value={itemForm.notes} onChange={e => dispatchItemForm({ type: 'SET_FIELD', field: 'notes', value: e.target.value })} placeholder="Observação..." className={inputCls} />
-                </div>
-                <button onClick={addItem} disabled={!selectedComponent} className="px-4 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 disabled:opacity-40 transition-all flex items-center gap-1.5">
-                  <Plus size={15} /> Adicionar
-                </button>
-              </div>
-              {selectedComponent && previewPrice && (
-                <div className="mt-4 bg-blue-50 border border-blue-200 rounded-xl p-3 text-sm flex items-start gap-2.5">
-                  <Info size={14} className="text-blue-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-bold text-slate-800">{selectedComponent.code} — {selectedComponent.description}{selectedComponent.is_custom && <span className="ml-2 text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Personalizado</span>}</p>
-                    <div className="flex flex-wrap gap-4 mt-1 text-xs">
-                      <span>Custo: <strong>{formatCurrency(selectedComponent.unit_cost)}</strong></span>
-                      <span>PVP: <strong className="text-blue-700">{formatCurrency(previewPrice.pvp)}</strong></span>
-                      <span>Total: <strong className="text-emerald-700">{formatCurrency(previewPrice.final)}</strong></span>
-                    </div>
-                  </div>
-                </div>
-              )}
+              </header>
+              <FormGrid className="quote-information-fields">
+                <FormField size="sm" className="quote-date-field" field="date" error={fieldErrors.date} label="Data de emissão"><Input type="date" className={inputCls} value={budget.date.slice(0,10)} onChange={event=>updateBudget('date',event.target.value)}/></FormField>
+                <FormField size="sm" className="quote-date-field" field="valid_until" error={fieldErrors.valid_until} label="Válido até"><Input type="date" className={inputCls} value={budget.valid_until.slice(0,10)} onChange={event=>updateBudget('valid_until',event.target.value)}/></FormField>
+                <FormField size="lg" field="name" error={fieldErrors.name} label="Referência / assunto" required><Input type="text" value={budget.name} onChange={event=>updateBudget('name',event.target.value)} placeholder="Ex.: Quadro geral de baixa tensão" className={inputCls}/></FormField>
+                <FormField size="lg" field="company_id" error={fieldErrors.company_id} label="Selecionar cliente"><PremiumSelect value={budget.company_id??''} onChange={event=>selectCustomer(event.target.value)} disabled={!canChangeAssignment}
+                  optionKeywords={id=>{const c=effectiveCompanies.find(c=>c.id===id);return [c?.tax_id,c?.email,c?.city].join(' ');}}
+                  renderOption={id=>{const c=effectiveCompanies.find(c=>c.id===id);return c?<span className="qs-rich-option"><span className="qs-company-avatar">{c.name.slice(0,2).toUpperCase()}</span><span><strong>{c.name}</strong><small>{c.tax_id?'NIF '+c.tax_id:'NIF não indicado'} · {c.city||'Localidade não indicada'}{c.active===false?' · Inativo':''}</small><small>{c.email||'Email não indicado'}</small></span></span>:undefined;}}
+                  title={!canChangeAssignment?'A associação do cliente é definida pela administração.':undefined} className={inputCls}>
+                  <option value="">Selecionar cliente…</option>
+                  {budget.company_id&&!effectiveCompanies.some(company=>company.id===budget.company_id)&&<option value={budget.company_id} disabled>Cliente indisponível para propostas reais</option>}
+                  {effectiveCompanies.map(company=><option key={company.id} value={company.id}>{company.name}</option>)}
+                </PremiumSelect></FormField>
+                <FormField size="md" label="Setor"><PremiumSelect value={budget.sector} onChange={event=>updateBudget('sector',event.target.value)} className={inputCls}>
+                  <option value="">Selecionar setor…</option>
+                  {budget.sector&&!SECTORS.some(sector=>sector.id===budget.sector)&&<option value={budget.sector}>{budget.sector}</option>}
+                  {SECTORS.map(sector=><option key={sector.id} value={sector.id}>{sector.label}</option>)}
+                </PremiumSelect></FormField>
+              </FormGrid>
+              {customerDetails.length>0&&<dl className="quote-customer-data" aria-label="Dados do cliente selecionado">
+                {customerDetails.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              </dl>}
+              {!canChangeAssignment&&<p className="quote-field-note">A associação ao cliente é gerida pela administração.</p>}
+              {!demoMode&&!budget.is_example&&!effectiveCompanies.length&&<p role="status" className="quote-field-note">Ainda não existem clientes reais disponíveis. Crie o cliente na página Clientes ou peça à administração que o associe.</p>}
             </section>
+            <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}
+              errors={fieldErrors} sourceName={issuer.source?.name} onUseDefaults={issuer.source?()=>updateBudget('commercial_document',{...budget.commercial_document,...issuer.source!.document}):undefined}/>
+          </div>}
 
-            {hasItems && (
-              <div className="grid grid-cols-1 xl:grid-cols-[1.2fr_0.8fr] gap-4">
-                <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6 overflow-x-auto">
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center"><ReceiptText size={15} className="text-slate-600" /></div>
-                    <h2 className="text-base font-bold">Itens</h2>
-                    <span className="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">{itemCount}</span>
+          {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
+          {activeSection==='panels'&&studio.available&&!studio.panels&&<p className="qs-notice" role="status">A configuração industrial de quadros exige a migração industrial_panel_workspace no ambiente ligado. A identificação dos quadros continua disponível.</p>}
+          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onInspect={setTechnicalItem} team={externalTeam.filter(p=>p.active!==false).map(p=>({id:String(p.id??p.ID??''),name:p.full_name??p.nome_completo??p.name??p.nome??'Responsável'}))} onImport={id=>{setPanelTarget({id,kind:'materials'});setImportOpen(true);}} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
+          {activeSection==='industrial'&&<div className="quote-data-stack"><IndustrialCosts budget={budget} onChange={replaceBudget} readOnly={readOnly}/><IndustrialGovernance budget={budget} persisted={persisted&&!unsaved&&!saving}/></div>}
+          {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
+          {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}
+
+          {activeSection==='files'&&<div className="quote-files-panel">
+            {demoMode?<DemoAttachmentPreview/>:unsaved||!persisted||!initialBudget.company_id
+              ?<section className="quote-editor-card quote-file-notice"><span className="file-empty-mark"><FileText size={30}/></span><div><h2>Ficheiros e fotografias</h2><p>Guarda a proposta com um cliente associado para organizar os documentos técnicos e as fotografias.</p><dl className="file-setup-steps"><div data-complete={Boolean(budget.company_id)}><dt>01 · Cliente</dt><dd>{selectedCustomer?.name||'Selecionar cliente'}</dd></div><div data-complete={!unsaved&&Boolean(initialBudget.created_at)}><dt>02 · Proposta</dt><dd>{unsaved?'Alterações por guardar':'Confirmar gravação'}</dd></div></dl><button type="button" className="tercis-button tercis-button-primary" disabled={saving} onClick={()=>{if(!budget.company_id)setActiveSection('info');else saveBudget();}}>{budget.company_id?<Save size={16}/>:<ArrowLeft size={16}/>} {budget.company_id?'Guardar e abrir anexos':'Selecionar cliente'}</button></div></section>
+              :<BudgetAttachments budget={initialBudget}/>}
+          </div>}
+
+          {activeSection==='items'&&<>
+            {panelTarget&&<p className="qs-notice">Os novos artigos serão associados a {budget.panels?.find(p=>p.id===panelTarget.id)?.name} · {groupKinds[panelTarget.kind]}. As quantidades introduzidas são totais para esta configuração. <button type="button" onClick={()=>setPanelTarget(null)}>Adicionar sem quadro</button></p>}
+            <section className="quote-editor-card quote-item-entry">
+              <header className="quote-card-heading quote-entry-heading"><span className="quote-entry-icon" aria-hidden="true"><PackagePlus size={21}/></span><div><h2>Adicionar artigo ou serviço</h2><p>Catálogo autorizado · pesquise por referência, nome, marca ou categoria.</p></div><button type="button" className="tercis-button tercis-button-neutral qs-import-trigger" onClick={()=>setImportOpen(true)} disabled={itemCount>=5000}><FileSpreadsheet size={16}/> Importar BOM</button></header>
+              {isLoadingCatalog&&<p className="quote-field-note" role="status">A pesquisar catálogo…</p>}
+              {catalogLoadError&&<div role="alert" className="quote-editor-alert">Não foi possível consultar o catálogo. <button type="button" onClick={()=>setCatalogRetry(value=>value+1)} className="underline">Tentar novamente</button></div>}
+              <div className="quote-item-entry-grid" data-needs-cost={selectedComponent?.price_pending||undefined}>
+                <div className="quote-item-picker">
+                  <div className="quote-catalog-fields">
+                    <FormField label="Artigo ou serviço"><ComponentSelect options={catalogItems} value={selectedComponent} loading={isLoadingCatalog} unavailable={Boolean(catalogLoadError)} onSearch={setCatalogSearch} onChange={selectComponent}/></FormField>
                   </div>
-                  <ItemsTable items={calcItems} onRemove={removeItem} onUpdate={updateItem} />
-                </section>
-                <section className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6 space-y-4">
-                  <div><p className="text-xs uppercase tracking-wider text-slate-400">Resumo de Itens</p><p className="text-base font-bold">Métricas chave</p></div>
-                  <SummaryCard title="Total sem IVA" value={formatCurrency(total)} icon={<DollarSign size={14} />} />
-                  <SummaryCard title="Total com IVA" value={formatCurrency(totalTax)} icon={<Tag size={14} />} />
-                  <SummaryCard title="Margem média" value={`${marginAvg.toFixed(1)}%`} icon={<Percent size={14} />} />
-                  <SummaryCard title="Desconto total" value={formatCurrency(discountTotal)} icon={<AlertCircle size={14} />} />
-                </section>
-              </div>
-            )}
 
-            {hasItems && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <SummaryCard title="Custo Total" value={formatCurrency(costTotal)} icon={<DollarSign size={14} />} />
-                <SummaryCard title="PVP Total" value={formatCurrency(calcItems.reduce((s, i) => s + i.pvp * i.quantity, 0))} icon={<Tag size={14} />} />
-                <SummaryCard title="Margem Média" value={`${marginAvg.toFixed(1)}%`} icon={<Percent size={14} />} />
-                <SummaryCard title="Total Final" value={formatCurrency(totalTax)} icon={<CheckCircle2 size={14} />} variant="dark" />
+
+                </div>
+                {selectedComponent?.price_pending&&<FormField size="sm" className="quote-pending-cost" label="Custo de compra (€)">
+                  <Input type="text" inputMode="decimal" aria-required="true" aria-invalid={Boolean(itemError)&&!pendingCost.trim()} placeholder="Ex.: 24,50" value={pendingCost} onChange={event=>{setPendingCost(event.target.value);setItemError('');}} className={inputCls}/>
+                </FormField>}
+                <div className="tercis-form-field" data-field-size="xs"><span className="tercis-form-label">Quantidade</span><QuantityField value={itemForm.quantity} label="Quantidade do novo item" onCommit={next=>dispatchItemForm({type:'SET_FIELD',field:'quantity',value:next})} className={inputCls}/></div>
+                <FormField size="xs" label="Acréscimo (%)"><Input type="number" title="Percentagem de acréscimo sobre o custo de compra" min="0" step="0.0001" value={itemForm.margin} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'margin',value:+event.target.value||0})} className={inputCls}/></FormField>
+                <FormField size="xs" label="Desconto (%)"><Input type="number" min="0" max="100" step="0.5" value={itemForm.discount} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'discount',value:Math.min(100,+event.target.value||0)})} className={inputCls}/></FormField>
+                <button type="button" onClick={addItem} disabled={isLoadingCatalog||!selectedComponent} className="tercis-button tercis-button-primary quote-item-add"><Plus size={15}/> Adicionar</button>
+                {selectedComponent?.price_pending&&<p className="quote-cost-hint">Custo válido para este orçamento. O custo do catálogo mantém-se por confirmar.</p>}
               </div>
-            )}
-          </>
-        )}
+              {itemError&&<p role="alert" className="quote-editor-alert">{itemError}</p>}
+              {selectedComponent&&previewPrice&&<div className="quote-item-price"><div className="quote-item-selected"><small>{selectedComponent.code}</small><strong>{selectedComponent.description}</strong></div><dl><div><dt>PVP</dt><dd>{formatCurrency(previewPrice.pvp)}</dd></div><div><dt>Total do item</dt><dd>{formatCurrency(previewPrice.final)}</dd></div></dl></div>}
+            </section>
+            <StudioItems budget={budget} onChange={replaceBudget} issues={issues} studioAvailable={studio.available} onTemplates={items=>{setPanelTarget(null);setTemplateSelection(items.map(i=>i.id));setSetsOpen(true);}} onInspect={setTechnicalItem}/>
+          </>}
+        </div>
+
+        {activeSection!=='files'&&activeSection!=='history'&&railOpen&&<aside id="qs-financial-rail" className="quote-editor-sidebar" aria-label="Resumo e opções do orçamento">
+
+          <FinancialSummary budget={budget} analysis={analysis} showInternal={canSeeProfit} taxError={fieldErrors.tax_rate}
+            onTaxRate={rate=>updateBudget('tax_rate',rate)} onIncludeTax={include=>updateBudget('include_tax',include)}>
+          {activeSection==='info'&&<details className="qs-notes"><summary>Notas internas</summary><FormSection title="Observações da equipa" description="Visíveis apenas à tua equipa." className="quote-editor-card quote-internal-notes">
+            <Textarea aria-label="Observações internas" rows={4} value={budget.notes} onChange={event=>updateBudget('notes',event.target.value)} placeholder="Adicionar uma nota interna…" className={inputCls}/>
+          </FormSection></details>}
+          {activeSection==='items'&&<details className="qs-notes"><summary>Nota para o próximo artigo</summary><FormSection title="Notas do item" description="Esta nota acompanha o próximo artigo ou serviço adicionado." className="quote-editor-card quote-item-notes-card">
+            <Textarea aria-label="Notas do item" maxLength={4000} rows={4} value={itemForm.notes} onChange={event=>dispatchItemForm({type:'SET_FIELD',field:'notes',value:event.target.value})} placeholder="Detalhes, montagem ou observações sobre este item…" className={inputCls}/>
+          </FormSection></details>}
+          </FinancialSummary>
+        </aside>}
       </div>
+      </fieldset>
+      {documentTemplatesOpen&&<DocumentTemplates budget={budget} canSave={persisted&&!unsaved&&!saving} onApply={replaceBudget} onClose={()=>setDocumentTemplatesOpen(false)}/>}
+      {importOpen&&<BomImport open onClose={()=>setImportOpen(false)} onImport={appendItems} search={searchCatalog} remaining={5000-itemCount}/>}
+      {setsOpen&&<MaterialSets key={profile?.id+':'+profile?.organization_id} open onClose={()=>setSetsOpen(false)} items={panelTarget?panelItems(budget,panelTarget.id) as BudgetItem[]:budget.items.filter(i=>!templateSelection||templateSelection.includes(i.id))} onInsert={appendItems} remaining={5000-itemCount}/>}
+      {technicalItem&&<ItemTechnicalDetails key={technicalItem.id} item={technicalItem} search={searchCatalog} onClose={()=>setTechnicalItem(null)}/>}
+      <p className="quote-editor-keyboard">Ctrl / ⌘ S · Guardar &nbsp; Alt I · Pesquisar artigos &nbsp; Os valores usam o mesmo cálculo da proposta e do PDF.</p>
+      <WorkspaceDialog open={previewOpen} onClose={()=>setPreviewOpen(false)} title="Pré-visualização do orçamento" size="wide" icon={<FileText size={23}/>} eyebrow="Documento comercial · A4"
+        description="Confere a identificação, os artigos e as condições antes de exportar a proposta."
+        className="quote-document-dialog"
+        meta={[{label:'Referência',value:budget.ref||'Rascunho'},{label:'Cliente',value:selectedCustomer?.name||'Por selecionar'},{label:'Artigos',value:itemCount},{label:'Total da proposta',value:formatCurrency(totalTax)}]}
+        footer={<><button type="button" className="tercis-button tercis-button-neutral" onClick={()=>setPreviewOpen(false)}>Fechar pré-visualização</button><button type="button" className="tercis-button tercis-button-primary" onClick={exportDocument} disabled={!hasItems}><Download size={15}/> Exportar PDF</button></>}>
+        {previewOpen&&<><div className="qs-preview-controls"><label>Ampliação <PremiumSelect aria-label="Ampliação do documento" value={previewZoom} onChange={e=>setPreviewZoom(Number(e.target.value))}>{[75,100,125,150,200].map(z=><option key={z} value={z}>{z}%</option>)}</PremiumSelect></label><span>Documento comercial · sem custos, margens ou notas internas</span></div><div className="quote-preview-dialog qs-preview-scroll" role="region" aria-label="Documento comercial ampliado" tabIndex={0}><div style={{zoom:previewZoom/100}}><QuotePreview budget={budget} customer={selectedCustomer}/></div></div></>}
+      </WorkspaceDialog>
+      <ConfirmActionDialog open={confirmStatus!==null}
+        title="Confirmar alteração de estado"
+        description="Esta ação altera o fluxo comercial do orçamento e pode afetar o acesso do cliente."
+        confirmLabel="Confirmar estado" busy={saving||transitioning}
+        onClose={()=>setConfirmStatus(null)}
+        onConfirm={()=>{
+          if(!confirmStatus||!onTransition||saving||unsaved||transitioning)return;
+          setTransitioning(true);
+          setStatusError('');
+          if(['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&!transitionReason.trim()){setStatusError('Indique o motivo da resposta.');setTransitioning(false);return;}
+          void onTransition(confirmStatus,transitionReason).then(()=>{
+            setConfirmStatus(null);
+            setTransitionReason('');
+          }).catch(cause=>{
+            setStatusError(cause instanceof Error?cause.message:'Não foi possível alterar o estado.');
+          }).finally(()=>setTransitioning(false));
+        }}>
+        <p>Proposta <strong>{budget.ref}</strong></p>
+        <p className="mt-2">De <strong>{STATUS_LABELS[budget.status]}</strong>
+          {' '}para <strong>{confirmStatus?STATUS_LABELS[confirmStatus]:''}</strong>.</p>
+        {statusError&&<p role="alert" className="mt-2 text-danger-ink">{statusError}</p>}
+        {confirmStatus&&['rejeitado','pedido_alteracoes'].includes(confirmStatus)&&<label className="block mt-3 text-sm">Motivo da resposta<Textarea aria-label="Motivo da resposta" maxLength={2000} className="tercis-input mt-2" value={transitionReason} onChange={event=>setTransitionReason(event.target.value)}/></label>}
+      </ConfirmActionDialog>
     </div>
   );
 };

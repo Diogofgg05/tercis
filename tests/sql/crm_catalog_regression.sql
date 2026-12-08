@@ -1,0 +1,28 @@
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='00000000-0000-4000-8000-000000000001';
+SET LOCAL request.jwt.claims='{"aal":"aal2"}';
+DO $$ DECLARE c uuid:=gen_random_uuid();i uuid:=gen_random_uuid();j uuid:=gen_random_uuid();stamp timestamptz;result jsonb;BEGIN
+ INSERT INTO public.companies(id,name,tax_id,email,active) VALUES(c,'CRM duplicate regression','PT 501.234.567','Sales@Example.test',false);
+ result:=public.tercis_company_duplicate_matches('501234567',' sales@example.test ',NULL);
+ IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(result) row WHERE row->>'id'=c::text AND (row->>'matched_tax')::boolean AND (row->>'matched_email')::boolean) THEN RAISE EXCEPTION 'Normalized inactive duplicate absent';END IF;
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(public.tercis_company_duplicate_matches('501234567','sales@example.test',c)) row WHERE row->>'id'=c::text) THEN RAISE EXCEPTION 'Edit matched itself';END IF;
+ INSERT INTO public.custom_catalog_items(id,code,description,unit_cost,supplier,price_pending,created_by) VALUES(i,'CRM-FILTER-1','Confirmed test',12,'Supplier Alpha',false,auth.uid()),(j,'CRM-FILTER-2','Pending test',0,'Supplier Beta',true,auth.uid());
+ SELECT price_updated_at INTO stamp FROM public.custom_catalog_items WHERE id=i;
+ IF stamp IS NULL OR (SELECT price_updated_at FROM public.custom_catalog_items WHERE id=j) IS NOT NULL THEN RAISE EXCEPTION 'Incorrect price timestamps';END IF;
+ UPDATE public.custom_catalog_items SET description='Description edit',price_updated_at=now()-interval '1 year' WHERE id=i;
+ IF (SELECT price_updated_at FROM public.custom_catalog_items WHERE id=i) IS DISTINCT FROM stamp THEN RAISE EXCEPTION 'Description or client overwrote price date';END IF;
+ result:=public.tercis_catalog_page_v3(p_query=>'CRM-FILTER-',p_supplier=>'alpha',p_price_status=>'confirmed',p_updated_from=>CURRENT_DATE,p_updated_to=>CURRENT_DATE);
+ IF (result->>'total')::integer<>1 OR result->'items'->0->>'id'<>i::text THEN RAISE EXCEPTION 'Combined filters wrong: %',result;END IF;
+ result:=public.tercis_catalog_page_v3(p_query=>'CRM-FILTER-',p_price_status=>'pending');
+ IF (result->>'total')::integer<>1 OR result->'items'->0->>'id'<>j::text THEN RAISE EXCEPTION 'Pending filter wrong';END IF;
+ UPDATE public.custom_catalog_items SET price_pending=false,unit_cost=5 WHERE id=j;
+ IF (SELECT price_updated_at FROM public.custom_catalog_items WHERE id=j) IS NULL THEN RAISE EXCEPTION 'Confirmation has no date';END IF;
+ BEGIN PERFORM public.tercis_catalog_page_v3(p_updated_from=>CURRENT_DATE,p_updated_to=>CURRENT_DATE-1);RAISE EXCEPTION 'Invalid dates accepted';EXCEPTION WHEN SQLSTATE '22023' THEN NULL;END;
+ PERFORM set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000008',true);
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(public.tercis_company_duplicate_matches('501234567','sales@example.test'))row WHERE row->>'id'=c::text) THEN RAISE EXCEPTION 'Foreign duplicate leaked';END IF;
+END $$;
+RESET ROLE;
+DO $$ BEGIN IF has_function_privilege('anon','public.tercis_catalog_page_v3(text,text,integer,integer,text,text,text,text,date,date)','EXECUTE') OR has_function_privilege('anon','public.tercis_company_duplicate_matches(text,text,uuid)','EXECUTE') THEN RAISE EXCEPTION 'Anonymous access';END IF;END $$;
+ROLLBACK;
+SELECT 'CRM duplicates, price timestamps, combined catalog filters and permissions PASSED' AS result;

@@ -1,0 +1,12 @@
+{
+  "siteId": "appgprj_6b17fa1ab02881918e8f1c0b1db8141a",
+  "siteSourceCommit": "1b4cb07f3c403f7e55221ac3d46772d02407a073",
+  "runtimeSourceCommit": "031f08d836cddc5f1d82339d4bf247275f9133de",
+  "deploymentId": "appgdep_6b181fa2d4fc819196a9bd0db9b95a16",
+  "versionId": "appgprj_6b17fa1ab02881918e8f1c0b1db8141a~appgver_75cc7e37cd8c8191a7a7871318f9169d",
+  "status": "succeeded",
+  "url": "https://tercis-staging-20261208.muddy-coin-0489.chatgpt.site",
+  "completedAt": "2026-12-08T15:18:07.536644+00:00",
+  "audience": "owner only",
+  "scope": "Private frontend build. No authorized-user Supabase flow validated."
+}

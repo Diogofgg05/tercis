@@ -1,0 +1,17 @@
+{
+  "scope": "Actual local ClamAV + production loopback HTTP gateway; not hosted Storage/worker integration, not PDF structural validation.",
+  "image": "clamav/clamav:1.5.5_base@sha256:548d1393f9623108e24867107d0efe13ff29b9bff6a2a52efe7d9541f8d10a2b",
+  "version": "ClamAV 1.5.5/28205/Tue Dec  8 06:27:31 2026",
+  "signatureFiles": "-rw-r--r--    1 clamav   clamav      281702 Dec  8 12:36 /var/lib/clamav/bytecode.cvd\n-rw-r--r--    1 clamav   clamav    23445262 Dec  8 12:36 /var/lib/clamav/daily.cvd\n-rw-r--r--    1 clamav   clamav    89072577 Dec  8 12:36 /var/lib/clamav/main.cvd",
+  "checks": [
+    "Unauthorized request refused",
+    "Clean text scanned by real daemon",
+    "Clean PDF bytes scanned by real daemon",
+    "Clean PNG scanned by real daemon",
+    "Harmless EICAR detected",
+    "Oversize upload refused",
+    "Unsupported gateway transport refused",
+    "Unavailable daemon fails closed"
+  ],
+  "durationMs": 47535
+}

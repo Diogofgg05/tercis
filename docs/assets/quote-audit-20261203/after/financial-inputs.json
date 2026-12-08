@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "transport": "synthetic",
+  "noRequestsForInvalidPrecision": true,
+  "quantityMidpoint": 0.502,
+  "savedCost": 1.2345,
+  "savedTax": 23.01,
+  "publicUnit": "0,1234",
+  "lineTotal": "123,40",
+  "browserErrors": []
+}

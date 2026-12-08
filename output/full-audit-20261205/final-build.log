@@ -1,0 +1,81 @@
+
+> vite-react-typescript-starter@0.30.0-rc.4 build
+> node scripts/build-tercis-ui-tokens.mjs && node scripts/release-manifest.mjs && vite build
+
+TERCIS UI: 43 semantic colors; 14 contrast pairs passed.
+{"version":"0.30.0-rc.4","sourceSha256":"b0e894b2fae4137744a245bb299f767ba76da635c817bad04a13a06d331990c9","migrations":86,"database":{"status":"not-verified","matched":0,"localOnly":[],"remoteOnly":[]}}
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 2267 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      1.23 kB │ gzip:   0.59 kB
+dist/assets/BudgetEditor-D2cLRiys.css                3.93 kB │ gzip:   0.97 kB
+dist/assets/index-BM1qd5Bm.css                     587.87 kB │ gzip:  78.02 kB
+dist/assets/check-C1DhOJIi.js                        0.12 kB │ gzip:   0.13 kB
+dist/assets/arrow-down-B7IBh6v9.js                   0.16 kB │ gzip:   0.16 kB
+dist/assets/arrow-left-DpHQBKfT.js                   0.16 kB │ gzip:   0.16 kB
+dist/assets/user-round-ebPlG0xL.js                   0.17 kB │ gzip:   0.17 kB
+dist/assets/check-check-hio0IK4c.js                  0.18 kB │ gzip:   0.17 kB
+dist/assets/eye-B1yovO3A.js                          0.19 kB │ gzip:   0.17 kB
+dist/assets/pencil-BclZZ_na.js                       0.19 kB │ gzip:   0.18 kB
+dist/assets/rotate-ccw-DYCOqCia.js                   0.20 kB │ gzip:   0.18 kB
+dist/assets/ViewSwitcher-DxN8tsNr.js                 0.20 kB │ gzip:   0.17 kB
+dist/assets/mail-r5K39YFH.js                         0.21 kB │ gzip:   0.19 kB
+dist/assets/copy-Wz80TYOh.js                         0.23 kB │ gzip:   0.20 kB
+dist/assets/upload-cloud-By39by6U.js                 0.25 kB │ gzip:   0.20 kB
+dist/assets/archive-Bdz76_Uo.js                      0.25 kB │ gzip:   0.21 kB
+dist/assets/download-eenY9zwJ.js                     0.26 kB │ gzip:   0.21 kB
+dist/assets/trash-2-CPsKjD1J.js                      0.35 kB │ gzip:   0.24 kB
+dist/assets/package-a3UtJBjh.js                      0.36 kB │ gzip:   0.25 kB
+dist/assets/eye-off-BOf8reFy.js                      0.40 kB │ gzip:   0.27 kB
+dist/assets/sliders-horizontal-Dvp29_Wx.js           0.58 kB │ gzip:   0.26 kB
+dist/assets/pdf-qwyiUxl6.js                          0.72 kB │ gzip:   0.49 kB
+dist/assets/list-DC-WNBhk.js                         0.78 kB │ gzip:   0.33 kB
+dist/assets/BudgetConsultation-Dm-g-auL.js           0.82 kB │ gzip:   0.49 kB
+dist/assets/FormLayout-BGEc1a5B.js                   1.75 kB │ gzip:   0.83 kB
+dist/assets/useOrganizationCommercial-kD2vm4PF.js    1.85 kB │ gzip:   0.94 kB
+dist/assets/CommercialDocumentFields-D0GAZ0wO.js     2.48 kB │ gzip:   1.07 kB
+dist/assets/SelectPopup-gCtPKYps.js                  3.01 kB │ gzip:   1.53 kB
+dist/assets/BudgetConsultationDialog-BQtBHL3-.js     4.47 kB │ gzip:   1.99 kB
+dist/assets/CreateAccountDialog-B-Tfz1eD.js          4.54 kB │ gzip:   1.88 kB
+dist/assets/GlobalSearch-CyEmM1bM.js                 4.65 kB │ gzip:   1.95 kB
+dist/assets/index-DVWHMjkv.js                        4.82 kB │ gzip:   1.87 kB
+dist/assets/DateCalendar-D2KIaqfp.js                 6.20 kB │ gzip:   2.49 kB
+dist/assets/AccessView-B0AITJvi.js                   8.89 kB │ gzip:   2.98 kB
+dist/assets/commercialCatalog-DG8ppjDe.js           11.47 kB │ gzip:   2.78 kB
+dist/assets/PlatformAdminView-DbGlrGZ7.js           15.68 kB │ gzip:   5.47 kB
+dist/assets/index-Cu7Bu5V7.js                       15.81 kB │ gzip:   5.98 kB
+dist/assets/quoteDocument-BWhDd1CM.js               17.85 kB │ gzip:   5.17 kB
+dist/assets/BudgetDetail-D3KalVKf.js                18.51 kB │ gzip:   6.02 kB
+dist/assets/ReportsView-CKCBTqfX.js                 19.72 kB │ gzip:   6.71 kB
+dist/assets/SettingsView-CLs3fY9N.js                21.15 kB │ gzip:   7.00 kB
+dist/assets/PublicView-DP0KvgVP.js                  21.77 kB │ gzip:   7.45 kB
+dist/assets/QuoteActionsMenu-CA-SHUYm.js            25.54 kB │ gzip:   8.92 kB
+dist/assets/TeamView-DOVfKuE0.js                    26.00 kB │ gzip:   7.90 kB
+dist/assets/BudgetList-CcVKNY_T.js                  26.87 kB │ gzip:   8.65 kB
+dist/assets/index-BR1GJcGL.js                       27.11 kB │ gzip:  10.50 kB
+dist/assets/CatalogView-BXiqS8Tp.js                 32.24 kB │ gzip:  10.60 kB
+dist/assets/Combination-CSXwB6vY.js                 35.07 kB │ gzip:  12.22 kB
+dist/assets/useStudio-DIjhViGj.js                   40.92 kB │ gzip:  13.61 kB
+dist/assets/ChatView-aQ0VjC3y.js                    43.40 kB │ gzip:  13.97 kB
+dist/assets/CompaniesView-B4RWaWYc.js               54.72 kB │ gzip:  15.69 kB
+dist/assets/browser-DHkzr0Go.js                     65.06 kB │ gzip:  19.15 kB
+dist/assets/BudgetEditor-WOPRQ-x9.js               105.36 kB │ gzip:  31.24 kB
+dist/assets/ProductDetails-B32UzMRj.js             111.94 kB │ gzip:  16.49 kB
+dist/assets/vendor-5vPtt3C2.js                     141.44 kB │ gzip:  45.45 kB
+dist/assets/index-DDo9tjdf.js                      493.07 kB │ gzip: 150.25 kB
+dist/assets/ManufacturerLibrary-BM1C124e.js        506.87 kB │ gzip:  30.78 kB
+npm.cmd : 
+At line:15 char:1
++ npm.cmd run build > output/full-audit-20261205/final-build.log 2>&1;  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.16s

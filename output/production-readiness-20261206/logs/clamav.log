@@ -1,0 +1,24 @@
+node : ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+At line:2 char:100
++ ... ocker.exe'; node scripts/test-clamav-local.mjs *> output/production-r ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Could no...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Waiting for real ClamAV signatures and daemon
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+Waiting for real ClamAV signatures and daemon
+ERROR: Could not connect to clamd on LocalSocket /tmp/clamd.sock: No such file or directory
+PASS Unauthorized request refused
+PASS Clean text scanned by real daemon
+PASS Clean PDF bytes scanned by real daemon
+PASS Clean PNG scanned by real daemon
+PASS Harmless EICAR detected
+PASS Oversize upload refused
+PASS Unsupported gateway transport refused
+PASS Unavailable daemon fails closed
