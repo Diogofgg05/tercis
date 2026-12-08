@@ -1,0 +1,348 @@
+{
+  "method": "Static production assets; gzip at default Node compression; static initial import graph, excludes dynamic imports. Not a network, LCP, INP or real-user measurement.",
+  "assets": [
+    {
+      "name": "abb-expanded-components-BMTpMAai.js",
+      "bytes": 461308,
+      "gzip": 22062
+    },
+    {
+      "name": "AccessView-Bd7hgREc.js",
+      "bytes": 9058,
+      "gzip": 3060
+    },
+    {
+      "name": "additional-components-CbG2AUrx.js",
+      "bytes": 19136,
+      "gzip": 2667
+    },
+    {
+      "name": "archive-y3JgXoRx.js",
+      "bytes": 250,
+      "gzip": 211
+    },
+    {
+      "name": "arrow-down-npd9xTuz.js",
+      "bytes": 161,
+      "gzip": 159
+    },
+    {
+      "name": "arrow-left-BI9Qrnr8.js",
+      "bytes": 161,
+      "gzip": 161
+    },
+    {
+      "name": "browser-DHkzr0Go.js",
+      "bytes": 65058,
+      "gzip": 19149
+    },
+    {
+      "name": "BudgetConsultation-BUZmeVpe.js",
+      "bytes": 947,
+      "gzip": 557
+    },
+    {
+      "name": "BudgetConsultationDialog--DARdIYr.js",
+      "bytes": 5152,
+      "gzip": 2252
+    },
+    {
+      "name": "BudgetDetail-Dt_oHYsF.js",
+      "bytes": 23241,
+      "gzip": 7571
+    },
+    {
+      "name": "BudgetEditor-BDjGIX8i.js",
+      "bytes": 167297,
+      "gzip": 50203
+    },
+    {
+      "name": "BudgetEditor-DyBWn3fz.css",
+      "bytes": 17193,
+      "gzip": 2990
+    },
+    {
+      "name": "BudgetList-DfNdmKeG.js",
+      "bytes": 30376,
+      "gzip": 9682
+    },
+    {
+      "name": "CallContext-Cbo08dML.js",
+      "bytes": 146,
+      "gzip": 147
+    },
+    {
+      "name": "CallProvider-DaEFb62y.js",
+      "bytes": 14124,
+      "gzip": 5285
+    },
+    {
+      "name": "CatalogView-D98J9tnY.js",
+      "bytes": 32517,
+      "gzip": 10694
+    },
+    {
+      "name": "chatSync-BLO51Ufl.js",
+      "bytes": 523,
+      "gzip": 301
+    },
+    {
+      "name": "ChatView-DObUlqqv.js",
+      "bytes": 43689,
+      "gzip": 14092
+    },
+    {
+      "name": "check-B6ehRmJV.js",
+      "bytes": 116,
+      "gzip": 133
+    },
+    {
+      "name": "chevron-right-DfFML91G.js",
+      "bytes": 203,
+      "gzip": 171
+    },
+    {
+      "name": "commercialCatalog-BYpmGylK.js",
+      "bytes": 13105,
+      "gzip": 3428
+    },
+    {
+      "name": "CommercialDocumentFields-abnSACMS.js",
+      "bytes": 3455,
+      "gzip": 1333
+    },
+    {
+      "name": "CompaniesView-p0A6j0ou.js",
+      "bytes": 54951,
+      "gzip": 15778
+    },
+    {
+      "name": "copy-Rayt55zi.js",
+      "bytes": 228,
+      "gzip": 205
+    },
+    {
+      "name": "CreateAccountDialog-c_X3JHSL.js",
+      "bytes": 4570,
+      "gzip": 1901
+    },
+    {
+      "name": "DateCalendar-CYqBG7oF.js",
+      "bytes": 6177,
+      "gzip": 2478
+    },
+    {
+      "name": "download-DK_N84Xp.js",
+      "bytes": 259,
+      "gzip": 218
+    },
+    {
+      "name": "eye-KLKuuZrL.js",
+      "bytes": 191,
+      "gzip": 175
+    },
+    {
+      "name": "eye-off-CFLZJkgz.js",
+      "bytes": 395,
+      "gzip": 274
+    },
+    {
+      "name": "FormLayout-PyZ5Hh7E.js",
+      "bytes": 1779,
+      "gzip": 847
+    },
+    {
+      "name": "GlobalSearch-lWM5io_Z.js",
+      "bytes": 4785,
+      "gzip": 2007
+    },
+    {
+      "name": "index-C90VVvfN.css",
+      "bytes": 620280,
+      "gzip": 82525
+    },
+    {
+      "name": "index-CL5rO3-v.js",
+      "bytes": 15804,
+      "gzip": 5977
+    },
+    {
+      "name": "index-CsJKEJPR.js",
+      "bytes": 345217,
+      "gzip": 103749
+    },
+    {
+      "name": "index-DsLhyjAo.js",
+      "bytes": 67445,
+      "gzip": 23966
+    },
+    {
+      "name": "list-B2n1i10O.js",
+      "bytes": 776,
+      "gzip": 334
+    },
+    {
+      "name": "mail-B0Fii9R2.js",
+      "bytes": 212,
+      "gzip": 200
+    },
+    {
+      "name": "ManufacturerLibrary-Dy58eizY.js",
+      "bytes": 9600,
+      "gzip": 3612
+    },
+    {
+      "name": "mic-CJmnts-P.js",
+      "bytes": 267,
+      "gzip": 211
+    },
+    {
+      "name": "package-eBXNLrq9.js",
+      "bytes": 356,
+      "gzip": 247
+    },
+    {
+      "name": "pdf-Z4CdDJso.js",
+      "bytes": 724,
+      "gzip": 485
+    },
+    {
+      "name": "pencil-DMYmS2zR.js",
+      "bytes": 193,
+      "gzip": 181
+    },
+    {
+      "name": "phone-muv8OZUK.js",
+      "bytes": 391,
+      "gzip": 255
+    },
+    {
+      "name": "PlatformAdminView-CveGwoYE.js",
+      "bytes": 15892,
+      "gzip": 5550
+    },
+    {
+      "name": "ProductDetails-sZRgH-hG.js",
+      "bytes": 112015,
+      "gzip": 16519
+    },
+    {
+      "name": "ProfileImage-DEsw2zMS.js",
+      "bytes": 1854,
+      "gzip": 1047
+    },
+    {
+      "name": "PublicView-BTan7av0.js",
+      "bytes": 16669,
+      "gzip": 5506
+    },
+    {
+      "name": "QuoteActionsMenu-CqM_P48F.js",
+      "bytes": 25536,
+      "gzip": 8923
+    },
+    {
+      "name": "quoteDocument-BjCDxk-4.js",
+      "bytes": 18278,
+      "gzip": 5311
+    },
+    {
+      "name": "reference-details-SeiQCkcj.js",
+      "bytes": 17822,
+      "gzip": 2835
+    },
+    {
+      "name": "ReportsView-B3JxTgCs.js",
+      "bytes": 19898,
+      "gzip": 6798
+    },
+    {
+      "name": "rotate-ccw-C5FqBA-l.js",
+      "bytes": 196,
+      "gzip": 181
+    },
+    {
+      "name": "search--pun8ALr.js",
+      "bytes": 164,
+      "gzip": 164
+    },
+    {
+      "name": "SelectPopup-os0ceaTa.js",
+      "bytes": 2979,
+      "gzip": 1506
+    },
+    {
+      "name": "SettingsView-CRKfhy4B.js",
+      "bytes": 21444,
+      "gzip": 7117
+    },
+    {
+      "name": "sliders-horizontal-Ck03maVN.js",
+      "bytes": 581,
+      "gzip": 266
+    },
+    {
+      "name": "TeamView-Ca9D_wHH.js",
+      "bytes": 26212,
+      "gzip": 7989
+    },
+    {
+      "name": "trash-2-D08TpDqI.js",
+      "bytes": 354,
+      "gzip": 246
+    },
+    {
+      "name": "upload-cloud-Bc-ppCz0.js",
+      "bytes": 248,
+      "gzip": 206
+    },
+    {
+      "name": "useOrganizationCommercial-CKxEGkPM.js",
+      "bytes": 1845,
+      "gzip": 942
+    },
+    {
+      "name": "user-round-DvoQ4beC.js",
+      "bytes": 173,
+      "gzip": 172
+    },
+    {
+      "name": "useStudio-CowwnDns.js",
+      "bytes": 41523,
+      "gzip": 13816
+    },
+    {
+      "name": "vendor-5vPtt3C2.js",
+      "bytes": 141444,
+      "gzip": 45449
+    },
+    {
+      "name": "video-Bq8jl2G7.js",
+      "bytes": 195,
+      "gzip": 184
+    },
+    {
+      "name": "ViewSwitcher-DTvdJMMh.js",
+      "bytes": 241,
+      "gzip": 190
+    },
+    {
+      "name": "Workspace-RzRwjfRT.js",
+      "bytes": 153797,
+      "gzip": 48920
+    },
+    {
+      "name": "WorkspaceUI-DnRMyCMh.js",
+      "bytes": 3979,
+      "gzip": 1679
+    }
+  ],
+  "initial": [
+    "vendor-5vPtt3C2.js",
+    "index-CsJKEJPR.js"
+  ],
+  "initialJs": {
+    "bytes": 486661,
+    "gzip": 149198
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "candidateSha": null,
+  "stagingProject": "bhmbiyshdhkzqhgbtqkd",
+  "checks": {
+    "ci": {"status": "pending", "evidence": ""},
+    "hostedAuthRoles": {"status": "blocked", "evidence": "CLI administrative key access returns 403"},
+    "hostedMfa": {"status": "pending", "evidence": ""},
+    "hostedSecurityHeaders": {"status": "blocked", "evidence": "Initial hosted HTTP response had no CSP or HSTS header; meta CSP is complementary"},
+    "threeTenantIsolation": {"status": "pending", "evidence": ""},
+    "hostedStorageAndRealtime": {"status": "pending", "evidence": ""},
+    "hostedConcurrency": {"status": "pending", "evidence": ""},
+    "hostedRecovery": {"status": "pending", "evidence": ""},
+    "hostedMonitoring": {"status": "pending", "evidence": ""},
+    "emailAndPublishedPdf": {"status": "blocked", "evidence": "No configured email provider or verified sending domain"},
+    "hostedAntivirus": {"status": "pending", "evidence": "Local real ClamAV passed; hosted pipeline not validated"},
+    "independentSecurityReview": {"status": "pending", "evidence": ""},
+    "manualAccessibility": {"status": "pending", "evidence": ""},
+    "hostedPerformance": {"status": "pending", "evidence": ""}
+  }
+}

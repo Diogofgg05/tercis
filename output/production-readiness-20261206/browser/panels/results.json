@@ -1,0 +1,75 @@
+{
+  "scope": "Production UI, real Edge, synthetic API; server authorization tested separately in PostgreSQL",
+  "checks": [
+    "Multiple panels and independent hourly cost/sale; quantities are not multiplied by panel count",
+    "Operational identity, declared manufacturer, state and authorized responsible",
+    "Industrial zones, subtotal reconciliation and group/zone reorder",
+    "Commercial zones can be positioned and resized independently from electrical or compliance assumptions",
+    "Verified cabinet, mounting plate, DIN rail and duct; every physical measure has explicit provenance",
+    "Unknown component dimensions remain symbolic; keyboard positioning persists without changing BOM",
+    "Pointer drag uses cabinet coordinates and persists only geometry, retaining the financial total",
+    "Measured component requires source/confirmation; zoom and current selection remain accessible",
+    "Multiple selection, graphical duplication without financial change, grouping, locks, removal and atomic undo/redo",
+    "Area selection includes component, rail and duct; Escape clears selection without changing geometry",
+    "Visual selection opens the exact authorized catalog record without inferred equivalence",
+    "Dimension changes invalidate verification and flag overflow without moving saved positions",
+    "BOM CSV export contains actual panel references without private finance; stock dependency remains optional",
+    "Per-panel private document classification, clean download gate and versioned association",
+    "Model saves canonical configuration; duplicate remaps visuals, clears serial, identity, responsibility and private file links",
+    "Reused models require price/reference confirmation before submission",
+    "CSV column mapping can be saved and reused without bypassing explicit reference and cost confirmation",
+    "Collaborator without report permission cannot see panel profitability or margin",
+    "5000 BOM lines and positions keep table at 100 rows and SVG at 200 selectable elements; the last reference remains searchable"
+  ],
+  "audits": [
+    {
+      "state": "visual-1440",
+      "violations": []
+    },
+    {
+      "state": "visual-390",
+      "violations": []
+    },
+    {
+      "state": "commands-1440",
+      "violations": []
+    },
+    {
+      "state": "area-selection",
+      "violations": []
+    },
+    {
+      "state": "private-documents",
+      "violations": []
+    },
+    {
+      "state": "panels-1920",
+      "violations": []
+    },
+    {
+      "state": "panels-1366",
+      "violations": []
+    },
+    {
+      "state": "panels-1024",
+      "violations": []
+    },
+    {
+      "state": "panels-768",
+      "violations": []
+    },
+    {
+      "state": "panels-390",
+      "violations": []
+    },
+    {
+      "state": "panels-360",
+      "violations": []
+    },
+    {
+      "state": "collaborator",
+      "violations": []
+    }
+  ],
+  "pageErrors": []
+}

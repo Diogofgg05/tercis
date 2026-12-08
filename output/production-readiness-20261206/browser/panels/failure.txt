@@ -1,0 +1,197 @@
+Orçamentos
+Editar orçamento
+Quadro geral de baixa tensão
+Rascunho
+
+ORC-CONFIRMED
+· v2
+Quotation Studio
+
+7
+Pré-visualizar
+Submeter para aprovação
+Guardar
+Guardado às 15:11 · confirmado no servidor
+Recolher resumo
+Visão geral
+Artigos e serviços
+2
+Composição comercial
+Quadros elétricos
+Motor industrial
+Rentabilidade
+Documentos
+Histórico
+Quadros e números de série
+
+Cada quadro, uma identificação única.
+
+2 quadros
+01
+QUADRO
+Designação do quadro 1
+Número de série do quadro 1
+Identificado
+Q-AUTO · 3 un. · Automação
+Planeamento
+Configurar Quadro de automação
+02
+QUADRO
+Designação do quadro 2
+Número de série do quadro 2
+Identificado
+Referência por definir · 1 un. · Tipo por definir
+Planeamento
+Configurar Distribuição auxiliar
+Adicionar quadro
+Deslize para ver mais
+CONFIGURAÇÃO E PLANEAMENTO
+Características dos quadros
+
+Orçamentação industrial. A validação técnica é da responsabilidade de profissionais qualificados.
+
+Quadro em configuração
+Quadro de automação · SN-VISUAL-1
+Distribuição auxiliar · SN-VISUAL-2
+Quadro de automação
+Duplicar configuração
+Modelos de quadro
+Custo incluído
+440,00 €
+Venda sem IVA
+680,00 €
+Lucro bruto estimado
+240,00 €
+Margem sobre venda
+35,29%
+Artigos associados
+2
+Identificação e dimensões
+Referência do quadro
+Tipo de quadro
+Quantidade de quadros
+Largura (mm)
+Altura (mm)
+Profundidade (mm)
+Horas planeadas
+Alimentação
+600 × 800 mm
+Esquema dimensional e zonas ilustrativas. Sem simulação de encaixe, compatibilidade ou conformidade.
+
+A BOM contém as quantidades totais para 3 quadro(s); a quantidade da configuração não multiplica novamente os custos. Horas planeadas só têm custo quando incluídas nos artigos.
+
+Identificação operacional e responsabilidade
+Identificação única do quadro
+Fabricante do armário
+Estado do quadro
+Planeamento
+Orçamentação
+Em revisão
+Preparado
+Arquivado
+Responsável pelo quadro
+Sem responsável
+Características declaradas
+Observações do quadro
+
+«Preparado» é um estado operacional. Não declara aprovação técnica, conformidade ou certificação.
+
+Contribuição por zona e rentabilidade
+Intercâmbio de materiais e necessidades
+Organização visual 2D 0 artigos posicionados
+Materiais, mão de obra e programação
+Categoria a adicionar
+Engenharia
+Instalação
+Ensaios
+Materiais
+Mão de obra
+Programação
+Montagem
+Transporte
+Deslocações
+Consumíveis
+Custos indiretos
+Serviços
+Por classificar
+Adicionar do catálogo
+Conjuntos de materiais
+Materiais do quadro · Materiais
+Engenharia do quadro · Engenharia
+Materiais do quadro
+↑
+↓
+Engenharia do quadro
+↑
+↓
+Engenharia
+240,00 €
+Materiais
+200,00 €
+Zonas e artigos · 2
+Criar zona
+Alimentação
+×
+Categoria dos artigos
+Todas as categorias
+Disjuntores
+Engenharia
+Zona dos artigos
+Todas as zonas
+Sem zona
+Alimentação
+Ordenar artigos do quadro
+Categoria
+Zona
+Ordem dos grupos
+Artigo / categoria	Qtd. total	Zona	Custo	Venda
+
+2CDS251001R0064
+Componente real de catálogo
+Disjuntores
+	2
+un
+	
+Sem zona
+Alimentação
+	200,00 €	240,00 €
+
+ENG-QA
+Horas de engenharia
+Engenharia
+	8
+h
+	
+Sem zona
+Alimentação
+	240,00 €	440,00 €
+Fotografias e documentação privadas · 0
+PROPOSTA COMERCIAL
+Resumo financeiro
+Subtotal antes de desconto
+680,00 €
+Descontos aplicados
+− 0,00 €
+Base tributável
+680,00 €
+IVA · 23%
+156,40 €
+TOTAL DA PROPOSTA
+836,40 €
+IVA incluído · EUR
+Incluir IVA
+Taxa global do documento
+Taxa de IVA (%)
+
+A taxa é aplicada ao subtotal do documento. Taxa zero não representa automaticamente uma isenção.
+
+Rentabilidade interna
+Só equipa
+Custo dos artigos
+440,00 €
+Lucro bruto estimado
+240,00 €
+Margem sobre venda
+35,29%
+
+Ctrl / ⌘ S · Guardar   Alt I · Pesquisar artigos   Os valores usam o mesmo cálculo da proposta e do PDF.

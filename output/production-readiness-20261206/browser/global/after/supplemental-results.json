@@ -1,0 +1,154 @@
+{
+  "phase": "after",
+  "scope": "Production React/CSS; synthetic auth and API",
+  "screens": [
+    {
+      "state": "login",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "login",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "recovery",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "recovery",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "pending",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "pending",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "mfa",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "mfa",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "landing",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "landing",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "global-search",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "global-search",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "notifications",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "notifications",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "editor",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "editor",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "document-preview",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "document-preview",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "platform",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "platform",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "portal",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "portal",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "client-document",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "client-document",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "sync-status",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "sync-status",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "state": "sync-error",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "state": "sync-error",
+      "width": 390,
+      "violations": []
+    }
+  ],
+  "checks": [
+    "Client synchronization awaits the redacted public feed and never queries raw budget tables",
+    "Offline/reconnect causes a confirmed automatic read, not a save claim",
+    "Popover closes on Escape, restores focus and suppresses animation in reduced motion",
+    "Manual recovery exists only after failure and closes its panel before reading",
+    "Normal-motion sidebar collapse/expand and keyboard command search preserve navigation"
+  ],
+  "browserErrors": []
+}

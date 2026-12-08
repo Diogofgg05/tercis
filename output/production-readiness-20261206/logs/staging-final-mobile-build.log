@@ -1,0 +1,80 @@
+Ready for public staging configuration JSON on stdin
+{"API_URL":"https://bhmbiyshdhkzqhgbtqkd.supabase.co","PUBLIC_KEY":"[publishable staging key]"}
+TERCIS UI: 49 semantic colors; 22 contrast pairs passed.
+{"version":"0.30.0-rc.4","sourceSha256":"7e2f60421ee254d038167ba7d75c59690656447c4cdba91ec389dcba12d292a3","migrations":91,"database":{"status":"not-verified","matched":0,"localOnly":[],"remoteOnly":[]}}
+vite v7.3.8 building client environment for production...
+transforming (1) src\main.tsxtransforming (20) src\quotation\studio.csstransforming (28) src\design\density.tstransforming (57) ..\..\..\node_modules\lucide-react\dist\esm\lucide-react.jstransforming (326) ..\..\..\node_modules\lucide-react\dist\esm\icons\bean.jstransforming (1328) ..\..\..\node_modules\lucide-react\dist\esm\icons\speech.jstransforming (1842) ..\..\..\node_modules\react-dom\index.jstransforming (2148) ..\..\..\node_modules\@supabase\postgrest-js\dist\cjs\Postg transforming (2190) ..\..\..\node_modules\@supabase\postgrest-js\dist\cjs\Postg transforming (2253) ..\..\..\node_modules\use-sidecar\dist\es2015\hoc.js✓ 2288 modules transformed.
+rendering chunks (6)...rendering chunks (49)...rendering chunks (59)...rendering chunks (62)...rendering chunks (63)...rendering chunks (64)...rendering chunks (65)...computing gzip size (66)...dist/index.html                                      1.23 kB │ gzip:   0.59 kB  
+dist/assets/BudgetEditor-DyBWn3fz.css               17.19 kB │ gzip:   2.99 kB
+dist/assets/index-C90VVvfN.css                     620.28 kB │ gzip:  82.53 kB
+dist/assets/check-B6ehRmJV.js                        0.12 kB │ gzip:   0.13 kB
+dist/assets/CallContext-Cbo08dML.js                  0.15 kB │ gzip:   0.15 kB
+dist/assets/arrow-down-npd9xTuz.js                   0.16 kB │ gzip:   0.16 kB
+dist/assets/arrow-left-BI9Qrnr8.js                   0.16 kB │ gzip:   0.16 kB
+dist/assets/search--pun8ALr.js                       0.16 kB │ gzip:   0.16 kB
+dist/assets/user-round-DvoQ4beC.js                   0.17 kB │ gzip:   0.17 kB
+dist/assets/eye-KLKuuZrL.js                          0.19 kB │ gzip:   0.18 kB
+dist/assets/pencil-DMYmS2zR.js                       0.19 kB │ gzip:   0.18 kB
+dist/assets/video-Bq8jl2G7.js                        0.20 kB │ gzip:   0.18 kB
+dist/assets/rotate-ccw-C5FqBA-l.js                   0.20 kB │ gzip:   0.18 kB
+dist/assets/chevron-right-DfFML91G.js                0.20 kB │ gzip:   0.17 kB
+dist/assets/mail-B0Fii9R2.js                         0.21 kB │ gzip:   0.20 kB
+dist/assets/copy-Rayt55zi.js                         0.23 kB │ gzip:   0.21 kB  
+dist/assets/ViewSwitcher-DTvdJMMh.js                 0.24 kB │ gzip:   0.19 kB  
+dist/assets/upload-cloud-Bc-ppCz0.js                 0.25 kB │ gzip:   0.21 kB  
+dist/assets/archive-y3JgXoRx.js                      0.25 kB │ gzip:   0.21 kB  
+dist/assets/download-DK_N84Xp.js                     0.26 kB │ gzip:   0.22 kB  
+dist/assets/mic-CJmnts-P.js                          0.27 kB │ gzip:   0.21 kB  
+dist/assets/trash-2-D08TpDqI.js                      0.35 kB │ gzip:   0.25 kB  
+dist/assets/package-eBXNLrq9.js                      0.36 kB │ gzip:   0.25 kB  
+dist/assets/phone-muv8OZUK.js                        0.39 kB │ gzip:   0.26 kB  
+dist/assets/eye-off-CFLZJkgz.js                      0.40 kB │ gzip:   0.27 kB  
+dist/assets/chatSync-BLO51Ufl.js                     0.52 kB │ gzip:   0.30 kB  
+dist/assets/sliders-horizontal-Ck03maVN.js           0.58 kB │ gzip:   0.27 kB  
+dist/assets/pdf-Z4CdDJso.js                          0.72 kB │ gzip:   0.49 kB  
+dist/assets/list-B2n1i10O.js                         0.78 kB │ gzip:   0.33 kB  
+dist/assets/BudgetConsultation-BUZmeVpe.js           0.95 kB │ gzip:   0.56 kB  
+dist/assets/FormLayout-PyZ5Hh7E.js                   1.78 kB │ gzip:   0.85 kB  
+dist/assets/useOrganizationCommercial-CKxEGkPM.js    1.85 kB │ gzip:   0.94 kB  
+dist/assets/ProfileImage-DEsw2zMS.js                 1.85 kB │ gzip:   1.05 kB  
+dist/assets/SelectPopup-os0ceaTa.js                  2.98 kB │ gzip:   1.51 kB  
+dist/assets/CommercialDocumentFields-abnSACMS.js     3.46 kB │ gzip:   1.33 kB  
+dist/assets/WorkspaceUI-DnRMyCMh.js                  3.98 kB │ gzip:   1.68 kB  
+dist/assets/CreateAccountDialog-c_X3JHSL.js          4.57 kB │ gzip:   1.90 kB  
+dist/assets/GlobalSearch-lWM5io_Z.js                 4.79 kB │ gzip:   2.01 kB  
+dist/assets/BudgetConsultationDialog--DARdIYr.js     5.15 kB │ gzip:   2.25 kB  
+dist/assets/DateCalendar-CYqBG7oF.js                 6.18 kB │ gzip:   2.48 kB  
+dist/assets/AccessView-Bd7hgREc.js                   9.06 kB │ gzip:   3.06 kB  
+dist/assets/ManufacturerLibrary-Dy58eizY.js          9.60 kB │ gzip:   3.61 kB  
+dist/assets/commercialCatalog-BYpmGylK.js           13.11 kB │ gzip:   3.43 kB  
+dist/assets/CallProvider-DaEFb62y.js                14.12 kB │ gzip:   5.29 kB  
+dist/assets/index-CL5rO3-v.js                       15.80 kB │ gzip:   5.98 kB  
+dist/assets/PlatformAdminView-CveGwoYE.js           15.89 kB │ gzip:   5.55 kB  
+dist/assets/PublicView-BTan7av0.js                  16.67 kB │ gzip:   5.51 kB
+dist/assets/reference-details-SeiQCkcj.js           17.82 kB │ gzip:   2.84 kB  
+dist/assets/quoteDocument-BjCDxk-4.js               18.28 kB │ gzip:   5.31 kB  
+dist/assets/additional-components-CbG2AUrx.js       19.14 kB │ gzip:   2.67 kB  
+dist/assets/ReportsView-B3JxTgCs.js                 19.90 kB │ gzip:   6.80 kB  
+dist/assets/SettingsView-CRKfhy4B.js                21.44 kB │ gzip:   7.12 kB  
+dist/assets/BudgetDetail-Dt_oHYsF.js                23.24 kB │ gzip:   7.57 kB  
+dist/assets/QuoteActionsMenu-CqM_P48F.js            25.54 kB │ gzip:   8.92 kB  
+dist/assets/TeamView-Ca9D_wHH.js                    26.21 kB │ gzip:   7.99 kB  
+dist/assets/BudgetList-DfNdmKeG.js                  30.38 kB │ gzip:   9.68 kB  
+dist/assets/CatalogView-D98J9tnY.js                 32.52 kB │ gzip:  10.69 kB  
+dist/assets/useStudio-CowwnDns.js                   41.52 kB │ gzip:  13.82 kB  
+dist/assets/ChatView-DObUlqqv.js                    43.69 kB │ gzip:  14.09 kB  
+dist/assets/CompaniesView-p0A6j0ou.js               54.95 kB │ gzip:  15.78 kB  
+dist/assets/browser-DHkzr0Go.js                     65.06 kB │ gzip:  19.15 kB  
+dist/assets/index-DsLhyjAo.js                       67.45 kB │ gzip:  23.97 kB  
+dist/assets/ProductDetails-sZRgH-hG.js             112.02 kB │ gzip:  16.52 kB  
+dist/assets/vendor-5vPtt3C2.js                     141.44 kB │ gzip:  45.45 kB  
+dist/assets/Workspace-RzRwjfRT.js                  153.80 kB │ gzip:  48.92 kB  
+dist/assets/BudgetEditor-BDjGIX8i.js               167.30 kB │ gzip:  50.20 kB  
+dist/assets/index-CsJKEJPR.js                      345.22 kB │ gzip: 103.75 kB  
+dist/assets/abb-expanded-components-BMTpMAai.js    461.31 kB │ gzip:  22.06 kB  
+✓ built in 5.61s
+Replacing verified staging build output: C:\Users\Diogo\Downloads\tercis-fix-ter
+rcis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools.local\s
+staging-site\dist
+Staging static build prepared; not yet published.
+

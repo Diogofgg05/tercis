@@ -1,0 +1,51 @@
+python.exe : Traceback (most recent call last):
+At line:2 char:392
++ ... er/panels'; & 'C:/Users/Diogo/AppData/Local/Programs/Python/Python312 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\production-readiness-20261206\tests\e2e\panel_configurator.py", line 80, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\worktrees\production-readiness-20261206\tests\e2e\panel_configurator.py", line 69, in main
+    importer.locator('.qs-bom-presets summary').click();importer.get_by_role('textbox',name='Nome do 
+mapeamento',exact=True).fill('BOM QA');importer.get_by_role('button',name='Guardar 
+mapeamento',exact=True).click();importer.get_by_role('combobox',name='Quantidade 
+*',exact=True).select_option('-1');importer.get_by_role('combobox',name='Mapeamento 
+guardado',exact=True).select_option('BOM QA');expect(importer.get_by_role('combobox',name='Quantidade 
+*',exact=True)).to_have_value('2')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\sync_api\_generated.py", line 11045, in click
+    self._sync(
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\locator.py", line 222, in click
+    return await self._frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\frame.py", line 587, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Diogo\Downloads\tercis-fix-tercis-published-client-feed\tercis-fix-tercis-published-client-feed\.tools
+.local\py-playwright\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for get_by_role("dialog", name="Importar lista de materiais", exact=True).locator(".qs-bom-presets 
+summary")
+

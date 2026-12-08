@@ -1,0 +1,31 @@
+{
+  "scope": "Actual private hosted frontend, official owner-origin access; no Supabase user login, MFA, customer data or write workflow exercised.",
+  "url": "https://tercis-staging-20261208.muddy-coin-0489.chatgpt.site",
+  "screens": [
+    {
+      "width": 1440,
+      "http": 200,
+      "heading": "O seu próximo\nprojeto começa\naqui.",
+      "metaCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://bhmbiyshdhkzqhgbtqkd.supabase.co wss://bhmbiyshdhkzqhgbtqkd.supabase.co; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "width": 390,
+      "http": 200,
+      "heading": "O seu próximo\nprojeto começa aqui.",
+      "metaCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://bhmbiyshdhkzqhgbtqkd.supabase.co wss://bhmbiyshdhkzqhgbtqkd.supabase.co; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html"
+      }
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,90 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "c9d4b33a993dcabbd1a41d48301d9692bb76d4a2bc7f19936864e3a7e84e62ac"
+      }
+    ],
+    "completedAt": "2026-12-08T15:12:30.986818Z",
+    "findingsRef": "findings.json",
+    "id": "7ccb109b-3dbd-4e13-8fa0-71924cede2d1",
+    "mode": "repository",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/8fffa6d1edb71e3c229e2712ba96418f49dbb574728554db77888359906725ca.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/8fffa6d1edb71e3c229e2712ba96418f49dbb574728554db77888359906725ca.json": "8fffa6d1edb71e3c229e2712ba96418f49dbb574728554db77888359906725ca",
+      "checkpoints/217dd7aa6245f890b59f520ac9e02836615ecc0ab2f656328f576a0837ab9280.json": "1ae0420a05bfc98045e03ec60a86699e03294deb6171a6172bc9d48bbcac71c1",
+      "checkpoints/44d4dd6248f1b24dee20c5b47f3871c5158907ac09cf0b83fc17228dc9ddbe08.json": "44d4dd6248f1b24dee20c5b47f3871c5158907ac09cf0b83fc17228dc9ddbe08",
+      "checkpoints/546a9b8b614ec9554781d62ed3c57e325fa261e23c56e67779997e56b565ef97.json": "76f53de92de727e7a2d4fccbe9bb8812132d7ceb5ee0c681894d6b21b12e9bf5",
+      "checkpoints/5fb0cbfc72e6f2201d5e0a60484a0987043617429ccd3b6777c6e16d134664f4.json": "5fb0cbfc72e6f2201d5e0a60484a0987043617429ccd3b6777c6e16d134664f4",
+      "checkpoints/9100044db61769973c97cd7dfe79f35f1a3f93670d49dc5e4648e2a0dc1ba3f2.json": "9f60d93869005d85d0ec4a91bdbae4c54f66083e3e638dc922984e903abbd76e",
+      "checkpoints/c2fa581f7873a0af8d387c2c62f06d88680e28a393210e6049e3a13a4378b7eb.json": "c2fa581f7873a0af8d387c2c62f06d88680e28a393210e6049e3a13a4378b7eb",
+      "source-order/bfd9794a11d59cb028ad2ed5bc299869b93544900e654445086e968d1e83ea5d.json": "bfd9794a11d59cb028ad2ed5bc299869b93544900e654445086e968d1e83ea5d"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.34"
+    },
+    "review": {
+      "excludedPaths": [
+        ".tools.local/**",
+        "output/**",
+        ".tools.local/**",
+        ".tools.local/**",
+        "output/**"
+      ]
+    },
+    "scope": {
+      "artifactsReviewed": [
+        "src/auth/MFAGate.tsx",
+        "supabase/functions/create-team-account/index.ts",
+        "supabase/functions/platform-readiness/index.ts",
+        "supabase/functions/operations-health/index.ts",
+        "supabase/functions/_shared/bearer-auth.ts",
+        "supabase/functions/attachment-scan-worker/index.ts",
+        "scripts/clamav-gateway.mjs",
+        "supabase/functions/quote-email-worker/index.ts",
+        "supabase/functions/quote-email-webhook/index.ts",
+        "supabase/migrations/20261119122606_platform_owner_and_company_managed_accounts.sql",
+        "supabase/migrations/20261119124926_protect_platform_owner_profile.sql",
+        "supabase/migrations/20261205140153_audit_organization_read_authority.sql",
+        "supabase/migrations/20261117195000_administrator_mfa_enforcement.sql",
+        "src/components/ProductDetails.tsx",
+        "src/components/ProductCard.tsx"
+      ],
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "No independent reviewer; current delegation constraint was respected.",
+        "Not every executable function or file was reviewed.",
+        "59 SECURITY DEFINER advisories require full function-by-function classification.",
+        "Hosted authorized-user Auth/MFA/Storage/Realtime and restoration remain unvalidated.",
+        "Managed account email ownership and public endpoint resource limits require follow-up."
+      ],
+      "summary": "Bounded offline source review of three core trust boundaries in baseline fca6ea1. Not a complete enterprise release audit.",
+      "validationMode": "Static source-to-control inspection; local release-candidate PostgreSQL regressions are separately scoped, with synthetic Auth/Storage support."
+    },
+    "startedAt": "2026-12-06T23:08:29.877485Z",
+    "status": "completed",
+    "target": {
+      "displayName": "tercis-fix-tercis-published-client-feed",
+      "kind": "git_worktree",
+      "revision": "fca6ea155fa311d3f8667656a20d12f6aac44eae",
+      "snapshotDigest": "codex-security-snapshot/v1:sha256:aa7c55e6e098718a244a3a9c44cf2eced85b222a888e4ccb701b4a3d9574d085",
+      "targetId": "target_sha256_cce6abedf8e04c170edf6f6d222f3a759946e911cdb69d98938fe5584fa92cfb"
+    },
+    "threatModel": {
+      "summary": "TERCIS is a React SPA using Supabase Auth/PostgREST, tenant-scoped PostgreSQL RPCs and private Storage, with worker-only Edge Functions for email and quarantine scanning. Assets are immutable commercial proposals, supplier costs, private attachments, tenant directories and sessions. Untrusted tenants, clients, uploads and signed external events cross separate trust boundaries. Required invariants are database-owned authority, AAL2 privileged operations, no cross-company access or cost disclosure, immutable accepted snapshots, optimistic writes and trusted antivirus verdicts."
+    },
+    "warnings": [
+      "Repository HEAD changed while the scan was running; results were saved for the original revision."
+    ]
+  },
+  "schemaVersion": "1.0"
+}

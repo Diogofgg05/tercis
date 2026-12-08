@@ -1,0 +1,42 @@
+{
+  "scanId": "7ccb109b-3dbd-4e13-8fa0-71924cede2d1",
+  "status": "completed",
+  "revision": "fca6ea155fa311d3f8667656a20d12f6aac44eae",
+  "reportableFindings": 0,
+  "sealManifestDigest": "sha256:4fcf2dd0c30bf62f2c73e1873645a138022637f99c2a79a88d22805f0a5a36d4",
+  "warnings": [
+    "Repository HEAD changed while the scan was running; results were saved for the original revision."
+  ],
+  "scope": {
+    "artifactsReviewed": [
+      "src/auth/MFAGate.tsx",
+      "supabase/functions/create-team-account/index.ts",
+      "supabase/functions/platform-readiness/index.ts",
+      "supabase/functions/operations-health/index.ts",
+      "supabase/functions/_shared/bearer-auth.ts",
+      "supabase/functions/attachment-scan-worker/index.ts",
+      "scripts/clamav-gateway.mjs",
+      "supabase/functions/quote-email-worker/index.ts",
+      "supabase/functions/quote-email-webhook/index.ts",
+      "supabase/migrations/20261119122606_platform_owner_and_company_managed_accounts.sql",
+      "supabase/migrations/20261119124926_protect_platform_owner_profile.sql",
+      "supabase/migrations/20261205140153_audit_organization_read_authority.sql",
+      "supabase/migrations/20261117195000_administrator_mfa_enforcement.sql",
+      "src/components/ProductDetails.tsx",
+      "src/components/ProductCard.tsx"
+    ],
+    "excludePaths": [],
+    "includePaths": [
+      "."
+    ],
+    "limitations": [
+      "No independent reviewer; current delegation constraint was respected.",
+      "Not every executable function or file was reviewed.",
+      "59 SECURITY DEFINER advisories require full function-by-function classification.",
+      "Hosted authorized-user Auth/MFA/Storage/Realtime and restoration remain unvalidated.",
+      "Managed account email ownership and public endpoint resource limits require follow-up."
+    ],
+    "summary": "Bounded offline source review of three core trust boundaries in baseline fca6ea1. Not a complete enterprise release audit.",
+    "validationMode": "Static source-to-control inspection; local release-candidate PostgreSQL regressions are separately scoped, with synthetic Auth/Storage support."
+  }
+}
