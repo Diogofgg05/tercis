@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Command} from 'cmdk';
 import {Check,Search} from 'lucide-react';
-import type {SelectOption,SelectExtras} from './PremiumSelect';
+import type {SelectOption,SelectExtras} from './fieldContracts';
 
 const fold=(value:string)=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-PT');
 
