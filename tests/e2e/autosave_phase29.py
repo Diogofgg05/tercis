@@ -16,6 +16,7 @@ def main():
         try:
             page=browser.new_page(viewport={"width":1440,"height":900})
             page.goto("http://127.0.0.1:5173/",wait_until="domcontentloaded")
+            page.get_by_role("button", name="Entrar", exact=True).click()
             page.get_by_placeholder("Email").fill("admin@tercis.pt")
             page.get_by_placeholder("Senha").fill("123456")
             page.get_by_role("button",name="Iniciar Sessão",exact=True).click()
