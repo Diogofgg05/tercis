@@ -23,8 +23,7 @@ jobs:
           cache: npm
       - name: Resolve compatible CAD packages without lifecycle scripts
         run: |
-          npm install --package-lock-only --ignore-scripts --save-exact konva@9 react-konva@18 three@0.170.0 @react-three/fiber@8 @react-three/drei@9 makerjs@0.19.2 @jscad/modeling@2 rbush@4 zustand@5 immer@10
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @types/three@0.170.0 @types/rbush@4
+          npm install --package-lock-only --ignore-scripts --save-exact occt-import-js@0.0.23
       - name: Validate lockfile installation
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Commit only the two dependency manifests
@@ -46,5 +45,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "build(panel): lock React 18 compatible CAD dependencies"
+          git commit -m "build(panel): lock STEP importer dependency"
           git push origin "HEAD:refs/heads/$branch"
