@@ -20,6 +20,15 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Type check
         run: npm run typecheck
+      - name: Architecture inventory
+        run: node scripts/audit-architecture.mjs --report architecture-report.json
+      - name: Check design tokens
+        run: npm run ui:check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tercis-architecture-${{ github.sha }}
+          path: architecture-report.json
+          retention-days: 7
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.9.6
@@ -203,11 +212,12 @@ jobs:
               # discounts, internal margin percentages, or private notes.
               pdf_ok=page.evaluate("""async () => {
                 const {exportToPDF}=await import('/src/pdf.ts');
-                let html='';
+                let html='',printed=false;
                 const originalOpen=window.open;
                 window.open=()=>({
-                  document:{write:(content)=>{html=content},close:()=>{}},
-                  focus:()=>{},print:()=>{}
+                  document:{write:(content)=>{html=content},close:()=>{},fonts:{ready:Promise.resolve()}},
+                  requestAnimationFrame:(callback)=>{callback();return 1;},
+                  closed:false,focus:()=>{},print:()=>{printed=true;}
                 });
                 try {
                   exportToPDF({
@@ -222,7 +232,8 @@ jobs:
                       notes:'INTERNAL_LINE_NOTES'
                     }]
                   });
-                  return html.includes('TEST-QUOTE')
+                  await Promise.resolve();
+                  return printed && html.includes('TEST-QUOTE')
                     && html.includes('315.00 €')
                     && html.includes('03/12/2026')
                     && !html.includes('INTERNAL_BUDGET_NOTES')
