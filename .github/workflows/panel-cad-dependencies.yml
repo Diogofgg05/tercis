@@ -1,0 +1,50 @@
+name: TERCIS CAD dependency lock
+on:
+  push:
+    branches: ['feat/electrical-panel-configurator-20261206']
+    paths: ['.github/workflows/panel-cad-dependencies.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tercis-panel-cad-lock
+  cancel-in-progress: false
+jobs:
+  lock:
+    if: github.ref == 'refs/heads/feat/electrical-panel-configurator-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Resolve compatible CAD packages without lifecycle scripts
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact konva@9 react-konva@18 three@0.170.0 @react-three/fiber@8 @react-three/drei@9 makerjs@0.19.2 @jscad/modeling@2 rbush@4 zustand@5 immer@10
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact @types/three@0.170.0 @types/rbush@4
+      - name: Validate lockfile installation
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Commit only the two dependency manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=feat/electrical-panel-configurator-20261206
+          git fetch origin "$branch"
+          remote="origin/$branch"
+          if ! git diff --quiet "$GITHUB_SHA" "$remote" -- package.json package-lock.json; then
+            echo "Manifest changed concurrently; refusing to overwrite it." >&2
+            exit 1
+          fi
+          tmp="$(mktemp -d)"
+          cp package.json package-lock.json "$tmp/"
+          git reset --hard "$remote"
+          cp "$tmp/package.json" "$tmp/package-lock.json" .
+          git add -- package.json package-lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(panel): lock React 18 compatible CAD dependencies"
+          git push origin "HEAD:refs/heads/$branch"
