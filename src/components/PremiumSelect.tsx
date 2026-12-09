@@ -1,11 +1,10 @@
 import {forwardRef,lazy,Suspense,useCallback,useEffect,useImperativeHandle,useRef,useState} from 'react';
-import type {ReactNode,RefObject,SelectHTMLAttributes} from 'react';
+import type {RefObject,SelectHTMLAttributes} from 'react';
 import {createPortal} from 'react-dom';
 import {Loader2} from 'lucide-react';
 
-export type SelectOption={index:number;value:string;label:string;group:string;disabled:boolean};
-export type SelectExtras={renderOption?:(value:string)=>ReactNode;optionKeywords?:(value:string)=>string;onSearch?:(query:string)=>void;searchLoading?:boolean};
-export type SelectPopupProps=SelectExtras&{anchor:RefObject<HTMLSelectElement>;options:SelectOption[];selected:string;label:string;query:string;onQuery:(query:string)=>void;onChoose:(option:SelectOption)=>void;onClose:()=>void;onListId:(id:string|undefined)=>void;onReady:(ready:boolean)=>void;onUnavailable:()=>void};
+import type {SelectOption,SelectExtras,SelectPopupProps} from './fieldContracts';
+export type {SelectOption,SelectExtras,SelectPopupProps} from './fieldContracts';
 function SelectUnavailable({onUnavailable}:SelectPopupProps){useEffect(onUnavailable,[onUnavailable]);return <></>;}
 const SelectPopup=lazy(()=>import('./SelectPopup').catch(error=>{console.warn('Tercis: a seleção usa temporariamente o menu do dispositivo.',error);return {default:SelectUnavailable};}));
 function PendingOptions({anchor}:{anchor:RefObject<HTMLSelectElement>}){
