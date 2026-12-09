@@ -10,12 +10,13 @@ async function walk(dir){
   return found.flat();
 }
 const files=(await walk('src')).filter(f=>/\.[cm]?tsx?$/.test(f)).map(f=>f.split(path.sep).join('/')).sort();
-const known=new Set(files),graph=new Map(),runtime=new Map(),unresolved=[],sizes=[],hashes=new Map(),packages=new Set();
+const shared=(await walk('supabase/functions/_shared')).filter(f=>/\.[cm]?tsx?$/.test(f)).map(f=>f.split(path.sep).join('/')).sort();
+const known=new Set([...files,...shared]),graph=new Map(),runtime=new Map(),unresolved=[],sizes=[],hashes=new Map(),packages=new Set();
 function resolve(file,specifier){
   const stem=path.posix.normalize(path.posix.join(path.posix.dirname(file),specifier));
   return [stem,stem.replace(/\.js$/,'.ts'),stem.replace(/\.jsx$/,'.tsx'),stem+'.ts',stem+'.tsx',stem+'/index.ts',stem+'/index.tsx'].find(f=>known.has(f));
 }
-for(const file of files){
+for(const file of [...files,...shared]){
   const source=await readFile(file,'utf8');
   sizes.push({file,lines:source.split(/\r?\n/).length});
   const digest=createHash('sha256').update(source).digest('hex');
@@ -70,6 +71,7 @@ if(known.has('src/main.tsx'))trace('src/main.tsx');
 const manifest=JSON.parse(await readFile('package.json','utf8'));
 const report={
   sourceFiles:files.length,
+  sharedSourceFiles:shared.length,
   largestFiles:sizes.sort((a,b)=>b.lines-a.lines||a.file.localeCompare(b.file)).slice(0,25),
   runtimeCycleGroups:cycles(runtime),
   allImportCycleGroups:cycles(graph),
@@ -82,3 +84,4 @@ const report={
 const arg=process.argv.indexOf('--report');
 if(arg>=0){if(!process.argv[arg+1])throw Error('Missing report path');await writeFile(process.argv[arg+1],JSON.stringify(report,null,2)+'\n');}
 console.log(JSON.stringify(report,null,2));
+if(process.argv.includes('--strict')&&(report.runtimeCycleGroups.length||report.allImportCycleGroups.length||report.unresolvedRelativeImports.length))process.exitCode=1;
