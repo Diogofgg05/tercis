@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {lazy,Suspense,useMemo,useState} from 'react';
 import {Copy,Maximize2,Plus,Files,Layers} from 'lucide-react';
 import type {Budget,EditorBudget,PanelSpecification,QuoteGroupKind,EditorBudgetItem} from '../types';
 import {Input,Checkbox} from '../components/Input';
@@ -16,10 +16,12 @@ import {calcItem,formatCurrency} from '../calc';
 import {PanelLayoutEditor} from './PanelLayoutEditor';
 import {PanelOperations} from './PanelOperations';
 
+const CadWorkspace=lazy(()=>import('./PanelCadWorkspace').then(m=>({default:m.PanelCadWorkspace})));
+
 type Props={budget:EditorBudget;onChange:(budget:EditorBudget)=>void;selectedId?:string;onSelect?:(id:string)=>void;readOnly?:boolean;showCosts?:boolean;canSave?:boolean;persistedBudget?:Budget;team?:{id:string;name:string}[];onImport?:(id:string)=>void;onInspect?:(item:EditorBudgetItem)=>void;onCatalog:(id:string,kind:QuoteGroupKind)=>void;onMaterials:(id:string,kind:QuoteGroupKind)=>void};
 export function PanelSpecifications({budget,onChange,selectedId,onSelect,readOnly=false,showCosts=false,canSave=false,persistedBudget,team=[],onImport,onInspect,onCatalog,onMaterials}:Props){
   const [error,setError]=useState(''),[zone,setZone]=useState(''),[query,setQuery]=useState(''),[page,setPage]=useState(0),[kind,setKind]=useState<QuoteGroupKind>('materials');
-  const [attachments,setAttachments]=useState(false),[templates,setTemplates]=useState(false);
+  const [attachments,setAttachments]=useState(false),[templates,setTemplates]=useState(false),[cadOpen,setCadOpen]=useState(false);
   const [categoryFilter,setCategoryFilter]=useState(''),[zoneFilter,setZoneFilter]=useState(''),[order,setOrder]=useState('category');
   const s=budget.studio??emptyStudio(),panel=budget.panels?.find(p=>p.id===selectedId),spec=s.panel_specs[selectedId??'']??{};
   const ids=panelGroupIds(spec);
@@ -48,6 +50,8 @@ export function PanelSpecifications({budget,onChange,selectedId,onSelect,readOnl
         </FormGrid></fieldset>
         {Boolean(spec.width&&spec.height)&&<figure className="qs-panel-outline"><svg viewBox="0 0 220 210" role="img" aria-label={'Representação dimensional de '+panel.name}><rect x={(220-w)/2} y="15" width={w} height={h} rx="3"/>{(spec.zones??[]).slice(0,8).map((z,i,list)=><g key={z.id}><line x1={(220-w)/2} x2={(220+w)/2} y1={15+h*i/list.length} y2={15+h*i/list.length}/><text x="110" y={15+h*(i+.5)/list.length} textAnchor="middle">{z.name.slice(0,18)}</text></g>)}<text x="110" y="200" textAnchor="middle">{spec.width} × {spec.height} mm</text></svg><figcaption>Esquema dimensional e zonas ilustrativas. Sem simulação de encaixe, compatibilidade ou conformidade.</figcaption></figure>}</div>
         <p className="qs-panel-note">A BOM contém as quantidades totais para {spec.quantity??1} quadro(s); a quantidade da configuração não multiplica novamente os custos. Horas planeadas só têm custo quando incluídas nos artigos.</p></details>
+        <div className="qs-toolbar"><Button variant="primary" onClick={()=>setCadOpen(true)}><Maximize2 size={16}/> Abrir editor CAD 2.5D</Button><span>Biblioteca de componentes · Layout automático · Vista 3D</span></div>
+        {cadOpen&&<Suspense fallback={<p role="status">A carregar configurador CAD…</p>}><CadWorkspace key={panel.id} name={panel.name} spec={spec} lines={lines} readOnly={readOnly} onChange={update} onClose={()=>setCadOpen(false)} onImport={onImport?()=>{setCadOpen(false);onImport(panel.id);}:undefined} onCatalog={()=>{setCadOpen(false);onCatalog(panel.id,'materials');}}/></Suspense>}
         <PanelOperations budget={budget} panelId={panel.id} readOnly={readOnly} showCosts={showCosts} team={team} update={update} onImport={()=>onImport?.(panel.id)}/>
         <PanelLayoutEditor key={panel.id} name={panel.name} spec={spec} lines={lines} readOnly={readOnly} onChange={update} onInspect={id=>{const line=budget.items.find(i=>i.id===id);if(line)onInspect?.(line);}}/>
         <details open><summary>Materiais, mão de obra e programação</summary><fieldset disabled={readOnly}><div className="qs-toolbar"><FormField label="Categoria a adicionar"><PremiumSelect value={kind} onChange={e=>setKind(e.target.value as QuoteGroupKind)}>{Object.entries(groupKinds).map(([k,label])=><option key={k} value={k}>{label}</option>)}</PremiumSelect></FormField><Button size="sm" onClick={()=>onCatalog(panel.id,kind)}><Plus size={14}/> Adicionar do catálogo</Button><Button size="sm" onClick={()=>onMaterials(panel.id,kind)}>Conjuntos de materiais</Button></div>
