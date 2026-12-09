@@ -2,7 +2,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import type {KeyboardEvent} from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import {CalendarDays,ChevronLeft,ChevronRight,X} from 'lucide-react';
-import type {CalendarProps} from './DateInput';
+import type {CalendarProps} from '../fieldContracts';
 import {WorkspaceDialog} from '../WorkspaceDialog';
 
 const iso=(date:Date)=>[date.getFullYear().toString().padStart(4,'0'),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
