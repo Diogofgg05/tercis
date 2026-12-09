@@ -38,6 +38,7 @@ import { isClientUser, nextBudgetStatuses } from './domain/workflow';
 import { canAccessView } from './domain/access';
 import { canCreateBudget, canEditBudget, canDeleteBudget, canDuplicateBudget,canWorkOnBudget } from './domain/budget-actions';
 import { createBudgetDraft, duplicateBudgetDraft,createRealBudgetFromExample } from './domain/budget-drafts';
+import {buildBudgetReference} from './domain/budget-list';
 import { createRequestGuard } from './lib/requestGuard';
 import { readBudgetForOpen } from './lib/budgetRead';
 import {confirmBudgetSave,confirmBudgetArchive} from './lib/commercialReceipts';
@@ -73,13 +74,7 @@ function newId() { return crypto.randomUUID(); }
 
 
 function buildRef(budgets: Budget[]): string {
-  const year = new Date().getFullYear();
-  const prefix = `ORC-${year}-`;
-  const max = Math.max(0, ...budgets.filter(b => b.ref?.startsWith(prefix)).map(b => {
-    const match = b.ref.slice(prefix.length).match(/^(\d+)/);
-    return match ? Number(match[1]) : 0;
-  }));
-  return `${prefix}${String(max + 1).padStart(4, '0')}-${newId().slice(0, 6).toUpperCase()}`;
+  return buildBudgetReference(budgets, new Date(), newId());
 }
 
 // ----------------------------------------------
