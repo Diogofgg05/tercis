@@ -14,6 +14,7 @@ PASSWORD = "123456"
 
 def login(page, email):
     page.goto(BASE + "/", wait_until="domcontentloaded", timeout=30000)
+    page.get_by_role("button", name="Entrar", exact=True).click()
     page.get_by_placeholder("Email").fill(email)
     page.get_by_placeholder("Senha").fill(PASSWORD)
     page.get_by_role("button", name="Iniciar Sessão", exact=True).click()
