@@ -52,6 +52,7 @@ import {dataErrorMessage} from './lib/dataError';
 import {WorkspaceDataStatus} from './components/WorkspaceDataStatus';
 import {PageScene,StudioMotion} from './design/motion';
 import {useWorkspaceSync} from './hooks/useWorkspaceSync';
+import {settleWorkspaceReads} from './lib/workspaceSync';
 import type {WorkspaceResourceState} from './components/WorkspaceDataStatus';
 
 const BudgetEditor=lazy(()=>import('./views/BudgetEditor').then(module=>({default:module.BudgetEditor})));
@@ -243,7 +244,7 @@ function AppInner() {
     if(companyWorkspace){
       const tasks:Promise<unknown>[]=[loadCompanies(),loadTeam()];
       if(view==='budgets')tasks.push(loadBudgets(false,budgetFilters,true));
-      await Promise.all(tasks);
+      await settleWorkspaceReads(tasks);
     }else if(isClientUser(profile)){
       // Confirm the authorized public feed before reporting synchronization.
       await loadBudgets(false,budgetFilters,true);
@@ -294,7 +295,7 @@ function AppInner() {
     if(demoMode||isClientUser(profile))throw new Error('Exportação disponível apenas para a equipa autorizada.');
     const {data,error}=await supabase.rpc('tercis_budget_workspace_export',budgetFilterArgs(budgetFilters));
     if(!isCurrent())return;
-    if(error)throw new Error(error.message);
+    if(error)throw error;
     const rows=parseWorkspaceExport(data);
     downloadCompleteCsv(rows);
     notify(rows.length+' propostas exportadas com os filtros atuais.','success');
