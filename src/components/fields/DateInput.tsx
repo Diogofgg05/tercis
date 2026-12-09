@@ -3,7 +3,8 @@ import type {InputHTMLAttributes,RefObject} from 'react';
 import {createPortal} from 'react-dom';
 import {CalendarDays} from 'lucide-react';
 
-export type CalendarProps={anchor:RefObject<HTMLInputElement>;label:string;value:string;min?:string;max?:string;step?:string;onChoose:(date:string)=>void;onClose:()=>void;onReady:()=>void;onUnavailable:()=>void};
+import type {CalendarProps} from '../fieldContracts';
+export type {CalendarProps} from '../fieldContracts';
 function Unavailable({onUnavailable}:CalendarProps){useEffect(onUnavailable,[onUnavailable]);return <></>;}
 const Calendar=lazy(()=>import('./DateCalendar').catch(()=>({default:Unavailable})));
 
