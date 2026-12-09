@@ -1,4 +1,4 @@
-import type {BudgetItem,CatalogItem} from '../views/BudgetEditor';
+import type {EditorBudgetItem as BudgetItem,EditorCatalogItem as CatalogItem} from '../types';
 import {roundDecimal} from '../domain/decimal';
 import {validBudgetNumber} from './budgetNumbers';
 
