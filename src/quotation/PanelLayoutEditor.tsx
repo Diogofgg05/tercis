@@ -6,6 +6,7 @@ import {PremiumSelect} from '../components/PremiumSelect';
 import {FormField,FormGrid} from '../components/FormLayout';
 import {Button} from '../components/Button';
 import {emptyPanelLayout,outsidePanel,verifiedPanelDimensions} from './panelLayout';
+import {PanelAutoLayout} from './PanelAutoLayout';
 import {PanelDeviceFace,PanelPerspective} from './PanelPerspective';
 import {inferPanelType,resolvePanelRender} from './panelVisual';
 
@@ -17,6 +18,7 @@ export function PanelLayoutEditor({name,spec,lines,readOnly,onChange,onInspect}:
  useEffect(()=>{const node=canvas.current;if(!node)return;const measure=()=>{const css=getComputedStyle(node);setAvailable(Math.max(1,node.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight)));};measure();const observer=new ResizeObserver(measure);observer.observe(node);return()=>observer.disconnect();},[ready]);
  const [zoom,setZoom]=useState(1),[selected,setSelected]=useState(''),[search,setSearch]=useState(''),[error,setError]=useState('');
  const [editingStructure,setEditingStructure]=useState('');
+ const [autoOpen,setAutoOpen]=useState(false);
  const [viewMode,setViewMode]=useState<'front'|'perspective'>('front');
  const [kind,setKind]=useState('component'),[item,setItem]=useState(''),[label,setLabel]=useState('');
  const [form,setForm]=useState({x:'',y:'',width:'',height:'',source:'',verified:false});
@@ -54,6 +56,8 @@ export function PanelLayoutEditor({name,spec,lines,readOnly,onChange,onInspect}:
  return <details className="panel-visual-editor"><summary>Organização visual do quadro <span>{Object.keys(layout.placements).length} artigos posicionados</span></summary>
   <p>Esquema comercial simplificado. Não verifica encaixe, compatibilidade, proteção, dissipação ou conformidade. Cada símbolo corresponde à linha completa da BOM, não a uma verificação de ocupação.</p>
   <FormGrid><FormField label="Fonte das dimensões do armário" size="lg"><Input disabled={readOnly} maxLength={240} placeholder="Documento ou medição verificada" value={spec.dimensions_source??''} onChange={e=>onChange({dimensions_source:e.target.value,dimensions_verified:false})}/></FormField><label className="panel-verification"><Checkbox disabled={readOnly||!spec.width||!spec.height||!spec.dimensions_source?.trim()} checked={spec.dimensions_verified===true} onChange={e=>onChange({dimensions_verified:e.target.checked})}/> Confirmei as dimensões na fonte indicada</label></FormGrid>
+  {!readOnly&&<Button variant="primary" disabled={!ready||!lines.length} onClick={()=>setAutoOpen(true)}>Montar quadro automaticamente</Button>}
+  {autoOpen&&<PanelAutoLayout spec={spec} lines={lines} onClose={()=>setAutoOpen(false)} onApply={patch=>{onChange(patch);setSelected('');}}/>}
   {error&&<p role="alert" className="qs-danger">{error}</p>}
   {!ready?<p className="panel-visual-placeholder">Confirme largura, altura e fonte do armário para ativar a representação interativa. A organização guardada é preservada.</p>:<>
    <div className="qs-toolbar"><Button size="sm" aria-pressed={viewMode==='front'} variant={viewMode==='front'?'primary':'secondary'} onClick={()=>setViewMode('front')}>Vista frontal</Button><Button size="sm" aria-pressed={viewMode==='perspective'} variant={viewMode==='perspective'?'primary':'secondary'} onClick={()=>setViewMode('perspective')}>Vista 2.5D</Button><Button size="sm" disabled={viewMode==='perspective'||zoom<=.5} onClick={()=>setZoom(n=>Math.max(.5,n-.25))}>Reduzir zoom</Button><output aria-label="Zoom do quadro">{Math.round(zoom*100)}%</output><Button size="sm" disabled={viewMode==='perspective'||zoom>=3} onClick={()=>setZoom(n=>Math.min(3,n+.25))}>Ampliar zoom</Button><Button size="sm" disabled={viewMode==='perspective'} onClick={()=>setZoom(1)}>Ajustar vista</Button></div>
