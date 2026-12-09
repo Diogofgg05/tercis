@@ -1,5 +1,6 @@
 import {useCallback,useRef,useState} from 'react';
 import type {Budget,Profile} from '../types';
+import {canAppendBudgetPage,mergeBudgetPage} from '../domain/budget-list';
 import {readDemoBudgets} from '../lib/demoBudgets';
 import {hydrateDemoBudget} from '../demoData';
 import {isClientUser} from '../domain/workflow';
@@ -43,11 +44,13 @@ export function useBudgetFeed(profile:Profile|null,demoMode:boolean){
     if(preserveWindow&&reading.current===budgetRequestRef.current)return [];
     const keepWindow=preserveWindow&&windowRef.current.key===filterKey;
     const target=keepWindow?windowRef.current.size:0;
-    if (append && budgetAppendRequestRef.current!==null) return [];
-    if (append && budgetCursorFilterRef.current !== filterKey) {
-      setHasMoreBudgets(false);
-      return [];
-    }
+    if (append && !canAppendBudgetPage({
+      reading:reading.current===budgetRequestRef.current,
+      appending:budgetAppendRequestRef.current!==null,
+      hasCursor:budgetCursorRef.current!==null,
+      cursorFilter:budgetCursorFilterRef.current,
+      requestedFilter:filterKey,
+    })) return [];
     const requestId=++budgetRequestRef.current;
     reading.current=requestId;
     const isCurrent=()=>requestId===budgetRequestRef.current&&scopeRef.current===scope;
@@ -55,7 +58,12 @@ export function useBudgetFeed(profile:Profile|null,demoMode:boolean){
     if(append){budgetAppendRequestRef.current=requestId;setBudgetLoadingMore(true);}
     else {budgetAppendRequestRef.current=null;setBudgetLoading(true);setBudgetLoadingMore(false);if(!keepWindow)setBudgetTotal(null);}
     try {
-    if (!append) budgetCursorFilterRef.current=filterKey;
+    // A failed or superseded replacement must not leave a cursor usable by a later append.
+    if (!append) {
+      budgetCursorRef.current=null;
+      budgetCursorFilterRef.current='';
+      setHasMoreBudgets(false);
+    }
     if (demoMode) {
       const records = readDemoBudgets();
       const published = new Set(['enviado','aceite','rejeitado','pedido_alteracoes','expirado','em_execucao','concluido']);
@@ -115,11 +123,12 @@ export function useBudgetFeed(profile:Profile|null,demoMode:boolean){
       }while(!append&&result.hasMore&&loaded.length<target);
       if(!isCurrent())return [];
       budgetCursorRef.current=result.next;
+      budgetCursorFilterRef.current=filterKey;
       setHasMoreBudgets(result.hasMore);
       setBudgetTotal(result.total);setLoadedFilterKey(filterKey);
       setDataScope(scope);setBudgetUpdatedAt(Date.now());
       setBudgets(previous=>append
-        ? [...previous.filter(old=>!loaded.some(next=>next.id===old.id)),...loaded]
+        ? mergeBudgetPage(previous,loaded)
         : loaded);
       return loaded;
     } finally {
