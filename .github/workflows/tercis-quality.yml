@@ -150,6 +150,7 @@ jobs:
               errors=[]
               page.on("pageerror",lambda exc: errors.append(str(exc)))
               page.goto("http://127.0.0.1:5173/",wait_until="domcontentloaded",timeout=30000)
+              page.get_by_role("button",name="Entrar",exact=True).click()
               page.get_by_role("heading",name="Bem-vindo de volta").wait_for()
               page.screenshot(path="screenshots/login.png")
               page.get_by_placeholder("Email").fill("admin@tercis.pt")
@@ -339,6 +340,7 @@ jobs:
               customer_context=instance.new_context(viewport={"width":1280,"height":850})
               customer=customer_context.new_page()
               customer.goto("http://127.0.0.1:5173/",wait_until="domcontentloaded",timeout=30000)
+              customer.get_by_role("button",name="Entrar",exact=True).click()
               customer.get_by_placeholder("Email").fill("cliente@tercis.pt")
               customer.get_by_placeholder("Senha").fill("123456")
               customer.get_by_role("button",name="Iniciar Sessão",exact=True).click()
