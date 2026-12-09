@@ -11,6 +11,7 @@ BASE="http://127.0.0.1:5173"
 
 def login(page):
     page.goto(BASE,wait_until="domcontentloaded",timeout=30000)
+    page.get_by_role("button", name="Entrar", exact=True).click()
     page.get_by_placeholder("Email").fill("admin@tercis.pt")
     page.get_by_placeholder("Senha").fill("123456")
     page.get_by_role("button",name="Iniciar Sessão",exact=True).click()
