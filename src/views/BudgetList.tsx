@@ -15,6 +15,7 @@ import {QuoteActionsMenu} from '../components/QuoteActionsMenu';
 import type {QuoteAction} from '../components/QuoteActionsMenu';
 import {DEFAULT_BUDGET_FILTERS,filterBudgets,hasBudgetFilters,validityWindow} from '../lib/budgetFilters';
 import type {BudgetFilters,BudgetSort} from '../lib/budgetFilters';
+import {dataErrorMessage} from '../lib/dataError';
 import {downloadCompleteCsv} from '../lib/budgetCsv';
 import {useAuth} from '../auth/context';
 import {ViewSwitcher} from '../components/ViewSwitcher';
@@ -122,7 +123,7 @@ function BudgetListSession({budgets,companies,team,filters,onFilters,loading=fal
     try{
       if(onExportAll)await onExportAll();
       else downloadCompleteCsv(filtered.map(budget=>({ref:budget.ref,name:budget.name,company:budget.company?.name||'',status:budget.status,date:budget.date,valid_until:budget.valid_until,amount:totalWithTax(budget,budget.items||[])})),'tercis-orcamentos.csv');
-    }catch(cause){setExportError(cause instanceof Error?cause.message:'Não foi possível exportar os orçamentos.');}
+    }catch(cause){setExportError(dataErrorMessage(cause,'Não foi possível exportar os orçamentos.'));}
     finally{setExporting(false);}
   }
   const chips:{key:string;label:string;remove:()=>void}[]=[];
