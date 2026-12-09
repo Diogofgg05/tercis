@@ -1,4 +1,5 @@
 import {Input,Textarea} from '../components/Input';
+import {Button} from '../components/Button';
 import {PremiumSelect} from '../components/PremiumSelect';
 import {StatusBadge,ComponentSelect,QuantityField} from '../components/budget-editor/EditorFields';
 import React, { useState, useCallback, useMemo, useEffect, useReducer } from 'react';
@@ -160,7 +161,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   },[issuer.source,budget,initialBudget.sent_at,onChange,studio.available]);
 
   const [activeSection, setActiveSection] = useState<'info' | 'items' | 'composition' | 'panels' | 'industrial' | 'costs' | 'files' | 'history'>('info');
-  useEffect(()=>{if(activeSection==='items'&&window.matchMedia('(max-width:1599px)').matches)setRailOpen(false);},[activeSection]);
+  useEffect(()=>{if((activeSection==='items'||activeSection==='panels')&&window.matchMedia('(max-width:1599px)').matches)setRailOpen(false);},[activeSection]);
   const [selectedComponent, setSelectedComponent] = useState<CatalogItem | null>(null);
   const [pendingCost,setPendingCost]=useState('');
   const [itemError,setItemError]=useState('');
@@ -401,12 +402,18 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
               {!canChangeAssignment&&<p className="quote-field-note">A associação ao cliente é gerida pela administração.</p>}
               {!demoMode&&!budget.is_example&&!effectiveCompanies.length&&<p role="status" className="quote-field-note">Ainda não existem clientes reais disponíveis. Crie o cliente na página Clientes ou peça à administração que o associe.</p>}
             </section>
+            <section className="quote-editor-card qs-panel-entry" aria-labelledby="quote-panel-entry-heading">
+              <header className="quote-information-heading"><div className="quote-information-title"><span className="quote-section-mark" aria-hidden="true"><PackagePlus size={19}/></span><div><h2 id="quote-panel-entry-heading">Configurador de quadros elétricos</h2><p>Prepare o armário, componentes, carris DIN, calhas e organização visual da proposta.</p></div></div></header>
+              <div className="qs-toolbar"><Button variant="primary" onClick={()=>{setActiveSection('panels');setRailOpen(false);}}>Abrir configurador de quadros</Button><span>{budget.panels?.length??0} quadro(s) nesta proposta</span></div>
+              {studio.loading?<p role="status">A verificar disponibilidade do configurador…</p>:!studio.panels?<p className="qs-notice" role="status">A configuração técnica ainda não está disponível na base de dados ligada. Pode identificar os quadros; a organização visual exige o workspace industrial atualizado.</p>:<p>Importe materiais, confirme dimensões e organize o quadro em vista frontal ou 2.5D.</p>}
+            </section>
             <CommercialDocumentFields value={budget.commercial_document??{}} onChange={value=>updateBudget('commercial_document',value)}
               errors={fieldErrors} sourceName={issuer.source?.name} onUseDefaults={issuer.source?()=>updateBudget('commercial_document',{...budget.commercial_document,...issuer.source!.document}):undefined}/>
           </div>}
 
           {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
-          {activeSection==='panels'&&studio.available&&!studio.panels&&<p className="qs-notice" role="status">A configuração industrial de quadros exige a migração industrial_panel_workspace no ambiente ligado. A identificação dos quadros continua disponível.</p>}
+          {activeSection==='panels'&&studio.loading&&<p className="qs-notice" role="status">A verificar disponibilidade do configurador…</p>}
+          {activeSection==='panels'&&!studio.loading&&!studio.panels&&<p className="qs-notice" role="status">O configurador técnico está indisponível neste ambiente: o servidor não confirmou o workspace industrial. A identificação dos quadros continua disponível. Confirme as migrações industrial_panel_workspace e industrial_panel_configurator no Supabase ligado antes de guardar uma configuração visual.</p>}
           {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onInspect={setTechnicalItem} team={externalTeam.filter(p=>p.active!==false).map(p=>({id:String(p.id??p.ID??''),name:p.full_name??p.nome_completo??p.name??p.nome??'Responsável'}))} onImport={id=>{setPanelTarget({id,kind:'materials'});setImportOpen(true);}} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
           {activeSection==='industrial'&&<div className="quote-data-stack"><IndustrialCosts budget={budget} onChange={replaceBudget} readOnly={readOnly}/><IndustrialGovernance budget={budget} persisted={persisted&&!unsaved&&!saving}/></div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
