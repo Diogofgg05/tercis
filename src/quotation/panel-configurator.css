@@ -25,3 +25,11 @@
 .panel-linked-groups>div,.panel-element-row{display:flex;align-items:center;gap:var(--tc-space-2);flex-wrap:wrap;font-size:var(--tc-font-size-xs);border:1px solid var(--tc-color-border);padding:var(--tc-space-2);border-radius:var(--tc-radius-sm)}.panel-linked-groups span,.panel-element-row span{flex:1;min-width:100px;overflow-wrap:anywhere}.panel-element-row{margin-block:var(--tc-space-2)}
 .panel-profit-summary>div{padding:var(--tc-space-3);background:var(--tc-color-surface-subtle);border-radius:var(--tc-radius-sm)}.panel-profit-summary dt{font-size:var(--tc-font-size-xs);color:var(--tc-color-muted)}.panel-profit-summary dd{font-size:var(--tc-font-size-md);margin-top:var(--tc-space-2);font-variant-numeric:tabular-nums;font-weight:600}
 @media(max-width:640px){.panel-visual-editor .qs-toolbar{flex-wrap:wrap}.panel-visual-scroll{max-height:450px;padding:var(--tc-space-2)}.panel-visual-editor>summary span{display:block;margin-left:0}.panel-profit-summary{grid-template-columns:1fr}.attachment-file-actions .premium-select-trigger{max-width:100%}}
+
+/* Device faces use their own vector palette rather than the legacy hit-box style. */
+.panel-component .panel-device-face rect{fill:revert-layer;stroke:revert-layer;stroke-width:revert-layer;vector-effect:none}
+.panel-component .panel-device-face{overflow:hidden;margin:0;pointer-events:none}
+.panel-component .panel-device-outline{fill:none!important;pointer-events:none;stroke-width:1}
+.panel-component:is(.is-selected,:focus-visible) .panel-device-outline{stroke:var(--tc-color-primary);stroke-width:3}
+.panel-perspective-stage{max-width:760px;margin:auto;padding:12px;background:var(--tc-color-surface);border-radius:var(--tc-radius-md)}
+.panel-perspective-stage p{font-size:var(--tc-font-size-xs);color:var(--tc-color-muted);text-align:center}
