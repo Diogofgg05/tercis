@@ -1,7 +1,7 @@
 import {useEffect,useRef} from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import SelectOptions from './SelectOptions';
-import type {SelectPopupProps} from './PremiumSelect';
+import type {SelectPopupProps} from './fieldContracts';
 
 /** Loaded on interaction; the native form field never moves or remounts. */
 export default function SelectPopup({anchor,onClose,onReady,...props}:SelectPopupProps){
