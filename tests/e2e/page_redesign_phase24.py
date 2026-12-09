@@ -10,6 +10,7 @@ URL="http://127.0.0.1:5173"
 
 def login(page,email="admin@tercis.pt"):
     page.goto(URL,wait_until="domcontentloaded",timeout=30000)
+    page.get_by_role("button", name="Entrar", exact=True).click()
     page.get_by_placeholder("Email").fill(email)
     page.get_by_placeholder("Senha").fill("123456")
     page.get_by_role("button",name="Iniciar Sessão",exact=True).click()
