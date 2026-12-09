@@ -53,6 +53,7 @@ export async function readClientQuoteFeed(client:Pick<SupabaseClient,'rpc'>,isCu
   for(;;){
     if(!isCurrent())throw new Error('A consulta foi substituída por outra sessão.');
     const response:{data:unknown;error:unknown}=await client.rpc('tercis_client_quote_page',{p_before_id:cursor?.id??null,p_before_created_at:cursor?.created_at??null,p_page_size:100});
+    if(!isCurrent())throw new Error('A consulta foi substituída por outra sessão.');
     if(response.error)throw response.error;
     const data=response.data as {items?:unknown;has_more?:unknown;next?:unknown}|null;
     if(!data||typeof data.has_more!=='boolean')throw new Error('O servidor não confirmou a paginação das propostas.');
@@ -73,9 +74,9 @@ export async function readBudgetPage(client:Pick<SupabaseClient,'from'>,ids:stri
   const {data,error}=await client.from('budgets')
     .select('*, budget_items(*), company:companies(id,name,sector,city,email,phone)').in('id',ids);
   if(error)throw error;
-  if(data?.length!==ids.length||new Set(data.map(row=>row.id)).size!==ids.length||data.some(row=>!ids.includes(row.id)))
-    throw new Error('A página mudou durante a pesquisa. Tente novamente.');
   const positions=new Map(ids.map((id,index)=>[id,index]));
+  if(positions.size!==ids.length||data?.length!==ids.length||new Set(data.map(row=>row.id)).size!==ids.length||data.some(row=>!positions.has(row.id)))
+    throw new Error('A página mudou durante a pesquisa. Tente novamente.');
   return data.map(({budget_items,...budget})=>validateBudgetRecord({...budget,items:budget_items as BudgetItem[]},budget.id))
     .sort((a,b)=>(positions.get(a.id)??0)-(positions.get(b.id)??0));
 }
