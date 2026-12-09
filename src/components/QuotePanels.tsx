@@ -1,7 +1,7 @@
 import {Input} from './Input';
 import {useCallback,useEffect,useId,useRef,useState} from 'react';
 import {AnimatePresence,motion,useReducedMotion} from 'framer-motion';
-import {Check,ChevronLeft,ChevronRight,Hash,Layers,Plus,Trash2} from 'lucide-react';
+import {Box,Check,ChevronLeft,ChevronRight,Hash,Layers,Plus,Trash2} from 'lucide-react';
 import type {KeyboardEvent} from 'react';
 import type {BudgetPanel,PanelSpecification} from '../types';
 import {panelIssues} from '../lib/budgetPanels';
@@ -15,10 +15,11 @@ interface Props {
   readOnly?:boolean;
   selectedId?:string;
   onSelect?:(id:string)=>void;
+  onOpenDesigner?:(id:string)=>void;
   specs?:Record<string,PanelSpecification>;
 }
 
-export function QuotePanels({panels,onChange,submission=false,readOnly=false,selectedId,onSelect,specs={}}:Props){
+export function QuotePanels({panels,onChange,submission=false,readOnly=false,selectedId,onSelect,onOpenDesigner,specs={}}:Props){
   const reduced=useReducedMotion();
   const trackRef=useRef<HTMLDivElement>(null);
   const addedPanelRef=useRef<string|null>(null);
@@ -143,6 +144,7 @@ export function QuotePanels({panels,onChange,submission=false,readOnly=false,sel
               {ready?'Identificado':errors.length?'Rever identificação':'Série por preencher'}
             </span>
             {onSelect&&<><small className="qs-panel-card-meta">{specs[panel.id]?.reference||'Referência por definir'} · {specs[panel.id]?.quantity??1} un. · {specs[panel.id]?.type||'Tipo por definir'}</small><span className="panel-card-state">{panelStates[specs[panel.id]?.state??'planning']}</span><button type="button" className="tercis-button tercis-button-neutral" aria-pressed={selectedId===panel.id} onClick={()=>onSelect(panel.id)}>Configurar {panel.name}</button></>}
+            {onOpenDesigner&&<button type="button" className="tercis-button tercis-button-primary" aria-label={'Montar '+panel.name+' em 3D'} onClick={()=>onOpenDesigner(panel.id)}><Box size={16}/> Montar em 3D</button>}
           </motion.div>;
         })}
       </AnimatePresence>
