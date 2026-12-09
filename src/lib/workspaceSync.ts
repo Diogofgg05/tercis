@@ -26,3 +26,11 @@ export function createWorkspaceSync(options:Options){
     dispose:()=>{disposed=true;if(timer!==undefined)cancel(timer);},
   };
 }
+
+/** Wait for the entire refresh batch, even when one resource fails. This keeps
+ * the scheduler from starting another batch while a sibling read is pending. */
+export async function settleWorkspaceReads(tasks: readonly Promise<unknown>[]): Promise<void> {
+  const results=await Promise.allSettled(tasks);
+  const failure=results.find((result):result is PromiseRejectedResult=>result.status==='rejected');
+  if(failure)throw failure.reason;
+}
