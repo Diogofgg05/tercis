@@ -5,8 +5,11 @@ import {cabinetSize,structureNominalDepth} from './panelBabylonGeometry';
 import {isDoorLine} from './panelCadSteps';
 import type {CadStep} from './panelCadSteps';
 import {inferPanelType} from './panelVisual';
+import {attachCadGeometry} from './panelBabylonImport';
+import type {BabylonCadModels} from './panelBabylonImport';
+import {modelKey} from './panelCadImport';
 
-type Props={spec:PanelSpecification;layout:PanelLayout;lines:BudgetItem[];step:CadStep;selected:string;readOnly:boolean;angle:number;onSelect:(id:string)=>void;onMove:(id:string,x:number,y:number)=>void;onDrop:(id:string,x:number,y:number)=>void};
+type Props={spec:PanelSpecification;layout:PanelLayout;lines:BudgetItem[];step:CadStep;selected:string;readOnly:boolean;angle:number;models?:BabylonCadModels;onSelect:(id:string)=>void;onMove:(id:string,x:number,y:number)=>void;onDrop:(id:string,x:number,y:number)=>void};
 export function PanelBabylonViewport(props:Props){
  const canvas=useRef<HTMLCanvasElement>(null),latest=useRef(props),runtime=useRef<{scene:Scene;camera:ArcRotateCamera;root:TransformNode;engine:Engine}|null>(null),[error,setError]=useState('');
  latest.current=props;
@@ -40,7 +43,7 @@ export function PanelBabylonViewport(props:Props){
   const size=cabinetSize(props.spec),s=1/Math.max(size.width,size.height,size.depth),w=size.width*s,h=size.height*s,d=size.depth*s,t=Math.min(.012,w*.025,h*.025,d*.08);
   const mats: PBRMaterial[]=[];
   const mat=(name:string,hex:string,metallic:number,roughness:number)=>{const m=new PBRMaterial(name,scene);m.albedoColor=Color3.FromHexString(hex);m.metallic=metallic;m.roughness=roughness;mats.push(m);return m;};
-  const steel=mat('steel','#AAB6BA',.65,.4),plate=mat('plate','#C4CDD0',.5,.55),plastic=mat('duct','#78868D',.05,.72),black=mat('black','#27373D',.05,.55),white=mat('white','#E0E5E7',.1,.55),yellow=mat('yellow','#DCBE3F',.05,.5),green=mat('selection','#24966B',.1,.5);
+  const steel=mat('steel','#AAB6BA',.65,.4),plate=mat('plate','#C4CDD0',.5,.55),plastic=mat('duct','#78868D',.05,.72),black=mat('black','#27373D',.05,.55),white=mat('white','#E0E5E7',.1,.55),yellow=mat('yellow','#DCBE3F',.05,.5);
   const box=(parent:TransformNode,name:string,x:number,y:number,z:number,width:number,height:number,depth:number,m:PBRMaterial,id?:string)=>{const b=MeshBuilder.CreateBox(name,{width,height,depth},scene);b.parent=parent;b.position.set(x,y,z);b.material=m;b.isPickable=Boolean(id);if(id)b.metadata={id,node:parent};return b;};
   const xx=(x:number,width:number)=>(x+width/2)*s-w/2,yy=(y:number,height:number)=>h/2-(y+height/2)*s;
   const shell=new TransformNode('shell',scene);shell.parent=root;
@@ -55,16 +58,18 @@ export function PanelBabylonViewport(props:Props){
   if(props.step!=='door')for(const r of props.layout.structures){
    const node=new TransformNode(r.id,scene);node.parent=root;const x=xx(r.x,r.width),y=yy(r.y,r.height),rw=r.width*s,rh=r.height*s,dep=structureNominalDepth(r)*s,z=d/2-t*3-dep/2,horizontal=rw>=rh,L=horizontal?rw:rh,B=horizontal?rh:rw;
    const part=(name:string,a:number,b:number,c:number,l:number,wide:number,depth:number,m:PBRMaterial)=>box(node,name,x+(horizontal?a:b),y+(horizontal?b:a),z+c,horizontal?l:wide,horizontal?wide:l,depth,m,r.id);
-   const m=props.selected===r.id?green:r.kind==='rail'?steel:plastic;
+   const m=r.kind==='rail'?steel:plastic;
    if(r.kind==='rail'){part('DIN web',0,0,dep*.3,L,B*.68,dep*.25,m);for(const side of [-1,1]){part('DIN flange',0,side*B*.33,0,L,B*.1,dep,m);part('DIN lip',0,side*B*.43,-dep*.4,L,B*.14,dep*.2,m);}}
    else{part('duct base',0,0,dep*.4,L,B,dep*.2,m);const n=Math.min(100,Math.max(3,Math.floor(L/(12*s))));for(const side of [-1,1])for(let i=0;i<n;i++)part('slotted finger',-L/2+(i+.5)*L/n,side*B*.43,0,L/n*.6,B*.14,dep,m);part('cover',0,0,-dep*.48,L,B*.65,dep*.08,m);}
   }
-  for(const [id,p] of Object.entries(props.layout.placements).slice(0,500)){const line=props.lines.find(l=>l.id===id);if(!line)continue;const onDoor=isDoorLine(props.spec,id);if(props.step==='door'&&!onDoor||props.step==='interior'&&onDoor)continue;const node=new TransformNode(id,scene);node.parent=onDoor?door:root;const pw=(p.width??size.width/20)*s,ph=(p.height??size.height/15)*s,dep=Math.min(pw,ph)*.65,x=xx(p.x,p.width??size.width/20)+(onDoor&&props.step==='preview'?w/2:0),y=yy(p.y,p.height??size.height/15),z=onDoor?-t-dep/2:d/2-t*3-dep/2,type=inferPanelType(line),m=props.selected===id?green:type==='safety_relay'?yellow:['plc','vfd','contactor'].includes(type)?black:white;
+  for(const [id,p] of Object.entries(props.layout.placements).slice(0,500)){const line=props.lines.find(l=>l.id===id);if(!line)continue;const onDoor=isDoorLine(props.spec,id);if(props.step==='door'&&!onDoor||props.step==='interior'&&onDoor)continue;const node=new TransformNode(id,scene);node.parent=onDoor?door:root;const modelId=modelKey(line),model=modelId?props.models?.[modelId]:undefined,wm=p.width??model?.sizeMm[0]??size.width/20,hm=p.height??model?.sizeMm[1]??size.height/15,pw=wm*s,ph=hm*s,scale=model?s*Math.min(wm/model.sizeMm[0],hm/model.sizeMm[1]):s,dep=model?model.sizeMm[2]*scale:Math.min(pw,ph)*.65,x=xx(p.x,wm)+(onDoor&&props.step==='preview'?w/2:0),y=yy(p.y,hm),z=onDoor?-t-dep/2:d/2-t*3-dep/2,type=inferPanelType(line),m=type==='safety_relay'?yellow:['plc','vfd','contactor'].includes(type)?black:white;
+   if(model){attachCadGeometry(model,scene,node,id,scale,x,y,z);continue;}
    box(node,'device',x,y,z,pw,ph,dep,m,id);box(node,'face',x,y,z-dep/2,pw*.72,ph*.4,dep*.07,type==='contactor'?white:black,id);
    for(const side of [-1,1])for(let i=0;i<3;i++)box(node,'terminal',x+(i-1)*pw*.24,y+side*ph*.38,z-dep/2,pw*.16,ph*.09,dep*.12,steel,id);
   }
   const fit=()=>{const ratio=Math.max(.1,engine.getRenderWidth()/Math.max(1,engine.getRenderHeight())),half=Math.max(h*.58,w*.58/ratio);camera.orthoTop=half;camera.orthoBottom=-half;camera.orthoLeft=-half*ratio;camera.orthoRight=half*ratio;};fit();const resize=engine.onResizeObservable.add(fit);
-  return()=>{engine.onResizeObservable.remove(resize);for(const n of root.getChildren())n.dispose(false,false);for(const m of mats)m.dispose();};
- },[props.spec,props.layout,props.lines,props.step,props.selected,props.angle]);
+  return()=>{engine.onResizeObservable.remove(resize);for(const n of root.getChildren())n.dispose(false,true);for(const m of mats)m.dispose();};
+ },[props.spec,props.layout,props.lines,props.step,props.models,props.angle]);
+ useEffect(()=>{const root=runtime.current?.root;if(!root)return;for(const mesh of root.getChildMeshes()){mesh.renderOutline=Boolean(props.selected&&mesh.metadata?.id===props.selected);if(mesh.renderOutline){mesh.outlineColor=Color3.FromHexString('#16865B');mesh.outlineWidth=.001;}}},[props.selected,props.spec,props.layout,props.lines,props.step,props.models,props.angle]);
  return <div className="pb-viewport">{error&&<p role="alert">{error}</p>}<canvas ref={canvas} aria-label="Editor tridimensional do quadro elétrico" tabIndex={0}/></div>;
 }
