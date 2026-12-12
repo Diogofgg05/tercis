@@ -1,0 +1,12 @@
+{
+  "engine": "PostgreSQL 18.7 (PGlite 0.5.17) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "migrations": 90,
+  "checks": [
+    "onboarding_smoke",
+    "portal_visibility_smoke",
+    "panel_workspace",
+    "panel_configurator",
+    "panel_cad_assembly"
+  ],
+  "remoteWrites": false
+}

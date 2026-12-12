@@ -1,0 +1,137 @@
+{
+  "sourceFiles": 220,
+  "sharedSourceFiles": 4,
+  "largestFiles": [
+    {
+      "file": "src/App.tsx",
+      "lines": 983
+    },
+    {
+      "file": "src/views/CompaniesView.tsx",
+      "lines": 539
+    },
+    {
+      "file": "src/views/BudgetEditor.tsx",
+      "lines": 516
+    },
+    {
+      "file": "src/views/CatalogView.tsx",
+      "lines": 467
+    },
+    {
+      "file": "src/components/BudgetAttachments.tsx",
+      "lines": 403
+    },
+    {
+      "file": "src/views/TeamView.tsx",
+      "lines": 379
+    },
+    {
+      "file": "src/views/ChatView.tsx",
+      "lines": 371
+    },
+    {
+      "file": "src/components/BusinessLinksPanel.tsx",
+      "lines": 328
+    },
+    {
+      "file": "src/types.ts",
+      "lines": 309
+    },
+    {
+      "file": "src/views/SettingsView.tsx",
+      "lines": 286
+    },
+    {
+      "file": "src/components/CallProvider.tsx",
+      "lines": 266
+    },
+    {
+      "file": "src/views/chat/DirectChatView.tsx",
+      "lines": 256
+    },
+    {
+      "file": "src/components/Sidebar.tsx",
+      "lines": 246
+    },
+    {
+      "file": "src/views/BudgetDetail.tsx",
+      "lines": 214
+    },
+    {
+      "file": "src/views/BudgetList.tsx",
+      "lines": 211
+    },
+    {
+      "file": "src/auth/AuthContext.tsx",
+      "lines": 210
+    },
+    {
+      "file": "src/demoData.ts",
+      "lines": 203
+    },
+    {
+      "file": "src/components/QuotePanels.tsx",
+      "lines": 174
+    },
+    {
+      "file": "src/views/AccessView.tsx",
+      "lines": 166
+    },
+    {
+      "file": "src/hooks/useBudgetFeed.ts",
+      "lines": 155
+    },
+    {
+      "file": "src/quotation/panelVisual.ts",
+      "lines": 143
+    },
+    {
+      "file": "src/quotation/PanelBabylonViewport.tsx",
+      "lines": 142
+    },
+    {
+      "file": "supabase/functions/_shared/decimal.ts",
+      "lines": 142
+    },
+    {
+      "file": "src/components/BudgetPhotoGallery.tsx",
+      "lines": 140
+    },
+    {
+      "file": "src/components/MFASettings.tsx",
+      "lines": 138
+    }
+  ],
+  "runtimeCycleGroups": [],
+  "allImportCycleGroups": [],
+  "exactDuplicateFiles": [],
+  "notReachableFromMain": [
+    "src/design/ProjectScene.tsx",
+    "src/excel.ts",
+    "src/lib/quoteMetrics.ts",
+    "src/quotation/PanelAutoLayout.tsx",
+    "src/quotation/PanelCadCanvas.tsx",
+    "src/quotation/PanelCadShell.tsx",
+    "src/quotation/PanelCadThree.tsx",
+    "src/quotation/PanelLayoutEditor.tsx",
+    "src/quotation/QuoteMetrics.tsx",
+    "src/quotation/panelDeviceArtwork.ts",
+    "src/storage.ts",
+    "src/vite-env.d.ts"
+  ],
+  "dependenciesNotImportedInScannedSource": [
+    "@jscad/modeling",
+    "immer",
+    "konva",
+    "makerjs",
+    "occt-import-js"
+  ],
+  "unresolvedRelativeImports": [],
+  "limits": [
+    "Static literal imports only, no alias/plugin resolution or dynamic expressions.",
+    "Exact duplicate hashes do not identify semantic duplication.",
+    "Unreachable files and unreferenced packages may be used by tooling, CSS, tests or external consumers; do not remove automatically.",
+    "Cycle groups are candidates for review, not proof of runtime failure."
+  ]
+}

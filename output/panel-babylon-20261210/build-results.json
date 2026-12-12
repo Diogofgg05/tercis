@@ -1,0 +1,422 @@
+{
+  "command": "npm.cmd run build",
+  "status": "passed",
+  "release": {
+    "version": "0.30.0-rc.4",
+    "generatedAt": "2026-12-12T11:30:30.174Z",
+    "branch": "feat/electrical-panel-configurator-20261206",
+    "baseCommit": "04993894f005d79552d4a6f3e54690a7ce15e2bb",
+    "uncommitted": true,
+    "sourceSha256": "03dd7208d0625f1b57dadc5c5103d88ac3631c4ca93b0cce5341abf5eb1922c5",
+    "migrationCount": 90,
+    "migrations": [
+      {
+        "file": "20260604122545_create_app_schema.sql",
+        "sha256": "8f23f64741383fb0f88d0c00bb24a66d8ffb02ad4268a44fc20d5aa171c1159f"
+      },
+      {
+        "file": "20260629183000_platform_workflow_foundation.sql",
+        "sha256": "761bbd15e33ea71463d9e6b981a27cf77914852e27b88b2fa0b33b9be6345d51"
+      },
+      {
+        "file": "20261117112500_atomic_budget_save.sql",
+        "sha256": "27a8a56e83de973f73197e35ceb815a9a24af105efd27bc775a679190fd74963"
+      },
+      {
+        "file": "20261117114500_profiles_and_privilege_guard.sql",
+        "sha256": "d9e28df94fefe910cbad802108ce40db3b6c537242f418756241fc7c46cd8d83"
+      },
+      {
+        "file": "20261117123000_secure_onboarding.sql",
+        "sha256": "eeb5860e253bce0a26747f9c246409537ce38552d93e6a545e51e55bc9c8be20"
+      },
+      {
+        "file": "20261117133500_client_portal_visibility.sql",
+        "sha256": "b19f53de965b22986cebd60ead7a45e2e1b1d95b8811302713008d8202d7f8d8"
+      },
+      {
+        "file": "20261117135000_company_scope_boundaries.sql",
+        "sha256": "b9d275c14c3a1d43670612c73886ceae25c50c280e6cedc4b3499340423d7e3d"
+      },
+      {
+        "file": "20261117150000_provision_team.sql",
+        "sha256": "0192269b75e518521c6b842ea3b2c57e700d6afc9174e9d1b93faf462efc670e"
+      },
+      {
+        "file": "20261117153000_budget_status_transitions.sql",
+        "sha256": "df06a7042ba1236fc12b8cd43e21e0edd1cd98927f0fbf9df4825d6e2929ca62"
+      },
+      {
+        "file": "20261117161500_client_safe_feeds.sql",
+        "sha256": "abcc59806760e9c19031d37d4eaf03d02fc79ba6fece88333ad914a9176cba5a"
+      },
+      {
+        "file": "20261117163000_companies_write_guard.sql",
+        "sha256": "b59d95306baf039837d77f9f708a173787efec55aebd6e3411d7afc5bafc7fdb"
+      },
+      {
+        "file": "20261117170000_customer_company_access.sql",
+        "sha256": "55cc5dc7de9b4035eab5b4be51d803ca741e3f5a251a82d718da9446d2f8a22b"
+      },
+      {
+        "file": "20261117174000_budget_commercial_write_guards.sql",
+        "sha256": "e9522111a38b2e793daa20f084068474339d41d9340e3adce7a422a9593a6c1e"
+      },
+      {
+        "file": "20261117175500_budget_submission_customer_check.sql",
+        "sha256": "8302da606831d4761e10de0cb1edcd53cf6009a0aabc3e8d37943844205d1196"
+      },
+      {
+        "file": "20261117181500_budget_initial_status_guard.sql",
+        "sha256": "580388ab9b6071aab47dcd2cdfb283f4208eda54dbd24977bbcbaaffe189d24a"
+      },
+      {
+        "file": "20261117183000_budget_audit_version_consistency.sql",
+        "sha256": "831914787ec58e383052e765e245a0354f1e0bff63d0e61ddbabe2e28cbfdc78"
+      },
+      {
+        "file": "20261117185000_catalog_cost_privacy.sql",
+        "sha256": "7cf8e7871d3850def118c3b97670daf55661ea48d81456a21a175fb52cefd0a7"
+      },
+      {
+        "file": "20261117190000_quote_privacy_and_profile_policy_fix.sql",
+        "sha256": "7abe638837d35a2ccb4098f64246dd974422083acb4d4db4a1a0dd739bdabc4a"
+      },
+      {
+        "file": "20261117193000_organization_isolation.sql",
+        "sha256": "ca910e119cc93c609f4c8246a55b68049a049bd70a08eed12414773cea4d01c6"
+      },
+      {
+        "file": "20261117194000_secure_organization_invitations.sql",
+        "sha256": "48908f0a30e06acb522aa6c4e1b728f0e4ac8d0f53eeb74b3225eb5ca039e053"
+      },
+      {
+        "file": "20261117195000_administrator_mfa_enforcement.sql",
+        "sha256": "eb10e2d05af2e305d009a71795792486b6d72a4887027c90ed1a00d0ca2bcf1b"
+      },
+      {
+        "file": "20261117200000_protect_sent_quotes_from_deletion.sql",
+        "sha256": "6211b4ce6243a86cf33bb7e8e6ad3bc3245126b57db1af0f1c775cde1ee6210d"
+      },
+      {
+        "file": "20261117201000_quote_submission_validation.sql",
+        "sha256": "d39d32aa61bf2d9c3d20417e24b6dd6245e9c54375a0202e03c28b6d73a44386"
+      },
+      {
+        "file": "20261117202000_sent_quote_snapshots_and_tenant_refs.sql",
+        "sha256": "e3396014254b24dd8649932bd308d4500b1e0b67ba2eb14716c841d131b82ba1"
+      },
+      {
+        "file": "20261117203000_client_published_snapshots_only.sql",
+        "sha256": "70e525bd66976c62aefd8b52f8fd61f9ad16e002648b9fc816a2c1714fc01f11"
+      },
+      {
+        "file": "20261117204000_guard_client_reply_current_publication.sql",
+        "sha256": "a9640350d4fc1247d0e2d38b9e12da4c62435aae06ca95f13925e4085685cd1d"
+      },
+      {
+        "file": "20261117205000_admin_submission_requires_mfa.sql",
+        "sha256": "dbb5ea15f7f72b9365a9abf512ceeb319d913366d041984c24fec3ef4dad3610"
+      },
+      {
+        "file": "20261117206000_scoped_team_delegation.sql",
+        "sha256": "5c33736fe05ca67b9ebbc1ec1ef748714696520826e4dddf2b9981e61f3b7abc"
+      },
+      {
+        "file": "20261117207000_atomic_save_returns_version.sql",
+        "sha256": "78f1dd394404bc128eaee45a76ac87108da3cddc5bdc629fff86f41ea1a6ec87"
+      },
+      {
+        "file": "20261117208000_catalog_integrity_per_tenant.sql",
+        "sha256": "0b534f2629034e2a57ac21724de45022e2f2d8060850e592abd77410a56cb163"
+      },
+      {
+        "file": "20261117209000_private_attachment_storage.sql",
+        "sha256": "15464535d3cbe471b614b39bc51bad983a810b4702de04b3e06ac8f51d0b8951"
+      },
+      {
+        "file": "20261117210000_reversible_quote_archive.sql",
+        "sha256": "35a64b44a18207bc52f083dfe2213a71c21db5484ee93c45fc5bfc29c3efca03"
+      },
+      {
+        "file": "20261117211000_quote_email_delivery_outbox.sql",
+        "sha256": "a7f4828db22cc061b889b16dd3e52f10e5c266d0df05ca963375cc69eb275597"
+      },
+      {
+        "file": "20261117212000_delivery_webhook_race_fix.sql",
+        "sha256": "b18593f3da3b808320710390d3d9cbe60694c59ad3a424722dc83939b5df1fb8"
+      },
+      {
+        "file": "20261117213000_attachment_orphan_inventory.sql",
+        "sha256": "f5a596753753769e4e32e4a82262d042ef130df3838c8d9c9ef4d22872281ddc"
+      },
+      {
+        "file": "20261117214000_attachment_antivirus_quarantine.sql",
+        "sha256": "22ae1b860aa198dd8f1220d780e23750ab6d26c428fbab9cb32cde864c5a6266"
+      },
+      {
+        "file": "20261117215000_catalog_search_page.sql",
+        "sha256": "264de5dfc2901f291edda14df68dd1fa9a9b95a51f179b32f20206040f24a168"
+      },
+      {
+        "file": "20261117216000_operational_health_aggregates.sql",
+        "sha256": "236f57d7f75ee1a179fd2ae854b8c2f7af21882728bcbdcbdd2a801db289f8fe"
+      },
+      {
+        "file": "20261117217000_storage_upload_quarantine_compatibility.sql",
+        "sha256": "14650a8bba1b7640b9cf610b54a3580a25124cc096233af8a22f2c3bcfe790ef"
+      },
+      {
+        "file": "20261117218000_server_budget_search.sql",
+        "sha256": "33baa91e14eaa0035a12bf38a3289ecf5539b78ec6cc4dbd28af83680b4a5913"
+      },
+      {
+        "file": "20261117219000_confirm_email_recipient.sql",
+        "sha256": "bccd242e0f37799f5daa640bbb2f94db984a9cf34e56bd2fb5f4dec9f9460629"
+      },
+      {
+        "file": "20261117220000_server_dashboard_kpis.sql",
+        "sha256": "7e581528a8e446a39aa5fd0bdec422ab636a7341e8a3dac9c4c6556628a00f8f"
+      },
+      {
+        "file": "20261117221000_company_budget_counts.sql",
+        "sha256": "ff81d12ef659a4f4eb6c5f2ffc358b153b67b003e53118daf1831619acc3e4e6"
+      },
+      {
+        "file": "20261117222000_complete_server_reports.sql",
+        "sha256": "17f363912e2f24570b5bed397ea443c0fc14dd982f5a8492aef92e6a0ab00e0f"
+      },
+      {
+        "file": "20261117223000_secure_internal_messages.sql",
+        "sha256": "f8b59c24e8409854d0d27bcc712c12de38b784ea0289a27c2ab4470477ff6749"
+      },
+      {
+        "file": "20261117224000_revoke_organization_invites.sql",
+        "sha256": "b84b0ee2bc1a4edc39e9bff60dffd98e625980ea0b934f469d9aeb10ff8ede46"
+      },
+      {
+        "file": "20261117225000_catalog_purchase_price_history.sql",
+        "sha256": "27603a309e0c868e9a7062508d6e714f97d9c0aaa6d2bff7b60d705e33deb45d"
+      },
+      {
+        "file": "20261117226000_safe_catalog_batch_import.sql",
+        "sha256": "9c6c6f8c3673bd5174415ad17f8d25a9cfd489f8538c03e8936e390e8bc7b5c1"
+      },
+      {
+        "file": "20261117227000_complete_server_csv_export.sql",
+        "sha256": "93a82856609117b84750ba1d0237487c3e86f98e7816373559ad21ccf048f817"
+      },
+      {
+        "file": "20261117228000_atomic_tenant_quote_references.sql",
+        "sha256": "d46bdde28173e51c60e0a0ff80d07113bc4b0d8a1dbc527fd22d2e33f91634f1"
+      },
+      {
+        "file": "20261117229000_stable_budget_cursor.sql",
+        "sha256": "218107a01d2f486dd229e8de37d9fb73fbb8f40c64fac8de00ea1910697de3ef"
+      },
+      {
+        "file": "20261117230000_immutable_scanned_objects_and_attempt_tokens.sql",
+        "sha256": "a269c0a917ff2fb02d47d4165d214aae24194098f9622f2df70247739760205b"
+      },
+      {
+        "file": "20261117231000_consent_based_intercompany_links.sql",
+        "sha256": "72c0d1ffa9ccff97026c8dfc33372167ec555ccad469734a8ea42725ab4acd93"
+      },
+      {
+        "file": "20261118193401_direct_messaging_calls_and_media.sql",
+        "sha256": "df479ce3a81114a1ced14a8dce331b658e69645f762547e2606b114d9395cb63"
+      },
+      {
+        "file": "20261118194834_company_logo_uploads.sql",
+        "sha256": "4427b8cdaed1049284c1a811d6d9d5f4bca76b914a4ff88171f07b536a94f59e"
+      },
+      {
+        "file": "20261118195410_qualify_company_logo_object_paths.sql",
+        "sha256": "69303318208459c48aee7549bea2d5f0b498555558a9be706bb0b361b25ca737"
+      },
+      {
+        "file": "20261118200411_catalog_sources_and_trickle_ice.sql",
+        "sha256": "4f97387c5ba8d762141775cf5ed5c581e0981defbc5594e8a0b96f59b3d37afc"
+      },
+      {
+        "file": "20261118201835_clearly_labeled_example_records.sql",
+        "sha256": "29f3e7cd8d654ea147ea1ed670e8358b37139f425f324db7fc4ea77b33691f98"
+      },
+      {
+        "file": "20261118203900_product_details_and_team_invitation_directory.sql",
+        "sha256": "b83b5320d7969d5779686f459d4fff2b926e851c8dab5151827bbfec2116a1df"
+      },
+      {
+        "file": "20261118213604_direct_message_reads_and_call_sync.sql",
+        "sha256": "ef3285aa39945ed2c5a041bcb73f124dfdfe7a77bc43174630c6bca2b20c88b1"
+      },
+      {
+        "file": "20261119122606_platform_owner_and_company_managed_accounts.sql",
+        "sha256": "df6df0f9961172d0f56df257b969dfe6544be844c6be6dbd76ef4e1d1eb6d804"
+      },
+      {
+        "file": "20261119122608_consent_based_personal_chat_contacts.sql",
+        "sha256": "c2adea03301594312730444086d693bde265db4478824652ba20014d7ab0bc8a"
+      },
+      {
+        "file": "20261119124926_protect_platform_owner_profile.sql",
+        "sha256": "78ec6a6b210666dd10be4a70f1900fa96a58c2ab939d2cd0c2c0eded4687a497"
+      },
+      {
+        "file": "20261119131123_platform_pages_and_scoped_team.sql",
+        "sha256": "308f791f2f8b809c8fa68e56447e0b8f07670858c42c2975e3f99000bcdf2f28"
+      },
+      {
+        "file": "20261119140622_harden_trigger_functions_and_search_path.sql",
+        "sha256": "0ada25b2f7331af8d09fdcd3433c20bf6a183e1167ba054f970338827f1c37a9"
+      },
+      {
+        "file": "20261120194218_optimize_rls_statement_identity.sql",
+        "sha256": "220781c4c026caf606c4d0e13b249b361eca9de3eefde645f69b41099ef505e0"
+      },
+      {
+        "file": "20261121112428_account_approval_directory.sql",
+        "sha256": "3382b3b8dd3476de27faf6df26cd6caa18c98cefa2e4ea1189e99463fb9c7ec9"
+      },
+      {
+        "file": "20261121112859_quote_commercial_document.sql",
+        "sha256": "696bb19c820713afe40b7c7a9c2f0a5aea7ccdf492dfb099a0a7e69176b84d8b"
+      },
+      {
+        "file": "20261123184224_conversation_preview_batch.sql",
+        "sha256": "9816168b5c737d14aa9f20d59929573040e4c313c7737de31404f39a84cfb59f"
+      },
+      {
+        "file": "20261123212503_organization_commercial_identity.sql",
+        "sha256": "4df6fccfa39fea35121ea0c864c457828d8cb5801c0ad2ff073667790d60b098"
+      },
+      {
+        "file": "20261124132347_dashboard_budget_workspace.sql",
+        "sha256": "97fa322b6134485ef8963a5e2a6bee764251c9b8c6d14cb554c342b24fe3728b"
+      },
+      {
+        "file": "20261124183352_quote_response_history.sql",
+        "sha256": "46c125b8450fc0016058d54db3cafc8575b23f24afc5b4e73077b4771b9ba862"
+      },
+      {
+        "file": "20261124201815_quote_panels_serial_numbers.sql",
+        "sha256": "fe77a5c21e02b85a44eec4003a54e156cb5eccefb48b92ac1be04db8c8fec570"
+      },
+      {
+        "file": "20261126182434_crm_catalog_filters.sql",
+        "sha256": "16b45b4d5e1a5253f77cf5824b4f95dbd7049135955bd065c66d9c3b033d7b7e"
+      },
+      {
+        "file": "20261126184431_catalog_browse_all_brands.sql",
+        "sha256": "83515929e6a1d0d9cdab2b941f14bf1737ce1774fedee2367d1fbbd341eb1faa"
+      },
+      {
+        "file": "20261126191443_communication_team_reports.sql",
+        "sha256": "abeea13586121bd5f9b47ff0b912810fae564d56e580d50f84cfee2f344076bb"
+      },
+      {
+        "file": "20261126194736_crm_contacts_tasks_merge_catalog_quality.sql",
+        "sha256": "36b73992ffe785373e28e39e81343b9eb41331d2d618107b7a58b36e45a81cbc"
+      },
+      {
+        "file": "20261128104609_quote_financial_consistency.sql",
+        "sha256": "74f98267b2d57fef18668ac3e1918f6f2d920b9b9ef9f9cfb03a491ceae0984b"
+      },
+      {
+        "file": "20261128121428_portal_pagination_and_literal_search.sql",
+        "sha256": "8717721762a448974fe42a82e7c59e9d1808db7170537464a174682883d270de"
+      },
+      {
+        "file": "20261202211516_quotation_studio_3.sql",
+        "sha256": "53194a41c5d83c15e497ab25736b9b6d4043aac1878c98354852879596e0f6b9"
+      },
+      {
+        "file": "20261203185815_quote_numeric_input_contract.sql",
+        "sha256": "6cc676c6a3df10cd8c0580c09a745a675bb9cf07926c22c12828d584824d0457"
+      },
+      {
+        "file": "20261203233214_industrial_quote_scale.sql",
+        "sha256": "5ce2898c7947573ed3dab3739c703396b0e4e806828a48473259ae17976b70f5"
+      },
+      {
+        "file": "20261203234033_full_quote_templates.sql",
+        "sha256": "89f5cf76e8599b48ef26dfd181cd02b63ffa2e7556d88ea8e64ac20f335e7656"
+      },
+      {
+        "file": "20261204130056_industrial_commercial_composition.sql",
+        "sha256": "55036522f281fe068396ea47d97550d0a5f0a8a08a5093902d02a4da1aff5d1d"
+      },
+      {
+        "file": "20261204160734_industrial_panel_workspace.sql",
+        "sha256": "02bd0ba765118d36be6933989a8e05a79777879442a704817880bec6e13fc232"
+      },
+      {
+        "file": "20261205140153_audit_organization_read_authority.sql",
+        "sha256": "baa62ac4e7010f0cc5b70204a45c7916a46a3201b2d482b52ae0f6bf4673e808"
+      },
+      {
+        "file": "20261205210101_advanced_industrial_engine.sql",
+        "sha256": "56e2a273bbce50c837fba1f6b6fa583e93c2e329896b8e37fdfce5fecc395199"
+      },
+      {
+        "file": "20261206143922_commercial_operations_center.sql",
+        "sha256": "9e6bcca9d8900084a837410e52648e384d8af2ede5a682163246c44367c31e0b"
+      },
+      {
+        "file": "20261206202356_industrial_panel_configurator.sql",
+        "sha256": "3aedc30ba948c280d82b350c203291c67f328ed5971228f6e2564cf99c66d560"
+      },
+      {
+        "file": "20261210214010_panel_cad_assembly.sql",
+        "sha256": "e286cf375b13220539518697d997d039d30d1a1817507b873fdc6d37f0851204"
+      }
+    ],
+    "database": {
+      "status": "not-verified",
+      "matched": 0,
+      "localOnly": [],
+      "remoteOnly": []
+    }
+  },
+  "cadAssets": [
+    {
+      "name": "occt-import-js-BhHfLpto.wasm",
+      "bytes": 7604031,
+      "gzipBytes": 3114121
+    },
+    {
+      "name": "occt-import-js-CR14qC8x.js",
+      "bytes": 96871,
+      "gzipBytes": 26911
+    },
+    {
+      "name": "panelBabylonImport-DHZyFocg.js",
+      "bytes": 227414,
+      "gzipBytes": 62551
+    },
+    {
+      "name": "PanelBabylonViewport-CMoTf1B0.js",
+      "bytes": 252648,
+      "gzipBytes": 65274
+    },
+    {
+      "name": "pbrMaterial-BLMk8DEB.js",
+      "bytes": 987256,
+      "gzipBytes": 248599
+    }
+  ],
+  "noticesIncluded": true,
+  "licenses": [
+    "babylonjs-Apache-2.0.md",
+    "babylonjs-NOTICE.md",
+    "occt-import-js-LGPL-2.1.md",
+    "quickselect-ISC.txt",
+    "rbush-MIT.txt",
+    "three-MIT.txt",
+    "zustand-MIT.txt"
+  ],
+  "notes": [
+    "Build reports chunks above 500 kB; CAD renderer, import bridge and WASM remain lazy assets.",
+    "Database deployment has not been verified or performed."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "Production UI with isolated synthetic API, real Edge/WebGL. Does not certify deployed Supabase RLS.",
+  "checks": [
+    "New quote and panel open the single Babylon workspace without a modal or legacy engine",
+    "Cabinet regenerates automatically from dimensions and keeps a versioned millimetre document",
+    "Click-to-place DIN rail writes an independent physical instance",
+    "Native HTML drag-and-drop places a second rail and Delete removes only the physical instance",
+    "40 × 80 duct places and resizes with native Babylon pointer handles",
+    "Rotation, undo and redo change the saved document",
+    "An explicitly declared generic DIN device snaps to the rail",
+    "Moving a rail carries its mounted components with the same delta",
+    "Duplicating a mounted assembly creates new IDs and remaps the parent without adding commercial lines",
+    "Mouse marquee selects multiple physical objects without altering the assembly document",
+    "Existing GLB preview remains accessible, renders real triangle geometry and does not change commercial data",
+    "Door uses a separate orthographic mounting surface",
+    "Final 3D contains the shared assembly and an articulated door",
+    "Closing and reopening preserves all physical identities, geometry and mounting relationships",
+    "Out-of-bounds placement is blocked and Escape cancels the ghost",
+    "Desktop and narrow viewports retain a visible canvas without page overflow"
+  ],
+  "pageErrors": []
+}

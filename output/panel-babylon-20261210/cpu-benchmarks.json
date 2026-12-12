@@ -1,0 +1,34 @@
+{
+  "scope": "Measured CPU spatial-index build and 500 placement queries per size. Does not measure rendering or electrical engineering.",
+  "node": "v26.13.1",
+  "results": [
+    {
+      "components": 100,
+      "indexBuildMs": 1.8148999999999944,
+      "queryP50Ms": 0.004900000000020555,
+      "queryP95Ms": 0.019399999999990314,
+      "queryMaxMs": 3.0978000000000065
+    },
+    {
+      "components": 250,
+      "indexBuildMs": 0.34890000000001464,
+      "queryP50Ms": 0.0037999999999840384,
+      "queryP95Ms": 0.013999999999981583,
+      "queryMaxMs": 0.8195999999999799
+    },
+    {
+      "components": 500,
+      "indexBuildMs": 0.34039999999998827,
+      "queryP50Ms": 0.004599999999982174,
+      "queryP95Ms": 0.00929999999999609,
+      "queryMaxMs": 2.3075000000000045
+    },
+    {
+      "components": 1000,
+      "indexBuildMs": 2.2908999999999935,
+      "queryP50Ms": 0.008800000000007913,
+      "queryP95Ms": 0.019800000000003593,
+      "queryMaxMs": 0.35479999999998313
+    }
+  ]
+}
