@@ -399,6 +399,7 @@ jobs:
       - name: Verify notification refresh and concurrent quote navigation
         run: |
           node tests/e2e/build-notification-fixture.mjs
+          python tests/e2e/panel_babylon.py
           python tests/e2e/full_audit_regressions.py
           python tests/e2e/dashboard_workspace.py
           python tests/e2e/quotes_workspace.py
@@ -661,6 +662,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/commercial_operations.sql
       - name: Verify panel geometry, ownership, private documents and financial integrity
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_configurator.sql
+      - name: Verify CAD physical instances, parent integrity, revisions and tenant isolation
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/panel_cad_assembly.sql
       - name: Prove encrypted runner local PostgreSQL dump can be restored
         run: bash scripts/verify-backup-restore.sh
       - name: Exercise 30 concurrent tenant RLS readers on isolated PostgreSQL

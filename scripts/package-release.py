@@ -39,7 +39,7 @@ def package(output):
     if {k:v for k,v in release.items() if k!='generatedAt'}!={k:v for k,v in current.items() if k!='generatedAt'}:raise ValueError('Build manifest differs from current source manifest; rebuild')
     raw=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
     roots={'src','data','scripts','tests','supabase','.github','docs'}
-    config={'.gitignore','package.json','package-lock.json','index.html','vite.config.ts','tailwind.config.js','postcss.config.js','eslint.config.js','README.md'}
+    config={'.gitignore','package.json','package-lock.json','index.html','vite.config.ts','tailwind.config.js','postcss.config.js','eslint.config.js','README.md','THIRD_PARTY_NOTICES.md'}
     entries={}
     for name in raw:
         if not name:continue

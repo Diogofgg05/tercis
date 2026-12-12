@@ -1,5 +1,8 @@
 import {Mesh as ThreeMesh,Vector3,Color} from 'three';
-import {Mesh,VertexData,Color3,PBRMaterial} from '@babylonjs/core';
+import {Mesh} from '@babylonjs/core/Meshes/mesh';
+import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
+import {Color3} from '@babylonjs/core/Maths/math.color';
+import {PBRMaterial} from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import type {Scene,TransformNode} from '@babylonjs/core';
 import {importCadModel} from './panelCadImport';
 import type {CadModel} from './panelCadImport';

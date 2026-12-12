@@ -91,6 +91,7 @@ function AppInner() {
   const { profile, demoMode } = useAuth();
   const [view, setView] = useState<View>(()=>profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id?'platform':'dashboard');
   const [searchedCompany,setSearchedCompany]=useState<Company|null>(null);
+  const [cadActive,setCadActive]=useState(false);
   const [searchedProduct,setSearchedProduct]=useState<CatalogItem|null>(null);
   const companyWorkspace = !profile?.platform_admin || readPreference('tercis:open-company',true) === profile.organization_id;
   const {budgets,setBudgets,hasMoreBudgets,setHasMoreBudgets,budgetRequestRef,loadBudgets,budgetLoading,budgetLoadingMore,budgetError,budgetMoreError,budgetTotal,loadedFilterKey,budgetFailureKey,budgetUpdatedAt}=useBudgetFeed(profile,demoMode);
@@ -726,7 +727,7 @@ function AppInner() {
         setActiveBudget(candidate);setUnsaved(true);setAutosaveError('');setView('editor');return true;
       }}>
     <div className="tercis-app flex bg-canvas min-h-screen">
-      {!isEditor && (
+      {(!isEditor||cadActive) && (
         <Sidebar
           current={view}
           budgetCount={budgets.length}
@@ -816,6 +817,7 @@ function AppInner() {
         {view === 'platform' && profile?.platform_admin && <PlatformAdminView onWorkspace={(id,budgetId)=>{writePreference('tercis:open-company',id,true);if(budgetId)writePreference('tercis:open-budget',JSON.stringify({organization:id,id:budgetId}),true);if(id===profile.organization_id)performNavigation(budgetId?'budgets':'dashboard');}}/>}
         {view === 'editor' && activeBudget && (
           <BudgetEditor key={activeBudget.id+':'+editorRevision}
+            onCadActiveChange={setCadActive}
             budget={activeBudget}
             companies={companies}
             team={team}

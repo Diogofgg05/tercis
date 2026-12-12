@@ -94,6 +94,7 @@ const useBudgetCalculations = (items: BudgetItem[], budget: Budget) => {
 
 // ==================== COMPONENTE PRINCIPAL ====================
 interface BudgetEditorProps {
+  onCadActiveChange?:(active:boolean)=>void;
   notifications?:React.ReactNode;
   budget: SharedBudget;
   companies?: ExternalCompany[];
@@ -112,6 +113,7 @@ interface BudgetEditorProps {
 }
 
 export const BudgetEditor: React.FC<BudgetEditorProps> = ({
+  onCadActiveChange,
   notifications,
   budget: initialBudget,
   companies: externalCompanies,
@@ -138,6 +140,8 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
   const [documentTemplatesOpen,setDocumentTemplatesOpen]=useState(false);
   const [technicalItem,setTechnicalItem]=useState<BudgetItem|null>(null);
   const [selectedPanel,setSelectedPanel]=useState('');
+  const [designerPanel,setDesignerPanel]=useState('');
+  const consumeDesignerRequest=useCallback(()=>setDesignerPanel(''),[]);
   const [panelTarget,setPanelTarget]=useState<{id:string;kind:QuoteGroupKind}|null>(null);
   useEffect(()=>{const media=window.matchMedia('(min-width:1181px)'),collapse=(event:MediaQueryListEvent)=>{if(!event.matches)setRailOpen(false);};media.addEventListener('change',collapse);return()=>media.removeEventListener('change',collapse);},[]);
   const [previewOpen,setPreviewOpen]=useState(false);
@@ -414,7 +418,7 @@ export const BudgetEditor: React.FC<BudgetEditorProps> = ({
           {activeSection==='composition'&&<CommercialComposition budget={budget} onChange={replaceBudget} readOnly={readOnly}/>}
           {activeSection==='panels'&&studio.loading&&<p className="qs-notice" role="status">A verificar disponibilidade do configurador…</p>}
           {activeSection==='panels'&&!studio.loading&&!studio.panels&&<p className="qs-notice" role="status">O configurador técnico está indisponível neste ambiente: o servidor não confirmou o workspace industrial. A identificação dos quadros continua disponível. Confirme as migrações industrial_panel_workspace e industrial_panel_configurator no Supabase ligado antes de guardar uma configuração visual.</p>}
-          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onInspect={setTechnicalItem} team={externalTeam.filter(p=>p.active!==false).map(p=>({id:String(p.id??p.ID??''),name:p.full_name??p.nome_completo??p.name??p.nome??'Responsável'}))} onImport={id=>{setPanelTarget({id,kind:'materials'});setImportOpen(true);}} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
+          {activeSection==='panels'&&<div className="quote-data-stack qs-panel-workspace"><QuotePanels panels={budget.panels??[]} submission={validationMode==='submit'} onChange={value=>updateBudget('panels',value)} readOnly={readOnly} selectedId={currentPanelId} onSelect={setSelectedPanel} onOpenDesigner={id=>{setSelectedPanel(id);setDesignerPanel(id);}} specs={budget.studio?.panel_specs}/>{studio.panels&&<PanelSpecifications requestOpen={designerPanel===currentPanelId} onOpenConsumed={consumeDesignerRequest} onCadOpenChange={onCadActiveChange} key={currentPanelId} budget={budget} onChange={replaceBudget} selectedId={currentPanelId} onSelect={setSelectedPanel} readOnly={readOnly} showCosts={canSeeProfit} canSave={persisted&&!unsaved&&!saving} persistedBudget={persisted?initialBudget:undefined} onInspect={setTechnicalItem} team={externalTeam.filter(p=>p.active!==false).map(p=>({id:String(p.id??p.ID??''),name:p.full_name??p.nome_completo??p.name??p.nome??'Responsável'}))} onImport={id=>{setPanelTarget({id,kind:'materials'});setImportOpen(true);}} onCatalog={(id,kind)=>{setPanelTarget({id,kind});setActiveSection('items');}} onMaterials={(id,kind)=>{setPanelTarget({id,kind});setTemplateSelection(null);setSetsOpen(true);}}/>}</div>}
           {activeSection==='industrial'&&<div className="quote-data-stack"><IndustrialCosts budget={budget} onChange={replaceBudget} readOnly={readOnly}/><IndustrialGovernance budget={budget} persisted={persisted&&!unsaved&&!saving}/></div>}
           {activeSection==='costs'&&canSeeProfit&&<Profitability budget={budget} onApply={replaceBudget}/>}
           {activeSection==='history'&&<StudioHistory budget={budget} available={studio.available} demo={demoMode}/>}
