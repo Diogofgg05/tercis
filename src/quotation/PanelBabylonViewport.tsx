@@ -70,8 +70,8 @@ export function PanelBabylonViewport(props:Props){
   r.door?.setEnabled(props.surface!=='plate');
   const ids=new Set(doc.entities.map(e=>e.id));for(const [id,value] of r.roots)if(!ids.has(id)){value.mesh.dispose(false);r.roots.delete(id);}
   for(const entity of doc.entities){
-   const imported=props.models?.[entity.id],signature=JSON.stringify(entity)+':'+c.width+':'+c.height;let node=r.roots.get(entity.id);
-   if(!node||node.signature!==signature||node.model!==imported){node?.mesh.dispose(false);const mesh=imported?importedEntityGeometry(r.scene,entity,doc,imported):entityGeometry(r.scene,entity,doc);node={signature,mesh,model:imported};r.roots.set(entity.id,node);attachDrag(r,mesh,entity.id,latest);}
+   const detail=doc.entities.length>250&&!props.selected.includes(entity.id)?'compact':'full',imported=props.models?.[entity.id],signature=JSON.stringify(entity)+':'+c.width+':'+c.height+':'+detail;let node=r.roots.get(entity.id);
+   if(!node||node.signature!==signature||node.model!==imported){node?.mesh.dispose(false);const mesh=imported?importedEntityGeometry(r.scene,entity,doc,imported):entityGeometry(r.scene,entity,doc,detail);node={signature,mesh,model:imported};r.roots.set(entity.id,node);attachDrag(r,mesh,entity.id,latest);}
    const root=node.mesh;root.parent=null;const f=footprint(entity);root.position.set(entity.x+f.width/2-c.width/2,c.height/2-entity.y-f.height/2,0);
    if(entity.surface==='door'&&props.surface==='final'&&r.door){const leafIndex=c.doors==='double'&&entity.x+f.width/2>c.width/2?1:0,sign=c.doors==='double'?(leafIndex===0?1:-1):c.hinge==='left'?1:-1;root.parent=r.door.getChildTransformNodes(true).find(n=>n.name==='Folha '+leafIndex)??r.door;root.position.x+=sign*c.width/2;root.position.z=-4;}
    root.setEnabled(props.surface==='final'||entity.surface===props.surface);
@@ -84,7 +84,7 @@ export function PanelBabylonViewport(props:Props){
    for(let y=20;y<c.height-20;y+=step)lines.push([new Vector3(-c.width/2+20,c.height/2-y,-.5),new Vector3(c.width/2-20,c.height/2-y,-.5)]);
    const mesh=MeshBuilder.CreateLineSystem('Grelha mm',{lines},r.scene);mesh.color=new Color3(.41,.5,.5);mesh.alpha=.3;mesh.isPickable=false;r.grid=mesh;
   }}
- },[runtime,props.models,props.document,props.surface,props.doorAngle,props.readOnly,props.pending,props.pan,props.grid,props.showGrid]);
+ },[runtime,props.models,props.selected,props.document,props.surface,props.doorAngle,props.readOnly,props.pending,props.pan,props.grid,props.showGrid]);
  useEffect(()=>{if(runtime&&props.surface==='final')fit(runtime,latest.current.document);},[runtime,props.doorAngle,props.surface]);
  useEffect(()=>{
   if(!runtime)return;const r=runtime;r.highlight.removeAllMeshes();for(const value of r.roots.values())for(const mesh of value.mesh.getChildMeshes()){mesh.renderOutline=false;}for(const id of props.selected)for(const mesh of r.roots.get(id)?.mesh.getChildMeshes()??[]){if(mesh instanceof InstancedMesh){mesh.renderOutline=true;mesh.outlineColor=new Color3(.05,.6,.4);mesh.outlineWidth=1;}else if(mesh instanceof Mesh)r.highlight.addMesh(mesh,new Color3(.05,.6,.4));}
@@ -116,11 +116,11 @@ export function PanelBabylonViewport(props:Props){
 function setView(r:Runtime,view:CadView){const angles:Record<CadView,[number,number]>={front:[-Math.PI/2,Math.PI/2],back:[Math.PI/2,Math.PI/2],left:[-Math.PI,Math.PI/2],right:[0,Math.PI/2],top:[-Math.PI/2,.01],iso:[-Math.PI/2-.55,Math.PI/2-.3]};[r.camera.alpha,r.camera.beta]=angles[view];}
 function fit(r:Runtime,doc:CadDocument,rect?:{x:number;y:number;width:number;height:number}){
  const c=doc.cabinet,aspect=Math.max(.1,r.engine.getRenderWidth()/Math.max(1,r.engine.getRenderHeight())),w=rect?.width??c.width,h=rect?.height??c.height;let extent=Math.max(h,w/aspect)*.65;
- r.camera.setTarget(rect?new Vector3(rect.x+w/2-c.width/2,c.height/2-rect.y-h/2,0):Vector3.Zero());
+ r.camera.target.copyFrom(rect?new Vector3(rect.x+w/2-c.width/2,c.height/2-rect.y-h/2,0):Vector3.Zero());
  if(!rect){
   let min=new Vector3(Infinity,Infinity,Infinity),max=new Vector3(-Infinity,-Infinity,-Infinity);const points:Vector3[]=[];
   for(const mesh of r.scene.meshes)if(mesh.isEnabled()&&mesh.isVisible&&mesh.getTotalVertices()>0&&!mesh.name.startsWith('Redimensionar')&&mesh!==r.grid&&mesh.parent!==r.ghost){mesh.computeWorldMatrix(true);const bounds=mesh.getBoundingInfo().boundingBox;min=Vector3.Minimize(min,bounds.minimumWorld);max=Vector3.Maximize(max,bounds.maximumWorld);points.push(...bounds.vectorsWorld);}
-  if(Number.isFinite(min.x)){const center=min.add(max).scale(.5);r.camera.setTarget(center);const view=r.camera.getViewMatrix(true);let vw=0,vh=0;for(const p of points){const v=Vector3.TransformCoordinates(p,view);vw=Math.max(vw,Math.abs(v.x));vh=Math.max(vh,Math.abs(v.y));}extent=Math.max(vh,vw/aspect)*1.18;if(r.camera.mode===Camera.PERSPECTIVE_CAMERA){const fov=Math.min(r.camera.fov,2*Math.atan(Math.tan(r.camera.fov/2)*aspect));r.camera.radius=Math.max(100,Vector3.Distance(min,max)/2/Math.sin(fov/2)*1.08);}}
+  if(Number.isFinite(min.x)){const center=min.add(max).scale(.5);r.camera.target.copyFrom(center);const view=r.camera.getViewMatrix(true);let vw=0,vh=0;for(const p of points){const v=Vector3.TransformCoordinates(p,view);vw=Math.max(vw,Math.abs(v.x));vh=Math.max(vh,Math.abs(v.y));}extent=Math.max(vh,vw/aspect)*1.18;if(r.camera.mode===Camera.PERSPECTIVE_CAMERA){const fov=Math.min(r.camera.fov,2*Math.atan(Math.tan(r.camera.fov/2)*aspect));r.camera.radius=Math.max(100,Vector3.Distance(min,max)/2/Math.sin(fov/2)*1.08);}}
  }
  if(r.camera.mode===Camera.ORTHOGRAPHIC_CAMERA||rect)r.camera.radius=Math.max(100,extent/Math.tan(r.camera.fov/2)*1.5);
  r.camera.orthoTop=extent;r.camera.orthoBottom=-extent;r.camera.orthoLeft=-extent*aspect;r.camera.orthoRight=extent*aspect;

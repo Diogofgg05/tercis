@@ -1,0 +1,66 @@
+{
+  "scope": "Local headless Edge, isolated synthetic transport, real Babylon/WebGL; 3-second frame sample after 500ms warmup. Heap is JS only, not GPU memory.",
+  "browser": "159.0.4402.55",
+  "results": [
+    {
+      "components": 100,
+      "loadMs": 1016.58,
+      "selectionMs": 112.51,
+      "sampleMs": 3011.7999999523163,
+      "frames": 346,
+      "fps": 114.88146623463642,
+      "frameP95Ms": 20.5,
+      "meshes": 251,
+      "activeMeshes": 234,
+      "vertices": 168857,
+      "heapBytes": 70308546,
+      "webgl": 2,
+      "renderer": "WebKit WebGL"
+    },
+    {
+      "components": 250,
+      "loadMs": 961.99,
+      "selectionMs": 148.73,
+      "sampleMs": 3027.100000023842,
+      "frames": 305,
+      "fps": 100.75649961930488,
+      "frameP95Ms": 20.900000035762787,
+      "meshes": 551,
+      "activeMeshes": 534,
+      "vertices": 407295,
+      "heapBytes": 86934850,
+      "webgl": 2,
+      "renderer": "WebKit WebGL"
+    },
+    {
+      "components": 500,
+      "loadMs": 1198.94,
+      "selectionMs": 156.49,
+      "sampleMs": 3012.900000035763,
+      "frames": 241,
+      "fps": 79.98672419515434,
+      "frameP95Ms": 28.899999976158142,
+      "meshes": 1051,
+      "activeMeshes": 1034,
+      "vertices": 544421,
+      "heapBytes": 125454902,
+      "webgl": 2,
+      "renderer": "WebKit WebGL"
+    },
+    {
+      "components": 1000,
+      "loadMs": 1481.63,
+      "selectionMs": 217.76,
+      "sampleMs": 3016.2999999523163,
+      "frames": 161,
+      "fps": 53.376653516740774,
+      "frameP95Ms": 36.69999998807907,
+      "meshes": 2051,
+      "activeMeshes": 2034,
+      "vertices": 1081671,
+      "heapBytes": 193945868,
+      "webgl": 2,
+      "renderer": "WebKit WebGL"
+    }
+  ]
+}

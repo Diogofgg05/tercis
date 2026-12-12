@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "typecheck": "passed",
+  "lint": "passed",
+  "productionBuild": "passed; existing chunk size warning",
+  "frontend": {
+    "passed": 217,
+    "failed": 0
+  },
+  "assemblyBrowser": {
+    "groupsPassed": 16,
+    "pageErrors": []
+  },
+  "componentDesignBrowser": {
+    "renderedThumbnails": 25,
+    "cameraOrientationPreserved": true,
+    "pageErrors": []
+  },
+  "benchmark": "performance/browser-benchmarks.json",
+  "dependenciesAdded": []
+}

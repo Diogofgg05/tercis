@@ -115,3 +115,25 @@ Edge 158.0.4370.61, WebGL 2, headless, viewport 1600 × 1000, quatro categorias 
 Na primeira medição, 1000 peças produziam 32422 meshes, 11,27 FPS e aproximadamente 307 MB de heap. Fusão das peças por protótipo e instancing reduziram esse custo. Memória GPU não foi medida. O p95 de 500 consultas espaciais foi de 0,0198 ms para 1000 peças; trata-se apenas da consulta ao índice já construído. Os JSON contêm os valores sem arredondamento.
 
 `THIRD_PARTY_NOTICES.md`, licenças e NOTICE Babylon acompanham o build. A migração está preparada para revisão/staging e não foi aplicada remotamente.
+
+
+## Design dos componentes ? 12 de dezembro de 2026
+
+A geometria gen?rica passou a ter silhuetas pr?prias para disjuntores de 1?4 polos, contactores, rel?s auxiliares e de seguran?a, bornes, fontes, PLCs, variadores, HMI, bot?es e ventiladores. Foram acrescentados chanfros, po?os de liga??o, parafusos circulares, manetes por polo, indicadores, ventila??o, conectores e identifica??o frontal. O ecr? HMI e o visor do variador s?o ilustra??es est?ticas, sem telemetria nem comandos. Os modelos s?o originais e ilustrativos; n?o representam especifica??es oficiais de fabricantes.
+
+A biblioteca apresenta 25 miniaturas renderizadas a partir da mesma geometria da montagem. Carregam quando entram na ?rea vis?vel, usam cache limitado e um contexto WebGL tempor?rio partilhado, libertado no fim da fila. As pe?as continuam fundidas por prot?tipo e instanciadas. Acima de 250 inst?ncias, as pe?as n?o selecionadas usam geometria compacta; a sele??o recupera o detalhe completo sem recriar a cena. A focagem de pe?as preserva agora a orienta??o da c?mara.
+
+Ficheiros principais: `panelDeviceGeometry.ts`, `panelDeviceMesh.ts`, `panelBabylonGeometry.ts`, `PanelBabylonViewport.tsx`, `PanelBabylonWorkspace.tsx`, `PanelComponentThumbnail.tsx`, `panelComponentThumbnails.ts` e `panel-babylon.css`, em `src/quotation/`. Usam Babylon.js 8.0.0, React 18 e Canvas 2D existentes; nenhuma depend?ncia adicionada. Os testes usam Node/esbuild, Babylon NullEngine e Playwright/Edge.
+
+Valida??o: typecheck, lint e build de produ??o passaram; 217 testes frontend (incluindo polos, propor??es dos parafusos, normais e fus?o de geometria); os 16 grupos de cen?rios browser de montagem passaram. A inspe??o adicional verificou as 25 miniaturas, texturas frontais, focagem repetida, HMI e variador 3D, sem erros JavaScript. O benchmark confirmou a recupera??o de detalhe na sele??o para 500/1000 pe?as e a preserva??o da cena.
+
+| Pe?as | Abertura / 3 frames (ms) | FPS | Frame p95 (ms) | Sele??o (ms) | Heap JS (MB) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 1016.58 | 114.88 | 20.50 | 112.51 | 70.31 |
+| 250 | 961.99 | 100.76 | 20.90 | 148.73 | 86.93 |
+| 500 | 1198.94 | 79.99 | 28.90 | 156.49 | 125.45 |
+| 1000 | 1481.63 | 53.38 | 36.70 | 217.76 | 193.95 |
+
+Medi??o isolada em Edge headless/WebGL 2, viewport 1600 ? 1000, quatro categorias sint?ticas, janela de 3 segundos ap?s 500 ms de aquecimento. Os n?meros dependem do equipamento e n?o devem ser interpretados como compara??o controlada com a medi??o de 10 de dezembro. Heap exclui mem?ria GPU; n?o foi realizado ensaio remoto. O build mant?m o aviso de chunks superiores a 500 kB.
+
+Evid?ncias: `output/panel-component-design-20261212/`, incluindo detalhes de contactor, PLC, HMI e variador, biblioteca, montagem, resultados browser e `performance/browser-benchmarks.json`. Reproduzir com a fixture e os comandos anteriores, definindo `TERCIS_PANEL_E2E_OUT` e `TERCIS_PANEL_BENCHMARK_OUT` para uma pasta de sa?da distinta; a inspe??o adicional executa-se com `python tests/e2e/panel_component_design.py`.

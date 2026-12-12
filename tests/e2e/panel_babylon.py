@@ -4,7 +4,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright,expect
 
-OUT=Path('output/panel-babylon-20261210')
+OUT=Path(os.environ.get('TERCIS_PANEL_E2E_OUT') or 'output/panel-babylon-20261210')
 def tetra_glb():
  vertices=[0,0,0,.04,0,0,0,.07,0,0,0,.03];indices=[0,2,1,0,1,3,0,3,2,1,2,3];binary=struct.pack('<12f12H',*vertices,*indices)
  doc={'asset':{'version':'2.0'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0}],'meshes':[{'primitives':[{'attributes':{'POSITION':0},'indices':1}]}],'buffers':[{'byteLength':len(binary)}],'bufferViews':[{'buffer':0,'byteOffset':0,'byteLength':48,'target':34962},{'buffer':0,'byteOffset':48,'byteLength':24,'target':34963}],'accessors':[{'bufferView':0,'componentType':5126,'count':4,'type':'VEC3','min':[0,0,0],'max':[.04,.07,.03]},{'bufferView':1,'componentType':5123,'count':12,'type':'SCALAR'}]}

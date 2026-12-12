@@ -4,7 +4,7 @@ import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {TransformNode} from '@babylonjs/core/Meshes/transformNode';
 import {PBRMaterial} from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import {VertexData} from '@babylonjs/core/Meshes/mesh.vertexData';
-import {deviceParts} from './panelDeviceGeometry';
+import {buildIndustrialDevice} from './panelDeviceMesh';
 import type {BabylonCadModel} from './panelBabylonImport';
 import {CreateBox} from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import {CreateCylinder} from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
@@ -15,7 +15,7 @@ import type {Scene} from '@babylonjs/core';
 import type {CadDocument,CadEntity} from './panelCadModel';
 import {footprint} from './panelCadModel';
 
-export function material(scene:Scene,color:string,metal=0){const name=`cad:${color}:${metal}`,existing=scene.getMaterialByName(name);if(existing)return existing;const m=new PBRMaterial(name,scene);m.albedoColor=Color3.FromHexString(color);m.metallic=metal;m.roughness=metal?.36:.68;return m;}
+export function material(scene:Scene,color:string,metal=0,roughness=metal?.36:.68){const name=`cad:${color}:${metal}:${roughness}`,existing=scene.getMaterialByName(name);if(existing)return existing;const m=new PBRMaterial(name,scene);m.albedoColor=Color3.FromHexString(color);m.metallic=metal;m.roughness=roughness;return m;}
 function box(scene:Scene,parent:TransformNode,name:string,w:number,h:number,d:number,x:number,y:number,z:number,color:string,metal=0){const mesh=MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);mesh.position.set(x,y,z);mesh.material=material(scene,color,metal);mesh.parent=parent;return mesh;}
 function screw(scene:Scene,parent:TransformNode,x:number,y:number,z:number,r=3){const mesh=MeshBuilder.CreateCylinder('Parafuso',{diameter:r*2,height:2,tessellation:8},scene);mesh.rotation.x=Math.PI/2;mesh.position.set(x,y,z);mesh.material=material(scene,'#89969c',.85);mesh.parent=parent;box(scene,parent,'Fenda',r*1.35,.8,.5,x,y,z-1.1,'#34414a');}
 /** Sweep a closed, thin sheet cross-section along a straight axis. Units are mm. */
@@ -51,15 +51,15 @@ export function doorGeometry(scene:Scene,doc:CadDocument,angle:number,flat=false
  return root;
 }
 const prototypes=new WeakMap<Scene,Map<string,Mesh>>();
-export function entityGeometry(scene:Scene,e:CadEntity,doc:CadDocument):Mesh{
+export function entityGeometry(scene:Scene,e:CadEntity,doc:CadDocument,detail:'full'|'compact'='full'):Mesh{
  let cache=prototypes.get(scene);if(!cache){cache=new Map();prototypes.set(scene,cache);}
- const key=JSON.stringify([e.kind,e.width,e.height,e.depth,e.profile,e.cover]);let template=cache.get(key);
- if(!template){template=buildEntity(scene,{...e,id:'prototype:'+key},doc);template.position.setAll(0);template.rotation.setAll(0);template.isPickable=false;const pieces=template.getChildMeshes().filter((mesh):mesh is Mesh=>mesh instanceof Mesh);const merged=Mesh.MergeMeshes(pieces,true,true,undefined,false,true);if(merged)merged.parent=template;for(const child of template.getChildMeshes()){child.isVisible=false;child.isPickable=false;child.freezeWorldMatrix();}cache.set(key,template);}
+ const key=JSON.stringify([e.kind,e.width,e.height,e.depth,e.profile,e.cover,detail]);let template=cache.get(key);
+ if(!template){template=buildEntity(scene,{...e,id:'prototype:'+key},doc,detail);template.position.setAll(0);template.rotation.setAll(0);template.isPickable=false;const pieces=template.getChildMeshes().filter((mesh):mesh is Mesh=>mesh instanceof Mesh);const merged=Mesh.MergeMeshes(pieces,true,true,undefined,false,true);if(merged)merged.parent=template;for(const child of template.getChildMeshes()){child.isVisible=false;child.isPickable=false;child.freezeWorldMatrix();}cache.set(key,template);}
  const root=new Mesh(e.id,scene),f=footprint(e);root.position.set(e.x+f.width/2-doc.cabinet.width/2,doc.cabinet.height/2-e.y-f.height/2,0);root.rotation.z=e.rotation===90?-Math.PI/2:0;
  for(const source of template.getChildMeshes())if(source instanceof Mesh){const child=source.createInstance(source.name);child.parent=root;child.position.copyFrom(source.position);child.rotation.copyFrom(source.rotation);child.scaling.copyFrom(source.scaling);child.isVisible=true;child.isPickable=true;child.metadata={cadId:e.id};}
  root.metadata={cadId:e.id};return root;
 }
-function buildEntity(scene:Scene,e:CadEntity,doc:CadDocument):Mesh{
+function buildEntity(scene:Scene,e:CadEntity,doc:CadDocument,detail:'full'|'compact'='full'):Mesh{
  const root=new Mesh(e.id,scene),w=e.width,h=e.height,d=e.depth,f=footprint(e);
  root.position.set(e.x+f.width/2-doc.cabinet.width/2,doc.cabinet.height/2-e.y-f.height/2,0);root.rotation.z=e.rotation===90?-Math.PI/2:0;
  if(e.kind==='rail'){
@@ -72,29 +72,7 @@ function buildEntity(scene:Scene,e:CadEntity,doc:CadDocument):Mesh{
   const fingers:Mesh[]=[];for(const sign of [-1,1])for(let x=-w/2+3;x<w/2;x+=10)fingers.push(box(scene,root,'Ranhura',5,2,d,x,sign*(h/2-1),-d/2,'#9aa7ad'));
   if(fingers.length){const merged=Mesh.MergeMeshes(fingers,true,true,undefined,false,false);if(merged)merged.parent=root;}
   if(e.cover!==false)box(scene,root,'Tampa removível',w,h+2,2,0,0,-d,'#c7cfd2');
- }else if(e.kind==='terminal'){
-  for(const [i,piece] of deviceParts('terminal').entries())if(piece.shape==='box')box(scene,root,'Borne '+i,piece.w*w,piece.h*h,piece.d*d,piece.x*w,piece.y*h,(piece.z-.5)*d,piece.color);else{const mesh=MeshBuilder.CreateCylinder('Ligação do borne',{diameter:piece.w*w,height:piece.d*d,tessellation:12},scene);mesh.rotation.x=Math.PI/2;mesh.position.set(piece.x*w,piece.y*h,(piece.z-.5)*d);mesh.parent=root;mesh.material=material(scene,piece.color,.4);}
- }else if(e.kind==='button'){
-  const ring=MeshBuilder.CreateCylinder('Aro do botão',{diameter:w,height:5,tessellation:24},scene);ring.rotation.x=Math.PI/2;ring.parent=root;ring.position.z=-4;ring.material=material(scene,'#a8b7bd',.8);
-  const cap=MeshBuilder.CreateCylinder('Botão',{diameter:w*.76,height:10,tessellation:24},scene);cap.parent=root;cap.rotation.x=Math.PI/2;cap.position.z=-10;cap.material=material(scene,'#15865e');
- }else{
-  const yellow=e.kind==='safety_relay',dark=['contactor','vfd','plc','hmi'].includes(e.kind),color=yellow?'#efc940':dark?'#344750':'#d7dcde';
-  box(scene,root,'Carcaça moldada',w,h,d*.82,0,0,-d*.41,color);
-  box(scene,root,'Face',w*.9,h*.75,d*.12,0,0,-d*.88,color);
-  if(e.kind==='hmi'||e.kind==='vfd'||e.kind==='plc'){
-   box(scene,root,'Moldura do ecrã',w*.8,h*.4,3,0,h*.12,-d*.96,'#172a32');box(scene,root,'Ecrã',w*.69,h*.3,1,0,h*.12,-d*.98,'#71a394');
-   for(let i=0;i<3;i++)box(scene,root,'Tecla',w*.12,h*.06,3,(i-1)*w*.22,-h*.19,-d*.98,i===2?'#278465':'#a3b2b8');
-  }else if(e.kind==='breaker'){
-   const poles=Math.max(1,Math.round(w/18));for(let i=0;i<poles;i++)box(scene,root,'Manete',w/poles*.6,h*.2,d*.15,-w/2+(i+.5)*w/poles,0,-d,'#253840');
-  }else if(e.kind==='fan'){
-   for(let y=-h*.4;y<h*.4;y+=8)box(scene,root,'Grelha',w*.85,3,3,0,y,-d,'#243940');
-  }else{box(scene,root,'Etiqueta',w*.72,h*.2,1,0,0,-d*.96,yellow?'#f9e58b':'#e7ecec');for(let i=0;i<3;i++)box(scene,root,'LED',3,3,1,-w*.22+i*6,h*.19,-d*.97,'#34936a');}
-  if(e.surface==='plate'){
-   const n=Math.max(1,Math.min(6,Math.floor(w/11)));for(const sign of [-1,1])for(let i=0;i<n;i++){const x=-w/2+(i+.5)*w/n,y=sign*h*.4;box(scene,root,'Borne de raccordement',w/n*.8,h*.13,d*.12,x,y,-d*.9,'#35474e');screw(scene,root,x,y,-d*.98,Math.min(2.5,w/n*.2));}
-   box(scene,root,'Encaixe de montagem',w*.75,35,3,0,0,1,'#586b73');
-  }
-  if(e.kind==='vfd'||e.kind==='power_supply'){const fins:Mesh[]=[];for(let i=0;i<8;i++)fins.push(box(scene,root,'Dissipador',w*.07,h*.85,8,-w*.42+i*w*.12,0,4,'#81949e',.7));const merged=Mesh.MergeMeshes(fins,true,true,undefined,false,false);if(merged)merged.parent=root;}
- }
+ }else buildIndustrialDevice(scene,root,e,(color,metal,roughness)=>material(scene,color,metal,roughness),detail);
  for(const mesh of root.getChildMeshes()){mesh.metadata={cadId:e.id};mesh.isPickable=true;}
  root.metadata={cadId:e.id};return root;
 }

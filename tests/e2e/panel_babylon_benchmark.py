@@ -3,7 +3,7 @@ import json,os,threading,time
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-OUT=Path('output/panel-babylon-20261210')
+OUT=Path(os.environ.get('TERCIS_PANEL_BENCHMARK_OUT') or 'output/panel-babylon-20261210')
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  class Handler(SimpleHTTPRequestHandler):
@@ -20,8 +20,9 @@ def main():
     start=time.perf_counter();page.get_by_role('button',name='Abrir configurador Babylon.js',exact=True).click();page.wait_for_function("n=>{const s=window.__cadProbe.scene();return s?.getFrameId()>2&&s.meshes.filter(m=>m.id.startsWith('90000000')&&m.metadata?.cadId===m.id).length===n}",arg=count,timeout=30000);load=(time.perf_counter()-start)*1000
     print('Loaded '+str(count)+' components in '+str(round(load,2))+' ms',flush=True)
     sample=page.evaluate("""async()=>{const s=window.__cadProbe.scene(),e=s.getEngine();await new Promise(resolve=>setTimeout(resolve,500));return await new Promise(resolve=>{const frames=[];const start=performance.now();let last=start;const o=s.onAfterRenderObservable.add(()=>{const now=performance.now();frames.push(now-last);last=now;});setTimeout(()=>{s.onAfterRenderObservable.remove(o);frames.sort((a,b)=>a-b);resolve({sampleMs:performance.now()-start,frames:frames.length,fps:frames.length*1000/(performance.now()-start),frameP95Ms:frames[Math.floor(frames.length*.95)]??null,meshes:s.meshes.length,activeMeshes:s.getActiveMeshes().length,vertices:s.getTotalVertices(),heapBytes:performance.memory?.usedJSHeapSize??null,webgl:e.webGLVersion,renderer:e._gl?.getParameter(e._gl.RENDERER)});},3000);});} """)
-    scene_id=page.evaluate('window.__cadProbe.scene().uid');page.get_by_role('navigation',name='Etapas da montagem').get_by_role('button',name='Interior',exact=False).click();page.wait_for_timeout(200)
+    before_detail=page.evaluate("()=>window.__cadProbe.scene().getMeshById('90000000-0000-4000-8000-000000000010').getChildMeshes()[0].getTotalVertices()");scene_id=page.evaluate('window.__cadProbe.scene().uid');page.get_by_role('navigation',name='Etapas da montagem').get_by_role('button',name='Interior',exact=False).click();page.wait_for_timeout(200)
     pos=page.evaluate("()=>window.__cadProbe.project([-2933,3910,-74])");start=time.perf_counter();page.mouse.click(pos['x'],pos['y']);page.locator('.pb-inspector').get_by_role('heading',name='Benchmark 0',exact=True).wait_for();selection=(time.perf_counter()-start)*1000;assert scene_id==page.evaluate('window.__cadProbe.scene().uid');assert not errors,errors
+    after_detail=page.evaluate("()=>window.__cadProbe.scene().getMeshById('90000000-0000-4000-8000-000000000010').getChildMeshes()[0].getTotalVertices()");assert after_detail>before_detail if count>250 else after_detail==before_detail,'Selecting a compact instance must restore its full geometry without recreating the scene'
     page.screenshot(path=str(OUT/f'benchmark-{count}.png'));row={'components':count,'loadMs':round(load,2),'selectionMs':round(selection,2),**sample};rows.append(row);print(json.dumps(row),flush=True);page.close()
    (OUT/'browser-benchmarks.json').write_text(json.dumps({'scope':'Local headless Edge, isolated synthetic transport, real Babylon/WebGL; 3-second frame sample after 500ms warmup. Heap is JS only, not GPU memory.','browser':browser.version,'results':rows},indent=2),encoding='utf8')
   finally:browser.close();server.shutdown()
