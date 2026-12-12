@@ -1,3 +1,4 @@
+import {remapCad} from './panelCadModel';
 import type {Budget,EditorBudget,EditorBudgetItem,PanelSpecification,QuoteGroupKind} from '../types';
 import {emptyStudio,groupKinds,pruneStudio,quotationAnalysis,validateStudio} from './studio';
 import {panelGroupIds} from './panelContracts';
@@ -42,7 +43,7 @@ export function applyPanelTemplate(budget:EditorBudget,snapshot:PanelTemplateSna
   const s=budget.studio??emptyStudio();if(s.groups.length+snapshot.groups.length>100)throw Error('A proposta admite até 100 grupos.');
   const reusableItems=snapshot.items.filter(i=>reconfirm||i.cost_source?.kind!=='freight'||!budget.items.some(existing=>existing.cost_source?.kind==='freight'&&existing.cost_source.id===i.cost_source?.id));
   const id=crypto.randomUUID(),groups=new Map(snapshot.groups.map(g=>[g.id,crypto.randomUUID()])),lines=new Map(reusableItems.map(i=>[i.id!,crypto.randomUUID()])),zones=new Map(snapshot.spec.zones?.map(z=>[z.id,crypto.randomUUID()]));
-  const spec={...snapshot.spec,dimensions_verified:reconfirm?false:snapshot.spec.dimensions_verified,identification:'',responsible_id:undefined,state:'planning' as const,layout:remapPanelLayout(snapshot.spec.layout,lines,()=>crypto.randomUUID()),group_id:undefined,group_ids:panelGroupIds(snapshot.spec).map(g=>groups.get(g)!),attachment_ids:[],document_kinds:{},zones:snapshot.spec.zones?.map(z=>({...z,id:zones.get(z.id)!})),item_zones:Object.fromEntries(Object.entries(snapshot.spec.item_zones??{}).filter(([line])=>lines.has(line)).map(([line,zone])=>[lines.get(line)!,zones.get(zone)!]))};
+  const spec={...snapshot.spec,dimensions_verified:reconfirm?false:snapshot.spec.dimensions_verified,identification:'',responsible_id:undefined,state:'planning' as const,layout:remapPanelLayout(snapshot.spec.layout,lines,()=>crypto.randomUUID()),assembly:remapCad(snapshot.spec.assembly,lines,()=>crypto.randomUUID()),group_id:undefined,group_ids:panelGroupIds(snapshot.spec).map(g=>groups.get(g)!),attachment_ids:[],document_kinds:{},zones:snapshot.spec.zones?.map(z=>({...z,id:zones.get(z.id)!})),item_zones:Object.fromEntries(Object.entries(snapshot.spec.item_zones??{}).filter(([line])=>lines.has(line)).map(([line,zone])=>[lines.get(line)!,zones.get(zone)!]))};
   const items=reusableItems.map(i=>{const copy={...i};for(const key of ['global_markup','global_discount','commercial_included','commercial_section','commercial_kind','commercial_path'] as const)delete copy[key];return {...copy,id:lines.get(i.id!)!,budget_id:undefined,cost_source:reconfirm?null:i.cost_source,...(reconfirm?{margin:0,discount:0,unit_sale:null}:{}),price_pending:reconfirm||i.price_pending};});
   // Commercial membership is preserved only when duplicating within this quote.
   const c=budget.commercial_config;

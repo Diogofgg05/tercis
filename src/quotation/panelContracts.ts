@@ -1,5 +1,6 @@
 import type {PanelSpecification,QuoteStudio} from '../types';
 import {validatePanelLayout,validRectangle,panelStates,zoneKinds} from './panelLayout';
+import {validateCad} from './panelCadModel';
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const panelGroupIds=(spec:PanelSpecification)=>[...new Set([...(spec.group_id?[spec.group_id]:[]),...(spec.group_ids??[])])];
@@ -7,7 +8,7 @@ export const panelGroupIds=(spec:PanelSpecification)=>[...new Set([...(spec.grou
 export function validatePanelSpecs(studio:QuoteStudio,panelIds:Set<string>){
   const owned=new Set<string>(),groups=new Set(studio.groups.map(g=>g.id)),identifications=new Set<string>();
   for(const [id,spec] of Object.entries(studio.panel_specs)){
-    if(!panelIds.has(id)||!spec||typeof spec!=='object'||Array.isArray(spec)||Object.keys(spec).some(k=>!['reference','type','quantity','width','height','depth','hours','group_id','group_ids','zones','item_zones','attachment_ids','identification','manufacturer','characteristics','observations','state','responsible_id','dimensions_verified','dimensions_source','layout','document_kinds'].includes(k)))throw Error('Configuração de quadro inválida.');
+    if(!panelIds.has(id)||!spec||typeof spec!=='object'||Array.isArray(spec)||Object.keys(spec).some(k=>!['reference','type','quantity','width','height','depth','hours','group_id','group_ids','zones','item_zones','attachment_ids','identification','manufacturer','characteristics','observations','state','responsible_id','dimensions_verified','dimensions_source','layout','document_kinds','assembly'].includes(k)))throw Error('Configuração de quadro inválida.');
     for(const key of ['identification','manufacturer','characteristics','observations'] as const)if(spec[key]!==undefined&&(typeof spec[key]!=='string'||spec[key]!.length>(['characteristics','observations'].includes(key)?2000:120)))throw Error('Identificação operacional inválida.');
     const identity=spec.identification?.trim().toLocaleUpperCase('pt-PT');if(identity){if(identifications.has(identity))throw Error('A identificação do quadro deve ser única no orçamento.');identifications.add(identity);}
     if(spec.state!==undefined&&!Object.prototype.hasOwnProperty.call(panelStates,spec.state)||spec.responsible_id!==undefined&&!uuid.test(spec.responsible_id))throw Error('Estado ou responsável inválido.');
@@ -23,6 +24,8 @@ export function validatePanelSpecs(studio:QuoteStudio,panelIds:Set<string>){
     if(spec.item_zones!==undefined&&(!spec.item_zones||typeof spec.item_zones!=='object'||Array.isArray(spec.item_zones)))throw Error('Atribuições de zonas inválidas.');
     for(const [line,zone] of Object.entries(spec.item_zones??{}))if(!gids.includes(studio.assignments[line])||!zones.has(zone))throw Error('A zona deve corresponder a um artigo deste quadro.');
     if(spec.attachment_ids!==undefined&&(!Array.isArray(spec.attachment_ids)||spec.attachment_ids.length>1000||new Set(spec.attachment_ids).size!==spec.attachment_ids.length||spec.attachment_ids.some(a=>typeof a!=='string'||!uuid.test(a))))throw Error('Anexos do quadro inválidos.');
-    validatePanelLayout(spec,new Set(Object.keys(studio.assignments).filter(line=>gids.includes(studio.assignments[line]))));
+    const lines=new Set(Object.keys(studio.assignments).filter(line=>gids.includes(studio.assignments[line])));
+    validatePanelLayout(spec,lines);
+    if(spec.assembly!==undefined){validateCad(spec.assembly,lines);for(const key of ['width','height','depth'] as const)if(spec[key]!==undefined&&spec[key]!==spec.assembly.cabinet[key])throw Error('As dimensões CAD e do quadro devem coincidir.');}
   }
 }
