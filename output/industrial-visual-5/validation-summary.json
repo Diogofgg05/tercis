@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-13",
+  "npmCi": {
+    "passed": true,
+    "packages": 396,
+    "auditVulnerabilities": 0
+  },
+  "typecheck": "passed",
+  "lint": {
+    "passed": true,
+    "warnings": 0
+  },
+  "frontend": {
+    "passed": 232,
+    "failed": 0
+  },
+  "build": {
+    "passed": true,
+    "sourceSha256": "80d7b8ea79a4f1faed59cf7e271662e57f378d685b39f190a7e2da1116ebf5fa",
+    "warnings": [
+      "Some minified chunks exceed 500 kB"
+    ]
+  },
+  "sql": {
+    "migrations": 92,
+    "suites": 6,
+    "passed": true
+  },
+  "webglInteractionGroups": 16,
+  "visualWorkflowGroups": 8,
+  "nativeImportFormats": 6,
+  "thumbnails": 48,
+  "productionDatabaseChanged": false,
+  "websiteDeployed": false,
+  "benchmarkWindowsValidated": true
+}

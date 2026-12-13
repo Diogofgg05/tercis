@@ -1,3 +1,4 @@
+import {visualRpc} from './visual-backend.mjs';
 // Deterministic transport fixture. No identities, messages or writes are real.
 import {projectCommercial} from '../../../supabase/functions/_shared/commercial';
 import {panelSnapshot} from '../../../src/quotation/panelWorkspace';
@@ -129,9 +130,10 @@ function query(table){
 }
 export const supabase={from:query,
   auth:{mfa:{listFactors:async()=>ok({totp:window.__qa.mfaEnabled?[{id:'factor',status:'verified',friendly_name:'Test TOTP'}]:[]}),unenroll:async()=>{const qa=window.__qa;qa.unenrollCalls=(qa.unenrollCalls??0)+1;if(qa.failMfa)return {data:null,error:new Error('Falha de teste 2FA')};qa.mfaEnabled=false;return ok({});}}},
-  storage:{from:()=>({
+  storage:{from:bucket=>({
+    upload:async(path,file)=>{if(bucket!=='tercis-visual-private')return {data:null,error:{message:'Unexpected upload'}};(window.__qa.visualFiles??={})[path]=file;return ok({path});},
     download:async path=>{
-      const qa=window.__qa;(qa.downloads??=[]).push(path);
+      const qa=window.__qa;(qa.downloads??=[]).push(path);if(bucket==='tercis-visual-private')return qa.visualFiles?.[path]?ok(qa.visualFiles[path]):{data:null,error:{message:'Private file unavailable'}};
       const item=qa.attachments?.find(item=>item.file_path===path);
       if(item?.scan_status!=='clean')return {data:null,error:{message:'Quarantine access denied'}};
       const bytes=qa.photoBytes??Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6L1AAAAAASUVORK5CYII='),c=>c.charCodeAt(0));
@@ -139,6 +141,7 @@ export const supabase={from:query,
     },
   })},
   rpc:(name,args)=>{
+    const visual=visualRpc(name,args,window.__qa,profile);if(visual!==undefined)return visual;
     if(name==='tercis_budget_workspace_export'){
       const finish=()=>ok(window.__qa.exportRows??[]);
       if(window.__qa.holdExport)return new Promise(resolve=>{window.__qa.finishExport=()=>resolve(finish());});

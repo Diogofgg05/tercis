@@ -1,3 +1,5 @@
+import type {VisualRequest} from './quotation/visualRequests';
+import {uuidPattern} from './quotation/panelVisualExperience';
 import {PageContainer} from './components/Layout';
 import {useBudgetFeed} from './hooks/useBudgetFeed';
 import {validateBudget} from './lib/budgetValidation';
@@ -55,6 +57,7 @@ import {useWorkspaceSync} from './hooks/useWorkspaceSync';
 import {settleWorkspaceReads} from './lib/workspaceSync';
 import type {WorkspaceResourceState} from './components/WorkspaceDataStatus';
 
+const VisualRequestsView=lazy(()=>import('./views/VisualRequestsView').then(module=>({default:module.VisualRequestsView})));
 const BudgetEditor=lazy(()=>import('./views/BudgetEditor').then(module=>({default:module.BudgetEditor})));
 const BudgetList=lazy(()=>import('./views/BudgetList').then(module=>({default:module.BudgetList})));
 const BudgetDetail=lazy(()=>import('./views/BudgetDetail').then(module=>({default:module.BudgetDetail})));
@@ -89,7 +92,9 @@ type PendingAction =
 
 function AppInner() {
   const { profile, demoMode } = useAuth();
-  const [view, setView] = useState<View>(()=>profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id?'platform':'dashboard');
+  const [view, setView] = useState<View>(()=>profile?.platform_admin&&readPreference('tercis:open-company',true)!==profile.organization_id?'platform':uuidPattern.test(new URLSearchParams(location.search).get('visual_request')??'')?'visual':'dashboard');
+  const [visualId,setVisualId]=useState<string|undefined>(()=>{const id=new URLSearchParams(location.search).get('visual_request');return id&&uuidPattern.test(id)?id:undefined;});
+  const visualHandled=useCallback(()=>{setVisualId(undefined);const url=new URL(location.href);if(url.searchParams.has('visual_request')){url.searchParams.delete('visual_request');history.replaceState(null,'',url.href);}},[]);
   const [searchedCompany,setSearchedCompany]=useState<Company|null>(null);
   const [cadActive,setCadActive]=useState(false);
   const [searchedProduct,setSearchedProduct]=useState<CatalogItem|null>(null);
@@ -530,6 +535,13 @@ function AppInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[profile?.organization_id,view]);
 
+  function openVisual(id:string){const proceed=()=>{if(!confirmUnsavedChanges(proceed))return;setVisualId(id);setView('visual');};proceed();}
+  function prepareVisualBudget(request:VisualRequest){
+    if(!profile||!canCreateBudget(profile)||request.organization_id!==profile.organization_id)return;
+    const draft=createBudgetDraft(profile,newId(),buildRef(budgets)),panelId=newId(),document=request.document;
+    const next:Budget={...draft,name:request.name,company_id:request.company_id,company:companies.find(c=>c.id===request.company_id),panels:[{id:panelId,name:request.name,serial_number:''}],studio:{schema:1,groups:[],assignments:{},panel_specs:{[panelId]:{assembly:document,width:document.cabinet.width,height:document.cabinet.height,depth:document.cabinet.depth,dimensions_verified:false,visual_request_id:request.id}}}};
+    budgetOrigin.current='visual';setActiveBudget(next);setUnsaved(true);preserveDraft(next);setView('editor');
+  }
   function openNew() {
     if (!canCreateBudget(profile) || !profile) { notify('Não tem permissão para criar orçamentos.', 'error'); return; }
     openRequest.current.invalidate();setOpeningBudget(false);
@@ -739,6 +751,7 @@ function AppInner() {
       <PageContainer className={'tercis-main flex-1 min-w-0'+(['editor','budgets'].includes(view)?'':' overflow-x-hidden')} data-view={view} data-redesigned="true">
         {!isEditor && <WorkspaceTopbar
           current={view} onChange={navigateTo} online={online} demoMode={demoMode} sync={demoMode?undefined:workspaceSync}
+          onVisual={openVisual}
           onDrafts={showDrafts}
           budgets={budgets} companies={companies}
           onCompany={company=>{if(canAccessView(profile,'companies')){setSearchedCompany(company);navigateTo('companies');}}}
@@ -757,6 +770,7 @@ function AppInner() {
         ]}/>}
         <PageScene view={view}>
         <Suspense fallback={<div className="studio-skeleton" role="status" aria-label="A carregar página…"><span/><span/><span/><span/></div>}>
+        {view === 'visual' && <VisualRequestsView companies={companies} initialId={visualId} onHandled={visualHandled} onBudget={id=>{void openBudget({id});}} onPrepare={prepareVisualBudget}/>}
         {view === 'dashboard' && (
           <Dashboard
             onShowMessages={()=>navigateTo('chat')}
@@ -825,7 +839,7 @@ function AppInner() {
             onSave={handleSave}
             onTransition={handleTransition}
             onBack={handleBack}
-            notifications={<NotificationCenter onDrafts={showDrafts} onChat={peer=>{setChatPeerId(peer||null);setChatOpenRequest(value=>value+1);setChatBudgetId(null);navigateTo('chat');}} onBudget={id=>{void openBudget({id});}}/>}
+            notifications={<NotificationCenter onVisual={openVisual} onDrafts={showDrafts} onChat={peer=>{setChatPeerId(peer||null);setChatOpenRequest(value=>value+1);setChatBudgetId(null);navigateTo('chat');}} onBudget={id=>{void openBudget({id});}}/>}
             saving={saving}
             unsaved={unsaved}
             canChangeAssignment={profile?.role === 'admin' || profile?.role === 'company_admin'}

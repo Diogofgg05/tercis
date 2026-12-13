@@ -1,0 +1,32 @@
+{
+  "pdf": [
+    {
+      "page": 1,
+      "characters": 620,
+      "width": 594.9599609375,
+      "height": 841.9199829101562
+    },
+    {
+      "page": 2,
+      "characters": 567,
+      "width": 594.9599609375,
+      "height": 841.9199829101562
+    },
+    {
+      "page": 3,
+      "characters": 639,
+      "width": 594.9599609375,
+      "height": 841.9199829101562
+    }
+  ],
+  "transparentPng": {
+    "width": 2035,
+    "height": 1800,
+    "alphaMin": 0,
+    "alphaMax": 255
+  },
+  "jpeg": {
+    "width": 2035,
+    "height": 1800
+  }
+}

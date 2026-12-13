@@ -1,0 +1,30 @@
+{
+  "requestId": "bda63e59-462a-4092-9c2b-472b1cd2e5c0",
+  "serverVersion": 1,
+  "name": "Rascunho local a preservar",
+  "document": {
+    "schema": 1,
+    "cabinet": {
+      "width": 600,
+      "height": 800,
+      "depth": 300,
+      "doors": "single",
+      "hinge": "left",
+      "material": "steel",
+      "color": "#c6cecf",
+      "plate": true
+    },
+    "entities": [],
+    "brief": {
+      "dimensions": "company",
+      "installation": "Interior",
+      "supply": "",
+      "manufacturer": "",
+      "motors": 0,
+      "expansion": 20,
+      "notes": "",
+      "requirements": [],
+      "referenceAssets": []
+    }
+  }
+}

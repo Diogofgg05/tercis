@@ -5,11 +5,11 @@ import { canCreateBudget } from './budget-actions';
 /** One source of truth for navigation visibility and client-side route gates.
  * Postgres RLS remains the authoritative permission enforcement. */
 export type View = 'dashboard' | 'budgets' | 'editor' | 'viewer' | 'catalog' | 'companies' |
-  'team' | 'reports' | 'settings' | 'chat' | 'access' | 'platform';
+  'visual' | 'team' | 'reports' | 'settings' | 'chat' | 'access' | 'platform';
 
 export const VIEW_LABELS: Record<View, string> = {
   dashboard: 'Visão geral', budgets: 'Orçamentos', editor: 'Editor de orçamento', viewer: 'Detalhe do orçamento',
-  catalog: 'Catálogo', companies: 'Clientes', team: 'Equipa',
+  visual:'Pedidos visuais', catalog: 'Catálogo', companies: 'Clientes', team: 'Equipa',
   reports: 'Relatórios', settings: 'Definições', chat: 'Mensagens',
   access: 'Perfis e permissões',
   platform:'Administração da plataforma',
@@ -19,6 +19,7 @@ export function canAccessView(profile: Profile | null | undefined, view: View): 
   if (!profile || !profile.active) return false;
   switch(view) {
     case 'platform':return profile.platform_admin===true;
+    case 'visual':
     case 'dashboard':
     case 'budgets':
     case 'viewer':

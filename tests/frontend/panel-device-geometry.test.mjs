@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
-const bundle=await build({stdin:{contents:"export * from './src/quotation/panelDeviceGeometry';export * from './src/quotation/panelDeviceMesh';export {previewGeometry} from './src/quotation/panelBabylonGeometry';export {initialCad} from './src/quotation/panelCadModel';export {NullEngine} from '@babylonjs/core/Engines/nullEngine';export {Scene} from '@babylonjs/core/scene';export {Mesh} from '@babylonjs/core/Meshes/mesh';export {PBRMaterial} from '@babylonjs/core/Materials/PBR/pbrMaterial';",resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
-const {previewGeometry,initialCad,deviceParts,buildIndustrialDevice,NullEngine,Scene,Mesh,PBRMaterial}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+const bundle=await build({stdin:{contents:"export * from './src/quotation/panelDeviceGeometry';export * from './src/quotation/panelDeviceMesh';export {previewGeometry} from './src/quotation/panelBabylonGeometry';export {initialCad,cadTemplates} from './src/quotation/panelCadModel';export {NullEngine} from '@babylonjs/core/Engines/nullEngine';export {Scene} from '@babylonjs/core/scene';export {Mesh} from '@babylonjs/core/Meshes/mesh';export {PBRMaterial} from '@babylonjs/core/Materials/PBR/pbrMaterial';",resolveDir:process.cwd()},bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
+const {previewGeometry,initialCad,cadTemplates,deviceParts,buildIndustrialDevice,NullEngine,Scene,Mesh,PBRMaterial}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 test('disjuntor geometry uses the actual number of poles instead of repeating a 3-pole face',()=>{
  for(const poles of [1,2,3,4])assert.equal(deviceParts('breaker',18*poles).filter(p=>p.name==='Manete de comando').length,poles);
  for(const p of deviceParts('breaker',54,85).filter(p=>p.name==='Cabeça do parafuso'))assert.ok(Math.abs(p.w*54-p.h*85)<.0001,'Screw heads must stay circular in millimetres');
@@ -38,7 +38,7 @@ test('flat moulded faces keep constant normals separate from the edge bevel',()=
 });
 test('baked library thumbnails match the production geometry and contain valid PNGs',async()=>{
  const manifest=JSON.parse(await readFile('public/cad-components/manifest.json','utf8'));
- assert.equal(new Set(manifest.templates).size,29);
+ assert.deepEqual([...manifest.templates].sort(),cadTemplates.map(t=>t.key).sort());
  for(const [name,hash] of Object.entries(manifest.sources))assert.equal(createHash('sha256').update((await readFile('src/quotation/'+name,'utf8')).replace(/\r\n/g,'\n')).digest('hex'),hash,'Regenerate CAD thumbnails after changing '+name);
  for(const key of manifest.templates){const png=await readFile('public/cad-components/'+key+'.png');assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),160);assert.equal(png.readUInt32BE(20),144);}
 });

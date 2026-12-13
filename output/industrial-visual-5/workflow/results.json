@@ -1,0 +1,14 @@
+{
+  "scope": "Production UI + actual WebGL with synthetic backend; SQL security verified separately",
+  "checks": [
+    "A failed save preserves local edits and offers an explicit local copy before reloading the confirmed server version",
+    "Client starts without exact dimensions, adds requirement, anchored comment, private photo/logo, saves and submits immutable intent",
+    "Company retains original, compares added equipment, privately stores a licensed OBJ and publishes an authored revision without prices",
+    "Reopening fetches the private CAD file and parses the real geometry",
+    "Real engine exports transparent high resolution PNG, JPEG and a printable PDF with five captured views",
+    "Customer approves the published configuration visually; technical state stays distinct and original remains byte-identical",
+    "Company records a separate authored technical review and prepares a quotation with the existing assembly and no fabricated commercial items",
+    "Dedicated door interior view hides the cabinet and shows the actual reverse face of the door"
+  ],
+  "pageErrors": []
+}

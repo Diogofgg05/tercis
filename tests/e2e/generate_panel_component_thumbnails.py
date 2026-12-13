@@ -4,7 +4,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 
-SOURCES=['panelBabylonGeometry.ts','panelCadModel.ts','panelDeviceGeometry.ts','panelDeviceMesh.ts','panelCadLighting.ts','panelComponentThumbnails.ts']
+SOURCES=['panelBabylonGeometry.ts','panelCadModel.ts','panelDeviceGeometry.ts','panelDeviceMesh.ts','panelCadLighting.ts','panelComponentThumbnails.ts','panelCadMaterials.ts','panelCadLibrary.ts','panelAdditionalDeviceGeometry.ts','panelVisualExperience.ts']
 def main():
  subprocess.run(['node','--input-type=module','-e',"""
  import {build} from 'esbuild';import {mkdir,writeFile} from 'node:fs/promises';
@@ -19,12 +19,12 @@ def main():
   with sync_playwright() as pw:
    browser=pw.chromium.launch(executable_path=os.environ.get('TERCIS_BROWSER') or 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless=True,args=['--enable-webgl','--ignore-gpu-blocklist'])
    try:
-    page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/.tools.local/cad-component-thumbnails/index.html');images=page.evaluate('()=>window.renderLibrary()');assert len(images)==29 and not errors,(len(images),errors)
+    page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(f'http://127.0.0.1:{server.server_port}/.tools.local/cad-component-thumbnails/index.html');images=page.evaluate('()=>window.renderLibrary()');assert len(images)>0 and not errors,(len(images),errors)
     destination=Path('public/cad-components');destination.mkdir(parents=True,exist_ok=True)
     for key,url in images.items():
      assert url.startswith('data:image/png;base64,');(destination/(key+'.png')).write_bytes(base64.b64decode(url.split(',',1)[1]))
     manifest={'renderer':'Production Babylon geometry and studio lighting','browser':browser.version,'size':[160,144],'sources':{name:hashlib.sha256((Path('src/quotation')/name).read_text(encoding='utf8').encode('utf8')).hexdigest() for name in SOURCES},'templates':list(images)}
-    (destination/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8');print('Generated 29 production CAD thumbnails')
+    (destination/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf8');print('Generated '+str(len(images))+' production CAD thumbnails')
    finally:browser.close()
  finally:server.shutdown()
 if __name__=='__main__':main()

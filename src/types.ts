@@ -187,6 +187,7 @@ export interface PanelSpecification {
   state?:'planning'|'estimating'|'review'|'released'|'archived';responsible_id?:string;
   dimensions_verified?:boolean;dimensions_source?:string;
   layout?:PanelLayout;
+  visual_request_id?:string;
   assembly?:import('./quotation/panelCadModel').CadDocument;
   document_kinds?:Record<string,'photo'|'schematic'|'technical'|'bom'|'drawing'|'datasheet'|'test'|'delivery'>;
   width?:number;height?:number;depth?:number;hours?:number;

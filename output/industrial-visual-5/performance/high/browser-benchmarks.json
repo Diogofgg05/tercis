@@ -1,0 +1,36 @@
+{
+  "scope": "Local headless Edge, isolated synthetic transport, real Babylon/WebGL; Two consecutive 3-second interior samples after 3.5s warmup; top-level metrics are the second sample, initialSample preserves cold shader cost; initial load measured separately. Heap is JS only, not GPU memory.",
+  "browser": "159.0.4402.55",
+  "results": [
+    {
+      "excludedSamples": [],
+      "initialSample": {
+        "sampleMs": 3010.400000035763,
+        "frames": 9,
+        "fps": 2.9896359287447125,
+        "frameP95Ms": 412.5999999642372,
+        "meshes": 278,
+        "activeMeshes": 252,
+        "vertices": 357467,
+        "heapBytes": 98905164,
+        "webgl": 2,
+        "renderer": "WebKit WebGL"
+      },
+      "quality": "high",
+      "surface": "interior",
+      "components": 100,
+      "loadMs": 1413.06,
+      "selectionMs": 181.76,
+      "sampleMs": 3000.899999976158,
+      "frames": 8,
+      "fps": 2.6658669066158684,
+      "frameP95Ms": 421.60000002384186,
+      "meshes": 278,
+      "activeMeshes": 252,
+      "vertices": 357467,
+      "heapBytes": 105148768,
+      "webgl": 2,
+      "renderer": "WebKit WebGL"
+    }
+  ]
+}

@@ -1,13 +1,15 @@
-import type {PanelComponentType} from './panelVisual';
+import type {CadKind} from './panelCadModel';
+import {extraDevices} from './panelCadLibrary';
+import {additionalDeviceGeometry} from './panelAdditionalDeviceGeometry';
 
-export type DeviceKind=PanelComponentType|'motor_breaker'|'button'|'fan';
-export type DevicePart={shape:'box'|'bevel'|'cylinder'|'torus';name:string;x:number;y:number;z:number;w:number;h:number;d:number;color:string;metal?:number;roughness?:number;rotation?:number};
+export type DeviceKind=Exclude<CadKind,'rail'|'duct'>;
+export type DevicePart={shape:'box'|'bevel'|'cylinder'|'torus'|'sphere';name:string;x:number;y:number;z:number;w:number;h:number;d:number;color:string;metal?:number;roughness?:number;rotation?:number;axis?:'front'|'vertical'|'horizontal';sides?:number};
 // Original illustrative industrial geometry. Coordinates fit the declared envelope;
 // +Y is up, -Z is the front. These shapes are not manufacturer specifications.
 export function deviceParts(type:DeviceKind,widthMm=54,heightMm=100):DevicePart[]{
  const parts:DevicePart[]=[];
  const light='#e8e9e4',ivory='#d3d6cf',dark='#29343b',black='#10191f',steel='#aab4b8',green='#28755e',yellow='#e9bf29';
- const b=(name:string,x:number,y:number,z:number,w:number,h:number,d:number,color:string,shape:DevicePart['shape']='box',metal=0,roughness=.56,rotation=0)=>parts.push({name,x,y,z,w,h,d,color,shape,metal,roughness,rotation});
+ const b=(name:string,x:number,y:number,z:number,w:number,h:number,d:number,color:string,shape:DevicePart['shape']='box',metal=0,roughness=.56,rotation=0)=>{const piece:DevicePart={name,x,y,z,w,h,d,color,shape,metal,roughness,rotation};parts.push(piece);return piece;};
  const shell=(color:string,w=.98,h=.98,d=.88,z=.05)=>b('Carcaça moldada',0,0,z,w,h,d,color,'bevel');
  const screw=(x:number,y:number,z:number,r=.09)=>{b('Anel do parafuso',x,y,z+.006,r*1.22,r*1.22*widthMm/heightMm,.022,black,'cylinder',.25,.4);b('Cabeça do parafuso',x,y,z,r,r*widthMm/heightMm,.025,steel,'cylinder',.8,.24);b('Fenda do parafuso',x,y,z-.015,r*.66,.008,.004,black);b('Fenda do parafuso',x,y,z-.015,.008,r*.66*widthMm/heightMm,.004,black);};
  const terminals=(n:number,y:number,color=dark)=>{for(let i=0;i<n;i++){const pitch=.88/n,x=-.44+(i+.5)*pitch;b('Alojamento do terminal',x,y,-.35,pitch*.92,.17,.22,color,'bevel');b('Entrada do condutor',x,y+.035,-.468,pitch*.6,.06,.02,black);screw(x,y-.025,-.482,Math.min(5/widthMm,pitch*.53));}};
@@ -60,13 +62,13 @@ export function deviceParts(type:DeviceKind,widthMm=54,heightMm=100):DevicePart[
   shell(ivory,.98,.98,.94,0);b('Moldura da grelha',0,0,-.46,.94,.94,.07,light,'bevel');b('Abertura circular',0,0,-.465,.82,.82,.04,black,'cylinder');for(let i=0;i<5;i++){const angle=i*Math.PI*2/5;b('Pá do ventilador',Math.cos(angle)*.18,Math.sin(angle)*.18,-.487,.32,.12,.01,'#4d5e60','bevel',0,.55,angle+.6);}b('Cubo do ventilador',0,0,-.492,.21,.21,.012,'#8e9d99','cylinder',.3);b('Anel de proteção',0,0,-.497,.77,.77,.005,'#8d9f9e','torus',.4);
   for(let i=0;i<9;i++)b('Lâmina da grelha',0,-.31+i*.078,-.497,Math.sqrt(Math.max(0,.39**2-(-.31+i*.078)**2))*2,.025,.005,ivory);
   for(const x of [-.4,.4])for(const y of [-.4,.4])screw(x,y,-.49,.055);
- }else{shell(ivory);b('Face do equipamento',0,0,-.43,.84,.62,.13,light,'bevel');terminals(3,.38);terminals(3,-.38);din();}
+ }else if(!additionalDeviceGeometry(type,widthMm,heightMm,{b,shell,screw,terminals,din,louvers})){shell(ivory);b('Face do equipamento',0,0,-.43,.84,.62,.13,light,'bevel');terminals(3,.38);terminals(3,-.38);din();}
  return parts;
 }
 
 export type DeviceLabel={code:string;caption:string;x:number;y:number;w:number;h:number;screen?:boolean};
 export function deviceLabel(type:DeviceKind,widthMm:number):DeviceLabel{
- const labels:Record<DeviceKind,DeviceLabel>={
+ const labels:Partial<Record<DeviceKind,DeviceLabel>>={
   breaker:{code:'MCB',caption:Math.max(1,Math.min(4,Math.round(widthMm/18)))+'P  ·  TERCIS',x:0,y:.18,w:.7,h:.085},
   motor_breaker:{code:'MOTOR',caption:'THERMAL PROTECTION  /  3P',x:0,y:.23,w:.67,h:.085},
   contactor:{code:'KM',caption:'CONTACTOR',x:0,y:-.12,w:.62,h:.09},
@@ -80,5 +82,5 @@ export function deviceLabel(type:DeviceKind,widthMm:number):DeviceLabel{
   other:{code:'DEVICE',caption:'TERCIS',x:0,y:0,w:.6,h:.2},
   button:{code:'',caption:'',x:0,y:0,w:.1,h:.1},fan:{code:'',caption:'',x:0,y:0,w:.1,h:.1},
  };
- return labels[type];
+ return labels[type]??{code:extraDevices.find(t=>t[0]===type)?.[6]??'DEVICE',caption:'TERCIS · MODELO ILUSTRATIVO',x:0,y:type==='network_switch'?-.29:type==='io_module'?0:.30,w:.68,h:.075};
 }

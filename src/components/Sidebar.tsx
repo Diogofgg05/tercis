@@ -36,6 +36,7 @@ const entries = [
   { id: 'platform', label: 'Plataforma', icon: ShieldCheck, group: 'Principal' },
   { id: 'dashboard', label: 'Visão geral', icon: LayoutDashboard, group: 'Principal' },
   { id: 'budgets', label: 'Orçamentos', icon: FileText, group: 'Principal' },
+  { id: 'visual', label: 'Pedidos visuais', icon: PanelLeft, group: 'Principal' },
   { id: 'companies', label: 'Clientes', icon: Building2, group: 'Gestão' },
   { id: 'catalog', label: 'Catálogo', icon: BookOpen, group: 'Gestão' },
   { id: 'chat', label: 'Mensagens', icon: MessageSquare, group: 'Gestão' },

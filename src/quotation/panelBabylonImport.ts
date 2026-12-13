@@ -13,7 +13,7 @@ export type BabylonCadModels=Record<string,BabylonCadModel>;
  * STEP import is in millimetres. Convert to centred millimetres and reflect Z
  * so the conventional glTF +Z face points toward the Babylon front camera. */
 export function convertCadGeometry(model:CadModel):BabylonCadModel{
- const parts:BabylonCadPart[]=[],unit=model.format==='GLB'?1000:1,point=new Vector3();let triangles=0;
+ const parts:BabylonCadPart[]=[],unit=model.format==='GLB'||model.format==='GLTF'?1000:1,point=new Vector3();let triangles=0;
  model.scene.updateMatrixWorld(true);
  model.scene.traverse(obj=>{
   if(!(obj instanceof ThreeMesh))return;

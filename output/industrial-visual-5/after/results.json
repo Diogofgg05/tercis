@@ -1,0 +1,26 @@
+{
+  "scope": "Production Babylon workspace in real Edge with synthetic data",
+  "componentInstances": 17,
+  "thumbnailCount": 48,
+  "labelTextures": [
+    "cad-label:breaker:18:174:machine",
+    "cad-label:breaker:54:523:machine",
+    "cad-label:contactor:45:365:machine",
+    "cad-label:safety_relay:45:94:machine",
+    "cad-label:relay:22:69:machine",
+    "cad-label:power_supply:55:399:machine",
+    "cad-label:plc:90:199:machine",
+    "cad-label:vfd:100:222:machine",
+    "cad-label:terminal:6:72:machine",
+    "cad-label:hmi:180:161:machine",
+    "cad-label:motor_breaker:45:394:machine",
+    "cad-label:breaker:36:349:machine",
+    "cad-label:breaker:72:698:machine"
+  ],
+  "studio": {
+    "environment": "TERCIS · studio procedural",
+    "markings": 12
+  },
+  "cameraOrientationPreserved": true,
+  "pageErrors": []
+}
