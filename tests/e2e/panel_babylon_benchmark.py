@@ -7,7 +7,7 @@ OUT=Path(os.environ.get('TERCIS_PANEL_BENCHMARK_OUT') or 'output/panel-babylon-2
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  class Handler(SimpleHTTPRequestHandler):
-  def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/fonts/','/preview/','/catalog/')) else path)
+  def translate_path(self,path):return super().translate_path('/public'+path if path.startswith(('/fonts/','/preview/','/catalog/','/cad-components/')) else path)
   def log_message(self,*args):pass
  server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start();rows=[]
  with sync_playwright() as pw:

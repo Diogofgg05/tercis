@@ -19,9 +19,9 @@ export function material(scene:Scene,color:string,metal=0,roughness=metal?.36:.6
 function box(scene:Scene,parent:TransformNode,name:string,w:number,h:number,d:number,x:number,y:number,z:number,color:string,metal=0){const mesh=MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);mesh.position.set(x,y,z);mesh.material=material(scene,color,metal);mesh.parent=parent;return mesh;}
 function screw(scene:Scene,parent:TransformNode,x:number,y:number,z:number,r=3){const mesh=MeshBuilder.CreateCylinder('Parafuso',{diameter:r*2,height:2,tessellation:8},scene);mesh.rotation.x=Math.PI/2;mesh.position.set(x,y,z);mesh.material=material(scene,'#89969c',.85);mesh.parent=parent;box(scene,parent,'Fenda',r*1.35,.8,.5,x,y,z-1.1,'#34414a');}
 /** Sweep a closed, thin sheet cross-section along a straight axis. Units are mm. */
-function profile(scene:Scene,parent:TransformNode,name:string,section:[number,number][],length:number,color:string,axis:'x'|'y'='x'){
+function profile(scene:Scene,parent:TransformNode,name:string,section:[number,number][],length:number,color:string,axis:'x'|'y'='x',metal=.8){
  const path=(end:number)=>section.map(([a,z])=>axis==='x'?new Vector3(end,a,z):new Vector3(a,end,z));
- const mesh=MeshBuilder.CreateRibbon(name,{pathArray:[path(-length/2),path(length/2)],closePath:true,sideOrientation:Mesh.DOUBLESIDE},scene);mesh.parent=parent;mesh.material=material(scene,color,.8);return mesh;
+ const mesh=MeshBuilder.CreateRibbon(name,{pathArray:[path(-length/2),path(length/2)],closePath:true,sideOrientation:Mesh.DOUBLESIDE},scene);mesh.parent=parent;mesh.material=material(scene,color,metal);return mesh;
 }
 export function cabinetGeometry(scene:Scene,doc:CadDocument){
  const root=new TransformNode('Armário paramétrico',scene),c=doc.cabinet,w=c.width,h=c.height,d=c.depth,t=1.5,color=c.material==='stainless'?'#b9c5cc':c.color;
@@ -61,18 +61,25 @@ export function entityGeometry(scene:Scene,e:CadEntity,doc:CadDocument,detail:'f
 }
 function buildEntity(scene:Scene,e:CadEntity,doc:CadDocument,detail:'full'|'compact'='full'):Mesh{
  const root=new Mesh(e.id,scene),w=e.width,h=e.height,d=e.depth,f=footprint(e);
- root.position.set(e.x+f.width/2-doc.cabinet.width/2,doc.cabinet.height/2-e.y-f.height/2,0);root.rotation.z=e.rotation===90?-Math.PI/2:0;
  if(e.kind==='rail'){
   const t=1,lip=17.5,base=12,dep=d;
-  profile(scene,root,'Perfil '+(e.profile??'DIN'),[[-lip,0],[-lip,-t],[-base,-t],[-base,-dep+t],[base,-dep+t],[base,-t],[lip,-t],[lip,0],[base-t,0],[base-t,-dep+2*t],[-base+t,-dep+2*t],[-base+t,0]],w,'#b4c1ca');
-  // Fastener slots are merged into one mesh; no per-slot draw call.
+  for(const sign of [-1,1])profile(scene,root,'Aba '+(e.profile??'DIN'),[[lip,0],[lip,-t],[base,-t],[base,-dep+t],[base-t,-dep+t],[base-t,0]].map(([y,z])=>[sign*y,z]),w,'#bac5cb');
+  // The centre web is interrupted by real 18 × 6 mm mounting slots.
+  const slots:number[]=[];for(let x=-w/2+40;x<w/2-25;x+=50)slots.push(x);let start=-w/2;
+  for(const x of [...slots,w/2+9]){const end=Math.min(w/2,x-9);if(end>start)box(scene,root,'Alma perfurada',end-start,base*2,t,(start+end)/2,0,-dep+t/2,'#bac5cb',.8);if(x<w/2)for(const sign of [-1,1])box(scene,root,'Bordo do rasgo',18,base-3,t,x,sign*(base+3)/2,-dep+t/2,'#bac5cb',.8);start=x+9;}
   for(const x of [-w/2+15,w/2-15])screw(scene,root,x,0,-d-1,2.5);
  }else if(e.kind==='duct'){
-  box(scene,root,'Base da calha',w,h,2,0,0,-1,'#9aa7ad');
-  const fingers:Mesh[]=[];for(const sign of [-1,1])for(let x=-w/2+3;x<w/2;x+=10)fingers.push(box(scene,root,'Ranhura',5,2,d,x,sign*(h/2-1),-d/2,'#9aa7ad'));
+  box(scene,root,'Base da calha',w,h,1.8,0,0,-.9,'#aeb5b6');
+  const fingers:Mesh[]=[];for(const sign of [-1,1]){
+   box(scene,root,'Espinha da parede',w,1.6,7,0,sign*(h/2-.8),-4.5,'#aeb5b6');
+   for(let x=-w/2+3;x<w/2-1;x+=8){fingers.push(box(scene,root,'Dente ranhurado',5,1.6,d-9,x,sign*(h/2-.8),-(d+7)/2,'#aeb5b6'));fingers.push(box(scene,root,'Encaixe da tampa',5,3,2,x,sign*(h/2-1.5),-d+2,'#aeb5b6'));}
+  }
   if(fingers.length){const merged=Mesh.MergeMeshes(fingers,true,true,undefined,false,false);if(merged)merged.parent=root;}
-  if(e.cover!==false)box(scene,root,'Tampa removível',w,h+2,2,0,0,-d,'#c7cfd2');
+  if(e.cover!==false){const half=h/2+1;profile(scene,root,'Tampa com encaixe',[[-half,-d+4],[-half,-d-1],[half,-d-1],[half,-d+4],[half-1.2,-d+4],[half-1.2,-d+.4],[-half+1.2,-d+.4],[-half+1.2,-d+4]],w,'#d7dcda','x',0);}
  }else buildIndustrialDevice(scene,root,e,(color,metal,roughness)=>material(scene,color,metal,roughness),detail);
+ // Internal merges must happen in local coordinates; otherwise the first
+ // placement is baked into the prototype and applied again by every instance.
+ root.position.set(e.x+f.width/2-doc.cabinet.width/2,doc.cabinet.height/2-e.y-f.height/2,0);root.rotation.z=e.rotation===90?-Math.PI/2:0;
  for(const mesh of root.getChildMeshes()){mesh.metadata={cadId:e.id};mesh.isPickable=true;}
  root.metadata={cadId:e.id};return root;
 }

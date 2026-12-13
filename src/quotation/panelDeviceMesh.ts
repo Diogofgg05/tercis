@@ -8,7 +8,7 @@ import {DynamicTexture} from '@babylonjs/core/Materials/Textures/dynamicTexture'
 import {Texture} from '@babylonjs/core/Materials/Textures/texture';
 import {StandardMaterial} from '@babylonjs/core/Materials/standardMaterial';
 import {Color3} from '@babylonjs/core/Maths/math.color';
-import type {Material} from '@babylonjs/core/Materials/material';
+import {Material} from '@babylonjs/core/Materials/material';
 import type {Scene} from '@babylonjs/core/scene';
 import type {CadEntity} from './panelCadModel';
 import {deviceLabel,deviceParts} from './panelDeviceGeometry';
@@ -21,18 +21,21 @@ function chamferedBox(scene:Scene,name:string,w:number,h:number,d:number){
  const rings=[ring(bevel,-d/2),ring(0,-d/2+bevel),ring(0,d/2-bevel),ring(bevel,d/2)];
  for(const layer of rings)for(const vertex of layer)positions.push(...vertex);
  for(let layer=0;layer<3;layer++)for(let i=0;i<8;i++){const j=(i+1)%8,a=layer*8+i,b=(layer+1)*8+i,c=(layer+1)*8+j,d=layer*8+j;indices.push(a,b,c,a,c,d);}
- for(const [side,z] of [[0,-d/2],[3,d/2]]){const center=positions.length/3;positions.push(0,0,z);for(let i=0;i<8;i++){const a=side*8+i,b=side*8+(i+1)%8;indices.push(center,side===0?a:b,side===0?b:a);}}
- const normals:number[]=[],uvs:number[]=[];VertexData.ComputeNormals(positions,indices,normals);for(let i=0;i<positions.length;i+=3)uvs.push(positions[i]/w+.5,positions[i+1]/h+.5);const data=new VertexData();data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=uvs;data.applyToMesh(mesh);return mesh;
+ // Split cap vertices from the bevel: a moulded flat face must not inherit the
+ // rounded edge normals, which otherwise create large triangular highlights.
+ const normals:number[]=[],uvs:number[]=[];VertexData.ComputeNormals(positions,indices,normals);
+ for(const [side,z] of [[0,-d/2],[3,d/2]]){const start=positions.length/3,nz=side===0?-1:1;for(const vertex of rings[side]){positions.push(...vertex);normals.push(0,0,nz);}const center=positions.length/3;positions.push(0,0,z);normals.push(0,0,nz);for(let i=0;i<8;i++){const a=start+i,b=start+(i+1)%8;indices.push(center,side===0?a:b,side===0?b:a);}}
+ for(let i=0;i<positions.length;i+=3)uvs.push(positions[i]/w+.5,positions[i+1]/h+.5);const data=new VertexData();data.positions=positions;data.indices=indices;data.normals=normals;data.uvs=uvs;data.applyToMesh(mesh);return mesh;
 }
 
 export function buildIndustrialDevice(scene:Scene,root:Mesh,entity:CadEntity,makeMaterial:(color:string,metal:number,roughness:number)=>Material,detail:'full'|'compact'='full'){
  const kind=entity.kind as DeviceKind,{width:w,height:h,depth:d}=entity;
  for(const piece of deviceParts(kind,w,h)){
-  if(detail==='compact'&&['Fenda do parafuso','Contacto RJ45','Nervura lateral','Aleta do dissipador'].includes(piece.name))continue;
+  if(detail==='compact'&&['Fenda do parafuso','Contacto RJ45','Nervura lateral','Aleta do dissipador','Ranhura lateral','Anel do parafuso','Relevo da manete'].includes(piece.name))continue;
   const pw=piece.w*w,ph=piece.h*h,pd=piece.d*d;let mesh:Mesh;
   if(piece.shape==='bevel'&&detail==='full')mesh=chamferedBox(scene,piece.name,pw,ph,pd);
   else if(piece.shape==='box'||piece.shape==='bevel')mesh=CreateBox(piece.name,{width:pw,height:ph,depth:pd},scene);
-  else if(piece.shape==='cylinder'){mesh=CreateCylinder(piece.name,{diameter:1,height:1,tessellation:detail==='compact'?8:12},scene);mesh.rotation.x=Math.PI/2;mesh.scaling.set(pw,pd,ph);}
+  else if(piece.shape==='cylinder'){mesh=CreateCylinder(piece.name,{diameter:1,height:1,tessellation:detail==='compact'?8:24},scene);mesh.rotation.x=Math.PI/2;mesh.scaling.set(pw,pd,ph);}
   else{mesh=CreateTorus(piece.name,{diameter:1,thickness:.03,tessellation:24},scene);mesh.rotation.x=Math.PI/2;mesh.scaling.set(pw,pd/.03,ph);}
   mesh.rotation.z=piece.rotation??0;mesh.position.set(piece.x*w,piece.y*h,(piece.z-.5)*d);mesh.parent=root;mesh.material=makeMaterial(piece.color,piece.metal??0,piece.roughness??.56);
  }
@@ -45,17 +48,45 @@ export function buildIndustrialDevice(scene:Scene,root:Mesh,entity:CadEntity,mak
   texture.wrapU=texture.wrapV=Texture.CLAMP_ADDRESSMODE;texture.anisotropicFilteringLevel=4;
   if(kind==='hmi')drawOperatorScreen(context,tw,th);
   else if(label.screen){context.fillStyle='#b8d5c6';context.fillRect(0,0,tw,th);text(context,label.code,tw*.09,th*.62,th*.62,tw*.84,'#173b32');text(context,label.caption,tw*.09,th*.9,th*.15,tw*.84,'#35594c');}
-  else{context.fillStyle=kind==='safety_relay'?'#f7e7a5':'#eaf0e9';context.fillRect(0,0,tw,th);context.fillStyle='#237e63';context.fillRect(0,0,tw*.025,th);text(context,label.code,tw*.08,th*.47,th*.42,tw*.85,'#263b3b');context.fillStyle='#bac9bf';context.fillRect(tw*.08,th*.59,tw*.84,Math.max(1,th*.015));text(context,label.caption,tw*.08,th*.87,th*.17,tw*.85,'#526861');}
+  else{context.fillStyle=kind==='safety_relay'?'#f6df82':'#edf0e8';context.fillRect(0,0,tw,th);context.fillStyle='#327a63';context.fillRect(0,0,tw*.014,th);text(context,'TERCIS',tw*.075,th*.19,th*.13,tw*.85,'#5d726a');text(context,label.code,tw*.075,th*.61,th*.36,tw*.85,'#243731');context.fillStyle='#b8c5bc';context.fillRect(tw*.075,th*.70,tw*.85,Math.max(1,th*.01));text(context,label.caption,tw*.075,th*.91,th*.13,tw*.85,'#52665e');}
   texture.update(true);mat=new StandardMaterial(key,scene);mat.diffuseTexture=texture;mat.emissiveTexture=texture;mat.disableLighting=true;mat.specularColor=Color3.Black();
  }
  const face=CreatePlane('Identificação '+label.code,{width:lw,height:lh},scene);face.parent=root;face.position.set(label.x*w,label.y*h,-d-.12);face.material=mat;
+ if(detail==='full')addDeviceMarkings(scene,root,kind,w,h,d);
 }
 function text(ctx:CanvasRenderingContext2D,value:string,x:number,y:number,size:number,width:number,color:string){ctx.fillStyle=color;ctx.font=`600 ${Math.max(8,size)}px Arial`;const measured=ctx.measureText(value).width;if(measured>width)ctx.font=`600 ${Math.max(8,size*width/measured)}px Arial`;ctx.fillText(value,x,y);}
+/** Printed legends share one antialiased decal; no mesh per character. */
+function addDeviceMarkings(scene:Scene,root:Mesh,kind:DeviceKind,w:number,h:number,d:number){
+ if(kind==='terminal'||kind==='other')return;
+ const key=`cad-print:${kind}:${w}:${h}`;let mat=scene.getMaterialByName(key) as StandardMaterial|null;
+ if(!mat){
+  const tw=512,th=Math.min(2048,Math.max(256,Math.round(tw*h/w))),texture=new DynamicTexture(key,{width:tw,height:th},scene,true,Texture.TRILINEAR_SAMPLINGMODE),ctx=texture.getContext() as CanvasRenderingContext2D;
+  texture.hasAlpha=true;texture.wrapU=texture.wrapV=Texture.CLAMP_ADDRESSMODE;texture.anisotropicFilteringLevel=4;ctx.clearRect(0,0,tw,th);
+  const legend=(value:string,x:number,y:number,sizeMm=1.5,color='#384147')=>{ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.font=`600 ${Math.max(9,th*sizeMm/h)}px Arial`;ctx.fillText(value,(x+.5)*tw,(.5-y)*th);};
+  const row=(values:string[],y:number)=>values.forEach((v,i)=>legend(v,-.44+(i+.5)*.88/values.length,y,Math.min(1.7,w/values.length*.16)));
+  if(kind==='breaker'){
+   const poles=Math.max(1,Math.min(4,Math.round(w/18)));row(Array.from({length:poles},(_,i)=>String(i*2+1)),.29);row(Array.from({length:poles},(_,i)=>String(i*2+2)),-.29);
+   for(let i=0;i<poles;i++){const x=-.49+(i+.5)*.98/poles;legend('I',x,.075,2.1,'#e5e9e5');legend('O',x,-.045,1.5,'#c6cfcb');}
+  }else if(kind==='motor_breaker'){row(['1L1','3L2','5L3'],.285);row(['2T1','4T2','6T3'],-.285);legend('I',-.30,.05,2);legend('O',.30,.05,2);legend('TEST',.29,-.25,1.2);legend('ADJ',-.27,-.25,1.2);}
+  else if(kind==='contactor'){row(['1L1','3L2','5L3'],.245);row(['2T1','4T2','6T3'],-.245);legend('TERCIS',0,.19,1.45);}
+  else if(kind==='safety_relay'){row(['01','02','03','04'],.28);row(['05','06','07','08'],-.28);legend('PWR',-.28,.225,1.2);}
+  else if(kind==='relay'){row(['01','02'],.29);row(['03','04'],-.29);legend('TERCIS',0,-.21,1.2,'#e1e9e4');}
+  else if(kind==='power_supply'){legend('TERCIS  /  DC',0,.43,1.8);row(['01','02','03','04'],-.30);legend('DC OK',-.30,-.215,1.2);legend('ADJ',.30,-.235,1.2);}
+  else if(kind==='plc'){row(['01','02','03','04','05','06'],.315);row(['07','08','09','10','11','12'],-.315);['PWR','RUN','ERR'].forEach((v,i)=>legend(v,-.35+i*.105,.285,1.2,'#e1e9e4'));legend('LAN',.31,-.27,1.65,'#d4dfd9');}
+  else if(kind==='vfd'){legend('TERCIS  /  DRIVE',0,.40,2.2,'#e1e9e4');['MODE','RUN','STOP'].forEach((v,i)=>legend(v,-.21+i*.21,.025,1.55,i===0?'#344247':'#ffffff'));row(['01','02','03'],-.31);legend('VARIABLE SPEED',0,-.36,1.8,'#c8d2cf');}
+  else if(kind==='hmi'){legend('TERCIS',-.32,-.425,2.2,'#c1ceca');legend('OPERATOR INTERFACE',.20,-.425,1.45,'#a4b7b0');}
+  texture.update(true);mat=new StandardMaterial(key,scene);mat.diffuseTexture=mat.emissiveTexture=texture;mat.disableLighting=true;mat.useAlphaFromDiffuseTexture=true;mat.transparencyMode=Material.MATERIAL_ALPHABLEND;mat.backFaceCulling=true;mat.specularColor=Color3.Black();
+ }
+ const decal=CreatePlane('Marcação frontal',{width:w*.998,height:h*.998},scene);decal.parent=root;decal.position.z=-d-.16;decal.material=mat;
+}
 function drawOperatorScreen(ctx:CanvasRenderingContext2D,w:number,h:number){
- ctx.fillStyle='#163a3c';ctx.fillRect(0,0,w,h);ctx.fillStyle='#225452';ctx.fillRect(0,0,w,h*.15);text(ctx,'TERCIS',w*.055,h*.105,h*.075,w*.3,'#e2efe7');text(ctx,'OPERATOR',w*.055,h*.28,h*.085,w*.65,'#e2efe7');
- ctx.fillStyle='#8fd5ac';ctx.beginPath();ctx.arc(w*.9,h*.075,h*.016,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#42706c';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(w*.055,h*(.4+i*.1));ctx.lineTo(w*.57,h*(.4+i*.1));ctx.stroke();}
- ctx.strokeStyle='#8fd5ac';ctx.lineWidth=3;ctx.beginPath();[.64,.57,.6,.44,.49,.39,.42].forEach((v,i)=>{const x=w*(.055+i*.085),y=h*v;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
- for(let i=0;i<3;i++){const y=h*(.38+i*.12);ctx.fillStyle='#2e5b57';ctx.fillRect(w*.66,y,w*.27,h*.07);ctx.fillStyle=['#7fbf9c','#c6bd83','#7ba8b5'][i];ctx.fillRect(w*.66,y,w*(.16+i*.035),h*.07);}
- for(const [i,label] of ['HOME','STATUS','SETUP'].entries()){ctx.fillStyle=i===0?'#377e68':'#244d4c';ctx.fillRect(w*(.05+i*.315),h*.84,w*.28,h*.12);text(ctx,label,w*(.075+i*.315),h*.923,h*.05,w*.23,'#d7e8df');}
+ const background=ctx.createLinearGradient(0,0,w,h);background.addColorStop(0,'#1c3038');background.addColorStop(1,'#111f28');ctx.fillStyle=background;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#263f48';ctx.fillRect(0,0,w,h*.14);text(ctx,'TERCIS',w*.045,h*.094,h*.06,w*.3,'#e2efe7');text(ctx,'CONTROL PANEL',w*.64,h*.088,h*.032,w*.3,'#9fb5bb');
+ text(ctx,'Process overview',w*.045,h*.245,h*.065,w*.7,'#e7eeed');text(ctx,'LOCAL CONTROL  /  SYSTEM MONITOR',w*.045,h*.30,h*.028,w*.85,'#91a9b0');
+ ctx.fillStyle='#20373f';ctx.fillRect(w*.045,h*.36,w*.57,h*.36);text(ctx,'TREND',w*.07,h*.41,h*.028,w*.2,'#8fa8ae');
+ ctx.strokeStyle='#34505a';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(w*.07,h*(.46+i*.065));ctx.lineTo(w*.59,h*(.46+i*.065));ctx.stroke();}
+ const points=[.64,.58,.61,.49,.52,.45,.47];ctx.beginPath();points.forEach((v,i)=>{const x=w*(.07+i*.085),y=h*v;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.lineTo(w*.58,h*.68);ctx.lineTo(w*.07,h*.68);ctx.closePath();ctx.fillStyle='#77c6b01c';ctx.fill();ctx.strokeStyle='#83d0b8';ctx.lineWidth=2;ctx.beginPath();points.forEach((v,i)=>{const x=w*(.07+i*.085),y=h*v;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
+ for(const [i,label] of ['DRIVE','PROCESS','ENERGY'].entries()){const y=h*(.36+i*.125);ctx.fillStyle='#20373f';ctx.fillRect(w*.65,y,w*.305,h*.11);text(ctx,label,w*.67,y+h*.035,h*.025,w*.25,'#9bb2b7');ctx.fillStyle='#354f58';ctx.fillRect(w*.67,y+h*.06,w*.26,h*.018);ctx.fillStyle=['#83d0b8','#c7b67a','#7fadc8'][i];ctx.fillRect(w*.67,y+h*.06,w*(.16+i*.035),h*.018);}
+ ctx.fillStyle='#86cfb6';ctx.beginPath();ctx.arc(w*.06,h*.79,h*.008,0,Math.PI*2);ctx.fill();text(ctx,'SYSTEM OVERVIEW',w*.08,h*.80,h*.025,w*.7,'#8fa9ac');
+ for(const [i,label] of ['OVERVIEW','DIAGNOSTICS','SETTINGS'].entries()){ctx.fillStyle=i===0?'#345e60':'#20373f';ctx.fillRect(w*(.045+i*.31),h*.855,w*.29,h*.10);text(ctx,label,w*(.065+i*.31),h*.917,h*.027,w*.245,i===0?'#dcefe5':'#92acb2');}
 }

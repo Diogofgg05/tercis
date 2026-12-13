@@ -1,8 +1,7 @@
-import {useEffect,useRef,useState} from 'react';
+import {useState} from 'react';
 import type {CadTemplate} from './panelCadModel';
 
 export function PanelComponentThumbnail({template}:{template:CadTemplate}){
- const [image,setImage]=useState(''),host=useRef<HTMLSpanElement>(null);
- useEffect(()=>{const controller=new AbortController(),node=host.current;if(!node)return;const observer=new IntersectionObserver(entries=>{if(!entries.some(entry=>entry.isIntersecting))return;observer.disconnect();void import('./panelComponentThumbnails').then(m=>m.componentThumbnail(template,controller.signal)).then(url=>{if(!controller.signal.aborted)setImage(url);}).catch(()=>{});},{root:node.closest('.pb-library'),rootMargin:'64px'});observer.observe(node);return()=>{observer.disconnect();controller.abort();};},[template]);
- return <span ref={host} className="pb-thumbnail-holder">{image?<img className="pb-component-thumbnail" src={image} alt="" draggable={false}/>:<span className={'pb-component-placeholder pb-component-'+template.kind} aria-hidden="true"/>}</span>;
+ const [failed,setFailed]=useState(false);
+ return <span className="pb-thumbnail-holder">{failed?<span className={'pb-component-placeholder pb-component-'+template.kind} aria-hidden="true"/>:<img className="pb-component-thumbnail" src={`${import.meta.env.BASE_URL}cad-components/${template.key}.png`} alt="" loading="lazy" decoding="async" draggable={false} onError={()=>setFailed(true)}/>}</span>;
 }

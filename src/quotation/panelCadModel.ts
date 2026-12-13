@@ -1,6 +1,6 @@
 import type {BudgetItem,PanelSpecification} from '../types';
 
-export type CadKind='rail'|'duct'|'breaker'|'contactor'|'relay'|'safety_relay'|'terminal'|'power_supply'|'plc'|'vfd'|'hmi'|'button'|'fan'|'other';
+export type CadKind='rail'|'duct'|'breaker'|'motor_breaker'|'contactor'|'relay'|'safety_relay'|'terminal'|'power_supply'|'plc'|'vfd'|'hmi'|'button'|'fan'|'other';
 export type CadEntity={id:string;kind:CadKind;label:string;surface:'plate'|'door';x:number;y:number;width:number;height:number;depth:number;rotation:0|90;locked:boolean;illustrative:boolean;railId?:string;lineId?:string;profile?:'TS35x7.5'|'TS35x15';cover?:boolean};
 export type CadDocument={schema:1;cabinet:{width:number;height:number;depth:number;doors:'single'|'double';hinge:'left'|'right';material:'steel'|'stainless';color:string;plate:boolean};entities:CadEntity[]};
 export type CadTemplate=Omit<CadEntity,'id'|'x'|'y'|'rotation'|'locked'> & {key:string};
@@ -8,9 +8,13 @@ export const cadTemplates:CadTemplate[]=[
  {key:'rail75',kind:'rail',label:'Carril TS35 × 7,5',surface:'plate',width:300,height:35,depth:7.5,profile:'TS35x7.5',illustrative:true},
  {key:'rail15',kind:'rail',label:'Carril TS35 × 15',surface:'plate',width:300,height:35,depth:15,profile:'TS35x15',illustrative:true},
  ...[[25,40],[40,40],[40,60],[40,80],[60,60],[60,80],[80,80],[100,80],[100,100]].map(([w,d])=>({key:`duct${w}x${d}`,kind:'duct' as const,label:`Calha ${w} × ${d}`,surface:'plate' as const,width:300,height:w,depth:d,cover:true,illustrative:true})),
- ...([['breaker','Disjuntor 1P',18,85,70],['breaker','Disjuntor 2P',36,85,70],['breaker','Disjuntor 3P',54,85,70],['breaker','Disjuntor 4P',72,85,70],['contactor','Contactor',45,85,80],['relay','Relé auxiliar',22,80,65],['safety_relay','Relé de segurança',45,100,110],['terminal','Borne',6,50,45],['power_supply','Fonte de alimentação',55,125,110],['plc','PLC',90,100,75],['vfd','Variador',100,180,140],['hmi','HMI',180,130,45],['button','Botão de pressão',30,30,50],['fan','Ventilador',120,120,40]] as [CadKind,string,number,number,number][]).map(([kind,label,width,height,depth],i)=>({key:`device${i}`,kind,label,width,height,depth,surface:kind==='hmi'||kind==='button'||kind==='fan'?'door' as const:'plate' as const,illustrative:true})),
+ ...([['breaker','Disjuntor 1P',18,85,70],['breaker','Disjuntor 2P / 2F',36,85,70],['breaker','Disjuntor 3P / 3F',54,85,70],['breaker','Disjuntor 4P / 4 polos',72,85,70],['contactor','Contactor',45,85,80],['relay','Relé auxiliar',22,80,65],['safety_relay','Relé de segurança',45,100,110],['terminal','Borne',6,50,45],['power_supply','Fonte de alimentação',55,125,110],['plc','PLC',90,100,75],['vfd','Variador',100,180,140],['hmi','HMI',180,130,45],['button','Botão de pressão',30,30,50],['fan','Ventilador',120,120,40]] as [CadKind,string,number,number,number][]).map(([kind,label,width,height,depth],i)=>({key:`device${i}`,kind,label,width,height,depth,surface:kind==='hmi'||kind==='button'||kind==='fan'?'door' as const:'plate' as const,illustrative:true})),
+ {key:'motor-breaker-3f',kind:'motor_breaker',label:'Disjuntor t\u00e9rmico de motor 3F',surface:'plate',width:45,height:90,depth:90,illustrative:true},
+ {key:'vfd-compact',kind:'vfd',label:'Variador compacto',surface:'plate',width:72,height:140,depth:120,illustrative:true},
+ {key:'vfd-large',kind:'vfd',label:'Variador de maior formato',surface:'plate',width:130,height:240,depth:180,illustrative:true},
+ {key:'duct40x80-open',kind:'duct',label:'Calha ranhurada 40 \u00d7 80 sem tampa',surface:'plate',width:300,height:40,depth:80,cover:false,illustrative:true},
 ];
-export const dinKinds=new Set<CadKind>(['breaker','contactor','relay','safety_relay','terminal','power_supply','plc']);
+export const dinKinds=new Set<CadKind>(['breaker','motor_breaker','contactor','relay','safety_relay','terminal','power_supply','plc']);
 export function footprint(e:Pick<CadEntity,'width'|'height'|'rotation'>){return e.rotation===90?{width:e.height,height:e.width}:{width:e.width,height:e.height};}
 export function initialCad(spec:PanelSpecification,lines:BudgetItem[]=[]):CadDocument{
  if(spec.assembly)return {...spec.assembly,cabinet:{...spec.assembly.cabinet,width:spec.width||spec.assembly.cabinet.width,height:spec.height||spec.assembly.cabinet.height,depth:spec.depth||spec.assembly.cabinet.depth}};
@@ -22,7 +26,7 @@ export function instantiate(t:CadTemplate,id:string,x:number,y:number):CadEntity
 export function inside(e:CadEntity,doc:CadDocument){const f=footprint(e),margin=e.surface==='plate'?20:10;return (e.surface!=='plate'||doc.cabinet.plate)&&e.x>=margin&&e.y>=margin&&e.x+f.width<=doc.cabinet.width-margin&&e.y+f.height<=doc.cabinet.height-margin&&e.depth<=doc.cabinet.depth-25;}
 export function cadPatch(doc:CadDocument,spec:PanelSpecification):Partial<PanelSpecification>{const changed=spec.width!==doc.cabinet.width||spec.height!==doc.cabinet.height||spec.depth!==doc.cabinet.depth;return {assembly:doc,width:doc.cabinet.width,height:doc.cabinet.height,depth:doc.cabinet.depth,...(changed?{dimensions_verified:false}:{})};}
 const uuid=/^[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
-const kinds=new Set<CadKind>(['rail','duct','breaker','contactor','relay','safety_relay','terminal','power_supply','plc','vfd','hmi','button','fan','other']);
+const kinds=new Set<CadKind>(['rail','duct','breaker','motor_breaker','contactor','relay','safety_relay','terminal','power_supply','plc','vfd','hmi','button','fan','other']);
 const object=(v:unknown):v is Record<string,unknown>=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));
 const finite=(v:unknown,min:number,max:number):v is number=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 export function validateCad(v:unknown,lines:Set<string>){

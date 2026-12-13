@@ -136,4 +136,38 @@ Valida??o: typecheck, lint e build de produ??o passaram; 217 testes frontend (in
 
 Medi??o isolada em Edge headless/WebGL 2, viewport 1600 ? 1000, quatro categorias sint?ticas, janela de 3 segundos ap?s 500 ms de aquecimento. Os n?meros dependem do equipamento e n?o devem ser interpretados como compara??o controlada com a medi??o de 10 de dezembro. Heap exclui mem?ria GPU; n?o foi realizado ensaio remoto. O build mant?m o aviso de chunks superiores a 500 kB.
 
-Evid?ncias: `output/panel-component-design-20261212/`, incluindo detalhes de contactor, PLC, HMI e variador, biblioteca, montagem, resultados browser e `performance/browser-benchmarks.json`. Reproduzir com a fixture e os comandos anteriores, definindo `TERCIS_PANEL_E2E_OUT` e `TERCIS_PANEL_BENCHMARK_OUT` para uma pasta de sa?da distinta; a inspe??o adicional executa-se com `python tests/e2e/panel_component_design.py`.
+Evidências: `output/panel-component-design-20261212/`, incluindo detalhes de contactor, PLC, HMI e variador, biblioteca, montagem, resultados browser e `performance/browser-benchmarks.json`. Reproduzir com a fixture e os comandos anteriores, definindo `TERCIS_PANEL_E2E_OUT` e `TERCIS_PANEL_BENCHMARK_OUT` para uma pasta de saída distinta; a inspeção adicional executa-se com `python tests/e2e/panel_component_design.py`.
+
+## Refinamento e novas famílias — 13 de dezembro de 2026
+
+Os disjuntores modulares de 2/3/4 polos têm separação física dos polos, manetes solidárias, terminais numerados e parafusos com fenda cruzada. A biblioteca inclui um disjuntor térmico de motor trifásico com seletor rotativo, ajustes ilustrativos e seis terminais. Usa o tipo explícito `motor_breaker`, preservado na gravação, duplicação, renomeação e associação ao carril. Acrescentaram-se variadores compacto e de maior formato, além do formato anterior. Não foram inventadas correntes, potências ou especificações de fabricantes.
+
+As calhas têm base, paredes ranhuradas, dentes e encaixes da tampa; existe uma opção aberta na biblioteca. Os carris têm rasgos de fixação efetivamente abertos na alma. Foi corrigido o deslocamento duplicado de peças internas quando a geometria das calhas era fundida fora da origem. As faces planas têm normais separadas dos chanfros, evitando reflexos triangulares. O conjunto usa iluminação de estúdio e um cubemap procedural local de 32 × 32 por face, sem descarregar HDRs. Os painéis frontais têm inscrições, ventilação e um novo grafismo HMI estático.
+
+As 29 miniaturas maiores são PNGs preparados a partir da geometria e iluminação de produção. A biblioteca carrega-as com lazy loading nativo, sem criar um segundo contexto WebGL. `public/cad-components/manifest.json` regista hashes normalizados das seis fontes do desenho; os testes obrigam a regenerar imagens quando essas fontes mudam. O gerador usa o renderer Babylon existente e Edge/Playwright:
+
+```powershell
+$env:PYTHONPATH = Join-Path $PWD '.tools.local/cad-python'
+python tests/e2e/generate_panel_component_thumbnails.py
+node tests/e2e/build-notification-fixture.mjs
+python tests/e2e/panel_component_design.py
+$env:TERCIS_PANEL_E2E_OUT = 'output/panel-component-design-20261213/assembly-tests'
+python tests/e2e/panel_babylon.py
+$env:TERCIS_PANEL_BENCHMARK_OUT = 'output/panel-component-design-20261213/performance'
+python tests/e2e/panel_babylon_benchmark.py
+$env:TERCIS_PANEL_SQL_OUT = 'output/panel-component-design-20261213'
+node scripts/test-panel-cad-sql.mjs
+```
+
+Ficheiros principais: os módulos de geometria, workspace, miniaturas e CSS já descritos, mais `panelCadLighting.ts`, `panelCadModel.ts`, o gerador Python e `public/cad-components/`. Usam Babylon.js 8.0.0, React 18 e Canvas 2D existentes; não foram adicionadas dependências à aplicação. A CLI Supabase foi usada temporariamente para criar `20261213131645_panel_motor_breaker_kind.sql`. Esta migração apenas amplia a lista de tipos físicos e mantém o contrato, SECURITY INVOKER, MFA, isolamento por organização e permissões existentes. Foi testada no PostgreSQL WASM local; não foi aplicada remotamente. O backend de destino precisa dela para aceitar a gravação do novo tipo.
+
+Validação final: typecheck, lint e build de produção passaram; 222 testes frontend, 16 grupos browser de montagem e cinco suites SQL passaram com 91 migrações locais. A inspeção adicional renderizou 17 instâncias, verificou 29 miniaturas, focagem repetida, disjuntores de 2/3/4 polos, térmico de motor, variador, carril e calha aberta, sem erros JavaScript. As capturas e JSON finais estão em `output/panel-component-design-20261213/`.
+
+| Peças | Abertura / 3 frames (ms) | FPS | Frame p95 (ms) | Seleção (ms) | Heap JS (MB) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 2220,80 | 3,66 | 342,70 | 125,30 | 90,88 |
+| 250 | 2456,04 | 34,51 | 39,00 | 307,24 | 96,35 |
+| 500 | 2680,46 | 40,69 | 31,70 | 578,31 | 124,28 |
+| 1000 | 3827,90 | 24,12 | 60,50 | 864,34 | 179,74 |
+
+Medição local Edge headless/WebGL 2, janela de três segundos após 500 ms de aquecimento; heap não inclui GPU. A preparação das miniaturas eliminou o renderizador adicional da biblioteca, mas não eliminou as interrupções da primeira amostra. Esta medição não atinge 60 FPS e revela uma limitação de fluidez no arranque e em montagens grandes. Não constitui comparação controlada com medições anteriores. O build mantém os avisos de chunks acima de 500 kB. Os modelos, inscrições e ecrãs continuam genéricos e ilustrativos, sem telemetria nem certificação dimensional ou elétrica.

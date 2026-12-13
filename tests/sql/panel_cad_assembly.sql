@@ -22,9 +22,14 @@ BEGIN
   jsonb_set(doc,'{schema}','2'),jsonb_set(doc,'{cabinet,width}','-1'),jsonb_set(doc,'{entities,1,lineId}',to_jsonb(gen_random_uuid()::text)),
   jsonb_set(doc,'{entities,1,railId}',to_jsonb(part::text)),jsonb_set(doc,'{entities,1,id}',to_jsonb(rail::text)),
   jsonb_set(doc,'{entities,1,width}','0'),jsonb_set(doc,'{entities,1,cost}','100'),jsonb_set(doc,'{entities,1,rotation}','45')
+  ,jsonb_set(doc,'{entities,1,kind}','"unrecognised_breaker"')
  )) LOOP
   BEGIN PERFORM public.save_quotation_industrial(jsonb_set(h,ARRAY['studio','panel_specs',p::text,'assembly'],bad),lines);RAISE EXCEPTION 'Invalid CAD accepted: %',bad;EXCEPTION WHEN SQLSTATE '22023' THEN NULL;END;
  END LOOP;
+ -- The separate thermal motor-breaker family survives the real save contract.
+ bad:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'assembly','entities','1','kind'],'"motor_breaker"');
+ SELECT * INTO r FROM public.save_quotation_industrial(bad,lines);h:=bad||jsonb_build_object('version',r.version,'ref',r.ref);
+ IF public.tercis_quote_studio(q)#>>ARRAY['studio','panel_specs',p::text,'assembly','entities','1','kind'] IS DISTINCT FROM 'motor_breaker' THEN RAISE EXCEPTION 'Motor breaker lost its physical type';END IF;
  -- An empty commercial BOM still supports a generic physical assembly.
  bad:=jsonb_set(h,ARRAY['studio','panel_specs',p::text,'assembly','entities','1'],entity-'lineId');
  bad:=jsonb_set(bad,'{studio,assignments}','{}');

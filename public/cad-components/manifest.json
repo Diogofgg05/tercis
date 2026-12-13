@@ -1,0 +1,47 @@
+{
+  "renderer": "Production Babylon geometry and studio lighting",
+  "browser": "159.0.4402.55",
+  "size": [
+    160,
+    144
+  ],
+  "sources": {
+    "panelBabylonGeometry.ts": "2fa29191d07575c03b2cfdeb99b262dc2048a9baf7436d0a6157ea47dc805de1",
+    "panelCadModel.ts": "aa00b9874432a234e1fc3122b8f5c4eec15cf14eb8f9e3658e54334e98cbdc8a",
+    "panelDeviceGeometry.ts": "6aa9e501ecbe711ea7efc035b6315a70f8a1ffaed734328cad900c467cce2b3b",
+    "panelDeviceMesh.ts": "1744a0fe4478c8f9eddabfed0ca6a66234da7f85b0614f2de8566c4946db8156",
+    "panelCadLighting.ts": "43e1352899f384131b71e12c9212c795e18272f60177c81b97d58372c83b72b9",
+    "panelComponentThumbnails.ts": "2f7beb06595d31f1d5d5d754ae2471dbb89634a174e57363ef70f8601caafd53"
+  },
+  "templates": [
+    "rail75",
+    "rail15",
+    "duct25x40",
+    "duct40x40",
+    "duct40x60",
+    "duct40x80",
+    "duct60x60",
+    "duct60x80",
+    "duct80x80",
+    "duct100x80",
+    "duct100x100",
+    "device0",
+    "device1",
+    "device2",
+    "device3",
+    "device4",
+    "device5",
+    "device6",
+    "device7",
+    "device8",
+    "device9",
+    "device10",
+    "device11",
+    "device12",
+    "device13",
+    "motor-breaker-3f",
+    "vfd-compact",
+    "vfd-large",
+    "duct40x80-open"
+  ]
+}

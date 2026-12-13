@@ -22,6 +22,12 @@ test('snap prioritizes documented generic DIN templates without inferring catalo
  assert.equal(constrain(doc,p.entity,p.entity.x,p.entity.y,0,0).valid,true,'A snapped candidate must remain valid during commit validation');
  const unknown=constrain(doc,{...device,kind:'other'},120,180,5,12);assert.equal(unknown.entity.railId,undefined);assert.equal(unknown.valid,false);
 });
+test('thermal motor breakers retain their explicit type, snap and duplicate with the rail',()=>{
+ const rail=part('rail75',50,200),doc={...initialCad({}),entities:[rail]},motor=part('motor-breaker-3f',100,173),placement=constrain(doc,motor,100,173,5,12);
+ assert.equal(placement.valid,true);assert.equal(placement.entity.railId,rail.id);assert.equal(placement.entity.kind,'motor_breaker');
+ doc.entities.push({...placement.entity,label:'Motor protection renamed'});validateCad(doc,new Set());
+ const copy=duplicateAssembly(doc,doc.entities,id,5);assert.equal(copy.document.entities[3].kind,'motor_breaker');assert.equal(copy.document.entities[3].railId,copy.document.entities[2].id);validateCad(copy.document,new Set());
+});
 test('broad-phase index respects surfaces and narrow phase rejects rotated overlap, boundaries and depth',()=>{
  const doc=initialCad({}),a=part('device0',100,100);doc.entities=[a];const index=new CadSpatialIndex(doc);assert.equal(index.overlaps({...a,id:id(),surface:'door'}).length,0);assert.equal(index.overlaps({...a,id:id(),x:110}).length,1);assert.equal(index.overlaps({...a,id:id(),x:118}).length,0);
  assert.equal(constrain(doc,{...a,id:id()},-10,100,5,0).valid,false);assert.equal(constrain(doc,{...a,id:id(),depth:300},200,100,5,0).valid,false);assert.deepEqual(footprint({...a,rotation:90}),{width:85,height:18});

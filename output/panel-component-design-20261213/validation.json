@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-13",
+  "typecheck": "passed",
+  "lint": "passed",
+  "productionBuild": "passed; existing chunk size warning",
+  "frontend": {
+    "passed": 222,
+    "failed": 0
+  },
+  "assemblyBrowser": {
+    "groupsPassed": 16,
+    "pageErrors": []
+  },
+  "designBrowser": "results.json",
+  "sql": {
+    "migrations": 91,
+    "suitesPassed": 5,
+    "remoteWrites": false
+  },
+  "benchmark": "performance/browser-benchmarks.json",
+  "dependenciesAdded": [],
+  "limitations": [
+    "Local benchmark: cold-start stalls; 24.12 FPS at 1000 instances.",
+    "Motor-breaker migration prepared and tested locally; not applied remotely.",
+    "Generic illustrative geometry and static display artwork."
+  ]
+}

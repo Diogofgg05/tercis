@@ -2,13 +2,12 @@ import {useEffect,useRef,useState} from 'react';
 import {ArcRotateCamera} from '@babylonjs/core/Cameras/arcRotateCamera';
 import {ArcRotateCameraPointersInput} from '@babylonjs/core/Cameras/Inputs/arcRotateCameraPointersInput';
 import {Camera} from '@babylonjs/core/Cameras/camera';
-import {Color3,Color4} from '@babylonjs/core/Maths/math.color';
+import {Color3} from '@babylonjs/core/Maths/math.color';
 import {Vector3} from '@babylonjs/core/Maths/math.vector';
 import {Plane} from '@babylonjs/core/Maths/math.plane';
 import {Engine} from '@babylonjs/core/Engines/engine';
 import {Scene} from '@babylonjs/core/scene';
-import {HemisphericLight} from '@babylonjs/core/Lights/hemisphericLight';
-import {DirectionalLight} from '@babylonjs/core/Lights/directionalLight';
+import {configureCadLighting} from './panelCadLighting';
 import {HighlightLayer} from '@babylonjs/core/Layers/highlightLayer';
 import {Mesh} from '@babylonjs/core/Meshes/mesh';
 import {InstancedMesh} from '@babylonjs/core/Meshes/instancedMesh';
@@ -38,10 +37,8 @@ export function PanelBabylonViewport(props:Props){
   const element=canvas.current;if(!element)return;let r:Runtime|undefined;
   try{
    const engine=new Engine(element,true,{preserveDrawingBuffer:true,stencil:true,adaptToDeviceRatio:false},false),scene=new Scene(engine);
-   scene.clearColor=new Color4(.89,.92,.92,1);scene.ambientColor=new Color3(.7,.74,.75);
+   configureCadLighting(scene);
    const camera=new ArcRotateCamera('Câmara CAD',-Math.PI/2,Math.PI/2,1500,Vector3.Zero(),scene);camera.minZ=1;camera.maxZ=50000;camera.lowerRadiusLimit=50;camera.upperRadiusLimit=30000;camera.wheelDeltaPercentage=.08;camera.panningSensibility=1;camera.inertia=.45;camera.attachControl(element,true);(camera.inputs.attached.pointers as ArcRotateCameraPointersInput).buttons=[1,2];
-   new HemisphericLight('Luz ambiente',new Vector3(0,1,-1),scene).intensity=1.1;const sun=new DirectionalLight('Luz direcional',new Vector3(.3,-.6,1),scene);sun.intensity=2;sun.position.set(-1000,1500,-2000);
-   scene.imageProcessingConfiguration.toneMappingEnabled=true;scene.imageProcessingConfiguration.exposure=1.1;scene.imageProcessingConfiguration.contrast=1.12;
    const highlight=new HighlightLayer('Seleção',scene);r={engine,scene,camera,highlight,roots:new Map(),handles:[]};const active=r;
    engine.setHardwareScalingLevel(Math.max(1,(window.devicePixelRatio||1)/1.5));
    const resize=new ResizeObserver(()=>{engine.resize();if(camera.mode===Camera.ORTHOGRAPHIC_CAMERA)fit(active,latest.current.document);});resize.observe(element);
